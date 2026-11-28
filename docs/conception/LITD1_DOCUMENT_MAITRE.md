@@ -4115,3 +4115,23 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+## BOU-A — Périmètre et objectifs de la boucle jouable minimale (28 novembre 2026)
+
+**Option C explicitement validée : tranche verticale progressivement extensible.** Accord utilisateur : « Je valide l'option C et les douze règles BOU-A01 à BOU-A12. Enregistre-les dans une nouvelle PR, vérifie les contrôles et passe à BOU-B. »
+
+- BOU-A01 : Réutiliser le prototype existant, sans créer de système parallèle.
+- BOU-A02 : Respecter toutes les décisions de conception actives.
+- BOU-A03 : Intégrer la Guilde et la préparation des expéditions.
+- BOU-A04 : Intégrer une carte régionale interactive à nœuds.
+- BOU-A05 : Intégrer une carte interne de donjon interactive à nœuds.
+- BOU-A06 : Réutiliser les mécanismes existants de génération hybride après vérification.
+- BOU-A07 : Intégrer les combats tactiques 2D au tour par tour.
+- BOU-A08 : Utiliser les héros, personnages, créatures et ressources artistiques validés, selon leurs conditions de disponibilité.
+- BOU-A09 : Respecter les règles de capture, recrutement, retraite et défaite.
+- BOU-A10 : Intégrer l'horloge mondiale et la persistance des conséquences.
+- BOU-A11 : Raccorder le système de sauvegarde existant après validation de sa fiabilité.
+- BOU-A12 : Valider chaque système séparément, puis leurs interactions et la boucle complète.
+
+ARB-13 : approche validée, périmètre détaillé et critères de succès encore ouverts. Aucun changement moteur, aucune validation runtime. Les réserves MC-007 restent applicables.
