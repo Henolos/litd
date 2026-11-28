@@ -4135,3 +4135,27 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - BOU-A12 : Valider chaque système séparément, puis leurs interactions et la boucle complète.
 
 ARB-13 : approche validée, périmètre détaillé et critères de succès encore ouverts. Aucun changement moteur, aucune validation runtime. Les réserves MC-007 restent applicables.
+
+
+## BOU-B — Représentation de la Guilde (28 novembre 2026)
+
+**Option C explicitement validée : Guilde hybride interactive.** Accord utilisateur : « Je valide l'option C et les seize règles BOU-B01 à BOU-B16. Enregistre-les dans la PR #667, vérifie les contrôles GitHub et passe à BOU-C. »
+
+- BOU-B01 : Le refuge constitue le centre opérationnel de la compagnie.
+- BOU-B02 : La Guilde constitue le bâtiment central du refuge.
+- BOU-B03 : Le refuge dispose d'une représentation générale illustrée et interactive.
+- BOU-B04 : Les bâtiments accessibles sont directement sélectionnables.
+- BOU-B05 : Les espaces intérieurs peuvent disposer de leurs propres illustrations interactives.
+- BOU-B06 : Aucun déplacement libre en 3D n'est nécessaire.
+- BOU-B07 : Les personnages présents peuvent être directement sélectionnés pour interagir avec eux.
+- BOU-B08 : Les installations disposent d'interfaces contextuelles adaptées à leurs fonctions.
+- BOU-B09 : Les tableaux des quêtes et du recrutement sont physiquement voisins dans la Guilde.
+- BOU-B10 : La salle des héros permet de consulter et de gérer les réservistes.
+- BOU-B11 : Les bâtiments et installations évoluent conformément aux règles de progression déjà validées.
+- BOU-B12 : Des événements narratifs peuvent modifier temporairement les interactions disponibles.
+- BOU-B13 : Le temps évolue conformément au modèle temporel précédemment validé.
+- BOU-B14 : La consultation des interfaces ne constitue pas en elle-même une activité consommant du temps.
+- BOU-B15 : Les règles existantes de persistance, de succession, de recrutement et de gestion des captifs restent applicables.
+- BOU-B16 : La représentation respecte l'identité sino-gothico-dark fantasy et reste indépendante de la logique fonctionnelle des services.
+
+Validation de conception uniquement ; aucun changement moteur ni test runtime. BOU-C reste à arbitrer. Réserves MC-007 maintenues.
