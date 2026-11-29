@@ -4279,3 +4279,47 @@ Validation de conception uniquement ; aucune phase exécutée, aucun changement 
 - BOU-E32 : Les opérations confirmées et le départ sont sauvegardés conformément à V8.3, sans duplication ni double consommation.
 
 Paramètres ouverts : capacité des réserves, formations enregistrables, emplacements d'accessoires, permissions détaillées de classe, coûts et durées des activités, disponibilité des blessés, équilibrage de l'inventaire. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-F — Récompenses, progression et conséquences des expéditions (29 novembre 2026)
+
+**Option C explicitement validée : attribution hybride selon la nature des acquis.** Accord utilisateur : « Je valide l'option C et les trente-six règles BOU-F01 à BOU-F36. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-E et BOU-F, puis passe à BOU-G. »
+
+- BOU-F01 : Chaque récompense respecte ses propres conditions d'obtention.
+- BOU-F02 : L'accomplissement d'une mission est distinct de la victoire au combat.
+- BOU-F03 : Plusieurs missions compatibles peuvent progresser pendant une expédition.
+- BOU-F04 : Chaque mission conserve son état de progression propre.
+- BOU-F05 : Une récompense déjà attribuée ne peut être obtenue une seconde fois pour le même accomplissement.
+- BOU-F06 : L'accomplissement d'une mission ne termine pas automatiquement l'expédition.
+- BOU-F07 : Chaque objet conserve une identité ou une quantité traçable selon sa nature.
+- BOU-F08 : Le butin respecte les capacités réelles de l'inventaire.
+- BOU-F09 : Les biens matériels suivent leur détenteur ou leur emplacement réel.
+- BOU-F10 : Les survivants conservent les biens effectivement emportés lors d'une retraite.
+- BOU-F11 : Aucun équipement perdu ou abandonné n'est transféré artificiellement à la Guilde.
+- BOU-F12 : Les objets perdus, pillés ou abandonnés suivent les règles DEP, RES et PER.
+- BOU-F13 : Chaque héros conserve sa progression personnelle selon les règles actives.
+- BOU-F14 : Les crédits de maîtrise sont attribués selon les contributions tactiques significatives.
+- BOU-F15 : Plusieurs héros peuvent être crédités pour une même situation si leurs contributions le justifient.
+- BOU-F16 : Les crédits validés sont conservés après retraite ou échec lorsque le héros survit.
+- BOU-F17 : Aucun nouveau crédit personnel n'est attribué après une mort définitive.
+- BOU-F18 : Le rattrapage des recrues respecte les exigences de progression personnelle.
+- BOU-F19 : Les acquis collectifs restent distincts des acquis personnels.
+- BOU-F20 : Les connaissances du bestiaire restent accessibles dans les archives de la Guilde.
+- BOU-F21 : Les déblocages collectifs sont transmis conformément aux règles existantes.
+- BOU-F22 : Les améliorations permanentes du refuge sont conservées.
+- BOU-F23 : La réputation collective reste distincte des relations personnelles.
+- BOU-F24 : Les récompenses collectives ne contournent pas les exigences de maîtrise individuelle.
+- BOU-F25 : La réussite des objectifs, la survie et les gains sont évalués séparément.
+- BOU-F26 : Un échec n'annule pas automatiquement les acquis légitimement obtenus.
+- BOU-F27 : Une victoire n'efface pas les blessures, morts ou pertes matérielles.
+- BOU-F28 : La retraite conserve les conséquences réellement survenues.
+- BOU-F29 : L'anéantissement de la compagnie active déclenche les règles de succession validées.
+- BOU-F30 : La succession préserve le monde, les quêtes générales et les acquis collectifs conformément à V8.1–V8.3.
+- BOU-F31 : Le retour au refuge présente une synthèse des résultats de l'expédition.
+- BOU-F32 : Le bilan distingue les gains, pertes, blessures, morts et objectifs accomplis.
+- BOU-F33 : Les conséquences encore inconnues ne sont pas révélées artificiellement au joueur.
+- BOU-F34 : Le bilan ne réattribue aucun acquis déjà enregistré.
+- BOU-F35 : Les récompenses et conséquences respectent les règles de causalité et de possession.
+- BOU-F36 : Les transactions confirmées sont sauvegardées conformément à V8.3, sans duplication ni nouveau tirage.
+
+Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues. Réconciliation ciblée restante : formulations historiques sur Game Over, maîtrise et biens hors coffre.
