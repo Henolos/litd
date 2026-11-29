@@ -4550,3 +4550,12 @@ Validation de conception uniquement ; aucun changement moteur ni exécution de c
 - EC04 : TEM-02 du 28 novembre et BOU-C13/E24/H14 prévalent sur le temps continu pendant les menus consultatifs.
 
 Contrôle de présence : 266 identifiants BOU-A à I, sans doublon ni manque. Les règles BOU restent textuellement inchangées. Les formulations historiques sont conservées et annotées. Fidélité A–D aux propositions originales à corroborer par sources conversationnelles complètes ; ne pas assimiler la présence à une preuve exhaustive de fidélité. BOU-I : sept workflows réussis sur 62f46b01f433b49abb1e67ea017de68e830eb17c. Réserves MC-007 et recette moteur/Windows maintenues. Cycle 2 partiel : contrôles du nouveau commit et réserve EC03 à traiter avant clôture.
+
+
+### BOU-J — EC03 : arbitrage complémentaire validé le 29 novembre 2026
+
+Accord explicite : « Je valide EC03 : l'or transporté et les ressources du sac commun restent sur le lieu de la défaite et suivent les règles de possession, de pillage, de persistance et de récupération. Enregistre cette décision, termine la vérification des 82 règles restantes, clôture le cycle 2 et lance le cycle 3 de BOU-J. »
+
+Cette décision lève la réserve EC03 relative à l'or transporté et aux ressources du sac commun. Elle prévaut sur la disparition automatique historique hors coffre. Les biens du coffre et les équipements des réservistes restent conservés ; DEP, RES, PER, BOU-F09/11/12 et V8.3 restent applicables. Aucun transfert automatique ni récupération garantie.
+
+Cycle 3 ouvert pour contrôle final : fidélité textuelle A–D encore à corroborer sur les propositions originales complètes (validation explicite retrouvée, texte intégral non restitué), CI finale et MC-007 à consolider. Cycle 2 : corrections enregistrées, clôture de vérification conditionnée aux preuves restantes. Aucun test runtime nouveau.
