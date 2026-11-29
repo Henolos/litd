@@ -4323,3 +4323,70 @@ Paramètres ouverts : capacité des réserves, formations enregistrables, emplac
 - BOU-F36 : Les transactions confirmées sont sauvegardées conformément à V8.3, sans duplication ni nouveau tirage.
 
 Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues. Réconciliation ciblée restante : formulations historiques sur Game Over, maîtrise et biens hors coffre.
+
+
+## BOU-G — Sauvegarde, reprise et sécurité des états (29 novembre 2026)
+
+**Option C explicitement validée : architecture hybride transactionnelle sécurisée.** Accord utilisateur : « Je valide l'option C, les quarante règles BOU-G01 à BOU-G40 et les seize familles de tests critiques. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-F et BOU-G, puis passe à BOU-H. »
+
+- BOU-G01 : Auditer le gestionnaire de sauvegarde existant avant toute modification.
+- BOU-G02 : Ne créer aucun gestionnaire de sauvegarde parallèle.
+- BOU-G03 : Respecter l'architecture hybride validée dans V8.3.
+- BOU-G04 : Maintenir une sauvegarde active, un secours protégé et un registre transactionnel.
+- BOU-G05 : Identifier chaque campagne, transaction et révision de manière non ambiguë.
+- BOU-G06 : Enregistrer les modifications d'état dans des transactions cohérentes.
+- BOU-G07 : Une transaction incomplète ne peut être présentée comme confirmée.
+- BOU-G08 : La confirmation durable précède les actions dépendant d'une conséquence irréversible.
+- BOU-G09 : Les morts définitives font l'objet d'une journalisation durable prioritaire.
+- BOU-G10 : Les transitions de succession font l'objet d'une journalisation durable prioritaire.
+- BOU-G11 : Les crédits et récompenses confirmés ne sont attribués qu'une seule fois.
+- BOU-G12 : Les résultats aléatoires déjà confirmés sont conservés.
+- BOU-G13 : Les effets différés conservent leurs données de résolution et leur causalité.
+- BOU-G14 : Les objets, équipements et ressources conservent leur possession réelle.
+- BOU-G15 : Les déplacements, transitions de carte et modifications temporelles restent cohérents.
+- BOU-G16 : La sauvegarde couvre les états persistants de l'ensemble de la boucle jouable.
+- BOU-G17 : La reconstruction applique les transactions confirmées dans leur ordre valide.
+- BOU-G18 : La reconstruction ne rejoue pas les actions déjà résolues.
+- BOU-G19 : La réapplication d'une transaction confirmée est idempotente.
+- BOU-G20 : Les invariants fonctionnels sont contrôlés avant autorisation de reprise.
+- BOU-G21 : Une empreinte canonique permet de comparer les états persistants équivalents.
+- BOU-G22 : La représentation canonique est déterministe et versionnée.
+- BOU-G23 : Les empreintes d'intégrité ne remplacent pas les contrôles fonctionnels.
+- BOU-G24 : Une divergence non expliquée interdit la validation automatique de l'état restauré.
+- BOU-G25 : Chaque sauvegarde identifie sa version de format.
+- BOU-G26 : Les migrations sont explicites, contrôlées et testées.
+- BOU-G27 : Une migration préserve les conséquences permanentes et les identités.
+- BOU-G28 : Une migration échouée ne détruit pas la source de récupération.
+- BOU-G29 : Le secours technique ne constitue pas un mécanisme de retour arrière libre.
+- BOU-G30 : Une restauration ne peut annuler une conséquence irréversible confirmée.
+- BOU-G31 : Une récupération non démontrable entraîne un refus sécurisé.
+- BOU-G32 : Les erreurs de sauvegarde et de récupération sont signalées sans masquer leur gravité.
+- BOU-G33 : Tester les interruptions aux différentes frontières transactionnelles.
+- BOU-G34 : Tester les écritures incomplètes, les corruptions et les incohérences de révision.
+- BOU-G35 : Tester les tentatives de réapplication et de duplication des transactions.
+- BOU-G36 : Tester la conservation des morts, captures, récompenses et successions.
+- BOU-G37 : Tester la reprise des combats sans nouveau tirage des résultats confirmés.
+- BOU-G38 : Tester les migrations et la récupération depuis le secours technique.
+- BOU-G39 : Vérifier les garanties réelles de persistance sur la plateforme Windows ciblée.
+- BOU-G40 : Interdire la validation technique du système tant que les critères critiques de recette ne sont pas satisfaits.
+
+### Seize familles de tests critiques validées
+
+- G-T01 : Interruption avant écriture — Dernier état cohérent conservé. Non exécuté.
+- G-T02 : Interruption pendant écriture — Transaction incomplète non confirmée. Non exécuté.
+- G-T03 : Interruption après confirmation — Conséquence durable préservée. Non exécuté.
+- G-T04 : Sauvegarde active corrompue — Récupération cohérente ou refus. Non exécuté.
+- G-T05 : Journal corrompu — Détection et récupération contrôlée. Non exécuté.
+- G-T06 : Transaction appliquée deux fois — Aucune duplication. Non exécuté.
+- G-T07 : Mort définitive — Aucune résurrection. Non exécuté.
+- G-T08 : Succession — Aucun successeur dupliqué. Non exécuté.
+- G-T09 : Reprise de combat — Aucun nouveau tirage confirmé. Non exécuté.
+- G-T10 : Inventaire — Aucune création ou perte injustifiée. Non exécuté.
+- G-T11 : Migration de format — Conséquences conservées. Non exécuté.
+- G-T12 : Échec de migration — Source de récupération préservée. Non exécuté.
+- G-T13 : Déplacement entre cartes — Position et temps cohérents. Non exécuté.
+- G-T14 : Échec de reconstruction — Reprise refusée. Non exécuté.
+- G-T15 : Écriture Windows interrompue — Garanties de durabilité vérifiées. Non exécuté.
+- G-T16 : Comparaison des états — Invariants et empreintes conformes. Non exécuté.
+
+Paramètres ouverts : sérialisation, algorithme d'empreinte, granularité, fréquence des instantanés, synchronisation durable Windows, compactage, performances et politique de migration. Arbitrages 37 à 40 à consolider en détail ; les principes explicitement validés ci-dessus s'appliquent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
