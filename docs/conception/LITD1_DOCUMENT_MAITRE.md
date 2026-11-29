@@ -4239,3 +4239,43 @@ Paramètres numériques ouverts. Validation de conception uniquement ; aucun cha
 - D7 — Validation technique — Tests automatisés, non-régression et essais sur Windows.
 
 Validation de conception uniquement ; aucune phase exécutée, aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-E — Préparation des expéditions, équipements et compagnie (29 novembre 2026)
+
+**Option C explicitement validée : préparation libre avec synthèse et contrôles contextuels.** Accord utilisateur : « Je valide l'option C et les trente-deux règles BOU-E01 à BOU-E32. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-D et BOU-E, puis passe à BOU-F. »
+
+- BOU-E01 : La préparation des expéditions s'effectue depuis le refuge.
+- BOU-E02 : Le joueur choisit librement ses quatre combattants actifs parmi les personnages admissibles.
+- BOU-E03 : Aucun rôle tactique obligatoire n'est imposé.
+- BOU-E04 : Chaque héros conserve son identité unique, sa classe et son histoire.
+- BOU-E05 : La disponibilité dépend de l'état réel du personnage et des règles applicables.
+- BOU-E06 : Les réservistes ne remplacent pas automatiquement les combattants en expédition.
+- BOU-E07 : Les activités des réservistes respectent les règles de progression, de récupération et de temps.
+- BOU-E08 : Aucun personnage ne peut être dupliqué entre les différentes interfaces ou compositions.
+- BOU-E09 : Les équipements et compétences respectent les permissions de classe.
+- BOU-E10 : La personnalisation ne modifie pas l'identité narrative du héros.
+- BOU-E11 : L'architecture prend en charge les différentes catégories d'équipement validées.
+- BOU-E12 : Chaque équipement possède un détenteur ou un emplacement réel.
+- BOU-E13 : Un même équipement ne peut être porté simultanément par plusieurs personnages.
+- BOU-E14 : Les équipements conservent leur état physique réel.
+- BOU-E15 : Les objets uniques et légendaires respectent leurs règles particulières.
+- BOU-E16 : La représentation visuelle des personnages tient compte des équipements portés et de leur orientation.
+- BOU-E17 : Réutiliser le système d'inventaire commun après audit.
+- BOU-E18 : Respecter les capacités, empilements et contraintes de stockage validés.
+- BOU-E19 : Les transferts entre personnages, inventaire et installations préservent les quantités et identités.
+- BOU-E20 : Les réparations, améliorations et fabrications respectent les règles de la forge.
+- BOU-E21 : Le recyclage reste exclusivement accessible à la forge du refuge.
+- BOU-E22 : Les plans de fabrication appris restent acquis selon les règles existantes.
+- BOU-E23 : Les opérations consommant des ressources vérifient leur disponibilité réelle.
+- BOU-E24 : La consultation des interfaces ne consomme pas de temps par elle-même.
+- BOU-E25 : Plusieurs missions compatibles peuvent être poursuivies pendant une même expédition, conformément à ARCH-01.
+- BOU-E26 : Les incompatibilités réelles entre missions sont clairement signalées.
+- BOU-E27 : Le joueur peut préparer les différentes composantes de son expédition dans l'ordre souhaité.
+- BOU-E28 : Une synthèse présente la compagnie, les missions, les équipements et l'état de préparation avant le départ.
+- BOU-E29 : Les avertissements tactiques sont distingués des interdictions effectives.
+- BOU-E30 : Une composition inhabituelle ou jugée peu efficace ne constitue pas un motif de blocage.
+- BOU-E31 : Le départ transmet aux cartes et aux combats les états réels de la compagnie et de ses ressources.
+- BOU-E32 : Les opérations confirmées et le départ sont sauvegardés conformément à V8.3, sans duplication ni double consommation.
+
+Paramètres ouverts : capacité des réserves, formations enregistrables, emplacements d'accessoires, permissions détaillées de classe, coûts et durées des activités, disponibilité des blessés, équilibrage de l'inventaire. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
