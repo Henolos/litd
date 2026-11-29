@@ -4390,3 +4390,60 @@ Validation de conception uniquement ; aucun changement moteur ni test runtime. R
 - G-T16 : Comparaison des états — Invariants et empreintes conformes. Non exécuté.
 
 Paramètres ouverts : sérialisation, algorithme d'empreinte, granularité, fréquence des instantanés, synchronisation durable Windows, compactage, performances et politique de migration. Arbitrages 37 à 40 à consolider en détail ; les principes explicitement validés ci-dessus s'appliquent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-H — Interfaces et continuité de la boucle jouable (29 novembre 2026)
+
+**Option C explicitement validée : interface commune avec adaptation contextuelle.** Accord utilisateur : « Je valide l'option C, les trente-six règles BOU-H01 à BOU-H36 et les dix familles de tests ergonomiques. Enregistre-les dans la PR #667, consolide les contrôles de BOU-F, BOU-G et BOU-H, puis passe à BOU-I. »
+
+- BOU-H01 : Auditer les interfaces et scènes existantes avant modification.
+- BOU-H02 : Réutiliser les composants communs compatibles.
+- BOU-H03 : Ne créer aucun système de navigation parallèle inutile.
+- BOU-H04 : Adapter les interfaces au contexte réel du jeu.
+- BOU-H05 : Respecter la direction artistique sino-gothico-dark fantasy.
+- BOU-H06 : Privilégier la visibilité du jeu et la lisibilité des informations.
+- BOU-H07 : Conserver une barre de navigation horizontale compacte.
+- BOU-H08 : Utiliser un menu principal commun avec des accès contextuels.
+- BOU-H09 : Afficher les informations détaillées à la demande.
+- BOU-H10 : Mémoriser le dernier sous-menu consulté.
+- BOU-H11 : Conserver les filtres compatibles lors du changement de héros.
+- BOU-H12 : Actualiser immédiatement les informations propres au personnage sélectionné.
+- BOU-H13 : Les informations collectives restent indépendantes du héros sélectionné.
+- BOU-H14 : Les menus consultatifs respectent les règles temporelles récentes TEM.
+- BOU-H15 : Présenter le héros en entier dans sa fiche d'équipement.
+- BOU-H16 : Représenter les équipements, blessures, amputations et prothèses selon l'état réel du héros.
+- BOU-H17 : Le survol anatomique présente les informations rapides connues.
+- BOU-H18 : L'inspection approfondie permet d'accéder aux détails de la zone sélectionnée.
+- BOU-H19 : Les états et effets disposent d'une présentation unifiée et filtrable.
+- BOU-H20 : Les caractéristiques affichent leur valeur effective et leurs détails à la demande.
+- BOU-H21 : Le HUD de combat reste compact et contextuel.
+- BOU-H22 : Les informations tactiques essentielles restent visibles sans inspection supplémentaire.
+- BOU-H23 : L'ordre d'initiative respecte les règles INIT.
+- BOU-H24 : La sélection d'une compétence met en évidence les cibles et zones anatomiques accessibles.
+- BOU-H25 : Les probabilités et conséquences connues sont consultables avant l'action.
+- BOU-H26 : Le clic gauche sur une cible valide exécute la compétence offensive sélectionnée.
+- BOU-H27 : L'inspection contextuelle ne déclenche aucune attaque ni consommation de PA.
+- BOU-H28 : Échap permet d'annuler le ciblage non confirmé.
+- BOU-H29 : Les intentions ennemies sont révélées uniquement selon les connaissances et signaux autorisés.
+- BOU-H30 : Les secrets, passifs inconnus et informations non découvertes restent masqués.
+- BOU-H31 : Les transitions entre interfaces préservent les états réels du jeu.
+- BOU-H32 : Un changement d'écran ne déclenche aucune modification injustifiée des données.
+- BOU-H33 : Les actions confirmées respectent les transactions BOU-G et V8.3.
+- BOU-H34 : Les erreurs critiques et problèmes de sauvegarde sont clairement signalés.
+- BOU-H35 : Les commandes, tailles de texte et contrastes doivent être vérifiés sur les configurations ciblées.
+- BOU-H36 : La validation des interfaces nécessite des essais réels de navigation, de lisibilité et de non-régression.
+
+### Dix familles de tests ergonomiques validées
+
+- H-T01 : Navigation entre la Guilde et les cartes. Non exécuté.
+- H-T02 : Changement de héros et actualisation des données. Non exécuté.
+- H-T03 : Équipements et représentation anatomique. Non exécuté.
+- H-T04 : Lisibilité du HUD. Non exécuté.
+- H-T05 : Ciblage anatomique et annulation. Non exécuté.
+- H-T06 : Inspection sans consommation de PA. Non exécuté.
+- H-T07 : Respect du brouillard et des connaissances. Non exécuté.
+- H-T08 : Transitions sans modification des états. Non exécuté.
+- H-T09 : Affichage des erreurs de sauvegarde. Non exécuté.
+- H-T10 : Résolutions d'écran et accessibilité. Non exécuté.
+
+Paramètres ouverts : dimensions HUD, polices, animations, raccourcis et confirmations exceptionnelles. Réconciliation restante : ancienne évolution du monde pendant les menus versus TEM récent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
