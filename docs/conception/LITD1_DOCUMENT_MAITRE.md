@@ -4447,3 +4447,90 @@ Paramètres ouverts : sérialisation, algorithme d'empreinte, granularité, fré
 - H-T10 : Résolutions d'écran et accessibilité. Non exécuté.
 
 Paramètres ouverts : dimensions HUD, polices, animations, raccourcis et confirmations exceptionnelles. Réconciliation restante : ancienne évolution du monde pendant les menus versus TEM récent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-I — Critères de recette et tests d'intégration (29 novembre 2026)
+
+**Option C explicitement validée : validation hybride multicouche.** Accord utilisateur : « Je valide l'option C, les quarante règles BOU-I01 à BOU-I40, les vingt-quatre scénarios de recette et les critères de validation. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-H et BOU-I, puis lance BOU-J. »
+
+- BOU-I01 : Auditer les tests existants avant d'en créer de nouveaux.
+- BOU-I02 : Réutiliser les infrastructures de test compatibles.
+- BOU-I03 : Associer les exigences critiques à des preuves vérifiables.
+- BOU-I04 : Définir les résultats attendus avant l'exécution des tests.
+- BOU-I05 : Identifier précisément la version du code et des ressources testées.
+- BOU-I06 : Utiliser des données de test isolées des sauvegardes réelles.
+- BOU-I07 : Distinguer les tests réussis, échoués, ignorés, annulés et non exécutés.
+- BOU-I08 : Ne jamais présenter une absence d'erreur détectée comme une garantie absolue.
+- BOU-I09 : Tester les règles élémentaires indépendamment des interfaces.
+- BOU-I10 : Tester les comportements nominaux et les cas limites.
+- BOU-I11 : Vérifier les invariants de chaque système.
+- BOU-I12 : Tester les interactions entre les différents systèmes.
+- BOU-I13 : Vérifier les conséquences différées et les chaînes causales.
+- BOU-I14 : Utiliser des scénarios reproductibles avec des données maîtrisées.
+- BOU-I15 : Tester également plusieurs configurations et graines de génération.
+- BOU-I16 : Ajouter des tests de non-régression pour les anomalies corrigées.
+- BOU-I17 : Vérifier le parcours complet depuis la Guilde jusqu'au retour d'expédition.
+- BOU-I18 : Vérifier les cartes régionales et internes à nœuds.
+- BOU-I19 : Vérifier la continuité des états entre exploration et combat.
+- BOU-I20 : Vérifier les mécanismes de combat tactique applicables.
+- BOU-I21 : Vérifier les scénarios de victoire, d'échec et de retraite.
+- BOU-I22 : Vérifier les captures, morts définitives et successions.
+- BOU-I23 : Vérifier la progression, les récompenses et la possession des biens.
+- BOU-I24 : Vérifier la persistance du monde entre plusieurs expéditions.
+- BOU-I25 : Exécuter les seize familles de tests critiques BOU-G.
+- BOU-I26 : Injecter des interruptions aux frontières transactionnelles pertinentes.
+- BOU-I27 : Vérifier la récupération sans duplication ni nouveau tirage confirmé.
+- BOU-I28 : Vérifier l'intégrité des conséquences irréversibles.
+- BOU-I29 : Vérifier le refus sécurisé des restaurations incohérentes.
+- BOU-I30 : Tester la fermeture et la reprise sur la plateforme Windows ciblée.
+- BOU-I31 : Exécuter les dix familles de tests ergonomiques BOU-H.
+- BOU-I32 : Vérifier l'utilisation effective des ressources artistiques validées.
+- BOU-I33 : Vérifier les orientations, équipements et états visuels des personnages.
+- BOU-I34 : Vérifier la lisibilité du HUD et l'absence de chevauchements bloquants.
+- BOU-I35 : Préserver les originaux artistiques et contrôler leur intégrité.
+- BOU-I36 : Conserver les rapports, journaux et preuves d'exécution pertinents.
+- BOU-I37 : Classer les anomalies selon leur gravité et leur caractère bloquant.
+- BOU-I38 : Appliquer la règle permanente d'audit borné sans affaiblir les garanties critiques.
+- BOU-I39 : Appliquer les exigences MC-007 avec des preuves techniques complémentaires et examinables.
+- BOU-I40 : Interdire la validation de la boucle jouable tant que ses critères critiques de recette ne sont pas satisfaits.
+
+### Vingt-quatre scénarios de recette validés
+
+- I-T01 : Navigation dans le refuge. Non exécuté.
+- I-T02 : Recrutement et réservistes. Non exécuté.
+- I-T03 : Composition et équipements. Non exécuté.
+- I-T04 : Missions compatibles. Non exécuté.
+- I-T05 : Carte régionale. Non exécuté.
+- I-T06 : Carte interne du donjon. Non exécuté.
+- I-T07 : Génération, chemins et accessibilité. Non exécuté.
+- I-T08 : Temps, événements et persistance. Non exécuté.
+- I-T09 : Initiative, tours et PA. Non exécuté.
+- I-T10 : Formations, mobilité et anatomie. Non exécuté.
+- I-T11 : Défenses, afflictions et réactions. Non exécuté.
+- I-T12 : Capture et changement de contrôle. Non exécuté.
+- I-T13 : Victoire et résolution finale. Non exécuté.
+- I-T14 : Retraite et abandon. Non exécuté.
+- I-T15 : Mort définitive et succession. Non exécuté.
+- I-T16 : Récompenses, maîtrise et inventaire. Non exécuté.
+- I-T17 : Retour à la Guilde. Non exécuté.
+- I-T18 : Nouvelle expédition et persistance. Non exécuté.
+- I-T19 : Interruption et récupération. Non exécuté.
+- I-T20 : Intégrité et absence de duplication. Non exécuté.
+- I-T21 : Ergonomie et HUD. Non exécuté.
+- I-T22 : Intégrité et rendu des ressources artistiques. Non exécuté.
+- I-T23 : Exécution sur Windows. Non exécuté.
+- I-T24 : Boucle jouable complète. Non exécuté.
+
+### Critères obligatoires de validation
+
+- Tous les scénarios critiques applicables exécutés et réussis.
+- Aucune anomalie critique ou majeure non résolue.
+- Seize familles de tests de sauvegarde validées.
+- Dix familles de tests ergonomiques validées.
+- Aucune duplication ou résurrection injustifiée.
+- Ressources artistiques validées effectivement utilisées.
+- Boucle complète exécutée sur Windows.
+- Preuves techniques conservées et examinables.
+- Réserves non bloquantes identifiées et documentées.
+
+Validation de conception uniquement ; aucun changement moteur ni exécution de ces scénarios. Réserves MC-007 maintenues.
