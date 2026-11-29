@@ -218,7 +218,7 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 
 ## 2. Décisions explicitement confirmées
 ### Game Over
-- La mort des quatre combattants engagés dans une expédition termine définitivement la campagne, même si des recrues restent au refuge.
+- La mort des quatre combattants engagés dans une expédition termine définitivement la campagne, même si des recrues restent au refuge. **[Historique — BOU-J-EC01 : remplacé par V8.1 n°4 et 6 ; succession narrative, réservistes survivants.]**
 - Tant qu'au moins un combattant survit, une retraite peut préserver la campagne.
 
 ### Retraite
@@ -238,7 +238,7 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 - Les bâtiments du hub déjà débloqués et leurs niveaux d'amélioration persistent **à l'identique**.
 - Un coffre du hub conserve d'une campagne à l'autre les objets et l'or qui y ont été déposés.
 - La capacité du coffre augmente avec l'évolution du hub.
-- Les ressources et objets **non déposés dans le coffre** disparaissent lors du Game Over ; les héros de la campagne perdue ne reviennent pas.
+- Les ressources et objets **non déposés dans le coffre** disparaissent lors du Game Over ; les héros de la campagne perdue ne reviennent pas. **[Historique — BOU-J-EC03 : clause générale de disparition non applicable aux réservistes ni aux biens persistants régis par DEP/PER ; autres catégories non arbitrées explicitement à examiner.]**
 - Les améliorations de bâtiments et les connaissances du bestiaire sont des exceptions explicites à cette perte.
 
 ## 3. Tableau de vérification des cas
@@ -248,9 +248,15 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 | Retraite avec héros immobilisé, libéré | Groupe peut fuir avec le héros libéré |
 | Retraite avec héros immobilisé, abandonné | Survivants fuient ; biens du héros restent avec lui |
 | Mort des quatre combattants | Game Over définitif |
+
+**[Historique — BOU-J-EC01 : succession V8.1.]**
 | Nouvelle campagne après Game Over | Bestiaire, bâtiments/niveaux, contenu du coffre conservés |
 | Or ou objet hors coffre au Game Over | Perdu |
+
+**[Historique — BOU-J-EC03 : voir périmètre et réserve ci-dessous.]**
 | Équipement porté par les héros au Game Over | Perdu |
+
+**[Historique — BOU-J-EC03 : perdu pour la compagnie active, devenir physique selon DEP/PER.]**
 | Corps/objets abandonnés avant Game Over | Persistance possible dans le donjon tant que la campagne se poursuit |
 
 ## 4. Points ouverts, non décidés
@@ -288,7 +294,7 @@ Ce document rassemble les décisions explicitement retenues dans la discussion r
 - Barre de navigation horizontale **compacte en haut au centre**, inspirée de No Rest for the Wicked ; abandon de la navigation latérale précédemment proposée.
 - Icônes discrètes, noms accessibles au survol ; pas de grands titres persistants. Panneaux contextuels dimensionnés selon le besoin, détails à la demande.
 - Menu principal unique : inventaire, héros/groupe, compétences, bestiaire, bibliothèque/manuscrits, carte, options (organisation fine encore adaptable).
-- Pendant l'exploration, **le monde continue d'évoluer quand le menu est ouvert** : déplacements, détection et événements.
+- Pendant l'exploration, **le monde continue d'évoluer quand le menu est ouvert** : déplacements, détection et événements. **[Historique — BOU-J-EC04 : remplacé par TEM-02 du 28 novembre 2026 ; menus consultatifs suspendent le temps sauf exception validée.]**
 - Le menu se ferme automatiquement au déclenchement d'un combat ; aucune pénalité artificielle liée à sa consultation ; initiative et surprise suivent les règles normales.
 - Le dernier sous-menu consulté est mémorisé. Lorsqu'on sélectionne un autre héros, **le même sous-menu et les mêmes filtres** restent ouverts mais les informations correspondent immédiatement au nouveau héros.
 - Les informations collectives, notamment le sac commun, ne changent pas selon le héros sélectionné.
@@ -1961,7 +1967,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 ## V7.2 — Répartition des déblocages passifs (17 novembre 2026)
 
 ### Décision explicitement validée en conception
-1. **Deux emplacements passifs supplémentaires sont débloqués par la progression en niveaux du héros.**
+1. **Deux emplacements passifs supplémentaires sont débloqués par la progression en niveaux du héros.** **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 2. **Deux autres emplacements passifs supplémentaires sont débloqués par des accomplissements ou défis.**
 3. Le héros dispose initialement d'**un emplacement passif** ; la répartition **1 initial + 2 niveaux + 2 accomplissements = 5 emplacements maximum** respecte le plafond V7.0 et le principe hybride V7.1.
 
@@ -2041,7 +2047,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 4. La capacité maximale reste **1 initial + 2 liés à la progression personnelle par niveaux + 1 par défi individuel + 1 collectif = 5 emplacements passifs**, avec coût variable des passifs en emplacements.
 
 ### Vérification de cohérence avec V7.4
-- La progression personnelle requise par V7.4 est maintenue : le rattrapage ne signifie pas l'attribution automatique des deux emplacements liés aux niveaux à l'arrivée d'un héros expérimenté.
+- La progression personnelle requise par V7.4 est maintenue : le rattrapage ne signifie pas l'attribution automatique des deux emplacements liés aux niveaux à l'arrivée d'un héros expérimenté. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 - L'acquis collectif ne dépend pas de la participation individuelle de la recrue.
 - Les quatre emplacements actifs restent indépendants ; les spécialisations demeurent exclusives avant NG+ et combinables au sein d'une même classe en NG+.
 - **À surveiller lors de la conception :** ne pas permettre au rattrapage de contourner le jeu effectif avec le héros ou le défi individuel.
@@ -2065,7 +2071,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 2. L'entraînement dépend d'une **installation dédiée du refuge**, susceptible d'être construite ou débloquée au cours de la progression du refuge.
 3. Cette installation est **améliorable**. Ses améliorations accroissent à la fois l'efficacité de l'entraînement et le **nombre de recrues pouvant s'entraîner simultanément**.
 4. Le **nombre de niveaux de l'installation, les capacités exactes, les coûts et l'équilibrage** sont explicitement **reportés au chantier des bâtiments du refuge**. La suggestion de trois niveaux et les capacités illustratives de 1, 2 et 3 recrues **ne sont pas validées**.
-5. L'emplacement collectif demeure attribué automatiquement aux recrues tardives ; les deux emplacements personnels liés aux niveaux et l'emplacement lié au défi individuel nécessitent de jouer avec le héros.
+5. L'emplacement collectif demeure attribué automatiquement aux recrues tardives ; les deux emplacements personnels liés aux niveaux et l'emplacement lié au défi individuel nécessitent de jouer avec le héros. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 
 ### Orientation exprimée, non encore formalisée comme règle complète
 - Pour le défi individuel débloquant un emplacement passif, préférence exprimée pour **vaincre un ennemi précis, élite ou mini-boss, conçu comme une faiblesse / un contre de la classe du héros**. À confirmer et préciser avant de considérer le cahier des charges du défi comme clos.
@@ -2149,7 +2155,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 
 ### Cohérence avec les décisions antérieures
 - La maîtresse d'armes a une planche visuelle validée, mais son identité narrative complète et ses mécaniques détaillées restent à préciser.
-- Le déblocage de héros par affinité ne doit pas attribuer automatiquement les **deux emplacements passifs liés aux niveaux** ni celui du **défi individuel** : ils exigent une progression personnelle avec le héros concerné.
+- Le déblocage de héros par affinité ne doit pas attribuer automatiquement les **deux emplacements passifs liés aux niveaux** ni celui du **défi individuel** : ils exigent une progression personnelle avec le héros concerné. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 - L'**emplacement passif collectif** est attribué automatiquement aux recrues tardives concernées, conformément aux décisions V7.4–V7.6.
 - Le plafond antérieurement validé demeure **cinq emplacements passifs** (un initial, deux niveaux, un défi individuel, un collectif).
 - Les héros recrutés tardivement disposent du **rattrapage hybride** déjà prévu (expéditions et entraînement au refuge), sans contourner leur progression personnelle.
@@ -4534,3 +4540,13 @@ Paramètres ouverts : dimensions HUD, polices, animations, raccourcis et confirm
 - Réserves non bloquantes identifiées et documentées.
 
 Validation de conception uniquement ; aucun changement moteur ni exécution de ces scénarios. Réserves MC-007 maintenues.
+
+
+## BOU-J — Réconciliation documentaire, cycles 1 et 2 (29 novembre 2026)
+
+- EC01 : V8.1 n°4/6 et BOU-F29/30 prévalent sur la fin définitive de campagne ; mort définitive des engagés, succession et réservistes conservés.
+- EC02 : V8.2 n°14–19 et BOU-F14/24 prévalent sur les déblocages par niveau seul ; maîtrise personnelle, autres conditions inchangées.
+- EC03 : V8.1 règles actives 4/6, DEP-10/11/13/15/20, PER-06/07 et BOU-F09/11/12 prévalent sur la disparition générale des biens hors coffre pour les catégories explicitement couvertes. Coffre et équipements des réservistes conservés ; biens abandonnés et équipements des morts suivent leur possession et devenir réel. Sort précis des autres catégories hors coffre non explicitement couvertes (notamment or et ressources du sac commun après anéantissement) : réserve à arbitrer, aucune suppression ni transfert automatique déduit.
+- EC04 : TEM-02 du 28 novembre et BOU-C13/E24/H14 prévalent sur le temps continu pendant les menus consultatifs.
+
+Contrôle de présence : 266 identifiants BOU-A à I, sans doublon ni manque. Les règles BOU restent textuellement inchangées. Les formulations historiques sont conservées et annotées. Fidélité A–D aux propositions originales à corroborer par sources conversationnelles complètes ; ne pas assimiler la présence à une preuve exhaustive de fidélité. BOU-I : sept workflows réussis sur 62f46b01f433b49abb1e67ea017de68e830eb17c. Réserves MC-007 et recette moteur/Windows maintenues. Cycle 2 partiel : contrôles du nouveau commit et réserve EC03 à traiter avant clôture.
