@@ -55,7 +55,7 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
     var actor := Node2D.new()
     actor.name = "%s_%s" % [character_id.to_lower(), facing.to_lower()]
     # Leave room in front of the fighter for the weapon's full silhouette.
-    actor.position = Vector2(center_x - direction * 85.0, 620)
+    actor.position = Vector2(center_x - direction * 100.0, 620)
     add_child(actor)
 
     _add_label("%s — %s" % [character_id, facing], Vector2(center_x - 130, 100), Vector2(260, 28), 17, Color("e8d5b4"))
@@ -134,7 +134,7 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         katana.texture = KATANA_LEFT if is_left else KATANA_RIGHT
         # The source has a very wide transparent canvas; keep the held katana
         # proportional to the mannequin and inside its orientation panel.
-        katana.scale = Vector2(0.075, 0.075)
+        katana.scale = Vector2(0.065, 0.065)
         katana.z_index = Z_WEAPON_BEHIND_TORSO
         # Offsets place the hilt near the hand while the blade points toward the facing.
         # The transparent source canvas is 2172 px wide. Its hilt sits near
