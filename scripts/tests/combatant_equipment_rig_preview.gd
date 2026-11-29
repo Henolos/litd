@@ -132,7 +132,9 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         var katana := Sprite2D.new()
         katana.name = "KatanaModule"
         katana.texture = KATANA_LEFT if is_left else KATANA_RIGHT
-        katana.scale = Vector2(0.13, 0.13)
+        # The source has a very wide transparent canvas; keep the held katana
+        # proportional to the mannequin and inside its orientation panel.
+        katana.scale = Vector2(0.075, 0.075)
         katana.z_index = Z_WEAPON_BEHIND_TORSO
         # Offsets place the hilt near the hand while the blade points toward the facing.
         # The transparent source canvas is 2172 px wide. Its hilt sits near
