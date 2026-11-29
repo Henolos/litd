@@ -4191,3 +4191,51 @@ Validation de conception uniquement ; aucun changement moteur ni test runtime. B
 - BOU-C24 : Les déplacements, transitions et conséquences confirmées sont sauvegardés conformément à V8.3, sans duplication ni nouveau tirage au rechargement.
 
 Paramètres numériques ouverts. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-D — Intégration des combats tactiques 2D (29 novembre 2026)
+
+**Option C explicitement validée : intégration progressive sur architecture définitive.** Accord utilisateur : « Je valide l'option C, les trente règles BOU-D01 à BOU-D30 et le plan d'intégration en sept phases. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-C et BOU-D, puis passe à BOU-E. »
+
+- BOU-D01 : Réutiliser le système de combat existant après audit.
+- BOU-D02 : Ne créer aucun système de combat parallèle.
+- BOU-D03 : Les combats sont tactiques, en 2D et au tour par tour.
+- BOU-D04 : Une rencontre conserve son identité et son contexte d'origine.
+- BOU-D05 : Le déclenchement du combat conserve les états réels des participants.
+- BOU-D06 : Les conditions initiales respectent le contexte de la rencontre.
+- BOU-D07 : Respecter les règles validées d'initiative, de tours, de rounds et de PA.
+- BOU-D08 : Respecter les formations, rangs, tailles et encombrements.
+- BOU-D09 : Respecter les règles de mobilité, poussées et collisions.
+- BOU-D10 : Respecter les règles de ciblage anatomique.
+- BOU-D11 : Respecter les défenses, réactions et interruptions.
+- BOU-D12 : Respecter les afflictions, incapacités et règles de mortalité.
+- BOU-D13 : Respecter les règles de capture et de changement de contrôle.
+- BOU-D14 : Les héros et ennemis utilisent les mêmes mécanismes communs, sous réserve de leurs propriétés spécifiques.
+- BOU-D15 : Respecter la direction artistique sino-gothico-dark fantasy.
+- BOU-D16 : La représentation 2D présente une impression de profondeur et de relief.
+- BOU-D17 : Les personnages disposent de représentations adaptées aux deux orientations de combat.
+- BOU-D18 : Un changement de camp conserve l'identité et les propriétés du personnage.
+- BOU-D19 : Les équipements interchangeables sont pris en compte dans l'architecture visuelle.
+- BOU-D20 : Les portraits et références artistiques validés sont préservés.
+- BOU-D21 : Le HUD privilégie la lisibilité et l'accès aux informations tactiques autorisées.
+- BOU-D22 : Les animations représentent les résultats du système de combat sans modifier arbitrairement leur résolution logique.
+- BOU-D23 : La retraite respecte les règles collectives RET.
+- BOU-D24 : La fin du combat respecte intégralement FIN.
+- BOU-D25 : Les captifs sont automatiquement transférés au hub uniquement après confirmation de la victoire.
+- BOU-D26 : Les blessures, afflictions, morts et autres conséquences persistent selon leurs règles propres.
+- BOU-D27 : Les récompenses et crédits respectent la causalité et la possession réelle.
+- BOU-D28 : Le temps écoulé respecte TEM et les rounds résolus.
+- BOU-D29 : La reprise de l'exploration conserve le contexte et les conséquences de la rencontre.
+- BOU-D30 : La sauvegarde des actions et de la résolution finale respecte V8.3, sans duplication ni nouveau tirage.
+
+### Plan d'intégration validé
+
+- D1 — Audit du moteur existant — Identifier les scènes, scripts, ressources et tests réutilisables.
+- D2 — Noyau tactique — Initiative, tours, PA, formations et résolution des actions.
+- D3 — Mécanismes tactiques avancés — Mobilité, anatomie, défenses, afflictions et collisions.
+- D4 — États critiques et changements de contrôle — Mortalité, capture, retraite et persistance.
+- D5 — Présentation artistique — Personnages, équipements modulaires, orientations, animations, décors et HUD.
+- D6 — Résolution et raccordement — Fin de combat, récompenses, temps, cartes et sauvegarde.
+- D7 — Validation technique — Tests automatisés, non-régression et essais sur Windows.
+
+Validation de conception uniquement ; aucune phase exécutée, aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
