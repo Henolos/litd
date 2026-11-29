@@ -4159,3 +4159,35 @@ ARB-13 : approche validée, périmètre détaillé et critères de succès encor
 - BOU-B16 : La représentation respecte l'identité sino-gothico-dark fantasy et reste indépendante de la logique fonctionnelle des services.
 
 Validation de conception uniquement ; aucun changement moteur ni test runtime. BOU-C reste à arbitrer. Réserves MC-007 maintenues.
+
+
+## BOU-C — Cartes régionales et internes des donjons (29 novembre 2026)
+
+**Option C explicitement validée : socle commun et spécialisations.** Accord utilisateur : « Je valide l'option C et les vingt-quatre règles BOU-C01 à BOU-C24. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-B et BOU-C, puis passe à BOU-D. »
+
+- BOU-C01 : Les cartes régionales et internes des donjons sont interactives et structurées en nœuds et connexions.
+- BOU-C02 : Elles partagent un socle fonctionnel commun, en réutilisant les mécanismes existants après vérification.
+- BOU-C03 : Chaque type de carte conserve ses propriétés et comportements spécifiques.
+- BOU-C04 : Les cartes peuvent comporter des embranchements, des boucles et des chemins cachés.
+- BOU-C05 : Le joueur peut revenir en arrière lorsque les conditions réelles le permettent.
+- BOU-C06 : Les connexions peuvent être conditionnelles ou directionnelles lorsque leur nature le justifie.
+- BOU-C07 : La génération respecte l'architecture hybride structurée ARCH-03.
+- BOU-C08 : Les identités persistantes des lieux sont distinctes de leur représentation procédurale.
+- BOU-C09 : La configuration reste stable pendant une expédition, sauf transformation contextuelle autorisée.
+- BOU-C10 : Le brouillard et les connaissances accessibles respectent V7.27.
+- BOU-C11 : La connaissance d'un lieu ne révèle pas automatiquement son itinéraire.
+- BOU-C12 : Les renseignements géographiques peuvent devenir obsolètes sans effacer les connaissances durables.
+- BOU-C13 : La consultation des cartes et la réflexion sur l'itinéraire suspendent le temps.
+- BOU-C14 : Les déplacements effectifs consomment du temps conformément à TEM.
+- BOU-C15 : Les interactions, récoltes et rencontres appliquent leurs propres règles temporelles.
+- BOU-C16 : L'entrée dans un donjon ouvre sa carte interne et conserve le contexte régional nécessaire.
+- BOU-C17 : La sortie d'un donjon respecte les accès et conditions réellement disponibles.
+- BOU-C18 : La retraite et le retour au refuge respectent RET-NAV et V7.49.
+- BOU-C19 : Les transformations des cartes respectent STR, EVT et les conséquences persistantes.
+- BOU-C20 : Les ennemis, dépouilles, ressources et objets suivent leurs règles de persistance respectives.
+- BOU-C21 : Un aller-retour, un changement de carte ou un rechargement ne provoque aucun renouvellement artificiel.
+- BOU-C22 : Les cartes générées respectent le double contrôle de validité V7.38 et son mécanisme de secours.
+- BOU-C23 : Un blocage stratégique légitime est distingué d'un défaut de génération ; aucun passage artificiel n'est créé pour le contourner.
+- BOU-C24 : Les déplacements, transitions et conséquences confirmées sont sauvegardés conformément à V8.3, sans duplication ni nouveau tirage au rechargement.
+
+Paramètres numériques ouverts. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
