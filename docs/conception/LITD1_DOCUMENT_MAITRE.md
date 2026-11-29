@@ -4559,3 +4559,18 @@ Accord explicite : « Je valide EC03 : l'or transporté et les ressources du sac
 Cette décision lève la réserve EC03 relative à l'or transporté et aux ressources du sac commun. Elle prévaut sur la disparition automatique historique hors coffre. Les biens du coffre et les équipements des réservistes restent conservés ; DEP, RES, PER, BOU-F09/11/12 et V8.3 restent applicables. Aucun transfert automatique ni récupération garantie.
 
 Cycle 3 ouvert pour contrôle final : fidélité textuelle A–D encore à corroborer sur les propositions originales complètes (validation explicite retrouvée, texte intégral non restitué), CI finale et MC-007 à consolider. Cycle 2 : corrections enregistrées, clôture de vérification conditionnée aux preuves restantes. Aucun test runtime nouveau.
+
+
+### BOU-J — Décision de principe MC-007 et registre de transfert (29 novembre 2026)
+
+Accord utilisateur : « Je valide le principe de clôture documentaire avec réserves MC-007. Termine les vérifications J02, J03, J05, J07 et J08, enregistre les réserves techniques, actualise la PR #667 et fusionne-la uniquement si toutes les conditions documentaires et protections obligatoires sont satisfaites. Puis passe au développement effectif de la boucle jouable. »
+
+- RES-BOU-01 : audit du gestionnaire de sauvegarde existant.
+- RES-BOU-02 : seize familles de tests critiques de sauvegarde.
+- RES-BOU-03 : dix familles de tests ergonomiques.
+- RES-BOU-04 : vingt-quatre scénarios de recette transversaux.
+- RES-BOU-05 : intégrité et utilisation effective des ressources artistiques.
+- RES-BOU-06 : recette complète sous Windows.
+- RES-BOU-07 : consolidation des garanties techniques MC-007 ; aucune IV&V formelle revendiquée.
+
+Preuves : 82 règles A–D identiques aux versions historiques 4d90ffda1d79a04fa51b01b27df43a2ed86d8046 (A/B), ed3b046d04c99d59f0f38bbe201342cc3fa3e5d0 (C), 91f85611e8175b58590b0eb5a2676080273d1ed8 (D). Réserve J02 : texte conversationnel intégral non accessible, transcription initiale non certifiée. J03 : quatre contradictions connues réconciliées, cohérence exhaustive non démontrée. J05 : paramètres ouverts E (réserve, formations, accessoires, classes, activités, blessés, inventaire), G (sérialisation, empreintes, granularité, instantanés, durabilité Windows, compactage, performances, migration, détail G37–40), H (HUD, polices, animations, raccourcis, confirmations) restent ouverts ; aucun arbitrage implicite. J07 : 7/7 workflows réussis sur 6aac7703fc7ac34567a30050b3bb3ef148580f36 ; CI 46252390760, quality-full volontairement exclu des événements pull_request et merge_group par ci.yml, non exécuté. J08 : MC-004 exige pondération préalable ; avancement réel à évaluer, ratio historique 4/12 distinct. MC-007 et MC-008 interdisent la validation critique et la clôture si garanties obligatoires manquantes. La validation de principe ne vaut pas dérogation aux preuves documentaires manquantes. Fusion non autorisée tant que ces conditions restent ouvertes. Aucun changement moteur.
