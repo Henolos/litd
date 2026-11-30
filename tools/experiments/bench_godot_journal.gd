@@ -3,6 +3,12 @@ extends SceneTree
 # One frame per transaction; flush is NOT proof of physical durability.
 const MAX_FRAME = 1048576
 
+func digest(payload: PackedByteArray) -> PackedByteArray:
+    var ctx := HashingContext.new()
+    if ctx.start(HashingContext.HASH_SHA256) != OK or ctx.update(payload) != OK:
+        return PackedByteArray()
+    return ctx.finish()
+
 func append_frame(path: String, events: Array) -> Error:
     var payload := JSON.stringify(events).to_utf8_buffer()
     if payload.is_empty() or payload.size() > MAX_FRAME:
@@ -11,9 +17,13 @@ func append_frame(path: String, events: Array) -> Error:
     if f == null:
         return FileAccess.get_open_error()
     f.seek_end()
+    var checksum := digest(payload)
+    if checksum.size() != 32:
+        f.close()
+        return ERR_INVALID_DATA
     f.store_32(payload.size())
     f.store_buffer(payload)
-    f.store_buffer(HashingContext.hash(HashingContext.HASH_SHA256, payload))
+    f.store_buffer(checksum)
     f.flush()
     var err := f.get_error()
     f.close()
@@ -31,7 +41,7 @@ func recover(path: String) -> Dictionary:
         if n == 0 or n > MAX_FRAME or f.get_length() - f.get_position() < n + 32:
             return {"ok": false}
         var payload := f.get_buffer(n)
-        if f.get_buffer(32) != HashingContext.hash(HashingContext.HASH_SHA256, payload):
+        if f.get_buffer(32) != digest(payload):
             return {"ok": false}
         var parsed = JSON.parse_string(payload.get_string_from_utf8())
         if not parsed is Array:
