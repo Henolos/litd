@@ -4329,3 +4329,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Poison : sources possibles (arme, sort, créature, piège, substance toxique) ; dégâts persistants, intensité et durée indépendantes ; aggravation possible par nouvelle exposition ; résistance à l’empoisonnement distincte de celle aux dégâts toxiques ; immunité selon la nature de la créature ; antidotes spécifiques ou traitements compatibles ; persistance après combat tant que l’effet reste actif. Aucun effet direct sur les compétences ou maîtrises.
 - Gel : réduction de mobilité et des gestes réalisables, jusqu’à immobilisation partielle ou totale selon intensité ; localisation anatomique possible ; aggravation lors d’expositions successives au froid ; résistance au gel distincte de celle aux dégâts de froid ; réduction ou suppression par chaleur compatible, sans brûlure automatique.
 - Ces décisions remplacent le statut candidat des quatre afflictions concernées dans le programme précédent. AFF-01 à AFF-20 et FIN-18 restent applicables. Coefficients, seuils, modalités précises de cumul et interactions à simuler. Paralysie et autres afflictions restantes non arbitrées en détail. Aucun changement moteur ni simulation réalisé.
+
+### Paralysie — décision validée du 30 novembre 2026
+
+- Paralysie partielle ou totale selon intensité, avec localisation anatomique possible.
+- Une action nécessitant une fonction paralysée devient impossible ; aucune modification directe des compétences ou maîtrises.
+- Déclenchement possible par la foudre, certains poisons ou sorts, sans automaticité.
+- Résistance à la paralysie indépendante de la résistance aux dégâts, notamment de foudre (AFF-08).
+- Neutralisation naturelle ou traitement compatible ; plafonnement des cumuls pour empêcher un contrôle indéfiniment renouvelé (AFF-06, AFF-12).
+- Durées, seuils, coefficients et modalités de cumul à simuler. Aucun changement moteur ni simulation réalisé.
