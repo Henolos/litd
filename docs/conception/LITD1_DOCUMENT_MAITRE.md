@@ -4738,3 +4738,20 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-PO09 : les interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - INT-PO10 : les cinq autres paires restent indépendantes : gel (hors traitement élémentaire PO01), corrosion, fracture, trempage et pétrification.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-24 à INT-33. Couverture validée : 33/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 4/12 : gel, validation explicite
+
+- INT-GE01 : le gel peut provoquer ou aggraver une paralysie lorsque les fonctions nerveuses ou musculaires sont affectées.
+- INT-GE02 : le gel ne neutralise pas automatiquement la confusion.
+- INT-GE03 : le gel peut provoquer un silence si les organes nécessaires à la parole sont affectés.
+- INT-GE04 : le gel ne suspend pas automatiquement la corrosion.
+- INT-GE05 : le gel peut provoquer un aveuglement si les fonctions visuelles sont affectées.
+- INT-GE06 : le gel ne soigne ni ne stabilise automatiquement une fracture.
+- INT-GE07 : le trempage augmente la vulnérabilité au froid et peut être transformé en gel.
+- INT-GE08 : le gel peut provoquer ou aggraver un déséquilibre terrestre ou aérien.
+- INT-GE09 : le gel et la pétrification restent indépendants. Leurs limitations fonctionnelles peuvent coexister sans pénalité artificiellement doublée.
+- INT-GE10 : neutraliser le gel ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-GE11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Les traitements élémentaires précédemment validés restent intégralement applicables.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-34 à INT-42. Couverture validée : 42/78. Aucun changement moteur, simulation ou fusion.
