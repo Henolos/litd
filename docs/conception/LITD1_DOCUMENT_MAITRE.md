@@ -4898,3 +4898,105 @@ Priorité proposée : AUD-01, AUD-02 et AUD-03, puis ordre de résolution, immun
 - AUD-01-R04 : une nouvelle action ou une nouvelle modification réelle de l'état de la cible peut déclencher une nouvelle interaction.
 - AUD-01-R05 : le moteur dispose d'une limite de sécurité supplémentaire pour interrompre toute propagation anormale et enregistrer l'anomalie.
 - Validation explicite : « Je valide et corrigeons les risques et incohérence trouvés ». Garanties validées en conception ; terminaison effective, seuil de sécurité et tests non démontrés. Aucun changement moteur ni fusion.
+
+
+### COM-BENCH V1 — corrections transversales validées, cycle 2
+
+Validation explicite : « je valise » en réponse à la validation commune AUD-02 à AUD-08. AUD-06 reste expérimental.
+
+- AUD-02 : évaluer les limitations par fonction ; aucune neutralisation supplémentaire d'une fonction déjà indisponible ; dommages physiques et limitations de fonctions distinctes cumulables selon leurs règles.
+- AUD-03 : distinguer effet dépendant d'une cause active, affliction autonome et lésion ; disparition du premier si aucune cause ne le maintient, persistance des autres selon leurs règles ; traitements réussis immédiats.
+- AUD-04 : distinguer immunités aux dégâts, afflictions et déclencheurs ; incapacité anatomique possible sans attribuer une affliction interdite ; aucun contournement d'immunité.
+- AUD-05 : ordre proposé validé en conception : identification action/sources, protections/résistances, calcul dégâts et traitements, effets directs, conséquences anatomiques, interactions secondaires, fonctions, survie/fin de combat, enregistrement. INIT et FIN restent applicables. Priorités intra-phase et tests restent ouverts.
+- AUD-06 : comparer résistance progressive, rendement décroissant et protection temporaire ; aucun mécanisme définitif sélectionné ; préserver les incapacités anatomiques réelles.
+- AUD-07 : matrice consolidée ci-dessous remplace la matrice préliminaire comme index normatif des paires ; les règles détaillées validées et traitements associés restent applicables. Les références CT sont des identifiants de scénarios à préparer, non des tests exécutés.
+- AUD-08 : froid insuffisant maintient trempage ; gel partiel permet coexistence ; gel complet de l'eau présente transforme trempage en gel ; immersion maintenue si la cible demeure dans l'eau ; dégel peut rétablir trempage selon eau restante ; aucune création artificielle d'eau ni boucle.
+
+#### Matrice consolidée des 78 paires
+
+Conditions communes : chaque interaction conditionnelle respecte anatomie, matériaux, sources, intensité, résistances et immunités ; aucune automaticité non prévue ; INT-R01 à R06, AFF-01 à AFF-20, traitements validés et règles transversales ci-dessus applicables. Les flèches indiquent le sens causal possible, non une garantie de déclenchement. Les règles référencées précisent les conditions et traitements ; les seuils restent ouverts.
+
+| ID | Affliction A | Affliction B | Interaction consolidée | Références | Scénario prévu |
+|---|---|---|---|---|---|
+| INT-01 | Saignement | Brûlure | Indépendance ; cautérisation par feu | INT-SA05 | CT-01 |
+| INT-02 | Saignement | Poison | Indépendance | INT-SA05 | CT-02 |
+| INT-03 | Saignement | Gel | Indépendance ; froid suspend | INT-SA05 | CT-03 |
+| INT-04 | Saignement | Paralysie | Indépendance | INT-SA05 | CT-04 |
+| INT-05 | Saignement | Confusion | Indépendance | INT-SA05 | CT-05 |
+| INT-06 | Saignement | Silence | Indépendance | INT-SA05 | CT-06 |
+| INT-07 | Saignement | Corrosion | Corrosion → saignement si lésion | INT-SA01 | CT-07 |
+| INT-08 | Saignement | Aveuglement | Indépendance | INT-SA05 | CT-08 |
+| INT-09 | Saignement | Fracture | Fracture ouverte → saignement | INT-SA02 | CT-09 |
+| INT-10 | Saignement | Trempage | Indépendance | INT-SA05 | CT-10 |
+| INT-11 | Saignement | Déséquilibre | Déséquilibre → chute → saignement | INT-SA03 | CT-11 |
+| INT-12 | Saignement | Pétrification | Indépendance | INT-SA05 | CT-12 |
+| INT-13 | Brûlure | Poison | Indépendance | INT-BR07 | CT-13 |
+| INT-14 | Brûlure | Gel | Antagonisme thermique conditionnel | INT-BR01 | CT-14 |
+| INT-15 | Brûlure | Paralysie | Brûlure → paralysie anatomique | INT-BR02 | CT-15 |
+| INT-16 | Brûlure | Confusion | Indépendance | INT-BR07 | CT-16 |
+| INT-17 | Brûlure | Silence | Brûlure → silence anatomique | INT-BR03 | CT-17 |
+| INT-18 | Brûlure | Corrosion | Indépendance ; lésions cumulables | INT-BR07 | CT-18 |
+| INT-19 | Brûlure | Aveuglement | Brûlure → aveuglement anatomique | INT-BR04 | CT-19 |
+| INT-20 | Brûlure | Fracture | Indépendance | INT-BR07 | CT-20 |
+| INT-21 | Brûlure | Trempage | Indépendance ; eau compatible éteint | INT-BR05 | CT-21 |
+| INT-22 | Brûlure | Déséquilibre | Indépendance | INT-BR07 | CT-22 |
+| INT-23 | Brûlure | Pétrification | Indépendance ; feu excessif endommage minéral | INT-BR06, INT-BR07 | CT-23 |
+| INT-24 | Poison | Gel | Indépendance ; froid ralentit poison | INT-PO01, INT-PO10 | CT-24 |
+| INT-25 | Poison | Paralysie | Poison → paralysie | INT-PO02 | CT-25 |
+| INT-26 | Poison | Confusion | Poison → confusion | INT-PO03 | CT-26 |
+| INT-27 | Poison | Silence | Poison → silence | INT-PO04 | CT-27 |
+| INT-28 | Poison | Corrosion | Indépendance | INT-PO10 | CT-28 |
+| INT-29 | Poison | Aveuglement | Poison → aveuglement | INT-PO05 | CT-29 |
+| INT-30 | Poison | Fracture | Indépendance | INT-PO10 | CT-30 |
+| INT-31 | Poison | Trempage | Indépendance | INT-PO10 | CT-31 |
+| INT-32 | Poison | Déséquilibre | Poison → déséquilibre | INT-PO06 | CT-32 |
+| INT-33 | Poison | Pétrification | Indépendance | INT-PO10 | CT-33 |
+| INT-34 | Gel | Paralysie | Gel → paralysie | INT-GE01 | CT-34 |
+| INT-35 | Gel | Confusion | Indépendance ; froid thérapeutique | INT-GE02 | CT-35 |
+| INT-36 | Gel | Silence | Gel → silence | INT-GE03 | CT-36 |
+| INT-37 | Gel | Corrosion | Indépendance ; froid suspend corrosion | INT-GE04 | CT-37 |
+| INT-38 | Gel | Aveuglement | Gel → aveuglement | INT-GE05 | CT-38 |
+| INT-39 | Gel | Fracture | Indépendance ; froid soulage | INT-GE06 | CT-39 |
+| INT-40 | Gel | Trempage | Trempage → gel sous froid | INT-GE07 | CT-40 |
+| INT-41 | Gel | Déséquilibre | Gel → déséquilibre | INT-GE08 | CT-41 |
+| INT-42 | Gel | Pétrification | Indépendance | INT-GE09 | CT-42 |
+| INT-43 | Paralysie | Confusion | Indépendance | INT-PA01 | CT-43 |
+| INT-44 | Paralysie | Silence | Paralysie → silence | INT-PA02 | CT-44 |
+| INT-45 | Paralysie | Corrosion | Indépendance | INT-PA03 | CT-45 |
+| INT-46 | Paralysie | Aveuglement | Paralysie → aveuglement | INT-PA04 | CT-46 |
+| INT-47 | Paralysie | Fracture | Paralysie → chute → fracture | INT-PA05 | CT-47 |
+| INT-48 | Paralysie | Trempage | Trempage + foudre → paralysie | INT-PA06 | CT-48 |
+| INT-49 | Paralysie | Déséquilibre | Paralysie → déséquilibre | INT-PA07 | CT-49 |
+| INT-50 | Paralysie | Pétrification | Indépendance | INT-PA08 | CT-50 |
+| INT-51 | Confusion | Silence | Indépendance | INT-CO01 | CT-51 |
+| INT-52 | Confusion | Corrosion | Indépendance | INT-CO02 | CT-52 |
+| INT-53 | Confusion | Aveuglement | Synergie perceptive conditionnelle | INT-CO03 | CT-53 |
+| INT-54 | Confusion | Fracture | Indépendance | INT-CO04 | CT-54 |
+| INT-55 | Confusion | Trempage | Indépendance ; eau magique traite | INT-CO05 | CT-55 |
+| INT-56 | Confusion | Déséquilibre | Confusion → déséquilibre | INT-CO06 | CT-56 |
+| INT-57 | Confusion | Pétrification | Indépendance | INT-CO07 | CT-57 |
+| INT-58 | Silence | Corrosion | Corrosion → silence | INT-SI01 | CT-58 |
+| INT-59 | Silence | Aveuglement | Indépendance | INT-SI02 | CT-59 |
+| INT-60 | Silence | Fracture | Fracture → silence | INT-SI03 | CT-60 |
+| INT-61 | Silence | Trempage | Indépendance ; eau traite | INT-SI04 | CT-61 |
+| INT-62 | Silence | Déséquilibre | Indépendance ; vent excessif → déséquilibre | INT-SI05 | CT-62 |
+| INT-63 | Silence | Pétrification | Pétrification → silence | INT-SI06 | CT-63 |
+| INT-64 | Corrosion | Aveuglement | Corrosion → aveuglement | INT-CR01 | CT-64 |
+| INT-65 | Corrosion | Fracture | Corrosion → fragilisation → fracture | INT-CR02 | CT-65 |
+| INT-66 | Corrosion | Trempage | Indépendance ; eau traite | INT-CR03 | CT-66 |
+| INT-67 | Corrosion | Déséquilibre | Corrosion → déséquilibre | INT-CR04 | CT-67 |
+| INT-68 | Corrosion | Pétrification | Corrosion → dommage minéral compatible | INT-CR05, INT-CR06 | CT-68 |
+| INT-69 | Aveuglement | Fracture | Fracture → aveuglement | INT-AV01 | CT-69 |
+| INT-70 | Aveuglement | Trempage | Indépendance ; eau traite | INT-AV02 | CT-70 |
+| INT-71 | Aveuglement | Déséquilibre | Aveuglement → déséquilibre | INT-AV03 | CT-71 |
+| INT-72 | Aveuglement | Pétrification | Pétrification → aveuglement | INT-AV05 | CT-72 |
+| INT-73 | Fracture | Trempage | Indépendance ; eau magique répare | INT-FR01, INT-FR02 | CT-73 |
+| INT-74 | Fracture | Déséquilibre | Fracture ↔ déséquilibre via chute | INT-FR03, INT-FR04 | CT-74 |
+| INT-75 | Fracture | Pétrification | Coexistence ; impact → fracture minérale | INT-FR05, INT-FR06, INT-FR07 | CT-75 |
+| INT-76 | Trempage | Déséquilibre | Trempage → déséquilibre | INT-TR01, INT-TR02, INT-TR03 | CT-76 |
+| INT-77 | Trempage | Pétrification | Indépendance | INT-TR04, INT-TR05, INT-TR06 | CT-77 |
+| INT-78 | Déséquilibre | Pétrification | Pétrification → déséquilibre → chute → dommage minéral | INT-DE01, INT-DE02, INT-DE03, INT-DE04, INT-DE05 | CT-78 |
+
+#### Contrôle documentaire cycle 2
+
+Contrôles structurels exécutés : 78 lignes, 78 identifiants uniques, 78 paires non ordonnées uniques, références de règles présentes dans le document. Vérification de fidélité sémantique indépendante et tests runtime non réalisés. AUD-01 à AUD-05 et AUD-08 : orientations validées, preuves techniques restantes ; AUD-06 : choix ouvert ; AUD-07 : consolidation produite, contrôle final de fidélité restant. Aucun coefficient fixé, aucune modification Godot, simulation ou fusion.
