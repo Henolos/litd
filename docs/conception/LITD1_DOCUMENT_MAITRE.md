@@ -4446,3 +4446,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Pour toutes les afflictions actuelles et futures, les traitements dédiés et les interactions thérapeutiques validées produisent leur effet immédiatement lors de leur application réussie, indépendamment de la variante de l’affliction traitée. Aucun délai de prise d’effet ni élimination progressive par traitement.
 - L’immédiateté ne signifie pas nécessairement suppression définitive : réduction, suspension temporaire et neutralisation restent distinctes. Exemple : le pansement d’argile suspend immédiatement le saignement tant qu’il tient ; le froid ralentit immédiatement le poison sans le neutraliser.
 - Les interactions élémentaires restent soumises à leurs conditions de déclenchement validées ; les traitements dédiés restent indépendants de l’origine. Les lésions préexistantes ne sont pas automatiquement réparées. Cette règle prévaut sur les formulations antérieures incompatibles relatives au délai d’effet thérapeutique. Seuils et coefficients à simuler.
+
+### Gel — interactions thérapeutiques validées le 30 novembre 2026
+
+- Feu : réduction ou suppression immédiate du gel selon la puissance, avec risque de brûlure en cas d’excès.
+- Vent chaud : réduction ou suppression immédiate du gel selon la puissance ; le vent froid peut au contraire aggraver le gel.
+- Le dégel ne répare pas automatiquement les lésions anatomiques préexistantes. Règles transversales conservées ; seuils et coefficients à simuler.
+- Quatre afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
