@@ -4346,3 +4346,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Déclenchement possible par certains sorts, poisons ou capacités de créatures ; intensité et durée indépendantes ; résistance spécifique.
 - Aggravation possible avec cumul plafonné ; dissipation naturelle ou traitement compatible.
 - AFF-01 à AFF-20 et règle transversale sur les compétences conservées. Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Silence — décision validée du 30 novembre 2026
+
+- Impossibilité de prononcer les incantations vocales ; maintien des sorts sans parole lorsque leurs autres conditions sont réunies. Les sorts combinés exigeant une incantation vocale deviennent impossibles.
+- Déclenchement possible par certains sorts, afflictions ou blessures affectant la parole ; résistance et immunité spécifiques selon la nature des créatures.
+- Intensité et durée indépendantes, cumul plafonné ; dissipation naturelle ou traitement compatible.
+- Aucune modification directe des compétences ou maîtrises. Un sort impossible avant lancement ne consomme pas de PA ; les règles existantes sur les actions lancées restent applicables.
+- Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
