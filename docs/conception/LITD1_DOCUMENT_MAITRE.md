@@ -1,34 +1,194 @@
-# LITD 1 — DOCUMENT MAÎTRE DE CONCEPTION
-**Version courante : 7.9 — fusion documentaire sur socle fourni 7.7 (incluant V7.8) ; complément artistique du fichier 3.3**  
-**Date : 17 novembre 2026**  
-**Périmètre de cette intervention : les deux fichiers fournis `7.7.md` et `3.3.md` ; aucun dépôt ni jeu audité. La provenance historique des huit documents antérieurs reste consignée en J.**
+> **Révision proposée : V8.3 complétée par l’addendum de réconciliation du 24 novembre 2026 ci-dessous. La source V8.3 du 23 novembre est archivée sans modification.**
 
-## Repères de la fusion documentaire V7.9
+# LITD 1 — Document maître V8.3 — clôture des 40 arbitrages
 
-**Socle :** fichier fourni `7.7.md`, conservé pour sa structure, ses règles, ses décisions et son historique. **Complément :** fichier fourni `3.3.md`, dont la section artistique est intégrée en partie L. Les originaux restent inchangés.
+**Date : 23 novembre 2026.** **Statut : conception validée, non implémentée et non testée.** La V8.2 et son socle historique V8.1 sont conservés intégralement après cette section. Les règles récentes prévalent seulement sur les contradictions expressément tranchées. **Clôture : série des arbitrages n° 1 à 40 close en conception ; chantier d'implémentation non clos.**
 
-La comparaison des deux fichiers établit que leur contenu est identique depuis le périmètre jusqu’à la fin de V4.5, hors métadonnées de version et de date. Ce tronc commun ne figure qu’une fois. Après V4.5, le socle contient les évolutions de gameplay jusqu’à V7.8 ; le complément contient la direction artistique. Ces deux ensembles sont conservés.
+## Registre des décisions complémentaires
 
-| Point contrôlé | Traitement dans la fusion |
+| N° | Décision | Statut |
+|---|---|---|
+| 37 | Vérification des invariants métier et empreinte SHA-256 canonique de l'état persistant reconstruit. | 🟢 Validé en conception |
+| 38 | Migrations versionnées et sécurisées ; original préservé ; conversion sur copie ; validation avant publication. | 🟢 Validé en conception |
+| 39 | Mode de récupération sécurisé et guidé ; aucune reconstruction inventée ni modification des originaux ; restauration uniquement d'états démontrablement cohérents. | 🟢 Validé en conception |
+| 40 | Validation progressive : tests automatisés, interruptions simulées, migrations et essais réels sur Windows avant validation technique. | 🟢 Validé en conception |
+
+## Règles techniques consolidées des arbitrages 30 à 40
+
+1. **Unité atomique :** une action entièrement résolue avec toutes ses conséquences interdépendantes (dégâts multi-cibles, morts, captures, effets, ressources et crédits). Une succession peut constituer une transaction séparée si un état durable `succession_pending` garantit son achèvement exactement une fois.
+2. **Journal durable :** une transaction irréversible confirmée doit inclure son identité de campagne, son ordre, sa révision de départ, ses préconditions, les modifications d'état nécessaires à une reprise complète, les événements permanents, l'état aléatoire nécessaire, les identifiants de crédits et une preuve d'intégrité. Ne jamais appliquer un marqueur de mort isolé à un état incompatible.
+3. **Validation :** préparer, écrire, synchroniser durablement les données et la preuve de confirmation, puis publier l'instantané et le manifeste. La méthode exacte de synchronisation des fichiers et répertoires doit être adaptée à Windows et au système de fichiers. Une écriture non durable ne peut être garantie après coupure.
+4. **Reconstruction :** partir du dernier instantané vérifiable, rejouer dans l'ordre uniquement les modifications d'état confirmées, sans resimuler les actions ; vérifier préconditions, unicité des transactions et continuité des révisions ; refuser les divergences.
+5. **Invariants :** aucun héros unique dupliqué, aucune résurrection interdite, succession unique, pas de crédit personnel posthume, pas de double attribution, causalité et durée des effets conservées, ressources et équipement non dupliqués, acquis collectifs et quêtes persistants, ordre des transactions strict.
+6. **Empreinte canonique :** représentation stable et documentée de l'état persistant (ordre des clés et collections, encodage, nombres, null, champs facultatifs, versions) ; exclure les données purement transitoires. Comparer SHA-256 attendu et calculé **en plus** des invariants. Une empreinte ne protège pas contre la modification volontaire du fichier et de son empreinte.
+7. **Migrations :** versions distinctes du schéma de sauvegarde, des données de jeu et des règles ; chaîne explicite de migrations testées ; conversion non destructive sur copie ; conservation de l'original ; contrôle des invariants et empreintes avant publication ; version future inconnue non écrasée.
+8. **Récupération guidée :** inspecter manifestes, instantanés et journaux ; ne proposer que des révisions entièrement vérifiables ; conserver les originaux ; ne jamais reconstruire artificiellement une mort, une succession ou un inventaire manquant ; si aucune reprise cohérente n'existe, bloquer la reprise de cette campagne avec diagnostic clair.
+9. **Limites :** pas de garantie absolue contre la perte de données non synchronisées, panne matérielle, corruption de tous les supports ou copie manuelle d'anciennes sauvegardes hors ligne. Les garanties ne sont pas prouvées avant tests réels.
+
+## Plan du chantier d'implémentation (proposé, non exécuté)
+
+| Phase | Travaux | Preuve exigée |
+|---|---|---|
+| P0 — Audit | Examiner `Henolos/litd`, branche `main`, PR ouvertes, architecture de sauvegarde, scènes/scripts et environnement Windows ; ne pas créer de système parallèle | Inventaire des fichiers et écarts sourcé par commits |
+| P1 — Contrat | Définir schémas de transaction, invariants, canonicalisation, versionnement et scénarios de référence | Spécifications revues + jeux de données de test |
+| P2 — Prototype | Implémenter journal, instantanés, confirmation durable, restauration idempotente et secours sur branche isolée | Tests unitaires et d'intégration reproductibles |
+| P3 — Résilience | Injecter des interruptions à chaque frontière ; corruptions, doublons, pertes de manifeste, attaques multi-cibles et succession | Matrice de tests automatisés, résultats et logs |
+| P4 — Migration | Tester sauvegardes anciennes, futures et migrations interrompues ; garantir la conservation des originaux | Corpus de sauvegardes et rapports comparatifs |
+| P5 — Windows | Produire un build identifiable ; vérifier fermeture forcée, reprise, sauvegardes sur disque réel et interface de récupération | Captures/logs, build et observations d'essai réels |
+| P6 — Validation | Réconcilier les anomalies, contrôler les non-régressions, documenter limites et décider l'intégration | Rapport de validation, PR revue, décision explicite |
+
+**Critères de passage :** zéro duplication/résurrection non autorisée ; aucune transaction partielle reconnue ; reprise identique à l'état persistant attendu ; corruption détectée sans modification des originaux ; migrations réversibles par préservation des sources ; essais Windows documentés. Aucun taux de réussite ni pourcentage de progression ne peut être annoncé sans résultats mesurés.
+
+**État réel au 23/11/2026 :** décisions n° 1 à 40 closes en conception ; intégration documentaire réalisée dans cette V8.3 ; aucune implémentation ni campagne de tests attestée dans cette opération. **Avancement du chantier d'implémentation : À évaluer. Avancement du projet global : À évaluer.**
+
+---
+
+# Archive intégrale : V8.2 et socle V8.1
+
+# LITD 1 — Document maître de conception V8.2 — consolidation des arbitrages 11 à 36
+
+**Date : 23 novembre 2026**  
+**Statut : décisions validées en conception ; intégration documentaire uniquement. Aucune implémentation ni validation en jeu attestée.**  
+**Socle : V8.1 conservée intégralement ci-dessous.** Cette section nouvelle prévaut sur les passages historiques incompatibles pour les points expressément arbitrés. Les paramètres présentés comme indicatifs restent à équilibrer.
+
+## Registre complémentaire des arbitrages validés
+
+| N° | Décision validée en conception |
 |---|---|
-| Priorité documentaire | Le fichier `7.7.md` fait foi pour les décisions déjà présentes ; le complément artistique conserve ses statuts de validation. |
-| Version annoncée du socle | L’en-tête indique 7.7 mais le contenu inclut V7.8. Aucune de ces décisions n’est supprimée ; la fusion reçoit le repère V7.9. |
-| Deux sections nommées V4.6 | V4.6 du socle reste consacré aux guet-apens ; la section artistique du complément devient la partie L, avec provenance explicite. |
-| Direction artistique et références générales | L’identité sino-gothico-dark fantasy de L précise les intentions Berserk / No Rest for the Wicked déjà présentes ; les mythologies mondiales du bestiaire restent compatibles avec cette identité. |
-| Anciens arbitrages et suivis | Les listes H à K et les suivis des versions successives sont des états historiques. Les décisions explicites ultérieures du socle prévalent sur les propositions ou questions qu’elles ont résolues. |
-| Portée des preuves | Les tests ou prototypes mentionnés dans les sources restent des déclarations historiques ; ils n’ont pas été rejoués lors de cette fusion. Aucune validation technique ou artistique nouvelle n’est déduite de l’assemblage. |
+| 11 | Successeur : points de compétence correspondant au niveau hérité ; emplacements passifs personnels à regagner par maîtrise et défi. |
+| 12 | Successeur : attributs de base de sa classe et points liés au niveau hérité à répartir dans les contraintes de classe. |
+| 13 | Successeur : traits personnels initiaux compatibles, développement personnel sans héritage des traits du défunt. |
+| 14 | Deux emplacements passifs de progression personnelle obtenus par accomplissements de classe/rôle, non par niveau numérique seul. |
+| 15 | Deux jalons de maîtrise, fondamental et avancé ; contribution réelle en expédition obligatoire, entraînement de refuge complémentaire. |
+| 16 | Objectifs de maîtrise mesurables et spécifiques à la classe/spécialisation, comptage automatique des contributions réelles. |
+| 17 | Fondamental : 3 situations distinctes sur ≥2 expéditions et ≥2 catégories ; avancé : 6 situations supplémentaires sur ≥3 expéditions et ≥3 catégories, avec danger significatif ; pas de réutilisation. |
+| 18 | Bonus d’entraînement évolutifs avec bâtiments, plafonnés ; ne remplacent pas diversité des expéditions et catégories. |
+| 19 | Crédits et déblocages reconnus immédiatement en jeu, conservés après retraite/échec si le héros survit ; mort efface sa progression personnelle jouable. |
+| 20 | Capture non létale réussie = victoire pour défi personnel si contribution active et héros vivant à résolution ; pas de coup final requis. |
+| 21 | Progression par situations tactiques résolues, non par nombre brut d’actions. |
+| 22 | Crédit individuel si contribution significative et vérifiable ; plusieurs héros peuvent être crédités pour une même situation. |
+| 23 | Seuils hybrides selon rôle : 15 % des PV max de la cible indicatif pour soin/protection/dégâts OU conséquence tactique significative démontrable ; contrôle/capture par résultat effectif. |
+| 24 | Pas de plafond arbitraire par combat ; seules menaces réellement distinctes comptent ; anti-farming. |
+| 25 | Nouvelle menace reconnue par signature ou changement significatif du contexte tactique ; identifiant seul insuffisant. |
+| 26 | Seuils de changement contextuel indicatifs (30 % PV alliés, 25 % dégâts potentiels entrants, 50 % ressource pertinente perdue) OU événement déterminant objectivable. |
+| 27 | Traçabilité causale directe/indirecte/différée ; au plus un crédit par héros et situation ; sans plafond par combat. |
+| 28 | Effets suivis durant leur activité et conséquences directement attribuables, sans limite arbitraire de tours ; corrélation seule insuffisante. |
+| 29 | Aucun nouveau crédit personnel après mort définitive ; effets persistants possibles selon règles ; faits antérieurs archivables, non hérités. |
+| 30 | Sauvegardes automatiques sécurisées en expédition ; attribution idempotente des crédits et états cohérents. |
+| 31 | Reprise du combat au dernier état sécurisé à frontière cohérente ; événements déjà validés préservés. |
+| 32 | Sauvegarde active + secours technique protégé ; registre cohérent des conséquences permanentes. |
+| 33 | Registre transactionnel associé aux instantanés par révisions et validations cohérentes. |
+| 34 | Journal durable prioritaire des morts définitives et transitions de succession, récupération transactionnelle cohérente. |
+| 35 | Journal des conséquences permanentes et des données de résolution nécessaires à une reprise cohérente et déterministe. |
+| 36 | Reconstruction par réapplication ordonnée des modifications d’état validées, sans resimulation des actions déjà résolues. |
 
-**Navigation :** A–B : lecture et vision ; C–D : règles de campagne et interface ; E : registre historique ; F–G : méthodes ; H–K : registres et suivi d’origine ; L : direction artistique ; puis mises à jour de conception du socle, jusqu’à V7.8.
+## Spécification consolidée : maîtrise, succession et sauvegarde
 
-**Bilan de cette intervention**
+### Succession et maîtrise individuelle
+- Après l'anéantissement des quatre combattants, la succession narrative et la persistance du monde suivent les arbitrages 4 à 10 de V8.1.
+- Le successeur reçoit le niveau numérique et les points de compétence correspondants, avec attributs et traits personnels propres à sa classe. Les emplacements passifs personnels doivent être regagnés ; les acquis collectifs restent acquis.
+- La maîtrise se fonde sur des situations tactiques **résolues**, des contributions causales significatives, la diversité des expéditions et des objectifs, et des jalons distincts. Les seuils de 15 %, 30 %, 25 % et 50 % restent des **repères indicatifs**, pas des paramètres équilibrés par playtest.
+- Une situation peut créditer plusieurs héros distincts, mais jamais plusieurs fois le même héros pour la même situation et le même jalon. Les contributions différées sont suivies sans limite arbitraire de tours, sous réserve d'une causalité démontrable.
+- Une mort définitive interdit les nouveaux crédits personnels ; un effet déjà créé peut se poursuivre si les règles le permettent. Les accomplissements passés peuvent rester archivés sans être transmis au successeur.
 
-- **Chantier :** fusion documentaire des fichiers fournis 7.7 et 3.3.
-- **Statut :** 🟢 TERMINÉ / VALIDÉ — fusion documentaire uniquement.
-- **Avancement du chantier actuel : 100 %** — comparaison des sources, intégration du complément, traitement des collisions et contrôle de conservation terminés (4 étapes sur 4).
-- **Avancement du projet global : À évaluer** — aucune base de calcul vérifiable dans ces deux fichiers.
-- **Réalisé et vérifié :** tronc commun unique ; conservation du socle et des compléments artistiques ; repérage des incohérences de version ; conservation des statuts de décision et des questions ouvertes.
-- **Restant pour cette fusion :** aucun ; les arbitrages de conception et validations en jeu demeurent ouverts selon les sections concernées.
-- **Prochaine étape prioritaire du projet :** reprendre les questions encore ouvertes de V7.8 sur la contribution utile au défi individuel, sans confondre cette suite de conception avec la fusion terminée.
+### Architecture de sauvegarde validée
+- Une sauvegarde active, un secours technique protégé et un registre transactionnel des conséquences permanentes sont associés par identifiants de campagne, transactions et révisions.
+- Les conséquences irréversibles (morts définitives, transitions de succession) nécessitent une journalisation durable prioritaire, avant de permettre la poursuite des actions qui en dépendent.
+- Les transactions enregistrent les modifications d'état et les données de résolution indispensables pour reconstruire un état cohérent, y compris lorsque les conséquences sont différées ou aléatoires.
+- La reconstruction réapplique **dans l'ordre** les modifications d'état confirmées ; elle ne recalcule pas les attaques ni les tirages déjà résolus. La réapplication doit être idempotente.
+- La confirmation d'une transaction doit désigner un ensemble cohérent ; une écriture incomplète ne peut pas être présentée comme validée. Une coupure antérieure à toute écriture durable peut faire perdre l'événement encore uniquement en mémoire vive.
+- Une sauvegarde de secours n'autorise pas un retour arrière libre annulant des conséquences irréversibles confirmées. Si une reconstruction cohérente ne peut pas être prouvée, le jeu doit refuser la restauration plutôt qu'inventer des données.
+
+### Invariants de reconstruction proposés, non encore arbitrés séparément
+1. Identité unique des héros et absence de résurrection d'un héros définitivement mort.
+2. Successeur unique par transition de succession confirmée.
+3. Crédits de maîtrise attribués une seule fois par héros, situation et jalon ; pas de crédits posthumes.
+4. Conservation de la causalité, des auteurs et des durées des effets différés.
+5. Cohérence des inventaires, ressources, formations, captures, blessures et équipements.
+6. Persistance des connaissances collectives, quêtes générales, bâtiments et conséquences narratives.
+7. Application des seules transactions confirmées, dans l'ordre, une seule fois.
+
+### Points encore ouverts, à ne pas considérer comme validés
+- Arbitrage 37 : validation par invariants et empreinte canonique de l'état persistant (option B recommandée, non validée à ce stade).
+- Arbitrages 38 à 40 : sérialisation/versionnement, migrations/récupération, et critères de recette/gel du périmètre (ordre de travail proposé, non validé).
+- Granularité précise des checkpoints ordinaires, détails des transactions, garanties de synchronisation propres aux plateformes et comportement UX en cas de corruption.
+- Les autres questions de gameplay et de production signalées dans V8.1 restent ouvertes lorsqu'elles ne sont pas explicitement résolues par les arbitrages 11 à 36.
+
+### Statut d'exécution
+- **Réalisé :** consolidation documentaire des arbitrages 11 à 36 sur socle V8.1.
+- **Non réalisé :** audit du code de sauvegarde dans GitHub, implémentation, exécution des tests, vérification des performances, validation sur build jouable.
+- **Avancement du chantier actuel : À évaluer. Avancement du projet global : À évaluer.**
+
+---
+
+# Socle V8.1 conservé intégralement (archive et références antérieures)
+
+# LITD 1 — Document maître V8.1 : arbitrages de succession et persistance
+
+**Statut : validé en conception, non implémenté ni testé.** Cette section est prioritaire sur les passages historiques contradictoires de la V8.0, conservée intégralement en annexe. Aucun point non tranché ne doit être considéré comme validé.
+
+## Registre des décisions
+
+| N° | Décision | Statut |
+|---|---|---|
+| 1 | Exploration par grande carte à nœuds ramifiés, retours et chemins cachés ; remplace la 3D isométrique. Combats 2D conservés. | Validé |
+| 2 | Bestiaire persistant et maîtrise individuelle des compagnons ; précisé par le n° 5. | Validé |
+| 3 | Même protagoniste survivant après Game Over. | **Remplacé par n° 4** |
+| 4 | Après anéantissement des quatre combattants, nouveau protagoniste et nouvelle compagnie. Monde, narration, quêtes principales et secondaires générales conservent leur progression. Épreuves de Guilde avant reprise des missions. | Validé |
+| 5 | Bestiaire transmis par les archives consultables de la Guilde ; maîtrise individuelle du successeur à reconstruire. | Validé |
+| 6 | Réservistes survivants, progression intacte et disponibilité immédiate selon leur état normal. | Validé |
+| 7 | Nouveau protagoniste au niveau numérique du précédent ; classe, identité, maîtrise et choix personnels nouveaux. Points de compétence à répartir. | Validé |
+| 8 | Réputation et acquis relationnels permanents conservés ; liens personnels du successeur à construire ; souvenirs et relations des survivants préservés. | Validé |
+| 9 | Quêtes personnelles d'un héros unique mort définitivement interrompues ou inaccessibles ; quêtes déjà terminées et acquis conservés. | Validé |
+| 10 | Quêtes principales et quêtes personnelles/secondaires propres aux héros uniques sans dépendances de progression réciproques. | Validé |
+
+## Règles actives après Game Over
+
+1. **Mort définitive.** L'anéantissement des quatre combattants actifs entraîne la mort du protagoniste et des trois compagnons engagés, même si des réservistes survivent. Aucun héros unique mort ne revient ni ne peut être recruté de nouveau.
+2. **Succession narrative.** Un nouveau protagoniste prend la relève, sans remise à zéro du monde, des choix, des conséquences, ni de l'état des quêtes principales et secondaires générales. Les épreuves spécifiques de la Guilde constituent une condition temporaire d'autorisation de reprise, **pas** une réinitialisation des quêtes. Le maître de la Guilde peut relever une ressemblance avec un héros disparu ; sa signification n'est pas fixée.
+3. **Niveau du successeur.** Le niveau numérique du précédent protagoniste est transmis, pas sa classe, son identité, sa maîtrise pratique ni ses choix de spécialisation. Les points de compétence du nouveau personnage sont à répartir selon sa classe. Le calcul exact des points, des attributs, des traits et des emplacements passifs reste à arbitrer.
+4. **Réservistes.** Les héros demeurés à la Guilde survivent et restent immédiatement disponibles, sous réserve des restrictions ordinaires liées à leur état. Ils conservent leurs niveaux, compétences, traits, équipements, blessures, souvenirs, affinités et maîtrise individuelle. Les héros morts ne sont pas replacés en réserve.
+5. **Bestiaire.** Toutes les découvertes acquises restent accessibles dans les archives de la Guilde. Le successeur développe sa maîtrise propre ; les survivants gardent la leur.
+6. **Hub et biens.** Bâtiments et améliorations du hub, coffre et biens/or qui y ont été déposés persistent, conformément aux règles V8.0. L'équipement porté par les combattants anéantis n'est pas transféré magiquement au coffre ; la récupération éventuelle dans le monde obéira aux règles des corps et du butin encore à préciser.
+7. **Réputation et relations.** Réputation de la compagnie et conséquences collectives conservées. Les PNJ et compagnons se souviennent de leurs liens avec le héros mort, mais le nouveau protagoniste ne reçoit pas automatiquement ses affinités personnelles. Les survivants gardent leurs relations. Les déblocages permanents issus des relations (lieux, services, accès, récompenses déjà obtenues) restent acquis, sans faire revenir un personnage mort.
+8. **Héros uniques.** Un héros unique vivant, déjà recruté et présent à la Guilde reste recruté et disponible. Un héros unique mort ne peut être recruté une seconde fois. Les héros uniques ne sont jamais dupliqués par le renouvellement du tableau de recrutement.
+
+## Indépendance des quêtes et exception des héros uniques
+
+- **Quêtes principales :** elles ne dépendent jamais de l'accomplissement d'une quête personnelle d'un héros unique. Aucun objet, personnage, accès ou événement exclusivement fourni par une telle quête ne peut bloquer la progression principale.
+- **Quêtes personnelles/secondaires propres aux héros uniques :** elles ne dépendent pas réciproquement de la progression de la quête principale. Elles peuvent refléter le contexte du monde sans dépendance bloquante.
+- **Si le héros unique meurt :** ses quêtes personnelles non commencées deviennent définitivement inaccessibles, celles en cours sont définitivement interrompues, celles achevées restent achevées. Les conséquences et déblocages permanents déjà obtenus restent acquis ; les récompenses jamais obtenues ne sont pas attribuées rétroactivement.
+- **Quêtes secondaires générales :** leur état persiste après succession. Le sort de ces quêtes si un PNJ non héroïque indispensable meurt demeure une question ouverte.
+
+## Contradictions historiques explicitement résolues
+
+- La survie du même protagoniste après Game Over est **obsolète** : le nouveau protagoniste succède au défunt.
+- Le bestiaire exclusivement personnel sans transmission est **obsolète** : archives persistantes de la Guilde, maîtrise individuelle non héritée.
+- Toute remise à zéro des quêtes principales ou secondaires générales après Game Over est **obsolète**.
+- La poursuite des quêtes personnelles d'un héros unique mort est **interdite**.
+- Les dépendances de progression entre quêtes principales et quêtes personnelles des héros uniques sont **interdites**.
+- L'exploration 3D isométrique comme système actif est **remplacée** par la carte à nœuds.
+
+## Points ouverts et contrôles nécessaires
+
+- Calcul exact des points de compétence, attributs, traits et passifs du successeur au niveau hérité.
+- Contenu et conditions des épreuves de succession ; distinction entre accès temporairement verrouillé et progression des quêtes conservée.
+- Règles de récupération des équipements et corps, notamment après Game Over.
+- Réactions relationnelles détaillées, exceptions liées à la présence physique d'un héros mort, et destin des héros uniques jamais recrutés.
+- Vérification des scénarios : aucune dépendance bloquante entre trame principale et quêtes personnelles des héros uniques.
+- Équilibrage en prototype : successeur de niveau hérité, vétérans conservés, difficulté des épreuves.
+- Le NG+ après victoire reste distinct de la succession après défaite.
+
+**État d'exécution :** consolidation documentaire uniquement. Aucune implémentation, aucun test en jeu, aucune modification GitHub réalisés par cette mise à jour.
+
+---
+
+# Annexe historique : V8.0 intégrale, conservée pour traçabilité
+
+# LITD 1 — DOCUMENT MAÎTRE DE CONCEPTION
+**Version courante : 8.0 — document maître évolutif (conception) ; sections historiques conservées**  
+**Date : 17 novembre 2026**  
+**Périmètre : huit documents sources identifiés dans la conversation ; aucun dépôt ni jeu audité.**
 
 ## A. Règles de lecture et statut
 
@@ -43,7 +203,7 @@ La comparaison des deux fichiers établit que leur contenu est identique depuis 
 
 ## B. Vision de travail et piliers
 
-**LITD 1** : RPG tactique dark fantasy / dungeon crawler, exploration 3D isométrique en temps réel et combats au tour par tour ; atmosphère sombre orientée Berserk et rendu d’exploration évoquant No Rest for the Wicked. Ces références sont des intentions artistiques, pas des preuves de faisabilité.
+**LITD 1** : RPG tactique dark fantasy / dungeon crawler, exploration par grande carte à nœuds ramifiés, retours et chemins cachés, combats 2D au tour par tour ; atmosphère sombre orientée Berserk. Ancienne exploration 3D isométrique remplacée par la décision n°1 du registre ; aucune obligation de rendu 3D.
 
 **Piliers évoqués** : création des personnages ; gore systémique et conséquences corporelles ; philosophie et psychologie ; profondeur humaine accessible ; narration forte ; interconnexion des jeux ; rémanence de la connaissance. La cohérence narrative est transversale.
 
@@ -118,7 +278,7 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 Ce document rassemble les décisions explicitement retenues dans la discussion récente et les décisions antérieures disponibles dans le contexte de continuité. Il ne constitue ni une preuve d'implémentation, ni un audit du dépôt, ni une validation de gameplay. Les détails numériques non arrêtés sont indiqués comme provisoires.
 
 ## 1. Principes directeurs
-- RPG dungeon crawler dark fantasy exigeant, atmosphère proche de Berserk, exploration 3D isométrique et combats tactiques au tour par tour.
+- RPG dungeon crawler dark fantasy exigeant, atmosphère proche de Berserk, exploration par carte à nœuds ramifiés et combats tactiques 2D au tour par tour.
 - Quatre héros en expédition, rangs R1 à R4 et ciblage anatomique.
 - Difficulté punitive mais non arbitraire ; priorité à la compréhension des conséquences et à la lisibilité.
 - Sept piliers narratifs connus : création des personnages ; gore systémique et conséquences corporelles ; philosophie et psychologie ; profondeur humaine accessible ; narration forte ; interconnexion des jeux ; rémanence de la connaissance. Cohérence narrative transversale.
@@ -378,8 +538,7 @@ LITD 1 - Parcours de création et règles de
 
 
 LITD 1 | Référence de méthode | v1.0                                                                                              1
-
- 2. Règles LITD 1 complémentaires
+ 2. Règles LITD 1 complémentaires
  Ces règles s’ajoutent à la méthode permanente. Les huit premières reprennent le socle proposé pour la reconstruction ; les
  règles 9 à 18 précisent le parcours de création étudié. Chaque contrôle doit être lié à une version identifiable.
 
@@ -443,8 +602,7 @@ LITD 1 | Référence de méthode | v1.0                                         
 
 
 LITD 1 | Référence de méthode | v1.0                                                                                             2
-
- 15. Accessibilité précoce
+ 15. Accessibilité précoce
  Dès les premières interfaces, contrôler taille et espacement des commandes, lisibilité du texte, contraste et informations
  essentielles transmises par plus que la seule couleur ou le seul son. Essayer le tactile sur appareil si retenu.
 
@@ -660,7 +818,7 @@ Ne présente jamais une intention comme une réalisation, un résultat partiel c
 7. Équilibrer ultérieurement capacités du sac, forge, coûts, probabilités et progression persistante.
 8. Vérifier les contraintes juridiques et artistiques avant exploitation commerciale.
 
-## J. Traçabilité de la fusion et contrôles — état historique du socle
+## J. Traçabilité de la fusion et contrôles
 
 **Sources inspectées (8)** : méthode permanente (11/11), parcours LITD 1 (12/11), registres V0.5–V0.9, V0.5–V1.6, V0.5–V1.9, registre consolidé V2.0, fiche de vision V2.1, référence de conception du 16/11.
 
@@ -668,7 +826,7 @@ Ne présente jamais une intention comme une réalisation, un résultat partiel c
 
 **Limite :** cette fusion est une réconciliation documentaire par priorité explicite, pas une vérification mot à mot de chaque échange oral ni de tous les documents éventuellement conservés ailleurs. Aucun test en jeu n’a été réalisé.
 
-## K. Suivi — état historique du socle
+## K. Suivi
 
 - **Chantier :** réconciliation du document maître de conception LITD 1.
 - **Statut :** 🟡 À CONSOLIDER, car les arbitrages ouverts restent à décider.
@@ -679,75 +837,6 @@ Ne présente jamais une intention comme une réalisation, un résultat partiel c
 - **Avancement du projet global : À évaluer**
 - **Prochaine priorité :** arbitrer le sort d’un héros abandonné vivant, puis le coût de la retraite.
 
-
----
-
-## L. Direction artistique — identité et inspirations
-
-**Provenance :** section intitulée « V4.6 — Direction artistique » dans le fichier fourni `3.3.md`. Le repère L évite la collision avec V4.6 du socle, qui concerne les guet-apens.
-
-**Statut : décisions validées en conception par l'utilisateur.** Les références servent de points d'étude et de transformation créative, non de modèles à reproduire à l'identique. Cette section complète le document maître sans annuler les décisions de gameplay.
-
-### 1. Identité artistique directrice — VALIDÉE
-
-**Identité : sino-gothico-dark fantasy.**
-
-- La direction artistique générale de LITD 1 est **principalement d'inspiration chinoise**, complétée par d'autres influences asiatiques.
-- Les codes **gothiques** et **dark fantasy** sont intégrés et adaptés à cette base chinoise/asiatique, **et non l'inverse**.
-- Cette règle s'applique à l'architecture, aux biomes, à l'univers visuel, aux personnages, factions, vêtements, armures, armes, accessoires et silhouettes.
-- Il faut développer un langage visuel original et cohérent, sans juxtaposition superficielle ni copie des œuvres de référence.
-- Les formes historiques, les cultures et les mythes mobilisés nécessiteront une recherche documentaire spécifique avant leur traduction en créations originales.
-
-### 2. Créatures et bestiaire : périmètre mythologique — VALIDÉ
-
-**Explorer les mythologies, légendes et folklores du monde entier**, et non uniquement les mythologies chinoises ou asiatiques. L'origine mythologique peut être mondiale ; la réinterprétation visuelle doit rester cohérente avec l'identité artistique globale du jeu. Ne pas confondre origine d'une créature et direction artistique d'ensemble.
-
-### 3. Inspirations artistiques par sous-branche — VALIDÉES
-
-| Sous-branche | Artistes retenus | Usage et limites |
-|---|---|---|
-| Architecture | **M. C. Escher**, **Zdzisław Beksiński**, **Mariusz Lewandowski** | Escher : géométries impossibles et perspectives paradoxales pour **certains donjons seulement** ; Beksiński : structures organiques, ruines et monumentalité oppressante ; Lewandowski : architectures irréelles et sanctuaires monumentaux. |
-| Biomes et environnements | **Zdzisław Beksiński**, **Mariusz Lewandowski**, **Claude Monet**, **Caspar David Friedrich**, **Vincent van Gogh**, **J. M. W. Turner**, **John Constable**, **Camille Corot**, **Paul Cézanne** | Beksiński : désolation et mondes décomposés ; Lewandowski : espaces métaphysiques ; Monet : eau, végétation et lumière ; Friedrich : brumes, ruines et solitude ; Van Gogh : ciels expressifs ; Turner : tempêtes ; Constable : campagnes et nuages réalistes ; Corot : forêts, lacs et brumes ; Cézanne : reliefs, roches et géométrie du terrain. |
-| Univers et atmosphère | **Mariusz Lewandowski** | Mysticisme, mélancolie, immensité et atmosphères métaphysiques. |
-| Créatures et bestiaire | **Mariusz Lewandowski** | Entités colossales et figures énigmatiques ; recherche mythologique mondiale. |
-| Personnages et équipements | **Mariusz Lewandowski** | Silhouettes mystérieuses et symbolisme visuel ; les équipements doivent respecter l'identité sino-gothico-dark fantasy. |
-
-Les sept peintres paysagistes sont **validés pour la sous-branche Biomes et environnements** ; leur présence ne signifie pas que toutes leurs palettes ou techniques seront reproduites. H. R. Giger et les autres artistes seulement évoqués ne deviennent pas automatiquement des références validées.
-
-### 4. Corpus d'étude : jeux vidéo classés par sous-branche
-
-**Statut : corpus de recherche et de comparaison, pas validation globale de chaque direction artistique.** Toute adoption d'un motif précis reste à arbitrer.
-
-| Sous-branche | Jeux à étudier |
-|---|---|
-| Architecture | Elden Ring ; Dark Souls III ; Bloodborne ; Lords of the Fallen (2023) |
-| Biomes et environnements | Elden Ring ; Black Myth: Wukong ; No Rest for the Wicked |
-| Univers et atmosphère | Bloodborne ; Blasphemous ; Dark Souls (série) |
-| Créatures et bestiaire | Bloodborne ; Nioh 3 ; Black Myth: Wukong |
-| Personnages et équipements | Elden Ring ; Blasphemous ; Lords of the Fallen (2023) |
-| Rendu 3D isométrique | No Rest for the Wicked |
-| Dimensions altérées | Lords of the Fallen (2023) ; The Legend of Zelda: Tears of the Kingdom |
-
-**Règle d'interprétation :** No Rest for the Wicked sert notamment à étudier le rendu pictural et la lisibilité de l'exploration isométrique. Elden Ring, Bloodborne et Lords of the Fallen fournissent des références gothiques et dark fantasy **à traduire dans l'identité sino-gothico-dark fantasy**, jamais à plaquer telles quelles.
-
-### 5. Méthode d'application et validations futures
-
-1. Pour chaque nouveau biome, donjon, faction ou personnage, identifier sa fonction, son contexte et ses sources artistiques.
-2. Documenter les références historiques et culturelles, distinguer les faits vérifiés des propositions de design.
-3. Produire des études de silhouettes, de matériaux, de palettes et de formes ; vérifier leur cohérence avec la direction chinoise dominante.
-4. Comparer les propositions et valider explicitement les choix avant de les considérer comme références définitives.
-5. Tester la lisibilité en jeu, notamment en vue isométrique, avant validation technique.
-
-**Non réalisé à la date de cette consolidation :** aucune planche originale, aucun asset 3D, aucune intégration Godot ni aucun test de rendu ne sont validés par cette seule mise à jour documentaire.
-
-### 6. Suivi de chantier
-
-- **Chantier :** LITD 1 — Direction artistique et document maître.
-- **Statut documentaire :** 🟢 TERMINÉ / VALIDÉ — section artistique intégrée et conservation de son contenu contrôlée dans cette fusion.
-- **Statut de mise en œuvre artistique :** 🟡 À CONSOLIDER (concepts et prototypes visuels non vérifiés).
-- **Avancement du chantier actuel :** À évaluer (aucune base de calcul validée).
-- **Avancement du projet global :** À évaluer (aucune base de calcul validée).
-- **Prochaine étape prioritaire :** produire puis évaluer les premières planches de silhouettes, d'armes et d'armures sino-gothico-dark fantasy.
 
 ---
 
@@ -1042,7 +1131,7 @@ L'utilisateur valide l'**attaque préventive contre un guet-apens uniquement lor
 ### Arbitrages prioritaires
 1. Coût en points d'action et place de l'attaque d'ouverture dans l'initiative.
 2. Effet concret de la détection sur surprise, formation et initiative.
-3. Modalités de localisation et d'accessibilité en exploration 3D isométrique avant transition vers combat 2D.
+3. Modalités de localisation et d'accessibilité sur la carte à nœuds avant transition vers combat 2D.
 4. Réaction des ennemis à une attaque préventive manquée ou partiellement réussie.
 5. Conditions et coûts de préparation avant engagement ; types de guet-apens contournables.
 6. Effets précis des fumigènes et objets de fuite vendus par le marchand.
@@ -2041,79 +2130,2006 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 - **Non réalisé :** implémentation Godot, tests en jeu et équilibrage.
 - **Chantier : 🟡 À CONSOLIDER.** Avancement du chantier actuel : À évaluer. Avancement du projet global : À évaluer.
 
----
-## V7.10 — Contribution effective au défi individuel (17 novembre 2026)
-
-### Décision validée en conception
-- Une contribution au défi individuel compte **uniquement si l'action du héros produit un effet réel et utile pendant l'affrontement contre l'adversaire désigné**. Une simple tentative, même pertinente, ne suffit pas si elle reste sans effet.
-- Exemples admissibles : infliger effectivement des dégâts ; appliquer une altération qui prend effet ; restaurer des points de vie réellement perdus ; empêcher ou réduire effectivement des dégâts par une protection ; produire un autre effet offensif ou défensif mesurable et pertinent.
-- Exemples non admissibles : attaque manquée ou sans effet ; altération entièrement résistée ; soin ne restaurant aucun point de vie ; protection qui ne prévient aucun dommage ; simple présence dans le groupe.
-- Les règles précédentes demeurent : le coup final n'est pas requis ; le héros doit être vivant lors de la victoire ; la validation intervient immédiatement à la victoire, sans retour au refuge.
-
-### Points encore ouverts
-- **Seuil validé : un seul effet réel et utile suffit** à remplir le critère de contribution active du défi individuel. Aucune quantité minimale supplémentaire de dégâts, de soins ou de protections n'est requise. Les autres conditions du défi, notamment la victoire contre l'adversaire désigné et la survie du héros à cette victoire, restent applicables.
-- Effets indirects et cas limites (dégâts sur la durée, soins préventifs, boucliers absorbants, contrôle ayant un effet sans dégâts, etc.).
-- Victoire par capture, identification de l'adversaire désigné et paramètres d'équilibrage.
-
-### Exécution et suivi
-- **Validé :** règle de conception confirmée oralement par l'utilisateur le 17 novembre 2026.
-- **Non réalisé :** implémentation Godot, tests automatisés, essais en jeu et équilibrage.
-- **Statut :** 🟡 À CONSOLIDER. **Avancement du chantier actuel : À évaluer. Avancement du projet global : À évaluer.**
-
 
 ---
-## V7.11 — Règle de méthode : comparaison des jeux avant les choix multiples (17 novembre 2026)
 
-**Statut : VALIDÉ EN MÉTHODE par décision explicite de l'utilisateur.** Cette règle n'entérine aucune mécanique de gameplay particulière.
+## V7.8 — Grandes lignes du prologue, affinité et recrutement lié à la maîtresse d'armes (23 novembre 2026)
 
-Avant de proposer plusieurs options pour un arbitrage de conception de LITD 1, effectuer une recherche documentée sur les solutions effectivement utilisées dans des jeux comparables (RPG tactiques, dungeon crawlers, roguelikes ou jeux pertinents pour la mécanique étudiée).
+### Décisions validées par l'utilisateur
+- Le prologue débute par une **cinématique d'ouverture**.
+- **Après la cinématique**, le joueur arrive à la Guilde des aventuriers et **crée son héros ou son héroïne au moment de son inscription**.
+- La personnalisation détaillée du protagoniste sera conçue ultérieurement : ne pas présenter comme validés les choix de classes, origines, morphologies, voix ou autres options.
+- Après l'inscription, la compagnie de **quatre aventuriers** (protagoniste et trois compagnons) se forme avant la quête introductive « La cueillette ».
+- Ne révéler **ni la signification du rang S ni l'omelette** avant le retour de cette quête.
+- **Une seule jauge d'affinité par personnage**, qui englobe la confiance. Pas de seconde barre ni de jeu de gestion sociale.
+- L'affinité progresse par les aventures, les décisions et les interactions scénarisées ; pas d'obligation d'entretien quotidien.
+- **Chaque personnage important possède un passé, une personnalité singulière, des motivations, des contradictions et une évolution narrative.** Le joueur doit s'attacher aux personnages pour eux-mêmes, sans que le butin soit la seule motivation.
+- **Principe directeur : « Le personnage est la récompense principale de la relation. Le butin n'est qu'un complément. »**
+- Le joueur pourra **débloquer des héros grâce à sa relation avec la maîtresse d'armes**. Les modalités précises de rencontre, de disponibilité et de recrutement restent à concevoir.
 
-1. **Définir la question** et les contraintes déjà validées de LITD 1 ; ne pas rouvrir arbitrairement les décisions prises.
-2. **Étudier des références pertinentes** et leur fonctionnement réel, en privilégiant les sources primaires (documentation, notes de mise à jour, présentations de développeurs, gameplay observable), complétées lorsque utile par des analyses indépendantes et retours de joueurs.
-3. **Confronter les approches**, y compris leurs échecs et limites, sans présenter comme vérifié un fonctionnement non confirmé.
-4. **Présenter les choix adaptés à LITD 1** avec, pour chacun, exemples sourcés, avantages, inconvénients, risques de frustration, lisibilité tactique, cohérence avec les systèmes existants et coût ou complexité de production.
-5. **Formuler une recommandation argumentée**, distinguer les faits vérifiés des hypothèses et indiquer les points à tester.
-6. **Attendre l'arbitrage explicite de l'utilisateur** avant de marquer une option comme validée ; consigner ensuite la décision et les questions restantes dans le document maître.
+### Cohérence avec les décisions antérieures
+- La maîtresse d'armes a une planche visuelle validée, mais son identité narrative complète et ses mécaniques détaillées restent à préciser.
+- Le déblocage de héros par affinité ne doit pas attribuer automatiquement les **deux emplacements passifs liés aux niveaux** ni celui du **défi individuel** : ils exigent une progression personnelle avec le héros concerné.
+- L'**emplacement passif collectif** est attribué automatiquement aux recrues tardives concernées, conformément aux décisions V7.4–V7.6.
+- Le plafond antérieurement validé demeure **cinq emplacements passifs** (un initial, deux niveaux, un défi individuel, un collectif).
+- Les héros recrutés tardivement disposent du **rattrapage hybride** déjà prévu (expéditions et entraînement au refuge), sans contourner leur progression personnelle.
 
-**Principe directeur :** s'inspirer des enseignements des autres jeux sans reproduire leurs mécaniques à l'identique. Adapter la profondeur de la recherche à l'importance du choix ; ne pas inventer de références ni de résultats de tests.
+### Questions ouvertes
+- Quels héros sont liés à la maîtresse d'armes et pourquoi ?
+- L'affinité donne-t-elle accès à une rencontre, à une épreuve ou directement à une proposition de recrutement ?
+- Quelles histoires individuelles, motivations et conditions narratives différencient ces héros ?
+- Quels seuils et événements d'affinité sont nécessaires ? Rien n'est fixé à ce stade.
 
-**Portée de cette mise à jour :** règle documentaire uniquement. Aucune recherche comparative particulière, implémentation Godot ni validation en jeu n'est revendiquée ici.
+### État d'exécution
+- **Terminé :** consolidation documentaire des grandes lignes et conservation intégrale des sections antérieures.
+- **Non réalisé :** intégration du créateur de personnage, moteur d'affinité et recrutement des héros dans Godot ; aucun test de jeu.
+- **Suivi :** avancement du chantier actuel : À évaluer ; avancement du projet global LITD 1 : À évaluer.
 
 
 ---
-## V7.12 — Orientation validée : comportement crédible des Némésis et limitation des fuites (17 novembre 2026)
 
-### Décision explicitement validée en conception
-- Retenir l'**orientation C** pour le comportement des Némésis : **éviter les fuites répétitives tout en donnant au Némésis un comportement crédible**.
-- Le choix porte sur ce principe de conception, et non sur une règle chiffrée ou une logique détaillée déjà arrêtée.
 
-### Modalités restant à définir (non validées)
-- Conditions exactes autorisant ou empêchant la fuite, réactions aux blessures et au contexte du combat, fréquence, éventuels délais et conséquences.
-- Conditions précises de passage au statut Némésis et de recrutement, notamment pour les cinq boss recrutables seulement en NG+.
-- Critères de test pour vérifier que les comportements sont variés, crédibles et non frustrants.
+### Complément narratif — La Cueillette (réconciliation du 30 novembre 2026)
 
-### Traçabilité et exécution
-- Source de l'arbitrage : formulation explicite de l'utilisateur « Je recommande C, pour éviter les fuites répétitives tout en donnant au Némésis un comportement crédible », puis demande de validation et d'enregistrement.
-- **Validé :** principe d'éviter les fuites répétitives tout en préservant la crédibilité.
-- **Non validé :** interprétation détaillée de l'option C, dont le libellé complet n'est pas disponible dans le contexte consulté.
-- **Non réalisé :** implémentation Godot et tests de gameplay.
-- **Suivi :** 🟡 À CONSOLIDER. Avancement du chantier actuel : À évaluer ; avancement du projet global : À évaluer.
+Source : [référence narrative consolidée V0.4 du 18 novembre](../research/litd1_personnages/PROLOGUE_LA_CUEILLETTE_REFERENCE_NARRATIVE_CONSOLIDEE_V0_4.md), PR #622 ; confirmation utilisateur du 30 novembre sur la compagnie (PR #671, fusion en attente). Décisions rapportées par ces sources, non validation runtime. V7.8 et les arbitrages explicites ultérieurs prévalent sur les formulations historiques incompatibles.
+
+- PRO-01 à 03 : Wei veut que son nom ne soit pas oublié (ambition et sortie de la pauvreté dans V0.4) ; Mara veut ouvrir une auberge et devenir cheffe reconnue ; Sami veut partager les savoirs dans une bibliothèque ouverte à tous. Noms provisoires, origines et roster technique non assignés.
+- PRO-04 : aucun passé, personnalité, réaction émotionnelle ou vengeance imposés au protagoniste.
+- PRO-05 à 06 : tutoriel organique (carte à nœuds, exploration, récolte, équipement, combats ordinaires) ; XP invisible, aucune notification de niveau ni Journal de quêtes pendant le prologue.
+- PRO-07 à 08 : Mara cuisine au premier feu de camp ; soins, repas et discussions ; aucune action Dormir, aucune cuisine autonome avant héritage.
+- PRO-09 à 11 : récolte achevée avant l'embuscade sur le retour ; perte partielle des champignons pendant le combat ; mort définitive des trois compagnons.
+- PRO-12 à 13 : récupérer les trois carnets après le combat, sans récompense joyeuse ; après la conclusion à la Guilde seulement, Wei débloque Techniques/progression, Mara cuisine autonome, Sami Archives/Bestiaire/Journal de quêtes.
+- PRO-14 à 15 : demi-prime pour livraison partielle ; révélation du rang S (Stagiaire, rang le plus bas) et de l'omelette personnelle du maître uniquement au retour ; erreur administrative, excuses sincères puis retour à sa préoccupation dérisoire. Guilde non intrinsèquement corrompue.
+
+**Combat final — contraintes rapportées par V0.4 :** combat 2D continu au tour par tour, sans cinématique intermédiaire (cinématique d'ouverture V7.8 conservée) ; majorité des attaques visant les compagnons, protagoniste pouvant être blessé mais devant survivre à cette seule rencontre ; élite trop puissante pour être vaincue par la compagnie, dégâts et amputations possibles selon les règles anatomiques, aucune immunité cachée. Issue narrative : trois décès définitifs, acquisition du statut Némésis, évolution en mini-boss et fuite.
+
+**Préséance et réserves :** ARCH-06 et ARCH-12 gouvernent attribution des décès et acquisition du statut dès le premier décès définitif attribuable ; promotions selon les règles existantes. ARCH-05/V7.41 gouvernent la fuite, ARCH-07 la capture et le recrutement. La fuite narrative obligatoire et la fuite normalement interruptible restent à réconcilier explicitement ; aucune exception supplémentaire autorisée ici. Protection du protagoniste contre afflictions et dégâts différés, conséquences physiques, cause de fuite, ciblage, équilibre extrême, dialogues, casting et conversion XP restent à spécifier/tester. La déstabilisation physiologique et la quête pilote restent des propositions. Aucun code ni test runtime réalisé par cette consolidation.
+
+
+## V7.9 — Niveau des héros débloqués par la maîtresse d’armes (23 novembre 2026)
+
+**Décision validée :** tout héros débloqué grâce à la relation avec la maîtresse d’armes rejoint le groupe **au même niveau que le héros principal au moment de son recrutement**. Aucun rattrapage de niveau n’est requis pour cette catégorie de héros.
+
+**Périmètre :** cette règle concerne les héros débloqués par la maîtresse d’armes ; elle ne remplace pas les règles de recrutement des autres personnages.
+
+**Distinction importante :** égalité de niveau ne signifie pas attribution automatique de toutes les récompenses, épreuves ou étapes personnelles. Les modalités précises d’accès aux emplacements passifs liés au niveau pour ces héros doivent être arbitrées, afin d’éviter toute contradiction avec les règles antérieures.
+
+**Non décidé :** ajustement des compétences et équipements au recrutement, évolution ultérieure du niveau, modalités des déblocages passifs et histoires individuelles.
+
+**État :** décision de conception enregistrée, aucune implémentation ou validation Godot.
 
 
 ---
-## V7.13 — Bestiaire : périmètre et déclinaisons validés (17 novembre 2026)
 
-### Décisions validées en conception
-- Prévoir **40 créatures ou archétypes au total, dont 5 boss** ; les 35 autres sont des créatures ordinaires.
-- Chaque créature partage une **base anatomique et artistique** dont les statistiques, équipements, capacités et l'apparence évoluent légèrement selon les formes.
-- Les cinq statuts ou déclinaisons envisagés sont **normal, élite, mini-boss, Némésis et héros recruté**. Ils ne représentent pas nécessairement cinq modèles entièrement indépendants ni 200 modèles uniques.
-- **Les cinq boss peuvent devenir Némésis** et disposent d'une possibilité de recrutement comme héros **uniquement en NG+**.
-- **La forme de héros recruté demeure cachée pendant la partie normale** : ne pas la dévoiler prématurément au joueur.
-- Les créatures ordinaires sont recrutables durant la campagne normale selon le principe discuté ; leurs conditions précises de recrutement restent à définir.
+## V8.0 — Compétences des héros débloqués par la maîtresse d’armes (23 novembre 2026)
 
-### Questions ouvertes, sans validation implicite
-- Conditions détaillées de passage en Némésis, de fuite et de recrutement ; exceptions éventuelles entre espèces ; déclinaisons particulières des boss ; modalités de révélation du héros recruté.
-- Équilibrage, production artistique, tests en jeu et validation de la faisabilité des 40 archétypes.
+**Décision validée :** ces héros sont recrutés au **même niveau que le protagoniste** et arrivent avec leur **arbre de compétences et leurs compétences évolutives remis à zéro**, sans spécialisation de combat prédéfinie. Le joueur choisit lui-même leur orientation de combat en développant leur arbre.
 
-### Traçabilité
-Décisions explicites formulées par l'utilisateur au cours de la conception du bestiaire. **Validation documentaire seulement** ; aucune implémentation Godot ni test en jeu revendiqués. **Statut : 🟡 À CONSOLIDER**. Avancement du chantier actuel : À évaluer ; avancement du projet global : À évaluer.
+**Interprétation à confirmer :** pour permettre une répartition équitable, mettre à disposition les points de compétences correspondant à leur niveau actuel. Le barème exact et les éventuelles compétences innées ou contraintes propres au personnage ne sont pas encore arbitrés.
+
+**À préserver :** chaque héros conserve son identité, son histoire, sa personnalité et ses spécificités narratives ; la remise à zéro ne signifie pas suppression de ces caractéristiques.
+
+**À arbitrer :** modalités de distribution des points, compétences initiales indispensables, conséquences sur les passifs et les emplacements liés aux niveaux, compatibilité avec les règles de progression antérieures.
+
+**État :** décision de conception consignée ; aucune modification du gameplay ni test dans Godot.
+
+
+---
+
+# Addendum de réconciliation — décisions antérieures confirmées (24 novembre 2026)
+
+**Portée :** cet addendum complète la base V8.3 par des décisions utilisateur antérieures retrouvées directement. Il n’actualise pas les détails non prouvés des PR #619/#620/#641. Le texte source V8.3 du 23 novembre est conservé intégralement dans `docs/conception/archive/LITD1_DOCUMENT_MAITRE_V8.3_SOURCE_2026-11-23.md`.
+
+## Méthode de conception — recherche comparative obligatoire
+
+**Date de validation :** 17 novembre 2026 à 14:26:20 UTC (15:26:20, heure de Paris).  
+**Règle validée :** « Recherche comparative obligatoire avant chaque arbitrage de conception à choix multiples ».  
+**Portée :** règle de méthode; elle ne valide aucune mécanique de gameplay.  
+**Paramètres ouverts :** la règle établit le préalable comparatif et l’arbitrage explicite; les sous-étapes plus détaillées de la PR #619 ne sont pas toutes attestées séparément comme texte utilisateur approuvé.
+
+## Némésis — rivalité et droit de fuite
+
+### Orientation de comportement
+
+**Date de validation retrouvée :** 17 novembre 2026 à 15:11 UTC (16:11 Paris).  
+**Principe approuvé :** orientation C visant à éviter les fuites répétitives tout en conservant un comportement crédible du Némésis. Le verbatim complet du message d’approbation n’est pas récupéré; aucune modalité d’implémentation n’est déduite.
+
+### Équipement récupéré par les ennemis — décision distincte (16 novembre 2026)
+
+- Les ennemis peuvent récupérer et utiliser des armes et armures abandonnées ainsi que leurs effets, sous réserve de compatibilité morphologique.
+- L'équipement récupéré peut modifier leur rôle, leurs caractéristiques, capacités et comportement; un ennemi peut progresser d'ordinaire à élite puis mini-boss tout en conservant l'équipement. Cette évolution ne crée pas à elle seule un Némésis : le statut Némésis nécessite qu'il tue un héros.
+- Un ennemi ayant tué un héros peut récupérer un objet choisi aléatoirement parmi les objets de ce héros; les règles d'application des bonus passifs sont distinctes de l'attribution des objets. Les bonus passifs identiques ne s'additionnent pas : retenir la valeur la plus élevée.
+- L'équipement récupéré peut être visible si la morphologie le permet. Élites, mini-boss et Némésis ont la même préférence pour les objets de rang élevé. L'ennemi conserve les objets récupérés jusqu'à sa propre mort.
+- Les choix de calcul détaillés et leur implémentation/tests restent à vérifier; ne pas présenter ces règles de conception comme déjà opérationnelles.
+
+### Système Némésis — décisions directes retrouvées
+
+- **Déclenchement :** validation du 17 novembre 2026 à 14:37 UTC : seuls les exploits majeurs déclenchent le statut Némésis; tuer définitivement un héros suffit à le déclencher.
+- **Puissance initiale :** validation du 17 novembre à 14:41 UTC : le bonus dépend du rang d'origine — élevé pour un ennemi normal, intermédiaire pour une élite, faible pour un mini-boss. Les valeurs restent à équilibrer.
+- **Victimes ultérieures :** un Némésis gagne un bonus additionnel après chaque héros tué; ce bonus est indépendant de son rang d'origine. Son montant et ses limites restent ouverts.
+- **Promotions :** validation du 17 novembre à 14:47 UTC : progression hybride Ennemi → Némésis → Mini-boss → Boss émergent. Des exploits non létaux peuvent accélérer les promotions. Les chiffres sont reportés.
+- **Fuite :** validation du 17 novembre à 14:57 UTC : règle hybride comprenant des fuites annoncées et interceptables, ainsi que des fuites immédiates pour certaines capacités; interruption par contrôle ou dégâts selon des modalités hybrides, paramètres ouverts.
+- **Correction ultérieure de catégorie :** le 18 novembre 2026 à 14:48 UTC, l'utilisateur a précisé que les ennemis normaux, les élites et les mini-boss peuvent fuir; les boss établis ne fuient pas; un mini-boss évoluant en boss peut exceptionnellement fuir pendant sa transformation. Cela remplace la règle antérieure selon laquelle seuls les Némésis pouvaient fuir.
+- **Rivalité :** l'option A « Rivalité par exploit » reste validée; l'orientation C vise à éviter les fuites répétitives tout en gardant un Némésis crédible. Articuler ces principes sans annuler les catégories de fuite autorisées ci-dessus.
+- **À équilibrer / préciser :** valeurs des bonus, seuils et rythme des promotions, définition des exploits majeurs, fréquence des fuites, conditions précises d'interception/interruption et persistance. L'équipement récupéré constitue une décision antérieure séparée, datée du 16 novembre et reprise ci-dessus; ne pas confondre ses règles générales avec le déclenchement du statut Némésis.
+
+## Statut des autres PR
+
+- La carte à nœuds qui remplace l’exploration 3D isométrique et maintient les combats 2D est déjà une décision de V8.3 n°1; la question correspondante de la PR #641 est dépassée.
+- Les précisions topologiques, de renouvellement hybride et d’évolution du monde écrites dans #641 restent propositions tant qu’une validation utilisateur directe n’est pas retrouvée.
+- La demande utilisateur du 23 novembre d’ajouter des cas de clés consommables, blocages irréversibles, passages secrets, retours contextuels au refuge, conséquences persistantes, transformations de carte, dépassement du budget et validation JSON Schema porte sur le périmètre des tests du validateur; elle ne vaut pas à elle seule approbation des règles de gameplay sous-jacentes.
+- Les fixtures et le schéma V0 de #641 restent isolés pour une revue de compatibilité; aucun fichier V0 original n’est remplacé dans cette PR.
+
+---
+
+**Séparation des statuts :** décisions de conception ci-dessus; intégration documentaire proposée; aucune implémentation runtime ni test de gameplay n’est revendiqué par cet addendum.
+
+---
+
+## ARCH-01 — Missions simultanées selon leur compatibilité (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-01 concernant les missions simultanées selon leur compatibilité, avec les douze règles complémentaires proposées. »
+
+Le joueur peut poursuivre plusieurs missions pendant une même expédition, à condition que leurs objectifs et leurs conditions soient compatibles.
+
+1. Une expédition peut permettre de poursuivre plusieurs missions.
+2. Les missions doivent respecter le périmètre régional de l'expédition.
+3. Une mission peut progresser sans être entièrement accomplie.
+4. Des missions peuvent être découvertes pendant l'exploration.
+5. Une même action peut faire progresser plusieurs missions compatibles.
+6. Les missions incompatibles doivent être clairement identifiées.
+7. L'accomplissement d'une mission ne termine pas automatiquement l'expédition.
+8. L'abandon d'une mission n'entraîne pas automatiquement l'abandon des autres.
+9. Chaque mission conserve son propre état de progression.
+10. Les conséquences réellement survenues persistent.
+11. Une récompense ne peut pas être attribuée plusieurs fois pour le même accomplissement.
+12. Les missions personnelles respectent les règles de mort définitive des héros concernés.
+
+Dépendances documentaires : V3.2, V4.9, V7.49, V7.50 et V8.3 ; vérification exhaustive des contradictions et paramètres de compatibilité restant à effectuer. Aucun plafond numérique, algorithme de compatibilité ou nouveau comportement de sauvegarde n'est décidé par cet arbitrage. Implémentation et tests non vérifiés. Aucun changement moteur ni fusion. Avancements chantier/global : à évaluer.
+
+## ARCH-02 — Renouvellement hybride contextuel (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-02 concernant le renouvellement hybride contextuel, avec les quinze règles complémentaires et les modifications des décisions antérieures proposées. »
+
+Le renouvellement ordinaire des ennemis et des coffres dépend principalement des nouvelles expéditions. Pendant une même expédition, de nouveaux dangers peuvent apparaître lorsque le contexte du monde le justifie. La simple acceptation d'une mission ne provoque plus de renouvellement automatique.
+
+1. Une nouvelle expédition permet le renouvellement des ennemis ordinaires admissibles.
+2. Les coffres renouvelables peuvent être réapprovisionnés entre expéditions.
+3. Accepter une nouvelle mission pendant une expédition ne renouvelle pas automatiquement les ennemis.
+4. Accomplir une mission ne provoque aucun renouvellement automatique.
+5. Abandonner une mission ne provoque aucun renouvellement automatique.
+6. Plusieurs missions simultanées partagent le même état effectif du monde.
+7. Les ennemis éliminés ne réapparaissent pas simplement parce qu'une autre mission est activée.
+8. De nouveaux ennemis peuvent apparaître pendant une expédition si un événement, une mission ou une évolution du monde le justifie.
+9. Les chemins sécurisés conservent leur sécurité tant qu'aucun changement contextuel ne la remet en cause.
+10. Les destructions de repaires et leurs conséquences persistent.
+11. Les ennemis uniques, Némésis, objets uniques et événements persistants restent soumis à leurs propres règles.
+12. Les ressources récoltables conservent leur système de régénération fondé sur le temps du jeu.
+13. La reprise d'une mission conserve sa progression et ses conséquences, sans imposer la restauration d'une ancienne carte incompatible avec l'état actuel du monde.
+14. Aucun changement de mission, aller-retour ou rechargement de sauvegarde ne doit permettre de provoquer artificiellement un renouvellement.
+15. Les renouvellements et leurs conséquences sont enregistrés dans la sauvegarde, sans duplication ni nouveau tirage lors de la reprise d'un résultat confirmé.
+
+### Modifications antérieures explicitement approuvées
+- V5.0, règle 2 : renouvellement ordinaire principalement lié à l'expédition plutôt qu'à la mission.
+- V5.1, règle 3 : adaptation du déclencheur de renouvellement.
+- V7.40, règle 1 : suppression du renouvellement automatique à chaque nouvelle mission.
+- V7.40, règle 6 : adaptation du renouvellement des coffres.
+- V7.50 : actualisation de la spécification consolidée.
+
+Toutes les autres règles compatibles sont conservées. Les références V7.40 et V7.50 désignent les sections historiques du commit f558dbf, restant à réconcilier. Aucun seuil ou algorithme supplémentaire validé. Aucun test runtime.
+
+## Traçabilité de la réconciliation du 25 novembre 2026
+
+ARCH-01 repris intégralement du commit f558dbf08872128f1c22fb8764a9d954ad877c37. ARCH-02 provient de l'accord explicite du 25 novembre. Ces deux décisions constituent des exceptions désormais explicitement validées au statut de proposition des précisions de #641 mentionné dans l'addendum du 24 novembre. Les « go » autorisent la poursuite, jamais la validation métier. Les propositions V7.82–V7.87 fondées uniquement sur ces messages restent en quarantaine ; prototypes combat V0.1–V0.4 expérimentaux, V0.5 suspendue. Rectificatifs historiques : 78a5d4f et 401fd6f. Réconcilier individuellement les autres décisions avec les accords explicites, préserver les archives, ne pas restaurer le master concurrent de #641. Aucun changement moteur. Avancements chantier/global : à évaluer.
+
+
+---
+
+## Réconciliation des cartes — 25 novembre 2026
+
+Les accords explicites du 22 novembre concernant le contrôle de validité (option C, dix règles) et la stabilité et évolution contextuelle (option C, dix règles) sont attestés dans les échanges utilisateur. Le texte ci-dessous est repris du registre historique du 23 novembre (commit f558dbf08872128f1c22fb8764a9d954ad877c37) ; l'identité mot à mot avec les propositions conversationnelles originales n'est pas vérifiée. Ces sections constituent des exceptions documentées au statut de proposition des précisions #641. Les références historiques non encore réconciliées ne sont pas validées par transitivité.
+
+## V7.38 — Double contrôle de validité des cartes et mécanisme de secours (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et dix règles complémentaires, explicitement choisies par l'utilisateur.** Génération sous contraintes puis validation indépendante avant utilisation des cartes régionales et internes des donjons. Contrôles obligatoires : 1. Accessibilité des objectifs obligatoires lorsque leurs prérequis sont réunis ; 2. absence de zones obligatoires accidentellement isolées ; 3. dépendances clés, portes, énigmes et quêtes ; 4. retour et sortie conformément aux restrictions narratives autorisées ; 5. cohérence écologique, territoriale et artistique ; 6. absence de duplication des personnages, objets et événements uniques ; 7. respect intégral des conséquences persistantes ; 8. limites de taille, densité et difficulté ; 9. sauvegarde de la configuration validée et vérification de restitution après interruption ; 10. tentatives limitées, secours compatible lui-même validé ou arrêt sécurisé sans perte de progression. Aucun contournement des contraintes narratives. Prévoir tests automatisés de nombreuses graines, dépendances circulaires, itinéraires conditionnels, régénération après décès/retraite/Game Over, interruptions et reprise, traçabilité des graines et anomalies, puis tests humains d'équilibrage. Ces tests sont planifiés, non exécutés.
+
+**Traçabilité :** validation explicite de l'option C concernant le contrôle de validité des cartes avec les dix règles complémentaires. Huit axes de conception détaillée arbitrés sur huit ; audit transversal et paramètres techniques encore ouverts. Mise à jour documentaire uniquement ; aucun développement ni test en jeu. **Statut : 🟡 À CONSOLIDER avant clôture. Avancement des arbitrages : 8/8 ; avancement du chantier complet et du projet global : À évaluer.**
+
+---
+
+## V7.43 — Structure stable et transformations contextuelles des cartes (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et dix règles complémentaires explicitement approuvées.** 1. Conservation de la configuration initiale pendant l'expédition. 2. Toute transformation a une cause identifiable dans le monde. 3. Ouverture, fermeture, restauration ou destruction possibles de passages. 4. Transformation locale ou apparition d'un lieu si le contexte le justifie. 5. Distinction entre transformations temporaires et permanentes. 6. Conservation des découvertes antérieures même obsolètes. 7. Révélation des changements selon les règles de reconnaissance et renseignements. 8. Validation automatique après chaque transformation. 9. Sauvegarde des transformations et conséquences. 10. Aucune recomposition aléatoire globale pendant une même expédition. Les architectures impossibles restent soumises aux contrôles de validité et de sauvegarde. Concilier V7.17, V7.19, V7.36 et V7.38 ; exemples environnementaux indicatifs, non validés individuellement.
+
+**Traçabilité :** validation explicite de l'option C concernant la stabilité et l'évolution contextuelle des cartes avec les dix règles complémentaires. Consolidation : 2/4 arbitrages validés. Mise à jour documentaire uniquement, aucun test runtime. Statut : 🟡 À CONSOLIDER. Avancement global : À évaluer.
+
+### Articulation avec ARCH-01 et ARCH-02
+
+La carte et l'état effectif du monde sont communs aux missions compatibles. Accepter, accomplir ou abandonner une mission ne déclenche pas de régénération automatique. Les transformations contextuelles restent soumises aux contrôles de validité et de persistance. Le renouvellement des rencontres suit ARCH-02 ; il ne constitue pas une autorisation de recomposition globale intra-expédition. Cette articulation est une déduction des décisions existantes, sans nouvel arbitrage. V7.19 et V7.24 retrouvées dans l'historique, à rapprocher des accords originaux avant promotion normative. Algorithmes, limites numériques, critères artistiques et tests runtime restent ouverts. Aucun moteur ni archive modifié.
+
+
+---
+
+## ARCH-03 — Génération procédurale hybride structurée des cartes (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-03 concernant la génération procédurale hybride structurée des cartes, avec les douze règles complémentaires proposées. Enregistre cette décision et réconcilie V7.19 et V7.24. »
+
+1. Chaque région possède sa propre bibliothèque de lieux, rencontres et événements conçus manuellement.
+2. Chaque nouvelle expédition produit une nouvelle configuration procédurale.
+3. L'assemblage respecte l'identité artistique, écologique et territoriale de la région.
+4. Les contraintes narratives prévalent sur les choix aléatoires.
+5. Les objectifs obligatoires restent accessibles lorsque leurs prérequis sont réunis.
+6. Les itinéraires alternatifs et passages secrets sont pris en compte dans la génération.
+7. Les événements uniques et conséquences persistantes sont conservés entre expéditions.
+8. La configuration reste stable pendant une même expédition, hors transformations contextuelles autorisées.
+9. Le brouillard de guerre intégral permet la découverte progressive de la nouvelle configuration.
+10. Les retours sur des nœuds déjà visités conservent les découvertes effectuées pendant l'expédition.
+11. La génération et les transformations respectent les dix contrôles de validité V7.38.
+12. Les cartes régionales et les donjons respectent les principes de génération hybride, de sauvegarde et de reprise.
+
+Les dimensions, la densité, les algorithmes et les proportions des différents types de nœuds restent à déterminer.
+
+### Réconciliation V7.19 et V7.24
+
+ARCH-03 confirme les principes communs de ces sections historiques : nouvelle configuration par expédition, stabilité intra-expédition, découverte progressive, identité régionale, assemblage sous contraintes et persistance. ARCH-03 fait autorité ; les formulations historiques ci-dessous sont conservées comme provenance, sans prétendre avoir retrouvé leurs accords originaux ni valider par transitivité leurs références. ARCH-01, ARCH-02, V7.38 et V7.43 restent applicables. Aucun changement de mission ne déclenche de recomposition automatique. Aucun code ou test runtime modifié.
+
+### Sources historiques (commit f558dbf)
+
+#### V7.19 — Justification du brouillard intégral : génération procédurale (23 novembre 2026)
+
+L'utilisateur précise que le choix du brouillard de guerre intégral (V7.18) est également motivé par le caractère procédural de la carte à chaque visite. Cette précision rejoint la règle antérieure de configuration stable pendant une même expédition et renouvelée à l'expédition suivante.
+- Nouvelle expédition : nouvelle configuration procédurale de la carte, à découvrir progressivement.
+- Retour sur un nœud pendant la même expédition : conserver la configuration et les découvertes de cette expédition ; appliquer V7.16 et V7.17.
+- Préserver l'identité des régions, les événements uniques résolus et les conséquences persistantes malgré le renouvellement de la disposition.
+- L'interprétation de « chaque visite » comme nouvelle expédition, plutôt que chaque passage sur un nœud, découle des règles antérieures ; les modalités exactes de génération et de conservation des connaissances restent à définir.
+
+**Exécution :** précision documentaire, sans implémentation ni test Godot.
+
+#### V7.24 — Génération procédurale hybride structurée des cartes régionales (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, explicitement choisie par l'utilisateur.** Bibliothèques régionales de lieux, rencontres et événements conçus manuellement, assemblés procéduralement à chaque nouvelle expédition sous contraintes narratives et régionales. Respecter l'identité artistique et les biomes, l'accessibilité des objectifs obligatoires lorsque leurs prérequis sont remplis, les itinéraires alternatifs et accès secrets, la cohérence des rencontres, la persistance des conséquences et événements uniques, l'absence de blocage involontaire et la stabilité de la configuration pendant l'expédition, sauvegarde et reprise comprises. Conserver les décisions V7.15–V7.23 et la génération hybride des donjons déjà documentée. Dimensions, densité, répartition des nœuds, algorithmes et valeurs restent à spécifier.
+
+**Traçabilité :** validation explicite de l'option C concernant la génération procédurale des cartes régionales. Mise à jour documentaire uniquement ; aucun développement ni test en jeu. **Statut : 🟡 À CONSOLIDER. Avancement du chantier détaillé et du projet global : À évaluer.**
+
+
+---
+
+## Réconciliation des guet-apens — 25 novembre 2026
+
+Accord explicite retrouvé dans les échanges du 22 novembre : option C concernant l'intégration des guet-apens, avec dix règles complémentaires. Transcription historique du 23 novembre reprise ci-dessous depuis f558dbf08872128f1c22fb8764a9d954ad877c37 ; identité mot à mot avec la proposition conversationnelle originale non vérifiée.
+
+## V7.45 — Intégration hybride contextuelle des guet-apens (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et dix règles complémentaires explicitement approuvées.** 1. Ratio cible 35 % détectables / 65 % indétectables sur l'ensemble des guet-apens procéduraux, non par carte. 2. Guet-apens scénarisés soumis aux contraintes narratives et comptabilisés séparément. 3. Caractère détectable fixé à la génération. 4. Détection contextuelle par aptitudes, observation et bestiaire. 5. Aucun spécialiste ne garantit la détection systématique. 6. Détection seule insuffisante pour déjouer. 7. Guet-apens déjoué si évité, neutralisé ou avantage de surprise effectivement supprimé. 8. Attaque préventive seulement si ennemis localisés et accessibles. 9. Si combat après guet-apens déjoué, léger bonus collectif d'initiative au premier round uniquement, sans PA supplémentaire. 10. Aucun nouveau tirage artificiel par aller-retour ou rechargement en contexte inchangé. Pièges mécaniques autonomes hors ratio en attente d'arbitrage spécifique. Aucune poursuite ennemie. Paramètres statistiques et tests restent à définir.
+
+**Traçabilité :** validation explicite de l'option C concernant l'intégration des guet-apens avec les dix règles complémentaires. Consolidation : 3/4 arbitrages validés. Mise à jour documentaire uniquement ; aucun test runtime. Statut : 🟡 À CONSOLIDER. Avancement global : À évaluer.
+
+### Articulation et limites
+
+V7.45 précise V4.6 (dénominateur procédural, scénarisés séparés), V4.3–V4.4 (définition de déjoué, bonus uniquement si combat). La règle historique V4.3–V4.4 de consommation du PA normal du premier tour lors d'une attaque préventive reste à rapprocher des décisions tactiques originales ; aucune action gratuite ajoutée. V3.6 exclut la poursuite continue. ARCH-01/02/03 impliquent que les changements de mission ne relancent pas le tirage et que les guet-apens persistants respectent l'état du monde et les transformations contextuelles validées. V8.3 impose la conservation des résultats confirmés sans nouveau tirage. Cette articulation est déduite des règles existantes, pas un nouvel arbitrage. Les pièges mécaniques autonomes, le montant du bonus, les effets précis de surprise, les familles de guet-apens, les modalités de retraite et le comportement des coffres-créatures restent à réconcilier ou arbitrer ; ne pas promouvoir les propositions V3.7/V3.8 par transitivité. Aucun code ni test runtime modifié.
+
+
+---
+
+## Réconciliation des secrets et renseignements — 25 novembre 2026
+
+Reprise des sections V7.27, V7.29 et V7.30 du commit historique f558dbf08872128f1c22fb8764a9d954ad877c37, contenant chacune une citation d'accord explicite. Les citations sont attestées par ce registre historique ; les messages originaux et le verbatim intégral des propositions n'ont pas été vérifiés indépendamment.
+
+## V7.27 — Reconnaissance et renseignements hybrides (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, explicitement choisie par l'utilisateur.** Combiner découverte physique, reconnaissance des héros, renseignements des PNJ et archives de la Guilde. Un renseignement peut signaler un lieu sans révéler son itinéraire. Préserver le brouillard intégral, la génération procédurale entre expéditions, la stabilité pendant une expédition et les conséquences persistantes. Distinguer connaissances durables et renseignements dépendant de la configuration actuelle ; les anciens itinéraires ne sont pas automatiquement valables. La connaissance et la sécurisation d'un lieu sont distinctes. Les fonctions détaillées des PNJ, niveaux de connaissance, fiabilité, portée, coûts et conditions de reconnaissance restent des propositions à arbitrer, sans validation implicite.
+
+**Traçabilité :** « Je valide l'option C : renseignements hybrides. Enregistre la décision dans le document maître et poursuis les arbitrages. » Mise à jour documentaire uniquement, aucun test en jeu. Statut : 🟡 À CONSOLIDER pour l'implémentation. Avancement du chantier détaillé et du projet global : À évaluer.
+
+---
+
+## V7.29 — Découverte hybride des passages et lieux secrets (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et règles complémentaires, explicitement choisies par l'utilisateur.** Combiner aptitudes des héros, observation du joueur, renseignements et interactions contextuelles. Certains secrets sont découvrables sans spécialiste ; les spécialistes facilitent la recherche sans garantir toutes les découvertes. Les secrets peuvent mener à des raccourcis, trésors, créatures, quêtes ou révélations narratives. Les simples allers-retours ne déclenchent pas de nouveaux tirages de détection. Aucun secret facultatif ne doit bloquer involontairement la quête principale. Distinguer découverte et ouverture éventuelle ; les conditions précises, clés, aptitudes, énigmes, seuils et modalités de détection restent à spécifier. Préserver V7.27 et les contraintes de génération et de persistance antérieures.
+
+**Traçabilité :** « Je valide l'option C : découverte hybride des secrets, avec les règles complémentaires proposées. Enregistre et poursuis. » Mise à jour documentaire uniquement ; aucun développement ni test en jeu. Statut : 🟡 À CONSOLIDER pour l'implémentation.
+
+---
+
+## V7.30 — Fiabilité contextuelle des renseignements (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, quatre catégories et règles complémentaires explicitement approuvées.** La fiabilité dépend de la provenance, de l'ancienneté, de la nature du renseignement et des motivations de son auteur. Catégories : connaissances permanentes (histoire, mythologie, propriétés des créatures, identité des lieux) conservées ; renseignements géographiques à actualiser selon la génération ; renseignements temporaires (ennemis, embuscades, ressources) susceptibles d'obsolescence ; rumeurs et témoignages partiels, erronés ou mensongers à confirmer. Aucun faux renseignement arbitraire ; mensonges justifiés narrativement ou contextuellement ; affinités susceptibles d'améliorer la qualité ; recoupement des sources possible ; archives conservant les renseignements anciens même obsolètes ; interface distinguant confirmation et rumeur ; aucune erreur ne doit bloquer définitivement la progression principale. Préserver V7.27 et V7.29. Les durées, seuils, règles de présentation et modalités de recoupement restent à spécifier.
+
+**Traçabilité :** « Je valide l'option C : fiabilité contextuelle des renseignements, avec les quatre catégories et les règles complémentaires proposées. Enregistre et poursuis. » Mise à jour documentaire uniquement, sans développement ni test en jeu.
+
+### Articulation avec les décisions réconciliées
+
+ARCH-03 intègre les passages secrets dans la génération ; V7.38 contrôle l'accessibilité des objectifs obligatoires et les dépendances ; V7.43 encadre les transformations et la conservation des découvertes. V7.29 distingue découverte et ouverture et exclut les nouveaux tirages par simples allers-retours. ARCH-01/02 excluent une recomposition ou un renouvellement automatique par changement de mission. V7.27/30 distinguent connaissance durable et itinéraire dépendant de la configuration : conserver les renseignements anciens sans garantir leur validité actuelle. V8.3 impose la persistance des résultats confirmés. Ces articulations sont des déductions documentaires, non des arbitrages supplémentaires. Aucun secret facultatif ne doit bloquer involontairement la quête principale ; ne pas déduire une interdiction générale des prérequis narratifs obligatoires. Les conditions de clés consommables, coûts, seuils, énigmes et conséquences narratives spécifiques restent à préciser ; la demande de tests ne valide pas leurs règles métier. V7.28 retrouvée mais accord original non cité dans cette section, à vérifier séparément. Aucun code ni test runtime modifié.
+
+
+---
+
+## Réconciliation du retour au refuge — 25 novembre 2026
+
+Accord explicite du 22 novembre : option C concernant le retour immédiat au refuge avec douze règles complémentaires. Transcription historique du 23 novembre reprise depuis f558dbf08872128f1c22fb8764a9d954ad877c37 ; identité mot à mot avec la proposition conversationnelle originale non vérifiée.
+
+## V7.49 — Retour immédiat contextuel au refuge (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et douze règles complémentaires explicitement approuvées.** 1. Retour immédiat depuis cartes régionales et donjons. 2. Aucun trajet inverse systématique. 3. Avant ou après accomplissement de mission. 4. Interdit en combat actif, retraite distincte. 5. Bloqué pendant résolution d'une menace immédiate incompatible avec extraction. 6. Restrictions scénarisées justifiées et communiquées. 7. Motif de toute interdiction affiché. 8. Traitement explicite des héros immobilisés, capturés ou séparés avant confirmation, sans mort automatique. 9. Conservation blessures, pertes, équipements et conséquences selon leurs règles. 10. Aucune pénalité narrative permanente liée au seul abandon. 11. Sauvegarde transactionnelle du retour, prévention des duplications et pertes accidentelles. 12. Aucune poursuite ni réapparition artificielle provoquée par la demande. La dangerosité générale ne suffit pas à bloquer. Le retour clôt l'expédition ; une nouvelle expédition génère une nouvelle carte sans effacer les conséquences de mission. Poursuite de l'exploration possible après accomplissement. Les modalités détaillées de traitement des héros séparés restent à spécifier.
+
+### Articulation avec les décisions réconciliées
+
+V7.49 précise V3.3 et les propositions historiques de restrictions. ARCH-01 conserve les états individuels des missions ; la fin d'expédition n'implique pas à elle seule l'abandon de toutes les missions. ARCH-02 gouverne le renouvellement admissible entre expéditions et interdit les renouvellements artificiels ; ARCH-03 gouverne la nouvelle configuration. V7.45 exclut la poursuite et les nouveaux tirages artificiels. V8.3 impose la cohérence transactionnelle et la reprise exactement une fois des conséquences confirmées. Ces articulations sont des déductions documentaires, non des arbitrages nouveaux. La synthèse historique V7.50 contient encore l'ancien renouvellement par nouvelle mission, remplacé par ARCH-02 ; ne pas la réintroduire intégralement comme norme. Le traitement précis des héros immobilisés, capturés ou séparés, les conditions de sauvetage et les modalités d'interface restent à arbitrer ; aucune mort automatique ni extraction universelle déduite. Prévoir vérification de la transaction de retour et interruptions à chaque étape durable conformément à V8.3, sans système de sauvegarde parallèle. Aucun test runtime exécuté ni code modifié.
+
+
+---
+
+## ARCH-04 — Devenir hybride contextuel des héros abandonnés (25 novembre 2026)
+
+**Accord explicite acquis ; transcription normative incomplète.** « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-04 concernant le devenir hybride contextuel des héros abandonnés, avec les dix-huit règles complémentaires proposées. Enregistre cette décision et réconcilie les systèmes concernés. »
+
+Le texte exact des dix-huit règles n'a pas été retrouvé. Ne pas les reconstruire ni promouvoir une proposition de remplacement comme règle approuvée. Réconciliation détaillée suspendue jusqu'à récupération du texte. Dépendances à contrôler : V7.49 (retour, héros immobilisés/capturés/séparés, absence de mort automatique), retraite en combat, captivité, mort définitive, devenir des corps et équipements, persistance du monde, missions personnelles et V8.3 (transactions et reprise). Ces dépendances constituent un périmètre d'audit, non de nouvelles règles. Les règles existantes compatibles restent applicables. Aucun code ni test runtime modifié.
+
+
+---
+
+## ARCH-04 — Nouvelle formulation normative (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement la nouvelle formulation de l'arbitrage ARCH-04, option C, concernant le devenir hybride contextuel des héros abandonnés, avec les dix-huit règles complémentaires présentées. Enregistre le texte intégral et réconcilie les systèmes concernés. »
+
+Cette formulation remplace le contenu normatif introuvable de l'accord précédent, conservé ci-dessus pour traçabilité. Le blocage de transcription est levé pour cette nouvelle formulation.
+
+### Abandon et extraction
+
+1. Un héros vivant abandonné n'est pas automatiquement considéré comme mort.
+2. Le joueur peut tenter de libérer, secourir ou transporter un héros lorsque la situation le permet.
+3. L'abandon volontaire nécessite une confirmation explicite présentant les risques connus.
+4. Les possibilités de sauvetage dépendent de l'état physique du héros, des capacités de ses compagnons et de l'environnement.
+5. Le retour immédiat au refuge ne permet pas d'extraire automatiquement un héros inaccessible.
+
+### Devenir du héros
+
+6. Le devenir du héros dépend de ses blessures, de son environnement, des ennemis présents et des circonstances de son abandon.
+7. Un héros abandonné peut survivre, être capturé, demeurer introuvable, parvenir à s'échapper ou mourir.
+8. Les ennemis peuvent capturer un héros uniquement si leur nature, leurs capacités et leurs motivations le permettent.
+9. Le devenir d'un héros peut évoluer avec le temps du jeu et les événements du monde.
+10. Un héros dont la mort définitive est confirmée ne peut jamais redevenir un héros jouable.
+
+### Sauvetage et récupération
+
+11. Un héros vivant abandonné ou capturé peut faire l'objet d'une mission de sauvetage lorsque le contexte le permet.
+12. La réussite d'un sauvetage n'est jamais garantie.
+13. Les renseignements, témoignages et traces peuvent aider à retrouver un héros disparu.
+14. L'équipement du héros reste soumis aux règles de possession, de pillage et de récupération, sans transfert automatique au refuge.
+15. Un héros récupéré conserve son identité, sa progression personnelle et les conséquences réellement subies pendant son absence.
+
+### Persistance et sauvegarde
+
+16. Le devenir des héros abandonnés persiste entre les expéditions, malgré la génération de nouvelles cartes.
+17. Les simples déplacements, changements de mission et rechargements de sauvegarde ne permettent pas de modifier artificiellement un résultat confirmé.
+18. Chaque transition importante concernant le héros, son équipement et son état est enregistrée conformément aux règles transactionnelles V8.3, sans duplication ni résurrection interdite.
+
+### Réconciliation documentaire
+
+- V7.49 et V3.3 : traitement explicite avant extraction, confirmation de l'abandon volontaire, absence de mort automatique et absence d'extraction universelle. Retraite en combat distincte ; coûts et conditions tactiques non redéfinis.
+- ARCH-01 : missions de sauvetage soumises aux règles de compatibilité ; progression des missions distincte du devenir du héros.
+- ARCH-02/03, V7.38/43 : nouvelle carte et renouvellement admissible ne réinitialisent pas le sort du héros ; respecter les contraintes de validité et les conséquences persistantes.
+- V7.27/30 : renseignements et traces soumis à leur fiabilité contextuelle.
+- V8.1/2 : identité et progression personnelle du héros vivant récupéré conservées ; aucune résurrection jouable après mort définitive. Les règles de succession et missions personnelles restent applicables ; absence ou captivité ne vaut pas preuve de décès. Cas de succession avec héros absent à vérifier séparément.
+- Corps et équipements : les règles historiques de pillage et récupération restent applicables selon leur statut de validation ; ne pas assimiler un vivant abandonné à un cadavre. Aucun transfert automatique, aucune duplication.
+- Capture : distinguer captivité des héros et capture de créatures pour recrutement ; ne pas appliquer automatiquement les règles de recrutement aux héros capturés.
+- V8.3 : enregistrer les transitions et conséquences interdépendantes de manière atomique ; reprise des résultats confirmés exactement une fois, sans nouveau tirage.
+
+Ces articulations sont des déductions des règles validées, pas des arbitrages supplémentaires. Probabilités de survie, délais de captivité, fréquence des missions de sauvetage, conditions précises de transport, comportements par espèce et conséquences psychologiques restent ouverts. Aucun code ni test runtime modifié. La réconciliation exhaustive des contrats et des implémentations reste à effectuer.
+
+
+---
+
+## ARCH-05 — Exclusivité de la fuite volontaire des Némésis (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION.** Accords directs successifs : « Pas de fuite des ennemis » puis, en réponse à la question sur l'exception Némésis, « seul les némésis peuvent fuir ».
+
+Seuls les ennemis possédant le statut Némésis peuvent volontairement fuir un combat. La fuite n'est pas systématique. Les ennemis ordinaires, élites et mini-boss sans ce statut ne peuvent pas fuir. La correction du 18 novembre autorisant la fuite des catégories non Némésis est remplacée sur ce point. Le cas des Némésis devenus boss établis et l'exception de transformation restent à clarifier explicitement : l'exclusivité est une condition nécessaire, pas une autorisation universelle de fuite pour tous les rangs Némésis.
+
+Réconciliation documentaire : l'exclusivité de V7.12 et V7.41 est confirmée ; les clauses compatibles de V7.51, V7.58 et V7.64 distinguant évasion de contention et fuite volontaire sont préservées. Les dix règles historiques de V7.41 et les exceptions de fuite immédiate doivent être rapprochées des validations originales avant consolidation détaillée. Aucun des dix-huit nouveaux énoncés ARCH-05 proposés ni des sous-arbitrages ARCH-05.1 à 05.6 n'est réputé approuvé par cette décision. La retraite des héros, les déplacements tactiques et l'évasion de contention ne sont pas redéfinis. Aucun changement moteur ni test runtime.
+
+### ARCH-05 — Restriction des boss établis (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option B.** L'utilisateur répond « oui » à la recommandation explicitement sélectionnée : un Némésis perd sa capacité de fuite lorsqu'il devient définitivement un boss. Seuls les Némésis non devenus boss établis sont éligibles à la fuite volontaire, sous conditions. Les boss principaux et émergents établis ne fuient pas. L'exception historique de transformation ne peut concerner qu'un Némésis avant son établissement définitif comme boss ; ses modalités précises ne sont pas nouvellement validées. Cette décision lève l'incertitude sur les boss établis dans ARCH-05. Aucun changement moteur ni test runtime.
+
+
+### ARCH-05 — Modalités hybrides de fuite et réconciliation V7.41 (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C.** Accord direct : « Pour LITD 1, je valide explicitement l'option C concernant les modalités de fuite des Némésis dans ARCH-05. Réconcilie les règles V7.41 en conséquence. »
+
+La fuite ordinaire est annoncée et interruptible. Certaines capacités spécifiques permettent une fuite immédiate, à condition que cette possibilité soit cohérente avec la nature du Némésis et explicitement définie dans ses capacités. Seuls les Némésis non devenus boss établis sont éligibles. Aucune disparition arbitraire.
+
+#### V7.41 — Transcription historique conservée pour traçabilité
+
+Source : commit f558dbf08872128f1c22fb8764a9d954ad877c37. Le registre historique qualifie les dix règles de validées ; les messages originaux n'ont pas été indépendamment retrouvés. Les clauses 3 et 4 sont désormais réconciliées par l'accord direct ci-dessus ; les autres clauses sont conservées sans nouvelle prétention de validation indépendante.
+
+##### V7.41 — Fuite contextuelle, tactique et interruptible des Némésis (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, fuite contextuelle, tactique et interruptible des Némésis, avec les dix règles complémentaires explicitement approuvées.** La décision combine état physique, tempérament, circonstances du combat et possibilités réelles de retraite. Le joueur dispose d'une fenêtre de réaction tactique.
+
+1. Aucune fuite automatique après la mort d'un héros.
+2. Aucun seuil de santé universel.
+3. Intention de fuite identifiable avant exécution.
+4. Interruption possible par actions compatibles.
+5. Prise en compte des blessures anatomiques et capacités de déplacement.
+6. Aucune disparition artificielle pour protéger le Némésis d'une défaite.
+7. Limitation des tentatives répétitives.
+8. Conservation des blessures, équipements et souvenirs après fuite, sous réserve de leur évolution ultérieure.
+9. Recherche du fugitif via reconnaissance et renseignements déjà validés.
+10. Résultat enregistré dans la sauvegarde persistante, sans nouveau tirage au rechargement.
+
+Préserver V7.12 et la fuite volontaire réservée aux Némésis. Coûts en points d'action, délais, seuils et mécanismes précis de limitation à déterminer lors des essais. Validation documentaire uniquement, aucun développement ni test en jeu.
+
+#### Préséance normative ARCH-05 sur V7.41
+
+- Règle 3 : intention identifiable avant exécution pour la fuite ordinaire ; exception pour les capacités spécifiques de fuite immédiate explicitement définies.
+- Règle 4 : interruption possible par actions compatibles pour la fuite ordinaire ; la fuite immédiate ne garantit pas une fenêtre préalable de réaction. Les interactions précises avec les réactions de combat restent à définir.
+- Règles 1, 2, 5 à 10 : conservées sans changement de formulation.
+- V7.12 : préserver la crédibilité et la limitation des fuites répétitives.
+- V7.51, V7.58, V7.64 : maintenir la distinction entre fuite volontaire et rupture de contention ; aucune fuite volontaire pour les non-Némésis.
+- V8.3 : persistance des résultats confirmés sans nouveau tirage.
+- Les modalités de transformation en boss, coûts en PA, seuils, délais, capacités admissibles et limites de répétition restent ouverts. Aucun des dix-huit énoncés ARCH-05 précédemment proposés n'est globalement approuvé par cet accord. Aucun changement moteur ni test runtime.
+
+
+
+---
+
+## ARCH-06 — Acquisition et évolution du statut Némésis (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et vingt règles complémentaires.** Accord direct : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-06 concernant l'acquisition et l'évolution du statut Némésis, avec les vingt règles complémentaires proposées. Enregistre le texte intégral et réconcilie les systèmes concernés. »
+
+### Acquisition du statut Némésis
+
+1. Seule la mort définitive d'un héros attribuable à un ennemi permet à celui-ci d'acquérir le statut Némésis.
+2. L'acquisition du statut est automatique lorsque cette condition est remplie.
+3. Une blessure, une mutilation, une capture ou une victoire non létale ne suffit pas à créer un Némésis.
+4. La récupération d'un équipement, quelle que soit sa rareté, ne confère pas le statut Némésis.
+5. La mort d'un héros doit être effectivement confirmée et attribuée selon les règles de causalité du combat.
+
+### Progression statistique
+
+6. Le bonus initial dépend du rang de l'ennemi au moment de l'acquisition du statut.
+7. Un ennemi ordinaire reçoit un bonus initial supérieur à celui d'une élite, qui reçoit elle-même un bonus supérieur à celui d'un mini-boss.
+8. Chaque nouvelle mort définitive d'un héros attribuable au Némésis contribue à sa progression statistique.
+9. Les gains statistiques supplémentaires sont décroissants et plafonnés.
+10. Les bonus provenant des équipements restent distincts des bonus propres au statut Némésis.
+
+### Promotions et évolution
+
+11. Les promotions constituent une évolution distincte de la progression statistique.
+12. Les morts définitives de héros peuvent contribuer aux promotions.
+13. Certains exploits majeurs non létaux peuvent accélérer une promotion, sans attribuer automatiquement de bonus statistique lié aux morts de héros.
+14. Une simple fuite, une blessure ordinaire ou la survie à un combat ne constitue pas un exploit majeur.
+15. Un Némésis conserve au minimum son rang d'origine et peut évoluer jusqu'au rang de boss émergent.
+16. Les promotions peuvent modifier son apparence, ses capacités, son comportement et son influence territoriale, selon sa nature.
+
+### Persistance et cohérence
+
+17. Une promotion ne provoque aucune guérison intégrale automatique et ne supprime pas arbitrairement les faiblesses anatomiques.
+18. Le Némésis conserve son identité, ses souvenirs, ses victimes, ses promotions et ses bonus après un Game Over.
+19. Un Némésis définitivement mort ne peut pas réapparaître artificiellement pour maintenir la difficulté.
+20. L'acquisition du statut, les gains, les promotions et leurs conséquences sont enregistrés conformément aux règles transactionnelles V8.3, sans duplication ni nouveau tirage au rechargement.
+
+### Réconciliation documentaire et préséance
+
+- Le déclenchement historique par « exploits majeurs » est remplacé par les règles 1 à 5 pour l'acquisition du statut. Les exploits non létaux ne concernent que les promotions après acquisition, selon les règles 13 et 14.
+- V7.44 : distinguer bonus statistiques et promotions ; conserver les clauses compatibles. La restriction historique sur les blessures ne doit pas être interprétée comme excluant tout exploit non létal majeur des promotions. La liste des exploits admissibles reste ouverte.
+- V7.34 : la persistance après Game Over est confirmée par la règle 18 ; aucun bonus supplémentaire pour le simple Game Over, selon la règle historique compatible, dont la validation originale reste à vérifier.
+- V7.35/37 : séparer pillage, bonus d'équipement et acquisition du statut ; préserver les invariants d'identité et de non-duplication.
+- V7.39 : préserver la mobilité territoriale contextuelle ; aucune nouvelle règle de déplacement.
+- ARCH-04 : abandon, disparition ou captivité ne valent pas mort définitive confirmée.
+- ARCH-05/V7.41 : la fuite est réservée aux Némésis non devenus boss établis ; aucune progression pour simple fuite. Une promotion ne permet pas de contourner les restrictions de fuite.
+- V8.3 : acquisition, attribution causale, gains et promotions interdépendants soumis aux transactions confirmées exactement une fois.
+- Capture/recrutement : la garantie historique V7.60 ne tranche pas à elle seule l'éligibilité des Némésis ou des boss émergents. Ne pas déduire de nouvelle restriction ou autorisation de recrutement d'ARCH-06.
+
+Ces articulations constituent une réconciliation documentaire, non de nouveaux arbitrages. Les exemples d'exploits non létaux ne sont pas validés individuellement. Attribution des morts indirectes, bonus initiaux des rangs non spécifiés, valeurs, seuils, plafonds, conditions exactes des promotions et recrutement des Némésis/boss émergents restent ouverts. Aucun code ni test runtime modifié ; audit des contrats et implémentations restant à effectuer.
+
+
+## ARCH-07 — Restrictions de recrutement en NG+ (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION sur le principe.** Accords directs : « Non némésis et boss émergents recrutables en NG+ comme les boss » ; « Les mini boss ne sont pas recrutables avant le ng+ ». Les mini-boss, les Némésis quel que soit leur rang, les boss émergents et les cinq boss principaux ne sont recrutables qu'en NG+. Cette restriction prévaut sur toute formulation contraire. Les ennemis ordinaires et élites sans statut Némésis restent soumis aux conditions existantes. V7.60 ne garantit le recrutement que pour les captifs éligibles extraits ; ne pas contourner la restriction NG+. La possibilité de capture avant NG+ reste distincte et non arbitrée. Aucun changement moteur ni test runtime.
+
+
+### ARCH-07 — Extension explicite de la restriction à la capture (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION.** Accord direct : « La capture et le recrutement des mini-boss, Némésis et boss sont réservés au NG+. » Cette décision complète ARCH-07 : mini-boss, Némésis quel que soit leur rang, boss émergents et boss principaux ne sont ni capturables ni recrutables avant NG+. En NG+, les conditions individuelles d'éligibilité restent applicables. Les ennemis ordinaires et élites sans statut Némésis conservent les conditions existantes. Réconciliation : V7.46/V7.48/V7.64, restriction d'éligibilité avant calcul de capture ; V7.58, étapes de transport et extraction inchangées ; V7.59/V7.60/V7.69, restriction NG+ et garantie de recrutement des captifs éligibles extraits ; ARCH-06, le statut et les promotions déterminent l'application de la restriction, sans modification des règles d'acquisition. V8.3, persistance et non-duplication inchangées. Les cas particuliers (Ange, voies narratives, devenir des bonus et équipements après recrutement) restent à examiner sans présumer de nouvelles décisions. Aucun changement moteur ni test runtime.
+
+
+## ARCH-08 — Adaptation des ennemis recrutés (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et vingt règles complémentaires.** Accord direct : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-08 concernant l'adaptation des ennemis recrutés, avec les vingt règles complémentaires proposées. Enregistre le texte intégral et réconcilie les systèmes concernés. »
+
+Le principe consiste à préserver l'identité et l'histoire de la créature recrutée, tout en adaptant ses caractéristiques à son nouveau rôle de héros jouable.
+
+### Identité et continuité
+
+1. La créature recrutée conserve son identité unique, son histoire et ses souvenirs.
+2. Elle conserve la mémoire de ses affrontements précédents, notamment des héros qu'elle a tués.
+3. Son recrutement ne crée pas une nouvelle entité indépendante de la créature d'origine.
+4. Son anatomie, sa morphologie et ses particularités physiques sont conservées.
+5. Son apparence conserve les évolutions acquises avant son recrutement, notamment celles résultant de ses promotions.
+
+### Statistiques et progression
+
+6. Les statistiques de combat ennemies sont adaptées aux règles applicables aux héros jouables.
+7. Les bonus acquis en tant que Némésis ne sont pas systématiquement supprimés, mais adaptés aux contraintes d'équilibrage.
+8. Les promotions obtenues avant le recrutement doivent conserver un intérêt tangible après celui-ci.
+9. Les bonus provenant des équipements restent distincts des caractéristiques intrinsèques de la recrue.
+10. Après son recrutement, la créature évolue selon le système de progression des héros, et non selon celui des ennemis Némésis.
+
+### Capacités et techniques
+
+11. Les capacités caractéristiques de la créature sont conservées lorsqu'elles sont compatibles avec le système de combat des héros.
+12. Les capacités incompatibles peuvent être adaptées sans dénaturer leur identité ni leur fonction principale.
+13. Les techniques des mini-boss et boss recrutés respectent les contraintes de points d'action, de rangs, de ciblage et de réactions applicables aux héros.
+14. Les particularités anatomiques, résistances et vulnérabilités naturelles restent prises en compte.
+
+### Équipements et état physique
+
+15. Le recrutement ne provoque aucune guérison intégrale automatique.
+16. Les blessures, amputations et autres conséquences physiques persistent jusqu'à leur résolution par les mécanismes appropriés.
+17. Les équipements détenus par la créature restent soumis aux règles de possession et de compatibilité anatomique. Aucun objet ne peut être dupliqué lors du recrutement.
+
+### Relations et persistance
+
+18. La confiance, la loyauté et les caractéristiques relationnelles acquises pendant la captivité sont conservées après le recrutement.
+19. La créature recrutée est soumise aux règles de mort définitive des héros.
+20. La transition entre ennemi, captif et héros recruté respecte les règles transactionnelles V8.3, sans duplication, réinitialisation arbitraire ni réapparition simultanée de la créature comme ennemi.
+
+### Réconciliation documentaire et préséance
+
+- ARCH-06/V7.44 : distinguer historique des promotions et bonus ennemis adaptés ; après recrutement, progression des héros exclusivement. Ne pas appliquer une nouvelle acquisition de bonus Némésis au héros recruté.
+- ARCH-07 : restrictions de capture et recrutement NG+ inchangées pour mini-boss, Némésis et boss.
+- V7.34/V7.39 : conserver identité et souvenirs ; la transition de rôle exclut la présence simultanée hostile et alliée.
+- V7.35/V7.37 : possession, compatibilité anatomique et unicité des équipements préservées ; devenir précis des équipements incompatibles et trophées reste ouvert.
+- V7.58/V7.60 : capture, transport, extraction et garantie de recrutement éligible inchangés.
+- V7.67 : anatomie et morphologie conservées ; techniques adaptées aux contraintes des héros, sans trancher les paramètres encore ouverts.
+- V7.69 : caractéristiques relationnelles conservées, sans fixer les réactions psychologiques détaillées.
+- V8.1/V8.2 : progression et mort définitive des héros applicables après recrutement ; ne pas déduire un niveau initial ni une règle de succession particulière non validée.
+- V8.3 : transition cohérente et unique, sans duplication des entités, objets, bonus ou crédits.
+- Les hypothèses historiques de copie brute des statistiques ou de réinitialisation intégrale ne sont pas retenues. Les règles V7.84 et suivantes dont la validation est contestée ne sont pas réhabilitées par cette décision.
+
+### Paramètres et arbitrages ouverts
+
+Niveau initial de la créature recrutée ; coefficients de conversion des statistiques et des bonus Némésis ; nombre de techniques conservées ou adaptées ; possibilité de conserver le titre Némésis comme distinction historique ; conséquences psychologiques du recrutement d'un ancien adversaire meurtrier ; mécanismes empêchant l'exploitation volontaire des morts de héros pour renforcer une future recrue. Cas de l'Ange et devenir précis des équipements capturés restent ouverts. Aucun barème numérique validé. Réconciliation documentaire uniquement ; aucun changement moteur, test runtime ou fusion.
+
+
+## ARCH-09 — Devenir des équipements des ennemis capturés (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et vingt règles complémentaires.** Accord direct : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-09 concernant le devenir des équipements des ennemis capturés, avec les vingt règles complémentaires proposées. Enregistre le texte intégral et réconcilie les systèmes concernés. »
+
+Le principe consiste à permettre au joueur de récupérer les équipements détenus par les ennemis capturés, indépendamment de leur recrutement, tout en respectant les contraintes physiques, anatomiques et logistiques.
+
+### Capture et désarmement
+
+1. La capture d'un ennemi n'entraîne pas automatiquement le transfert de ses équipements dans l'inventaire du joueur.
+2. Le joueur peut désarmer un ennemi capturé lorsque les conditions de sécurité et d'accessibilité le permettent.
+3. Les équipements amovibles peuvent être récupérés indépendamment du recrutement de leur détenteur.
+4. Les éléments constitutifs de l'anatomie d'une créature ne sont pas considérés comme des équipements amovibles.
+5. Les équipements qui participent au maintien en vie, au fonctionnement ou à la contention d'une créature ne peuvent être retirés sans prendre en compte les conséquences de cette action.
+
+### Possession et récupération
+
+6. Chaque équipement persistant conserve son identifiant unique, son état et son historique de possession.
+7. Les équipements pillés sur des héros morts peuvent être récupérés auprès de leur nouveau détenteur.
+8. Les objets légendaires uniques restent indestructibles et peuvent être récupérés sans nécessiter obligatoirement la mort de leur détenteur.
+9. Les trophées conservés par les Némésis peuvent être récupérés lorsqu'ils constituent des objets physiquement accessibles.
+10. Les équipements effectivement récupérés sont soumis aux contraintes normales d'inventaire et de transport.
+
+### Transport et détention
+
+11. Les équipements non récupérés restent associés à la créature, sauf événement justifiant un changement de possession.
+12. L'évasion, la libération ou la perte d'un captif ne provoque pas la disparition des équipements qui lui ont déjà été retirés.
+13. Les équipements encore détenus par un captif perdu ou évadé suivent les règles contextuelles de possession et de persistance.
+14. L'arrivée au refuge permet de gérer les équipements restants selon les conditions de sécurité et d'accessibilité, sans transfert automatique au coffre de la Guilde.
+
+### Recrutement et utilisation
+
+15. Une créature recrutée conserve les équipements compatibles qu'elle détient encore au moment de son intégration.
+16. Après recrutement, le joueur peut modifier les équipements de la créature selon les règles applicables aux héros et ses particularités anatomiques.
+17. Les équipements incompatibles mais physiquement récupérables peuvent être transférés dans l'inventaire sans être détruits ni dupliqués.
+18. Les bonus provenant des équipements restent distincts des statistiques intrinsèques, des promotions et des bonus Némésis adaptés conformément à ARCH-08.
+
+### Persistance et intégrité
+
+19. Les changements de possession, l'état des équipements et les conséquences de leur retrait persistent entre les expéditions et après un Game Over.
+20. Toute récupération, confiscation, restitution ou modification de possession respecte les règles transactionnelles V8.3, sans duplication, perte artificielle ni nouveau tirage au rechargement.
+
+### Réconciliation documentaire et préséance
+
+- ARCH-04/V7.35 : les équipements des héros abandonnés ou morts suivent leur possession réelle ; récupération auprès du détenteur sans transfert automatique au refuge. Le devenir contextuel des dépouilles reste distinct.
+- ARCH-06/V7.37 : distinguer bonus intrinsèques, promotions et propriétés réellement utilisables des équipements ; trophées accessibles récupérables, identité et historique des objets préservés.
+- ARCH-07 : aucune dérogation aux restrictions de capture et recrutement en NG+.
+- ARCH-08, notamment règles 9 et 17 : préciser le devenir des objets incompatibles et trophées ; conserver les équipements compatibles non retirés ; aucune duplication.
+- V7.58 : distinguer capture, sécurisation, récupération, transport et extraction ; les objets déjà retirés ne suivent plus automatiquement le captif ; leur devenir reste soumis aux règles ordinaires de possession, y compris après Game Over.
+- V7.60/V7.69 : la confiscation ne doit pas contourner la garantie de recrutement du captif éligible extrait ; conséquences relationnelles à préciser, sans réintroduire un refus définitif contraire à V7.60.
+- V8.3 : enregistrer de manière cohérente les transferts, l'état des objets et les conséquences du retrait, sans duplication ni nouveau tirage.
+- Les exemples illustratifs ne valident aucun nouvel équipement ni aucune créature. L'indestructibilité des légendaires ne signifie pas immunité aux dommages ni récupération automatique.
+
+### Paramètres ouverts
+
+Coûts en points d'action du désarmement, modalités de fouille, risques du retrait, conséquences sur confiance et loyauté, modalités de retrait chirurgical des équipements intégrés. Aucun barème numérique validé. Réconciliation documentaire uniquement ; aucun changement moteur, test runtime ou fusion.
+
+
+## ARCH-10 — Réintégration de V7.35 (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION.** Accord direct : « Pour LITD 1, je confirme explicitement l'option C de V7.35 et ses dix règles historiques intégrales. Réintègre cette section au document maître dans ARCH-10 et réconcilie les systèmes concernés. »
+
+Source historique : commit f558dbf08872128f1c22fb8764a9d954ad877c37, section V7.35 reproduite intégralement ci-dessous. La confirmation du 25 novembre établit la validation explicite actuelle, indépendamment de la preuve de l'accord original.
+
+## V7.35 — Évolution contextuelle des corps et équipements (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, évolution contextuelle sous contraintes des corps et équipements, avec les dix règles complémentaires explicitement approuvées.** Le devenir des dépouilles dépend du lieu, des créatures présentes, de l'environnement et des événements depuis la mort : conservation, pillage, disparition ou réanimation hostile selon le contexte.
+
+1. Le devenir des corps persiste après Game Over.
+2. Aucun transfert automatique des équipements au coffre de la Guilde.
+3. La recomposition procédurale ne supprime pas arbitrairement les dépouilles.
+4. Les ennemis peuvent piller selon leur nature et leur comportement.
+5. La réanimation nécessite un contexte compatible avec l'univers.
+6. Un héros réanimé hostile reste définitivement mort comme héros recrutable.
+7. Aucune duplication d'équipement par récupération.
+8. Les objets légendaires uniques conservent leur caractère indestructible déjà validé.
+9. Les simples allers-retours ne modifient pas artificiellement le devenir d'un corps.
+10. La disparition d'une dépouille n'implique pas nécessairement la destruction de tous ses équipements.
+
+Délais, probabilités et utilisation des équipements pillés par les Némésis restent à arbitrer. Exemples de lieux indicatifs uniquement. Préserver la mort définitive et les invariants de sauvegarde V8.3. Validation documentaire uniquement, aucun développement ni test en jeu.
+
+
+---
+
+### Réconciliation documentaire ARCH-10
+
+- ARCH-02/ARCH-03, V7.38/V7.43 : renouvellement et transformations des cartes compatibles avec le devenir persistant des dépouilles ; aucune suppression arbitraire ni nouveau tirage par simple aller-retour.
+- ARCH-04 : distinguer héros vivant abandonné, décès définitif confirmé et dépouille ; les règles de sauvetage du vivant ne constituent pas une résurrection.
+- ARCH-06 : le pillage et la possession d'un équipement ne confèrent pas le statut Némésis ; attribution des morts indirectes encore ouverte.
+- ARCH-07/ARCH-08 : la réanimation hostile ne rend pas le héros mort recrutable, même en NG+ ; ne pas contourner la mort définitive par adaptation de recrue.
+- ARCH-09/V7.37 : récupération et utilisation des équipements selon leur détenteur réel, leur accessibilité et leur compatibilité ; les règles ARCH-09 complètent les questions historiques de récupération. Aucun transfert automatique, aucune duplication ; indestructibilité des légendaires distincte de leur état ou accessibilité.
+- V8.1/V8.3 : préserver mort définitive, identité, conséquences et possession ; enregistrer les transitions de dépouille et d'équipement conformément aux invariants transactionnels, sans réapparition artificielle ni recalcul d'un résultat confirmé.
+- Délais, probabilités, conditions précises de réanimation et paramètres de pillage restent ouverts ; aucun nouveau barème ni exemple de bestiaire validé. Les contrats CT-0269 à CT-0278 restent à auditer et tester. Réconciliation documentaire uniquement ; aucun changement moteur, test runtime ni fusion.
+
+
+## ARCH-11 — Réintégration de V7.39 (25 novembre 2026)
+
+**VALIDÉ EN CONCEPTION.** Accord direct : « Pour LITD 1, je confirme explicitement l'option C de V7.39, ses dix règles historiques intégrales, les six comportements territoriaux et la simulation événementielle. Réintègre cette section au document maître dans ARCH-11 et réconcilie les systèmes concernés. »
+
+Source historique : commit f558dbf08872128f1c22fb8764a9d954ad877c37. Section reproduite intégralement ; la confirmation actuelle établit la validation explicite indépendamment de la preuve de l'accord original.
+
+## V7.39 — Mobilité territoriale contextuelle des Némésis (23 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C, mobilité territoriale contextuelle des Némésis, dix règles complémentaires et simulation événementielle explicitement approuvées.** Les déplacements dépendent de la nature, des capacités, du comportement et des événements du monde. Comportements possibles : sédentaire, territorial, migrateur, conquérant, fugitif, chasseur, combinables selon la créature.
+
+1. Territoire d'origine enregistré pour chaque Némésis.
+2. Déplacements compatibles avec capacités physiques et habitats.
+3. Sédentarité complète possible.
+4. Migration justifiée écologiquement, comportementalement ou narrativement.
+5. Aucun déplacement arbitraire dû uniquement à la régénération des cartes.
+6. Recherche par renseignements, témoignages et traces.
+7. Équipements transportés suivant leur détenteur.
+8. Identité, souvenirs, grade et puissance conservés.
+9. Aucune présence simultanée dans plusieurs lieux.
+10. Aucun Némésis lié à un objectif obligatoire définitivement inaccessible du fait d'une migration.
+
+Simulation événementielle des déplacements plutôt que simulation permanente de toutes les créatures. Exemples de biomes et itinéraires indicatifs. Préserver la stabilité intra-expédition, la persistance et les invariants de sauvegarde. Paramètres, déclencheurs et tests restent à définir. Validation documentaire uniquement, aucun développement ni test en jeu.
+
+
+---
+
+### Réconciliation documentaire ARCH-11
+
+- ARCH-01/V7.38 : préserver l'accessibilité des objectifs obligatoires malgré les migrations, sans imposer de mécanisme de déplacement non validé.
+- ARCH-02/ARCH-03/V7.43 : renouvellement procédural et transformations contextuelles ne constituent pas à eux seuls une justification de migration ; préserver la stabilité intra-expédition.
+- ARCH-05/V7.41 : distinguer fuite volontaire en combat, migration territoriale et rupture de contention ; le comportement territorial fugitif ne crée aucune dérogation aux restrictions de fuite en combat.
+- ARCH-06 : conserver identité, souvenirs, rang, promotions et bonus lors des déplacements ; aucune réapparition d'un Némésis définitivement mort.
+- ARCH-07/ARCH-08 : restrictions NG+ inchangées ; aucune présence simultanée hostile et alliée après recrutement ; adaptation des caractéristiques selon ARCH-08.
+- ARCH-09/ARCH-10/V7.37 : les équipements suivent leur détenteur réel, sans duplication ni transfert automatique ; les objets déjà retirés ne suivent pas le captif.
+- V7.27/V7.30 : recherche par renseignements, témoignages et traces, avec distinction entre informations durables et localisation susceptible d'évoluer.
+- V8.3 : transitions territoriales persistantes, identité unique et absence de nouveau tirage des résultats confirmés au rechargement.
+- Simulation événementielle confirmée, sans imposer une simulation permanente de toutes les créatures. Paramètres, déclencheurs, distances, fréquences, itinéraires et tests restent ouverts. Aucun exemple de biome ni barème numérique nouvellement validé. Contrats CT-0289 à CT-0298 à auditer et tester. Réconciliation documentaire uniquement ; aucun changement moteur, test runtime ni fusion.
+
+
+## Index de préséance normative — ARCH-03, ARCH-04 et ARCH-07
+
+Clarification documentaire des décisions déjà validées, sans nouvel arbitrage ni suppression des sources historiques.
+
+- ARCH-03 : la décision explicitement validée fait autorité. Les sections historiques V7.19 et V7.24 sont conservées comme provenance ; leur validation indépendante reste à confirmer. Aucune disposition non confirmée ne devient normative par transitivité.
+- ARCH-04 : la section « Nouvelle formulation normative » et ses dix-huit règles explicitement validées font autorité. La première transcription incomplète est conservée uniquement pour traçabilité et ne constitue pas une spécification concurrente.
+- ARCH-07 : l'extension explicite de la restriction à la capture prévaut sur la formulation antérieure laissant la capture avant NG+ ouverte. Capture et recrutement des mini-boss, Némésis et boss sont réservés au NG+, sous réserve des conditions individuelles d'éligibilité. Les autres dispositions compatibles restent inchangées.
+
+Les textes historiques sont conservés intégralement. Aucun changement moteur ni validation runtime.
+
+
+---
+
+## ARCH-12 — Attribution des morts indirectes et acquisition du statut Némésis
+
+**Validation explicite : 25 novembre 2026. Option C : responsabilité causale directe et indirecte. Statut : validé en conception, non testé en jeu.**
+
+### Responsabilité et attribution
+
+**Règle 01 — Unicité du responsable**
+
+Une mort définitive ne peut attribuer le statut Némésis qu'à un seul ennemi. Plusieurs ennemis peuvent néanmoins être enregistrés comme contributeurs.
+
+**Règle 02 — Primauté de la causalité**
+
+La responsabilité de la mort prévaut sur la quantité totale de dégâts infligés.
+
+**Règle 03 — Traçabilité des afflictions**
+
+Chaque affliction conserve l'identité de son responsable, son origine et ses éventuelles transmissions.
+
+**Règle 04 — Afflictions cumulées**
+
+Lorsque plusieurs ennemis appliquent une même affliction, leurs contributions respectives restent identifiables.
+
+**Règle 05 — Transmission des afflictions**
+
+Une affliction propagée conserve sa chaîne de causalité. Une intervention indépendante peut toutefois modifier l'attribution finale.
+
+### Pièges, invocations et environnement
+
+**Règle 06 — Pièges installés**
+
+Un ennemi peut devenir Némésis grâce à un piège qu'il a installé, même en son absence.
+
+**Règle 07 — Pièges déclenchés**
+
+Un ennemi déclenchant volontairement un piège pour tuer un héros peut être reconnu comme responsable principal, même s'il n'en est pas l'installateur.
+
+**Règle 08 — Invocations contrôlées**
+
+La mort provoquée par une invocation contrôlée est attribuée à son maître.
+
+**Règle 09 — Invocations autonomes**
+
+Une invocation devenue indépendante peut être reconnue comme responsable si elle possède les caractéristiques nécessaires à l'acquisition du statut Némésis.
+
+**Règle 10 — Utilisation de l'environnement**
+
+Un ennemi utilisant volontairement le décor, le feu, le vide ou un autre danger environnemental pour tuer un héros peut acquérir le statut Némésis.
+
+### Réactions en chaîne et temporalité
+
+**Règle 11 — Déplacements forcés**
+
+Une poussée, une projection ou une traction entraînant une mort définitive engage la responsabilité de son auteur.
+
+**Règle 12 — Réactions en chaîne**
+
+Le système conserve les relations causales entre les événements successifs jusqu'à la résolution de la mort.
+
+**Règle 13 — Intervention déterminante**
+
+Lorsqu'un autre ennemi intervient de manière indépendante et déterminante dans une chaîne causale, il peut devenir le responsable principal.
+
+**Règle 14 — Mort différée**
+
+La fin d'un affrontement ne supprime pas automatiquement la responsabilité d'un ennemi.
+
+**Règle 15 — Rupture de causalité**
+
+Une guérison complète de l'affliction concernée, sa neutralisation ou une nouvelle cause mortelle indépendante peut interrompre la responsabilité initiale.
+
+### Persistance et cohérence narrative
+
+**Règle 16 — Absence de responsable identifiable**
+
+Aucun Némésis artificiel ne doit être créé lorsque la responsabilité ne peut être établie.
+
+**Règle 17 — Responsable déjà mort**
+
+Un ennemi décédé peut être reconnu à titre posthume comme Némésis si une conséquence persistante de ses actions provoque ultérieurement la mort définitive d'un héros.
+
+**Règle 18 — Némésis préexistant**
+
+Un ennemi déjà Némésis conserve son statut. Toute nouvelle mort définitive dont il est responsable enrichit son historique, sans créer de doublon.
+
+**Règle 19 — Conservation dans les Archives**
+
+Les Archives conservent le héros décédé, la cause de sa mort, son responsable et les circonstances pertinentes.
+
+La décision précédemment validée reste applicable : le Némésis conserve définitivement son nom rouge et sa tête de mort rouge dans les Archives, même après sa propre mort.
+
+**Règle 20 — Résolution déterministe**
+
+À situation identique et données identiques, le système doit produire la même attribution. Aucun choix aléatoire ne doit départager les responsabilités.
+
+### Réconciliation documentaire et limites
+
+- Le déclenchement historique par mort définitive est conservé ; ARCH-12 précise l'attribution indirecte, sans modifier les autres exploits majeurs, promotions, fuites ou paramètres de bonus.
+- Les invariants V8.3 de causalité persistante, absence de double attribution, journal durable et reprise sans resimulation s'appliquent à la résolution de la mort et à son inscription aux Archives.
+- La reconnaissance posthume aux Archives doit être distinguée des crédits personnels posthumes interdits par V8.3. ARCH-12.2 exclut les bonus et promotions posthumes ; aucune résurrection ni récompense nouvelle n'est autorisée par cet addendum.
+- Afflictions, pièges, invocations, combat, simulation du monde, sauvegardes, Archives et Némésis doivent partager la provenance causale. Aucun nouveau système parallèle n'est validé.
+- Capture et recrutement : confronter ARCH-08 et ARCH-09 avant de fixer les effets d'un changement d'allégeance ou de propriétaire ; ne pas inventer leurs textes historiques.
+- ARCH-10 et ARCH-11 : confronter les textes intégraux avant de déclarer la réconciliation exhaustive. Les sections ARCH-01 à ARCH-11 sont présentes dans main ; leur conformité exhaustive aux validations originales reste à certifier.
+- Cas de contrôle à préparer : poison différé, afflictions concurrentes, piège à installateur distinct du déclencheur, invocation contrôlée/autonome, changement de maître, chute forcée, chaîne multi-ennemis, guérison, mort environnementale autonome, responsable décédé, Némésis existant, changement d'allégeance, sauvegarde/reprise et déterminisme. Réserve historique conservée : « Les égalités causales non résolues restent à préciser, sans choix arbitraire. » Cette question est résolue en conception par ARCH-12.4 : contributeurs multiples possibles, sans priorité automatique, et zéro ou un responsable principal. La méthode technique de comparaison des contributions reste ouverte.
+- Réserve historique conservée : « intégration documentaire proposée ». Après fusion des PR #649, #650 et #651, l’intégration documentaire d’ARCH-12 et des sous-arbitrages est constatée dans `main` au commit `154a80717a78fcd3d3bb02af445429be1524cc01`. Statut actuel : décisions validées en conception ; aucune implémentation technique ni validation runtime ou fonctionnelle attestée. La matrice de traçabilité des 80 règles et les 70 scénarios préparatoires (non exécutés) figurent dans `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md`.
+
+
+
+## ARCH-12.1 — Responsabilité après recrutement
+
+**VALIDÉ EN CONCEPTION — option C : responsabilité historique sans progression hostile.** Accord explicite du 25 novembre 2026 sur le texte de validation sélectionné et les vingt règles des deux sous-arbitrages.
+
+1. Le recrutement n'efface aucune responsabilité antérieure.
+2. Les effets différés conservent leur auteur d'origine.
+3. Le changement d'allégeance ne rompt pas automatiquement la chaîne causale.
+4. Une mort définitive résultant d'une ancienne action hostile reste attribuée à son responsable.
+5. Cette mort est enregistrée dans les Archives et dans l'historique de la recrue.
+6. Aucun nouveau bonus Némésis n'est accordé après le recrutement.
+7. Aucune promotion hostile ne peut être déclenchée après le recrutement.
+8. Les bonus acquis avant le recrutement restent soumis aux règles d'adaptation d'ARCH-08.
+9. La recrue conserve son identité unique.
+10. Aucun recrutement ne doit permettre de contourner les règles de responsabilité ou de générer artificiellement des bonus.
+
+## ARCH-12.2 — Reconnaissance posthume
+
+**VALIDÉ EN CONCEPTION — option C : reconnaissance exclusivement historique.**
+
+1. Un ennemi décédé peut acquérir le statut Némésis à titre posthume.
+2. La mort définitive du héros doit lui être causalement attribuable.
+3. Les Archives enregistrent cette reconnaissance et ses circonstances.
+4. Les statistiques de l'ennemi restent figées à leur état au moment de sa mort.
+5. Aucun bonus statistique posthume n'est accordé.
+6. Aucune promotion posthume n'est possible.
+7. Cette reconnaissance ne provoque aucune résurrection ni réapparition.
+8. Un Némésis déjà décédé peut voir la liste de ses victimes complétée.
+9. Aucune nouvelle récompense ne découle automatiquement de cette reconnaissance.
+10. L'enregistrement respecte les invariants de sauvegarde V8.3, sans duplication.
+
+### Réconciliation documentaire des sous-arbitrages
+
+- ARCH-01/02/03/04 : persistance des conséquences, état partagé, stabilité des cartes et distinction entre absence et mort confirmée.
+- ARCH-05 : aucune modification des restrictions de fuite volontaire ; seuls les Némésis non devenus boss établis sont éligibles sous conditions.
+- ARCH-06 : les gains et promotions hostiles restent applicables aux ennemis vivants éligibles ; les exceptions explicitement validées ARCH-12.1/12.2 prévalent après recrutement ou décès.
+- ARCH-07/08 : restrictions NG+ inchangées, identité unique et progression des héros après recrutement ; responsabilité historique distincte de la progression hostile. Réserve historique conservée : « Le titre historique d'une recrue auparavant non Némésis reste à préciser. » Cette question de conception est résolue par ARCH-12.3 ; les autres paramètres ouverts d'ARCH-08 restent ouverts.
+- ARCH-09/10/11 : possession réelle des objets, devenir des dépouilles, mobilité et simulation événementielle ne réinitialisent pas la provenance causale ; aucune duplication ni réapparition artificielle.
+- V8.3 : enregistrer attribution, historique et éventuels gains admissibles exactement une fois ; aucune progression posthume.
+- Ces articulations sont des déductions documentaires, non des arbitrages supplémentaires. Sources ARCH-03 à ARCH-11 : PR #647 fusionnée ; consolidation ARCH-12 fusionnée via #649. Le verbatim des vingt règles initiales ARCH-12 et la provenance du marquage rouge des Archives restent à vérifier. Aucun test runtime ni changement moteur revendiqué.
+
+
+### Consolidation après fusion de la PR #647
+
+Les sections ARCH-01 à ARCH-11 et l'index de préséance sont conservés intégralement depuis main. La PR #647 est fusionnée (3e853717070ac35e958c3f3d69bc5e73e2a7f45e). Les réserves historiques et les paramètres ouverts restent applicables. ARCH-12.1 et ARCH-12.2 précisent les exceptions de progression d'ARCH-06 sans modifier ARCH-05. Aucun changement moteur.
+
+
+## ARCH-12.3 — Acquisition historique du statut Némésis après recrutement
+
+**VALIDÉ EN CONCEPTION — option C : acquisition exclusivement historique.** Validation explicite du 25 novembre 2026.
+
+Un ennemi recruté peut être reconnu comme Némésis pour les conséquences de ses anciennes actions hostiles, sans retrouver son statut actif d'ennemi.
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 1 | Acquisition historique | Une recrue auparavant non Némésis peut acquérir cette reconnaissance historique si une action hostile antérieure au recrutement provoque la mort définitive d'un héros. |
+| 2 | Conservation du statut actif | La recrue conserve son statut de héros recruté et ne redevient pas un ennemi. |
+| 3 | Antériorité obligatoire | L'action à l'origine de la mort doit avoir été effectuée avant le recrutement, durant une période d'hostilité. |
+| 4 | Reconnaissance dans les Archives | Les Archives enregistrent le statut historique de Némésis, l'identité de la victime, la cause de sa mort et les circonstances. |
+| 5 | Absence de bonus | Cette reconnaissance n'accorde aucun nouveau bonus statistique Némésis. |
+| 6 | Absence de promotion | Elle ne déclenche aucune promotion dans la hiérarchie des ennemis. |
+| 7 | Absence de capacité de fuite | Elle ne confère aucune capacité de fuite réservée aux Némésis actifs. Les règles de retraite des héros restent applicables. |
+| 8 | Progression inchangée | La recrue continue exclusivement sa progression selon les systèmes applicables aux héros recrutés. |
+| 9 | Identité et historique uniques | La reconnaissance complète l'historique de l'entité existante, sans créer de nouvelle entité ni de fiche Némésis indépendante. |
+| 10 | Persistance | Cette reconnaissance historique reste conservée après la mort définitive de la recrue, une sauvegarde, un chargement ou un Game Over. |
+
+## ARCH-12.4 — Résolution des responsabilités causales équivalentes
+
+**VALIDÉ EN CONCEPTION — option C : hiérarchie causale déterministe.** Validation explicite du 25 novembre 2026.
+
+Le système doit identifier le véritable responsable d'une mort définitive lorsque plusieurs ennemis y ont contribué, sans attribution arbitraire.
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 1 | Analyse causale obligatoire | Toute mort définitive impliquant plusieurs responsables potentiels fait l'objet d'une résolution causale. |
+| 2 | Cause effective | Le système identifie en priorité les événements et les effets ayant effectivement provoqué la mort. |
+| 3 | Responsabilité réelle | La responsabilité est déterminée par la chaîne causale, indépendamment du caractère direct ou indirect de l'attaque. |
+| 4 | Intervention déterminante | Une intervention indépendante et décisive peut attribuer la responsabilité principale à son auteur. |
+| 5 | Contribution causale | Lorsque plusieurs effets sont conjointement responsables, le système examine leurs contributions respectives à la mort. |
+| 6 | Dégâts non prioritaires | La quantité totale de dégâts infligés ne constitue jamais, à elle seule, un critère suffisant de départage. |
+| 7 | Chronologie non prioritaire | Le premier ou le dernier attaquant ne bénéficie d'aucune priorité automatique. La chronologie sert uniquement à établir la causalité. |
+| 8 | Égalité irréductible | Si aucun responsable principal ne peut être objectivement distingué, tous les responsables identifiés sont enregistrés comme contributeurs. |
+| 9 | Absence de récompense artificielle | Une égalité irréductible n'accorde aucun nouveau statut, bonus ou promotion Némésis au titre de cette mort. Les statuts précédemment acquis restent inchangés. |
+| 10 | Déterminisme et persistance | La résolution et ses justificatifs sont enregistrés durablement. Une sauvegarde ou un chargement ne doit jamais permettre de recalculer arbitrairement l'attribution. |
+
+### Réconciliation et préséance documentaire
+
+- ARCH-12.3 résout la réserve sur le titre historique d'une recrue auparavant non Némésis dans ARCH-12.1 et la réconciliation ARCH-07/08. Elle ne tranche pas les autres paramètres ouverts d'ARCH-08.
+- ARCH-05 : la reconnaissance historique ne donne aucun droit de fuite hostile ; les restrictions des Némésis actifs et des boss établis restent inchangées. La correction historique du 18 novembre autorisant la fuite des ennemis non Némésis est remplacée sur ce point par ARCH-05.
+- ARCH-06 : l'acquisition active et les gains hostiles restent réservés aux entités éligibles ; ARCH-12.1 à 12.4 précisent les exceptions historiques et les égalités irréductibles.
+- ARCH-12.4 résout la réserve sur les égalités causales dans ARCH-12 : zéro ou un responsable principal, contributeurs multiples possibles ; aucune priorité automatique directe, chronologique ou quantitative.
+- ARCH-04/07/09/10/11 : mort définitive, restrictions NG+, possession des équipements, dépouilles et simulation événementielle inchangées.
+- V8.3 et Archives : conserver identité, provenance, justification et résolution durable sans duplication ni nouveau tirage au chargement.
+- Cas de contrôle à préparer : poison antérieur au recrutement, recrue décédée, deux poisons conjointement mortels, Némésis existants à égalité, intervention indépendante, piège à installateur distinct du déclencheur, environnement sans responsable, sauvegarde/reprise. Aucun test runtime effectué.
+- Réserve historique conservée : « La méthode technique de comparaison des contributions causales, le changement de maître d'une invocation et la provenance historique du marquage rouge restent à préciser ou vérifier. » ARCH-12.5 résout en conception la question du transfert de responsabilité selon le maître au moment de l'action. Restent ouverts les paramètres techniques de prise de contrôle, durée, coût, résistance et autonomie, ainsi que la méthode de comparaison causale et la provenance antérieure du marquage rouge. Le verbatim des vingt règles initiales ARCH-12 reste à certifier. Ces réserves ne sont pas de nouvelles décisions.
+
+
+### Vérification de provenance — règle 19 ARCH-12
+
+La formulation de la règle 19 retrouvée dans la proposition du 25 novembre 2026 correspond au texte enregistré. La validation explicite des vingt règles couvre le nom rouge et la tête de mort rouge permanents dans les Archives, y compris après le décès du Némésis. La source indépendante antérieure à ARCH-12 reste à retrouver ; les dix-neuf autres formulations initiales restent à certifier mot pour mot. Aucun nouvel arbitrage.
+
+
+## ARCH-12.5 — Changement de maître des invocations
+
+**VALIDÉ EN CONCEPTION — option C : responsabilité du maître au moment de l'action.** Validation explicite du 25 novembre 2026.
+
+Le principe est de conserver la responsabilité causale de chaque action d'une invocation, indépendamment de ses changements ultérieurs de maître, d'allégeance ou d'autonomie.
+
+### Identification et conservation de la responsabilité
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 1 | Maître au moment de l'action | Chaque action d'une invocation contrôlée est attribuable au maître qui exerce effectivement son contrôle au moment de cette action. |
+| 2 | Identification unique | L'invocation et chacun de ses maîtres disposent d'une identité permettant de retracer leurs responsabilités respectives. |
+| 3 | Conservation de l'origine | Chaque action conserve son auteur physique, son responsable causal et son contexte de contrôle. |
+| 4 | Effets différés | Les afflictions et autres conséquences persistantes restent attribuables au maître responsable de l'action initiale. |
+| 5 | Absence de rétroactivité | Un changement de maître ne transfère jamais automatiquement les responsabilités associées aux actions antérieures. |
+
+### Changements de contrôle
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 6 | Nouveau maître | Les nouvelles actions contrôlées après un transfert relèvent du nouveau maître. |
+| 7 | Changements successifs | Une invocation peut changer plusieurs fois de maître sans perdre l'historique de ses responsabilités. |
+| 8 | Contrôle temporaire | Une prise de contrôle temporaire attribue au contrôleur effectif les actions réalisées pendant cette période. |
+| 9 | Retour au maître précédent | La récupération du contrôle ne modifie pas les responsabilités acquises durant la période intermédiaire. |
+| 10 | Contrôle contesté | Lorsque plusieurs entités exercent simultanément une influence, la responsabilité est établie par l'analyse causale réelle, conformément à ARCH-12.4. Aucun maître n'est désigné arbitrairement. |
+
+### Autonomie et disparition du maître
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 11 | Invocation autonome | Une invocation devenue indépendante assume la responsabilité de ses nouvelles actions autonomes. |
+| 12 | Éligibilité au statut Némésis | Une invocation autonome ne peut acquérir le statut Némésis que si elle satisfait aux conditions générales d'éligibilité. |
+| 13 | Mort du maître | Le décès du maître ne supprime pas les responsabilités liées aux actions effectuées sous son contrôle. |
+| 14 | Reconnaissance posthume | Si une ancienne action contrôlée provoque ultérieurement la mort définitive d'un héros, le maître décédé peut être reconnu conformément à ARCH-12.2. |
+| 15 | Disparition de l'invocation | La disparition, la révocation ou la destruction de l'invocation n'efface pas les conséquences persistantes de ses actions antérieures. |
+
+### Recrutement, attribution et persistance
+
+| Nº | Règle | Description |
+|---:|---|---|
+| 16 | Recrutement du maître | Son recrutement n'efface pas ses anciennes responsabilités hostiles. ARCH-12.1 et ARCH-12.3 restent applicables. |
+| 17 | Changement d'allégeance de l'invocation | Le recrutement ou le changement de faction d'une invocation ne réattribue pas ses anciennes actions. |
+| 18 | Réactions en chaîne | Les interventions indépendantes ultérieures sont examinées conformément aux règles générales d'ARCH-12 et d'ARCH-12.4. |
+| 19 | Unicité de l'attribution | Une même mort définitive ne peut produire plusieurs attributions principales du statut Némésis. L'invocation et son maître ne reçoivent pas simultanément les bénéfices associés à une même responsabilité. |
+| 20 | Persistance et déterminisme | L'historique du contrôle, les responsabilités causales et les résultats d'attribution sont conservés durablement, sans duplication ni modification arbitraire lors d'une sauvegarde, d'un chargement ou d'un Game Over. |
+
+### Réconciliation documentaire et préséance
+
+- ARCH-12.5 précise les règles 08 et 09 d'ARCH-12 : le maître pertinent est le contrôleur effectif au moment de l'action, non celui au moment de la mort. La réserve sur le changement de maître est résolue en conception.
+- ARCH-05/06 : aucune nouvelle autorisation de fuite ni modification des conditions générales d'acquisition du statut Némésis.
+- ARCH-07/08/09 : restrictions NG+, progression des recrues et règles de possession des équipements inchangées ; aucun transfert automatique d'équipement.
+- ARCH-11 : conserver les événements et conséquences persistantes.
+- ARCH-12.1/12.2/12.3 : responsabilité historique après recrutement ou décès, sans progression hostile ou posthume interdite.
+- ARCH-12.4 : contrôle contesté et contributions multiples résolus sans attribution arbitraire ; zéro ou un responsable principal.
+- Archives, afflictions et sauvegardes : conserver les identités, le contexte de contrôle, les responsables d'origine et les résultats durables sans duplication.
+- Les conditions de prise de contrôle, sa durée, son coût, les résistances et l'accès à l'autonomie restent à concevoir. Aucun mécanisme de contrôle supplémentaire n'est validé.
+- Cas de contrôle à préparer : poison avant transfert, attaque après transfert, contrôle temporaire, retour au maître précédent, décès ou recrutement du maître, autonomie, destruction de l'invocation, égalité causale, sauvegarde pendant transfert.
+- La comparaison technique des contributions causales, les preuves historiques encore manquantes et les tests runtime restent ouverts. Aucun changement moteur ni validation technique revendiqués.
+
+## REFONTE-COMP-01 — Bloc 02 : initiative hybride (validation utilisateur du 26 novembre 2026)
+
+Modèle E et INIT-01 à INIT-20 explicitement validés en conception. Les identifiants sont locaux à ce bloc.
+
+- INIT-01 : Un tour correspond au créneau individuel d'un combattant.
+- INIT-02 : Un round correspond au cycle des tours de tous les combattants admissibles.
+- INIT-03 : Chaque combattant dispose normalement d'un seul tour par round.
+- INIT-04 : Le PA inutilisé à la fin du tour est perdu.
+- INIT-05 : L'initiative est recalculée au début de chaque round.
+- INIT-06 : Elle dépend des caractéristiques et de l'état réel du combattant.
+- INIT-07 : Une composante aléatoire limitée apporte de l'incertitude.
+- INIT-08 : L'ordre d'initiative est visible par le joueur.
+- INIT-09 : L'ordre est verrouillé pendant le round.
+- INIT-10 : Les modifications ordinaires d'initiative prennent effet au round suivant.
+- INIT-11 : Priorité au combattant possédant la meilleure initiative avant aléatoire.
+- INIT-12 : En cas d'égalité persistante, tirage de départage reproductible et mémorisé.
+- INIT-13 : Aucun avantage systématique accordé aux héros ou aux ennemis.
+- INIT-14 : Un combattant mort avant son tour perd définitivement son action.
+- INIT-15 : Une incapacité est évaluée lorsque le combattant atteint son tour.
+- INIT-16 : Les nouveaux combattants rejoignent normalement l'ordre d'initiative au round suivant.
+- INIT-17 : Un changement de contrôle ne renouvelle ni le tour ni le PA du combattant.
+- INIT-18 : Les résultats des tirages d'initiative sont conservés dans la sauvegarde.
+- INIT-19 : Une reprise de partie ne déclenche aucun nouveau tirage pour le round en cours.
+- INIT-20 : Aucun changement d'état, de rang ou de contrôle ne crée automatiquement un PA supplémentaire.
+
+Préséance : complète V4.2–V4.5 ; un PA unique, attaque préventive imputée au premier tour, bonus collectif léger de guet-apens limité au premier round. Compatible avec ARCH-12.5 : aucun renouvellement par transfert de contrôle. Les coefficients, amplitude numérique, réactions, interruptions et exceptions spécifiques restent ouverts. Aucun ancien catalogue de classes, armes, armures ou compétences réintroduit. Aucun test runtime exécuté.
+
+## REFONTE-COMP-01 — Bloc 03 : formations (validation utilisateur du 26 novembre 2026)
+
+Modèle D : resserrement automatique avec obstacles physiques. FORM-01 à FORM-20 explicitement validées.
+
+- FORM-01 : Cadavres possibles dans les deux camps.
+- FORM-02 : Persistance selon la nature physique du corps.
+- FORM-03 : Aucune durée universelle de disparition.
+- FORM-04 : Un cadavre ne possède ni tour ni PA.
+- FORM-05 : Cadavres déplaçables ou destructibles selon leurs propriétés.
+- FORM-06 : Encombrement des cadavres adapté à leur morphologie.
+- FORM-07 : Obstacles dotés de propriétés physiques propres.
+- FORM-08 : Accessibilité dépendante du type d'attaque.
+- FORM-09 : Créatures pouvant occuper plusieurs rangs contigus.
+- FORM-10 : Une créature multirang conserve une seule identité.
+- FORM-11 : Aucun multiplicateur automatique de dégâts lié aux rangs occupés.
+- FORM-12 : Aucun PA supplémentaire lié à la taille.
+- FORM-13 : Resserrement automatique par segments accessibles.
+- FORM-14 : Resserrement gratuit.
+- FORM-15 : Ordre relatif des survivants conservé.
+- FORM-16 : Aucun dégât automatique causé par le resserrement.
+- FORM-17 : Resserrement sans modification de l'ordre d'initiative.
+- FORM-18 : Retraits simultanés résolus avant un resserrement unique.
+- FORM-19 : Conservation des positions et obstacles dans les sauvegardes.
+- FORM-20 : Exploitation éventuelle des cadavres sans annulation de la mort permanente ni duplication d'équipement.
+
+Modèle C pour les grandes créatures recrutées, explicitement validé le 26 novembre 2026 : rangs tactiques et encombrement physique distincts ; quatre combattants conservés, représentation physique et accessibilité anatomique adaptées à leur morphologie. FORM-09 reste applicable ; articulation exacte entre occupation multirang et quatre identités tactiques à arbitrer. Aucun changement de PA, aucune réduction automatique de morphologie. Les modalités de mobilité, chevauchement, collision et recrutement restent ouvertes.
+
+Préséance : remplace les hypothèses provisoires de resserrement inconditionnel du bloc formations ; respecte INIT-09, INIT-14, INIT-20 et les invariants de mort permanente et de non-duplication. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 04 : mobilité hybride (validation utilisateur du 26 novembre 2026)
+
+Modèle D et MOB-01 à MOB-20 explicitement validés en conception.
+
+- MOB-01 : Déplacement volontaire ordinaire coûtant 1 PA.
+- MOB-02 : Déplacement ordinaire limité à un rang adjacent.
+- MOB-03 : Permutation possible avec un allié adjacent.
+- MOB-04 : Seul l'initiateur dépense son PA.
+- MOB-05 : Le déplacement ne modifie pas l'ordre d'initiative du round.
+- MOB-06 : Aucun PA supplémentaire accordé par une permutation.
+- MOB-07 : Mobilité dépendante de l'anatomie fonctionnelle.
+- MOB-08 : Blessures et fractures prises en compte selon leurs conséquences réelles.
+- MOB-09 : Prothèses prises en compte dans la capacité locomotrice.
+- MOB-10 : Immobilisations évaluées selon leur nature.
+- MOB-11 : Impossibilité de traverser un obstacle infranchissable.
+- MOB-12 : Prise en compte de l'encombrement physique des combattants.
+- MOB-13 : Permutation ordinaire impossible si l'un des participants ne peut physiquement l'effectuer.
+- MOB-14 : Déplacement assisté d'un allié possible.
+- MOB-15 : Déplacement assisté coûtant normalement 1 PA à l'intervenant.
+- MOB-16 : Faisabilité de l'assistance dépendante des capacités physiques et de la masse.
+- MOB-17 : Compétences pouvant intégrer attaque et déplacement dans une seule action.
+- MOB-18 : Mobilités spéciales définies selon les capacités du combattant.
+- MOB-19 : Vérification de la faisabilité avant consommation du PA pour une commande ordinaire.
+- MOB-20 : Conservation des positions et conséquences lors de la sauvegarde et de la reprise.
+
+Réconciliation : distinguer déplacement volontaire, assistance, déplacement forcé et resserrement gratuit FORM-13 à FORM-18. MOB-13 concerne la permutation ordinaire, MOB-14 à MOB-16 l'assistance distincte. INIT-09 et INIT-20 restent applicables. Les seuils locomoteurs, modalités multirangs, poussées, attractions et collisions restent à arbitrer. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 05 : collisions hybrides (validation utilisateur du 26 novembre 2026)
+
+Modèle D et COL-01 à COL-20 explicitement validés en conception.
+
+- COL-01 : Poussées et attractions distinctes des mouvements volontaires.
+- COL-02 : Déplacements forcés soumis aux résistances physiques.
+- COL-03 : Force de projection opposée aux capacités de résistance.
+- COL-04 : Masse et corpulence traitées séparément.
+- COL-05 : Stabilité dépendante des appuis et de l'anatomie.
+- COL-06 : Ancrages spécifiques pouvant empêcher un déplacement.
+- COL-07 : Poussées ordinaires sans dégâts automatiques de collision.
+- COL-08 : Projections violentes pouvant provoquer des collisions.
+- COL-09 : Cible projetée et cible percutée évaluées séparément.
+- COL-10 : Intensité de l'impact influençant les dégâts.
+- COL-11 : Protections et résistances physiques prises en compte.
+- COL-12 : Blessures localisées possibles selon l'impact.
+- COL-13 : Fractures et amputations soumises aux règles anatomiques.
+- COL-14 : Déséquilibre ordinaire ne supprimant pas automatiquement le tour.
+- COL-15 : Obstacles et cadavres pouvant être percutés.
+- COL-16 : Limites de formation ne provoquant pas automatiquement une sortie du combat.
+- COL-17 : Déplacements en chaîne limités, sans propagation infinie.
+- COL-18 : Aucun PA supplémentaire ni renouvellement de tour.
+- COL-19 : Attribution causale conforme aux règles ARCH-12.
+- COL-20 : Conservation des conséquences physiques et causales dans les sauvegardes.
+
+Réconciliation : FORM-16 interdit les dégâts automatiques du resserrement, distinct des projections COL-08. MOB-01 à MOB-20 régissent la mobilité volontaire et assistée ; INIT-09 et INIT-20 restent applicables. ARCH-12 et ses compléments régissent la causalité. Les coefficients, catégories et seuils numériques, règles précises de propagation, résolution anatomique et encombrement multirang restent ouverts. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 06 : ciblage anatomique hybride (validation utilisateur du 26 novembre 2026)
+
+Modèle D et CIB-01 à CIB-20 explicitement validés en conception.
+
+- CIB-01 : Anatomie définie selon la morphologie réelle du combattant.
+- CIB-02 : Identifiant stable pour chaque partie anatomique.
+- CIB-03 : Une partie absente ne peut pas être directement ciblée.
+- CIB-04 : Une prothèse installée peut constituer une cible physique.
+- CIB-05 : Accessibilité dépendante des rangs tactiques.
+- CIB-06 : Prise en compte de l'encombrement physique.
+- CIB-07 : Accessibilité dépendante de la portée de l'attaque.
+- CIB-08 : Prise en compte des obstacles et protections physiques.
+- CIB-09 : Accessibilité dépendante des propriétés de la compétence.
+- CIB-10 : Prise en compte des capacités fonctionnelles de l'attaquant.
+- CIB-11 : Distinction entre difficulté et impossibilité de ciblage.
+- CIB-12 : Difficulté de ciblage adaptée à la partie anatomique.
+- CIB-13 : Affichage des parties accessibles avant engagement de l'action.
+- CIB-14 : Explication des principales causes d'inaccessibilité.
+- CIB-15 : Inspection anatomique sans consommation de PA.
+- CIB-16 : Vérification de l'accessibilité au moment de la résolution.
+- CIB-17 : Aucun transfert silencieux vers une autre cible, hors mécanismes explicitement autorisés.
+- CIB-18 : Attaques globales et attaques localisées distinctes.
+- CIB-19 : Aucun système spécifique de ciblage des organes internes vitaux.
+- CIB-20 : Conservation de l'identité anatomique, des états et de la causalité dans les sauvegardes.
+
+Réconciliation : complète les règles existantes de ciblage et HUD, FORM, MOB et COL ; conserve les exceptions d'interception explicitement autorisées et ARCH-12 pour la causalité. Les coefficients, conséquences des blessures et modalités de résolution d'une cible devenue inaccessible restent ouverts. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 07 : blessures hybrides (validation utilisateur du 26 novembre 2026)
+
+Modèle D et ANA-01 à ANA-20 explicitement validés en conception.
+
+- ANA-01 : Dégradation suivie individuellement pour chaque partie anatomique.
+- ANA-02 : Distinction entre dégâts, blessures, fractures et séquelles.
+- ANA-03 : Pénalités intermédiaires selon un modèle hybride.
+- ANA-04 : Conséquences déterminées par les fonctions anatomiques réelles.
+- ANA-05 : Une partie neutralisée n'entraîne pas automatiquement une incapacité générale.
+- ANA-06 : Une action nécessitant une fonction perdue devient indisponible.
+- ANA-07 : Les fonctions pouvant être compensées restent utilisables selon les capacités restantes.
+- ANA-08 : Compatibilité des prothèses avec la morphologie et la partie manquante.
+- ANA-09 : Installation d'une prothèse sans effacement de l'historique de l'amputation.
+- ANA-10 : Conservation de la dégradation après retrait et réinstallation.
+- ANA-11 : Aucune réparation automatique par changement d'équipement.
+- ANA-12 : Distinction entre guérison biologique et réparation des prothèses.
+- ANA-13 : Affichage des conséquences fonctionnelles dans l'interface.
+- ANA-14 : Application aux héros et aux ennemis selon leur morphologie.
+- ANA-15 : Aucun effacement automatique des blessures lors d'une promotion ou d'un recrutement.
+- ANA-16 : Les prothèses ne doivent pas constituer une stratégie d'optimisation universellement supérieure.
+- ANA-17 : Entretien simplifié, sans microgestion des composants individuels.
+- ANA-18 : Reconstruction d'une prothèse brisée sans duplication de l'objet.
+- ANA-19 : Conservation de la causalité des blessures selon ARCH-12.
+- ANA-20 : Conservation des états anatomiques et des progrès de guérison dans les sauvegardes.
+
+Compléments historiques présentés à l'utilisateur et dont la consolidation est explicitement autorisée le 26 novembre 2026 (date historique du 16 novembre rapportée, provenance originale non revérifiée) : progression de guérison conservée ; séquelles permanentes possibles après traitement ; cicatrices et amputations définitives ; aucune repousse à l'infirmerie ; membre endommagé à 80 % inutilisable, à 100 % amputé. Prothèses : fabrication à la forge, découverte en donjon, plusieurs prothèses possibles correspondant à des amputations réelles ; supériorité possible avec contrepartie négative obligatoire ; entretien et détérioration ; réparation immédiate payante chez le forgeron sans attente ; à 80 % inutilisable, à 100 % brisée ; reconstruction possible ; prothèse brisée occupant une place dans l'inventaire. Pas de microgestion ni d'incitation universelle à l'amputation volontaire. Conditions précises de reconstruction et coefficients intermédiaires ouverts.
+
+Réconciliation : CIB, MOB, COL et ARCH-12 applicables ; aucun système spécifique d'organes vitaux, aucun ancien catalogue réintroduit. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 08 : afflictions hybrides (validation utilisateur du 26 novembre 2026)
+
+Modèle D et AFF-01 à AFF-20 explicitement validés en conception.
+
+- AFF-01 : Distinguer dégâts directs et afflictions.
+- AFF-02 : Une affliction possède ses propres conditions d'application.
+- AFF-03 : Chaque affliction possède un identifiant stable.
+- AFF-04 : Intensité et durée traitées séparément.
+- AFF-05 : Mode de cumul spécifique à chaque affliction.
+- AFF-06 : Plafonnement adapté aux effets cumulables.
+- AFF-07 : Résistances et immunités adaptées à la nature des créatures.
+- AFF-08 : Distinction entre résistance aux dégâts et résistance aux afflictions.
+- AFF-09 : Afflictions localisées ou globales selon leur nature.
+- AFF-10 : Conséquences anatomiques conformes aux règles ANA.
+- AFF-11 : Moment de résolution déterminé et reproductible.
+- AFF-12 : Aucun contrôle renouvelable indéfiniment sans limite.
+- AFF-13 : Aucun changement ordinaire de l'ordre d'initiative pendant le round.
+- AFF-14 : Distinction entre purification, neutralisation et guérison.
+- AFF-15 : Combinaisons d'afflictions régies par des interactions explicites.
+- AFF-16 : Propagations sans boucle infinie.
+- AFF-17 : Consultation des effets, intensités et durées dans l'interface.
+- AFF-18 : Conservation des contributions de chaque source d'affliction.
+- AFF-19 : Attribution des décès indirects conforme à ARCH-12.
+- AFF-20 : Conservation des afflictions et de leur progression dans les sauvegardes.
+
+Compléments historiques présentés et consolidation explicitement autorisée le 26 novembre 2026 (provenance originale du 16 novembre non revérifiée) : attaques normales pouvant infliger des dégâts élémentaires et déclencher probabilistiquement une affliction ; attaques dédiées ; résistances et faiblesses globales selon les matériaux équipés ; métal vulnérable à la foudre, bois au feu, conductivité identique pour tous les métaux ; foudre avec impact initial et trois rebonds maximum entre ennemis proches portant du métal, réduction proportionnelle des dégâts aux rebonds. Catalogue de référence : foudre/paralysie, brûlure, poison, gel, saignement, confusion, silence, corrosion, aveuglement, fracture. Effets particuliers, probabilités, durées, coefficients, sélection des cibles et répétition des rebonds restent ouverts. Aucun système général d'usure d'équipement ni ancien catalogue réintroduit. ARCH-12, ANA et INIT applicables. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 09 : défenses hybrides (validation utilisateur du 26 novembre 2026)
+
+Modèle D et DEF-01 à DEF-20 explicitement validés en conception.
+
+- DEF-01 : Distinction entre garde, parade, esquive et interception.
+- DEF-02 : Distinction entre défenses passives et techniques actives.
+- DEF-03 : Préparation défensive ordinaire consommant 1 PA.
+- DEF-04 : Déclenchement d'une défense préparée sans second PA.
+- DEF-05 : Aucun stockage du PA inutilisé.
+- DEF-06 : Durée et nombre de déclenchements explicitement limités.
+- DEF-07 : Garde pouvant réduire les dégâts reçus.
+- DEF-08 : Parade réservée aux attaques compatibles.
+- DEF-09 : Esquive dépendante des capacités fonctionnelles.
+- DEF-10 : Esquive sans changement automatique de rang.
+- DEF-11 : Interception nécessitant une capacité appropriée.
+- DEF-12 : Interception physique dépendante des rangs, obstacles et capacités locomotrices.
+- DEF-13 : Protection à distance possible selon les propriétés de la compétence.
+- DEF-14 : Conservation des règles antérieures d'interception anatomique.
+- DEF-15 : Vérification des capacités défensives lors du déclenchement.
+- DEF-16 : Possibilité de dégâts résiduels et de blessures malgré une défense.
+- DEF-17 : Aucun déclenchement automatique d'une contre-attaque supplémentaire.
+- DEF-18 : Résolution déterministe des défenses concurrentes, sans chaîne infinie.
+- DEF-19 : Respect des règles de causalité ARCH-12.
+- DEF-20 : Conservation des préparations et déclenchements dans les sauvegardes.
+
+Réconciliation : INIT, MOB, CIB, ANA et ARCH-12 applicables. La préparation dépense le PA, sans stockage du PA inutilisé ; les règles existantes d'interception anatomique sont conservées. Durées, probabilités, priorités concurrentes et coefficients ouverts. Aucun ancien catalogue réintroduit. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 10 : combos progressifs (validation utilisateur du 26 novembre 2026)
+
+Modèle D et COM-01 à COM-20 explicitement validés en conception.
+
+- COM-01 : Distinction entre combos individuels, synergies successives et attaques synchronisées.
+- COM-02 : Combinaisons soumises à des conditions de compatibilité explicites.
+- COM-03 : Découverte des combos inconnus par expérimentation réussie.
+- COM-04 : Conservation collective et permanente des combos découverts.
+- COM-05 : Connaissance distincte de la capacité à exécuter un combo.
+- COM-06 : Attaques synchronisées impliquant deux à quatre combattants.
+- COM-07 : Chaque participant engage son propre PA pendant son tour.
+- COM-08 : Aucun changement de l'ordre d'initiative.
+- COM-09 : Engagements synchronisés réalisés dans le même round.
+- COM-10 : Résolution lorsque toutes les conditions nécessaires sont réunies.
+- COM-11 : Vulnérabilité des combattants pendant leur préparation.
+- COM-12 : Protection possible conformément aux règles DEF.
+- COM-13 : Interruption dépendante des effets subis et des capacités nécessaires.
+- COM-14 : PA déjà engagé perdu en cas d'interruption.
+- COM-15 : PA non encore engagé restant disponible pendant le tour correspondant.
+- COM-16 : Combo réduit possible uniquement si une variante compatible existe.
+- COM-17 : Nouvelle vérification des positions, cibles et capacités avant résolution.
+- COM-18 : Puissance et effets adaptés aux contributions réelles, sans duplication d'actions.
+- COM-19 : Attribution des conséquences conforme aux règles ARCH-12.
+- COM-20 : Conservation des préparations, interruptions et découvertes dans les sauvegardes.
+
+Réconciliation : INIT, DEF, AFF, CIB et ARCH-12 applicables. Conditions précises d'interruption, variantes réduites et coefficients ouverts. Aucun ancien catalogue réintroduit. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 11 : invocations hybrides (validation utilisateur du 26 novembre 2026)
+
+Modèles D de fonctionnement et D d'occupation de la formation, INV-01 à INV-20 explicitement validés en conception. Quatre combattants principaux conservés ; occupation adaptée à la nature physique et tactique ; possession sans téléportation automatique.
+
+- INV-01 : Distinction entre invocation commandée, semi-autonome, indépendante et possession.
+- INV-02 : Identité unique de chaque entité individualisée.
+- INV-03 : Création d'une invocation par une action coûtant normalement 1 PA.
+- INV-04 : Conditions d'invocation adaptées à la capacité utilisée.
+- INV-05 : Occupation physique adaptée à la morphologie.
+- INV-06 : Aucun remplacement automatique d'un combattant principal.
+- INV-07 : Nombre d'invocations simultanées explicitement limité.
+- INV-08 : Modes de commande et coûts définis selon la nature de l'invocation.
+- INV-09 : Initiative propre pour les invocations disposant d'un tour indépendant.
+- INV-10 : Nouveaux combattants intégrés normalement au round suivant.
+- INV-11 : Possession soumise à des conditions d'éligibilité.
+- INV-12 : Résistance au contrôle adaptée à la nature et à l'état de la cible.
+- INV-13 : Durée du contrôle explicitement définie.
+- INV-14 : Aucun renouvellement du PA ou du tour lors d'un transfert.
+- INV-15 : Aucun effacement des blessures et afflictions par changement de maître.
+- INV-16 : Conséquences du décès du maître adaptées à la nature de l'invocation.
+- INV-17 : Aucune chaîne illimitée d'invocations ou de possessions.
+- INV-18 : Distinction entre disparition, révocation, libération et mort réelle.
+- INV-19 : Respect intégral des règles de responsabilité ARCH-12.5.
+- INV-20 : Conservation des liens de contrôle, états et actions dans les sauvegardes.
+
+Réconciliation : INIT, FORM, ANA, AFF et ARCH-12.5 applicables. Coûts précis de commande, limites numériques, résistance, libération et modalités d'occupation ouverts. Aucun ancien catalogue réintroduit. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 12.1 — Arbitrages de mortalité (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION :** passage à zéro PV modèle D (résolution contextuelle) ; résolution D4 (résistance dynamique et exceptions explicites) ; hasard A (aucun tirage supplémentaire après résolution des dégâts) ; évolution critique C (aggravation dynamique selon état et effets subis) ; application héros/ennemis C (principes communs adaptés à la nature de chaque créature).
+
+Réconciliation : mort permanente irréversible ; INIT (aucun renouvellement de PA ni réordonnancement ordinaire), ANA (fonctions anatomiques), AFF (effets persistants), ARCH-12 (causalité), non-létalité directe des pièges d'exploration conservés. Aucun système spécifique d'organes vitaux réintroduit. Les règles MORT, la formule de résistance, les seuils, les modalités de stabilisation et les transitions détaillées restent à valider. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 12.1 : règles MORT V2 (validation utilisateur du 26 novembre 2026)
+
+MORT-01 à MORT-20 explicitement validées en conception, en complément des cinq arbitrages de mortalité précédents.
+
+- MORT-01 : Séparation des états biologique, fonctionnel, de conscience et de stabilité physique.
+- MORT-02 : Distinction entre incapacité, neutralisation et état critique.
+- MORT-03 : Incapacité locale sans neutralisation générale automatique.
+- MORT-04 : Conservation des actions compatibles avec les fonctions réellement disponibles.
+- MORT-05 : Neutralisation non létale possible, sans perte systématique de tous les PV.
+- MORT-06 : Passage à 0 PV résolu contextuellement selon le modèle D.
+- MORT-07 : Mort immédiate déterminée par une résistance dynamique et des exceptions explicitement définies.
+- MORT-08 : Aucun tirage supplémentaire de survie après résolution des dégâts.
+- MORT-09 : Aggravation critique dynamique selon l'état physique et les effets subis.
+- MORT-10 : Aucune phase d'agonie obligatoire ni durée minimale de survie garantie.
+- MORT-11 : Stabilisation distincte des soins, de la purification et du rétablissement fonctionnel.
+- MORT-12 : Aucun effacement automatique des blessures, amputations ou afflictions lors d'un sauvetage.
+- MORT-13 : Aucun renouvellement du PA ni changement ordinaire d'initiative après rétablissement.
+- MORT-14 : Aucune réinitialisation automatique de la résistance critique par des soins ordinaires ou une stabilisation.
+- MORT-15 : Aucun décès automatique résultant de la seule incapacité à combattre.
+- MORT-16 : Mort définitive irréversible après confirmation.
+- MORT-17 : Principes communs aux héros et ennemis, adaptés à la nature des créatures.
+- MORT-18 : État physique, dangers critiques et possibilités d'intervention communiqués au joueur selon les informations accessibles.
+- MORT-19 : Attribution causale conforme à ARCH-12, y compris pour les décès différés.
+- MORT-20 : Conservation déterministe des états, transitions et conséquences dans les sauvegardes.
+
+Réconciliation : INIT, FORM, MOB, ANA, AFF, INV, ARCH-12 et non-létalité directe des pièges d'exploration préservés. Seuils, coefficients et modalités précises d'intervention ouverts. Aucun système spécifique d'organes vitaux réintroduit. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 12.2 — Exclusion du transport (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — décision directe :** « pas de transport pendant et après le combat. Après un combat si un héros ne peut se déplacer ou on l’abandonne sur place ou on rentre au hub, ce qui termine la quête, mission ».
+
+Aucun système de portage, traînage, transport collectif ou transfert entre porteurs de héros pendant ou après le combat. Les propositions SAUV relatives au transport sont abandonnées. Préséance sur les clauses antérieures autorisant le transport des héros, notamment ARCH-04 règle 2 pour sa composante transport. MOB-14 à MOB-16 : articulation du déplacement assisté avec cette interdiction à clarifier ; ne pas assimiler automatiquement déplacement forcé et transport. Le devenir du héros abandonné reste soumis à ARCH-04. Le retour au hub dans cette situation termine la quête ou mission en cours ; distinction entre fin de tentative et clôture définitive, modalités de retour du héros immobilisé, récupération des dépouilles et transport des captifs à clarifier explicitement. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 12.2 — Retour au hub et clôture définitive (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « Pour LITD 1, je valide le retour au hub : héros immobilisé option A, devenir de la mission option B. Réconcilie les décisions antérieures en conséquence. »
+
+Après combat, si un héros vivant ne peut se déplacer, le joueur choisit entre l'abandon sur place et le retour au hub. Dans ce dernier cas, le héros immobilisé revient avec la compagnie et peut y être soigné ; la quête ou mission en cours est définitivement terminée et non reprenable. Aucun transport manuel pendant ou après le combat.
+
+Préséance ciblée : V4.9/V5.0 (reprise des missions abandonnées) ne permettent pas de reprendre une mission clôturée par ce retour au hub ; les autres situations de retraite ou abandon ne sont pas redéfinies par cet accord. ARCH-04 : devenir contextuel du héros laissé sur place conservé ; composante transport manuel écartée. Les restrictions de retour liées aux autres situations (captivité, séparation, danger actif) ne sont pas levées implicitement. MORT, ANA, AFF, ARCH-12 et V8.3 : aucune résurrection, guérison automatique, annulation des conséquences ni duplication. Le retour ne garantit pas la survie d'un héros critique. MOB-14 à MOB-16 : déplacement assisté à distinguer du transport interdit ; arbitrage restant. Récupération des dépouilles, extraction des captifs, modalités temporelles du retour et qualification du résultat de mission restent à préciser. Aucun test moteur exécuté.
+
+## REFONTE-COMP-01 — Bloc 12.2 — Consolidation finale (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « Pour LITD 1, je valide le déplacement assisté option B et le devenir des dépouilles option B. Réconcilie les règles et termine le bloc 12.2. »
+
+Synthèse normative des accords du bloc 12.2 :
+- Aucun déplacement assisté volontaire d'un héros ; chaque héros se déplace par ses propres moyens selon ses capacités. MOB-14, MOB-15 et MOB-16 sont abrogées pour le déplacement assisté des héros. MOB-13 et les autres règles compatibles restent applicables.
+- Aucun transport manuel de héros pendant ou après le combat, y compris portage, traînage et transport collectif. ARCH-04 règle 2 est remplacée pour sa composante transport ; libération et secours compatibles restent possibles.
+- Après combat, un héros vivant incapable de se déplacer est abandonné sur place ou revient au hub avec la compagnie ; ce retour clôt définitivement la mission concernée, sans reprise. ARCH-04 régit le devenir du vivant abandonné. V4.9/V5.0 et les règles de reprise ne s'appliquent pas à cette clôture spécifique.
+- Les dépouilles des héros morts restent sur place ; aucune récupération de dépouille au hub. Seuls leurs équipements accessibles peuvent être récupérés selon possession réelle, sans duplication. FORM-05 et FORM-20 ne permettent pas de contourner cette interdiction ; les interactions physiques tactiques compatibles avec FORM et COL restent applicables.
+- Poussées, attractions et déplacements forcés de combat restent distincts du transport et de l'assistance volontaire. MORT, ANA, AFF, INIT, ARCH-12 et V8.3 restent applicables ; aucun soin automatique, résurrection ou effacement des conséquences.
+- Les propositions SAUV antérieures non validées sont abandonnées. Les modalités temporelles du retour, la qualification du résultat de mission et les cas de captifs relèvent des blocs suivants ; aucune extension implicite aux autres retraites ou à l'extraction des captifs.
+
+Bloc 12.2 clos pour les arbitrages de conception. Contrôles transversaux, implémentation et tests runtime non réalisés. Vérifications futures : interdiction d'assistance et de transport ; retour du vivant immobilisé et clôture non reprenable ; abandon sans décès automatique ; dépouille non extraite et équipement unique ; persistance et reprise transactionnelle.
+
+## REFONTE-COMP-01 — Bloc 12.3 — Navigation après retraite (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « Pour LITD 1, je valide les arbitrages de navigation après retraite suivants : franchissement C, position A, persistance des ennemis C, blocage stratégique A. Réconcilie ces décisions avec les règles de combat et révise les règles RET. »
+
+RET-NAV-01 : Le franchissement après retraite dépend des obstacles et conditions réelles ; la fuite ne valide pas automatiquement la rencontre.
+RET-NAV-02 : Retour au nœud d'origine si accessible ; si inaccessible, issue à arbitrer, sans téléportation implicite.
+RET-NAV-03 : Persistance des ennemis et évolution contextuelle selon les règles applicables ; aucune réinitialisation ni résurrection automatique.
+RET-NAV-04 : Blocage stratégique légitime accepté sans création artificielle de passage ; distinct d'un défaut de génération.
+
+Réconciliation : V8.3 n°1, V7.38, V7.43, ARCH-01/02/03 et V7.49 restent applicables. Les itinéraires alternatifs et secrets ne sont utilisables que si réellement accessibles. La stabilité de la carte et les conséquences confirmées sont préservées ; aucun nouveau tirage par fuite. La retraite tactique reste distincte du retour au hub ; le bloc 12.2 interdit transport et assistance des héros et clôt définitivement la mission lors du retour au hub avec héros immobilisé après combat. ARCH-04 régit les abandons, ARCH-05 la fuite ennemie, ARCH-12 la causalité, INIT les PA et l'ordre des tours. Les quatre arbitrages tactiques antérieurement proposés (modèle, rangs, boss, objets), coûts, interruptions, séparation des héros et destination si origine inaccessible restent ouverts. Les propositions RET-01 à RET-30 ne sont pas globalement approuvées par cet accord ; RET-21 à RET-30 doivent être relues à la lumière des quatre règles NAV ci-dessus. Contrôles de graphe à rattacher au validateur existant, non exécutés. Aucun changement moteur.
+
+## REFONTE-COMP-01 — Bloc 12.3 — Retraite exclusivement collective (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « La retraite est pour toute la compagnie ».
+
+RET-COLLECTIF-01 : La commande de retraite concerne exclusivement la compagnie entière. Aucune commande de retraite volontaire individuelle. La proposition RET-02 autorisant la retraite individuelle est écartée. La résolution des cas d'immobilisation et d'abandon reste régie par ARCH-04 et le bloc 12.2, sans transport ni décès automatique. Ne pas assimiler ordre collectif à garantie de sortie de chaque héros ; modalités de résolution, coût en PA, délai, interruption et objets de fuite restent à arbitrer. RET-NAV-01 à 04 conservées. Aucune validation implicite des autres propositions RET. Aucun test moteur.
+
+## REFONTE-COMP-01 — Bloc 12.3 — Arbitrages tactiques collectifs (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « Pour LITD 1, je valide les arbitrages de retraite collective suivants : coût B, conditions de réussite C, interruption C, objets de fuite C, restrictions C. Réconcilie les règles RET et prépare leur validation définitive. »
+
+RET-TACT-01 : Une tentative collective consomme 1 PA du héros actif ; aucune tentative individuelle successive.
+RET-TACT-02 : Conditions physiques obligatoires puis résolution contextuelle du risque ; aucun coefficient ni probabilité fixe validés.
+RET-TACT-03 : Interruption uniquement par capacités et réactions admissibles, sans attaque gratuite systématique ni renouvellement de PA.
+RET-TACT-04 : Objets de fuite comme action indépendante ou intégrée selon leurs propriétés explicites ; aucun contournement implicite des contraintes physiques.
+RET-TACT-05 : Restrictions contextuelles selon positions, obstacles, sorties et capacités ennemies ; aucune interdiction universelle fondée uniquement sur la catégorie boss.
+
+Réconciliation : RET-COLLECTIF-01 et RET-NAV-01 à 04 conservées. INIT et DEF encadrent PA, initiative et réactions ; MOB, FORM, COL, ANA, AFF et MORT encadrent faisabilité physique et conséquences ; ARCH-04 régit les abandons, ARCH-05 la fuite ennemie, ARCH-12 la causalité, V8.3 la persistance. Bloc 12.2 conservé, notamment interdiction de transport et d'assistance volontaire et clôture définitive lors du retour au hub avec héros immobilisé après combat. Aucun nouveau tirage de carte ni passage artificiel.
+
+Les trente propositions RET restent à valider globalement. À préciser avant clôture : héros nouvellement immobilisé pendant la tentative (consentement à l'abandon), destination si origine inaccessible, délai et état tactique lors d'un nouvel affrontement, conditions d'engagement et d'échec. Ne pas déduire une validation de ces modalités du présent accord. Aucun test moteur ni fusion.
+
+## REFONTE-COMP-01 — Bloc 12.3 — Derniers cas limites (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « go, et je valide les réponses C pour les derniers cas limite à résoudre » (trois options C de la proposition précédente).
+
+RET-LIM-01 : Si un héros devient immobilisé pendant une tentative collective, demander une nouvelle confirmation : abandonner ou interrompre la retraite. Aucun retour arrière des dégâts ni restitution du PA engagé.
+RET-LIM-02 : Si le nœud d'origine est inaccessible, retraite possible uniquement par une autre sortie réelle et accessible ; aucun retour automatique au hub ni passage artificiel.
+RET-LIM-03 : Nouvel affrontement selon les conditions réelles, avec conservation des états pertinents ; prévenir les exploitations de PA, initiative, surprise et effets temporaires. Aucun délai chiffré ni algorithme de transition validé.
+
+Réconciliation : RET-COLLECTIF-01, RET-NAV-01 à 04 et RET-TACT-01 à 05 conservées. RET-14 doit inclure la confirmation des abandons nouveaux ; RET-22 inclut l'exception de sortie réelle alternative ; RET-27/28 incluent la continuité des états pertinents lors du nouvel affrontement. ARCH-04, INIT, DEF, V8.3 et bloc 12.2 restent applicables. Validation globale des trente règles RET encore attendue ; aucune implémentation ni fusion.
+
+## REFONTE-COMP-01 — Bloc 12.3 — Registre définitif RET (26 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — accord direct :** « Je valide définitivement les trente règles RET-01 à RET-30 dans leur dernière version consolidée. Enregistre-les, vérifie les contrôles automatisés, clôture la conception du bloc 12.3 et commence le bloc 12.4 consacré à la capture et à la contention. »
+
+- RET-01 : La retraite est distincte du retour au hub.
+- RET-02 : La retraite concerne exclusivement toute la compagnie.
+- RET-03 : La résolution est collective et tient compte de l'état de chaque héros.
+- RET-04 : Les capacités anatomiques réelles conditionnent la fuite.
+- RET-05 : Aucun transport ni déplacement assisté.
+- RET-06 : Une tentative coûte 1 PA au héros actif.
+- RET-07 : Aucun remboursement du PA après une tentative engagée qui échoue ou est interrompue.
+- RET-08 : Aucun renouvellement des PA ni modification artificielle de l'initiative en cas d'échec.
+- RET-09 : Seules les capacités et réactions admissibles peuvent interrompre la retraite.
+- RET-10 : Aucune chaîne illimitée d'interceptions.
+- RET-11 : Les objets de fuite constituent une action indépendante ou intégrée selon leurs propriétés.
+- RET-12 : Aucun objet de fuite universellement efficace.
+- RET-13 : Un héros entravé peut être libéré par des moyens compatibles avant la retraite.
+- RET-14 : Confirmation explicite des abandons prévisibles et nouvellement nécessaires pendant la tentative. Le refus interrompt la retraite sans annuler les conséquences déjà subies.
+- RET-15 : Aucun décès automatique par abandon.
+- RET-16 : Restrictions contextuelles, justifiées et communiquées au joueur.
+- RET-17 : Conservation des conséquences physiques et matérielles.
+- RET-18 : Retraite distincte de la fuite des Némésis.
+- RET-19 : Aucune poursuite continue après la sortie du combat.
+- RET-20 : Persistance déterministe des tentatives et résultats confirmés.
+- RET-21 : Aucune validation automatique de la rencontre.
+- RET-22 : Retour au nœud d'origine accessible ou, à défaut, utilisation d'une autre sortie réelle et accessible.
+- RET-23 : Franchissement conditionné par les obstacles réels.
+- RET-24 : Utilisation des itinéraires alternatifs accessibles.
+- RET-25 : Utilisation des passages secrets accessibles.
+- RET-26 : Aucune création artificielle de passage.
+- RET-27 : Persistance et évolution contextuelle des ennemis, y compris lors d'un nouvel affrontement.
+- RET-28 : Aucune réinitialisation artificielle de la carte, de la rencontre ou des états tactiques pertinents.
+- RET-29 : Blocages stratégiques légitimes autorisés.
+- RET-30 : Détection des blocages accidentels à intégrer au validateur existant.
+
+Bloc 12.3 clos en conception. Paramètres, implémentation, tests runtime et contrôle transversal restent ouverts. Les décisions RET-NAV, RET-COLLECTIF, RET-TACT et RET-LIM sont consolidées par ce registre ; aucune extension aux règles de capture ou extraction de captifs. Bloc 12.4 ouvert en lecture seule.
+
+
+## REFONTE-COMP-01 — Bloc 12.4 — Registre de suivi documentaire (27 novembre 2026)
+
+Chantier ouvert : réconciliation des validations historiques de capture, contention, extraction et recrutement. Aucun nouvel arbitrage de gameplay validé par cette ouverture.
+
+- Socle : PR #664 fusionnée, commit 89c1926e979447203f2b4ac5d8a8489e6f30410f ; identité du document fusionné vérifiée et 250 identifiants INIT à RET retrouvés. Les abrogations explicites restent applicables.
+- À réconcilier : V7.46–V7.69 pertinentes, ARCH-05/07/09/12, bloc 12.2 et RET. Vérifier les textes originaux, leur préséance et leur présence effective dans main ou une PR.
+- À auditer : décisions explicites de la conversation, notamment abandon des anciens catalogues de classes, compétences, armes et armures. Ne restaurer aucun ancien développement.
+- Traçabilité : texte de validation, date, identifiant, fichier, commit, PR, contrôles et éventuel remplacement. Les preuves manquantes restent signalées ; aucune exhaustivité revendiquée.
+- Benchmark et arbitrages restants à terminer avant validation. Aucun changement moteur, aucun test runtime, aucune fusion de ce bloc autorisée à ce stade.
+
+
+### Registre historique de capture — 27 novembre 2026
+
+Onze sources historiques transcrites dans [REFONTE_COMP_CAPTURE_PREUVES.md](REFONTE_COMP_CAPTURE_PREUVES.md), avec clauses de préséance et limites de réactivation. Registre de preuve, non nouveau catalogue normatif. V7.64 reste incomplet.
+
+Décisions d'abandon rapportées dans le suivi de conversation : anciens catalogues de classes/spécialisations, arbres et compétences/ultimes, armes et armures à reconstruire de zéro ; ne pas réintroduire les anciens systèmes. Identités narratives et références artistiques conservées. Formulations originales et dates à rapprocher des échanges avant certification exhaustive. CIB-19 interdit déjà le système spécifique d'organes internes vitaux. Aucun effacement de fichiers historiques ni changement moteur.
+
+
+### Bloc 12.4 — Synthèse de réconciliation documentaire (27 novembre 2026)
+
+Synthèse de règles déjà approuvées, non nouvel arbitrage : V7.46 éligibilité contextuelle (ARCH-07 prévaut : mini-boss, Némésis et boss NG+ exclusivement) ; V7.47 sept familles combinables ; V7.48 moteur probabiliste contextuel à cinq facteurs et probabilité réelle avant engagement ; V7.51 résistance temporaire contextuelle plafonnée ; V7.52 apprentissage collectif ; V7.54 recherches PNJ ; V7.58 sécurisation, contention, transport et extraction distincts, capacité limitée hors inventaire, aucun transfert automatique ; ARCH-09 désarmement physique conditionnel ; V7.60/69 recrutement garanti du captif éligible extrait et conservé, délai fini en expéditions admissibles ; V8.3 persistance sans duplication ni nouveau tirage. Preuves détaillées : REFONTE_COMP_CAPTURE_PREUVES.md.
+
+Préséance : refus définitif historique remplacé par V7.60 ; ancienne restriction NG+ remplacée par ARCH-07 ; clauses anciennes de classes, maîtrise et emplacements suspendues ; CIB-19 exclut simulation spécifique des organes vitaux. Bloc 12.2 ne supprime pas le transport des captifs ennemis. V7.64 texte original introuvable après recherche GitHub et historique conversationnel ; préserver seulement dispositions corroborées (évasion distincte de fuite volontaire Némésis, éligibilité avant probabilité).
+
+Benchmark partiel, sources secondaires Wartales : https://game.wiki/wartales/prisoners ; https://game.wiki/wartales/chains ; https://progameguides.com/wartales/how-to-capture-prisoners-animals-in-wartales/ ; comparaison indicative : équipement, action, accessibilité, confiance et surveillance. Ne pas importer seuil universel ni microgestion. Source éditeur FFT : https://na.finalfantasy.com/en/news/1002770/ (positionnement/recrutement/perte permanente, pas de formule de capture). Benchmark complet non acquis. Arbitrages encore ouverts : coût PA, moment de retrait tactique, sécurisation intégrée ou distincte, résolution des ruptures, capacité et incidents de transport. Aucun choix nouveau validé, aucun test runtime.
+
+
+### Bloc 12.4 — CAP-A : coût hybride (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-A01 à CAP-A12.** Accord explicite : « Je valide l'option D et les douze règles CAP-A01 à CAP-A12. Enregistre-les dans la PR #665, vérifie les contrôles et passe à CAP-B. »
+
+- CAP-A01 : Une tentative ordinaire coûte 1 PA.
+- CAP-A02 : L'inspection et la consultation des probabilités sont gratuites.
+- CAP-A03 : Une tentative impossible ne consomme aucun PA.
+- CAP-A04 : Une tentative engagée qui échoue ne rembourse pas le PA.
+- CAP-A05 : Certaines méthodes nécessitent une préparation préalable.
+- CAP-A06 : Une neutralisation préalable ne constitue pas automatiquement une capture.
+- CAP-A07 : Plusieurs combattants peuvent contribuer à une capture.
+- CAP-A08 : Chaque participant dépense ses propres PA pour ses actions actives.
+- CAP-A09 : Une future compétence peut combiner attaque et capture si ses propriétés le permettent.
+- CAP-A10 : Aucun renouvellement de PA ni modification artificielle de l'initiative.
+- CAP-A11 : Les effets des tentatives précédentes sont conservés conformément à V7.51.
+- CAP-A12 : Le résultat confirmé est sauvegardé sans nouveau tirage au rechargement.
+
+Préséance : INIT, COM, MORT, V7.46–48, V7.51 et V8.3 conservés. CAP-A03 concerne l'impossibilité constatée avant engagement ; CAP-A04 concerne l'échec après engagement. Aucun catalogue ancien réintroduit. CAP-B à E ouverts. Aucun test runtime.
+
+
+### Bloc 12.4 — CAP-B : retrait tactique immédiat (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et CAP-B01 à CAP-B12.** Accord explicite : « Je valide l'option C et les douze règles CAP-B01 à CAP-B12. Enregistre-les dans la PR #665, vérifie les contrôles et passe à CAP-C. »
+
+- CAP-B01 : Une capture réussie retire immédiatement la cible des combattants hostiles actifs.
+- CAP-B02 : Le captif reste physiquement présent sur le champ de bataille.
+- CAP-B03 : Son encombrement dépend de sa morphologie et de son état.
+- CAP-B04 : La capture ne constitue pas un recrutement immédiat.
+- CAP-B05 : Le captif ne dispose plus d'actions offensives ordinaires tant que la capture reste effective.
+- CAP-B06 : Les blessures, afflictions et états critiques persistent.
+- CAP-B07 : Le captif reste exposé aux effets physiques et environnementaux applicables.
+- CAP-B08 : Aucun désarmement automatique.
+- CAP-B09 : Aucun soin automatique lors de la capture.
+- CAP-B10 : Une rupture de contention peut restaurer le statut hostile selon les capacités réelles.
+- CAP-B11 : Aucun renouvellement artificiel du PA ou du tour lors d'une rupture.
+- CAP-B12 : Identité, position, état de capture et conséquences conservés dans la sauvegarde.
+
+MORT et ARCH-12 régissent la mort éventuelle du captif ; fin du combat à réconcilier au bloc 12.5. CAP-C à E ouverts. Aucun test runtime.
+
+
+### Bloc 12.4 — CAP-C : sécurisation hybride (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option C et CAP-C01 à CAP-C12.** Accord explicite : « Je valide l'option C et les douze règles CAP-C01 à CAP-C12. Enregistre-les dans la PR #665, vérifie les contrôles et passe à CAP-D. »
+
+- CAP-C01 : Distinguer capture effective et niveau de sécurisation.
+- CAP-C02 : Une méthode compatible peut assurer simultanément capture et sécurisation.
+- CAP-C03 : Une sécurisation intégrée ne consomme aucun PA supplémentaire.
+- CAP-C04 : Une sécurisation active distincte coûte normalement 1 PA.
+- CAP-C05 : La contention doit être compatible avec la nature et l'anatomie du captif.
+- CAP-C06 : Un autre combattant peut effectuer la sécurisation.
+- CAP-C07 : Un captif insuffisamment sécurisé présente des risques contextuels de rupture.
+- CAP-C08 : Une contention peut être renforcée, dégradée ou rompue selon ses propriétés.
+- CAP-C09 : Le renforcement ne garantit pas une sécurité absolue dans toutes les situations.
+- CAP-C10 : Le joueur peut consulter gratuitement l'état de sécurisation et les risques connus.
+- CAP-C11 : Aucun désarmement, soin ou transport automatique lors de la sécurisation.
+- CAP-C12 : L'état de contention, les ressources engagées et leurs conséquences sont sauvegardés.
+
+CAP-D et CAP-E restent ouverts. Aucun seuil numérique ni catalogue de compétences validé. Aucun test runtime.
+
+
+### Bloc 12.4 — CAP-D : rupture hybride et contextuelle (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-D01 à CAP-D16.** Accord explicite : « Je valide l'option D et les seize règles CAP-D01 à CAP-D16. Enregistre-les dans la PR #665, vérifie les contrôles et passe à CAP-E. »
+
+- CAP-D01 : La rupture de contention dépend des circonstances réelles.
+- CAP-D02 : Un captif suffisamment capable peut tenter activement de se libérer.
+- CAP-D03 : Une tentative active ordinaire utilise son unique PA au créneau prévu par l'initiative.
+- CAP-D04 : Une intervention extérieure compatible peut libérer un captif.
+- CAP-D05 : La dégradation ou l'expiration d'une contention peut provoquer sa rupture.
+- CAP-D06 : Chaque contention possède des propriétés adaptées à sa nature.
+- CAP-D07 : Les capacités anatomiques, physiques ou surnaturelles influencent les possibilités de rupture.
+- CAP-D08 : Une rupture peut être certaine, impossible ou probabiliste selon les conditions.
+- CAP-D09 : Aucun tirage universel obligatoire à chaque round.
+- CAP-D10 : Une rupture partielle peut laisser subsister des entraves fonctionnelles.
+- CAP-D11 : Une libération complète ne garantit pas la capacité de reprendre le combat.
+- CAP-D12 : Aucun PA supplémentaire ni tour artificiellement renouvelé.
+- CAP-D13 : Une nouvelle capture de la même créature reste possible sous réserve d'éligibilité.
+- CAP-D14 : Les blessures, équipements, afflictions et historiques pertinents persistent après libération.
+- CAP-D15 : La rupture ne permet pas de contourner les restrictions de fuite volontaire ARCH-05.
+- CAP-D16 : Les tentatives, ruptures et conséquences sont enregistrées sans nouveau tirage au rechargement.
+
+CAP-D03 conserve le créneau d'initiative du captif pour une tentative de libération, sans actions offensives ordinaires tant que la capture reste effective. Coefficients, fréquences et durées ouverts. CAP-E reste ouvert. Aucun test runtime.
+
+
+### Bloc 12.4 — CAP-E : transport contextualisé (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-E01 à CAP-E20.** Accord explicite : « Je valide l'option D et les vingt règles CAP-E01 à CAP-E20. Enregistre-les dans la PR #665, vérifie les contrôles et lance l'audit transversal complet du bloc 12.4. »
+
+- CAP-E01 : Le transport des captifs utilise une capacité distincte de l'inventaire.
+- CAP-E02 : Chaque captif mobilise une capacité adaptée à sa nature et sa morphologie.
+- CAP-E03 : Les moyens de transport doivent être compatibles avec le captif.
+- CAP-E04 : La capacité disponible est consultable avant engagement d'une capture lorsque les informations nécessaires sont connues.
+- CAP-E05 : Une capacité insuffisante ne rend pas automatiquement la capture impossible, mais peut empêcher le transport.
+- CAP-E06 : Aucun dépassement artificiel de la capacité de transport.
+- CAP-E07 : Le joueur peut libérer ou abandonner volontairement un captif pour libérer de la capacité.
+- CAP-E08 : Les captifs transportés n'occupent pas les quatre places des combattants actifs.
+- CAP-E09 : La compagnie peut poursuivre son expédition avec des captifs.
+- CAP-E10 : Les captifs restent exposés aux conséquences pertinentes des rencontres.
+- CAP-E11 : Les risques de transport dépendent de la contention, de l'état du captif et des événements rencontrés.
+- CAP-E12 : Les incidents sont évalués lors de transitions ou d'événements pertinents, sans simulation continue obligatoire.
+- CAP-E13 : Les incidents peuvent affecter la contention, l'intégrité du captif ou les moyens de transport.
+- CAP-E14 : Aucun tirage d'incident déclenché par la simple consultation de la carte.
+- CAP-E15 : Le joueur est informé des risques connus et des conséquences effectivement survenues.
+- CAP-E16 : Une retraite du combat ne garantit pas la conservation de tous les captifs.
+- CAP-E17 : Un Game Over ne transfère pas automatiquement les captifs à la Guilde.
+- CAP-E18 : L'arrivée effective d'un captif éligible dans un état compatible déclenche le processus prévu par V7.60 et V7.69, s'il est conservé pour recrutement.
+- CAP-E19 : Les captifs perdus ou libérés conservent leur identité et leur historique, conformément aux règles de persistance.
+- CAP-E20 : Les incidents, transferts et changements de possession sont sauvegardés sans duplication ni nouveau tirage.
+
+Capacité initiale, équipements, coûts, probabilités et conservation lors de retraite ouverts. Bloc 12.2 reste applicable aux héros. Aucun test runtime. Audit transversal à effectuer.
+
+
+### Bloc 12.4 — Réconciliation transversale AUD-CAP (27 novembre 2026)
+
+Clarifications documentaires, sans nouvel arbitrage :
+
+- AUD-CAP-01 : CAP-B01/B05/B11 et CAP-D02/D03/D12 distinguent retrait hostile actif et créneau d'initiative conservé pour une tentative admissible de libération, sans renouvellement du PA ou du tour.
+- AUD-CAP-02 : CAP-B01 à B03 et FORM-07/13 à 19 restent conjointement applicables : le captif demeure physiquement présent ; tout resserrement applicable respecte les segments accessibles, l'ordre relatif, les obstacles et l'initiative. Le déclencheur précis en cas de capture reste à préciser si nécessaire ; aucune disparition ou translation automatique du captif n'est ajoutée.
+- AUD-CAP-03 : CAP-B06/B07/B09 et CAP-D14 préservent les afflictions, blessures et états critiques selon leurs règles propres ; MORT et ARCH-12 restent applicables.
+- AUD-CAP-06 : CAP-E16 ne garantit pas la conservation des captifs lors d'une retraite ; RET-14 conserve la confirmation des abandons prévisibles ou nouvellement nécessaires et les conséquences déjà subies. L'application détaillée aux captifs et les conditions de conservation restent ouvertes ; aucune extension de RET-05 au transport des captifs ennemis.
+
+Arbitrages ouverts, non validés : AUD-CAP-04 (défenses préparées et interceptions, DEF-02/04/11 à 15/18), AUD-CAP-05 (liens d'invocation et possession, INV-01/11 à 20 et ARCH-12.5), AUD-CAP-07 (perte de capacité, CAP-E05 à E07/E13). AUD-CAP-08 : dépendance explicite du bloc 12.5, conditions de fin de combat lorsque le dernier hostile est capturé et susceptible de se libérer. Aucun choix anticipé.
+
+Audit non clos ; aucun test runtime ni nouvel arbitrage validé. V7.64 original et conformité verbatim des décisions restent à vérifier.
+
+
+### Bloc 12.4 — CAP-F : défenses contextuelles (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-F01 à CAP-F12.** Accord explicite : « Je valide l'option D et les douze règles CAP-F01 à CAP-F12. Enregistre-les dans la PR #665, vérifie les contrôles et passe à AUD-CAP-05. »
+
+- CAP-F01 : Distinguer les défenses passives et actives.
+- CAP-F02 : Conserver les protections passives encore fonctionnelles.
+- CAP-F03 : La capture n'annule pas systématiquement les défenses préparées.
+- CAP-F04 : Vérifier leur compatibilité au moment du déclenchement.
+- CAP-F05 : Prendre en compte les blessures, amputations et entraves.
+- CAP-F06 : Interdire les interceptions physiques incompatibles avec la contention.
+- CAP-F07 : Autoriser les protections à distance encore fonctionnelles selon leurs propriétés.
+- CAP-F08 : Interdire tout déclenchement offensif ordinaire du captif.
+- CAP-F09 : Ne rembourser aucun PA déjà dépensé pour une préparation devenue inutilisable.
+- CAP-F10 : Respecter les durées et limites initiales des préparations.
+- CAP-F11 : Une libération ne renouvelle aucune préparation expirée ni aucun PA.
+- CAP-F12 : Sauvegarder les états défensifs et leurs conséquences sans duplication ni nouveau tirage.
+
+AUD-CAP-04 résolu en conception ; DEF, CAP, INIT et ARCH-12 restent applicables. Aucun test runtime ni validation technique. AUD-CAP-05 reste ouvert.
+
+
+### Bloc 12.4 — CAP-G : invocations et possessions (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-G01 à CAP-G20.** Accord explicite : « Je valide l'option D et les vingt règles CAP-G01 à CAP-G20. Enregistre-les dans la PR #665, vérifie les contrôles et passe à AUD-CAP-06. »
+
+- CAP-G01 : Distinguer capture, invocation, contrôle et possession.
+- CAP-G02 : Évaluer individuellement l'éligibilité de chaque entité à la capture.
+- CAP-G03 : Respecter intégralement les restrictions ARCH-07.
+- CAP-G04 : La capture d'un invocateur n'entraîne pas automatiquement celle de ses invocations.
+- CAP-G05 : La capture d'une invocation n'entraîne pas automatiquement celle de son invocateur.
+- CAP-G06 : Le maintien d'un lien de contrôle dépend de ses propriétés et des capacités réelles des entités concernées.
+- CAP-G07 : Un captif ne peut pas contourner ses restrictions offensives en donnant de nouveaux ordres à une invocation.
+- CAP-G08 : Les ordres antérieurs peuvent persister lorsque les propriétés du contrôle le permettent.
+- CAP-G09 : Les invocations semi-autonomes peuvent poursuivre leurs comportements compatibles.
+- CAP-G10 : Les invocations indépendantes conservent leurs capacités d'action propres.
+- CAP-G11 : Une manifestation temporaire peut disparaître lorsque ses conditions de maintien ne sont plus satisfaites.
+- CAP-G12 : Distinguer disparition, révocation, libération, capture et mort définitive.
+- CAP-G13 : La capture d'un corps possédé ne garantit pas celle de l'entité qui le possède.
+- CAP-G14 : Une capture simultanée du corps et de l'entité exige une méthode compatible et une éligibilité vérifiée pour chacun.
+- CAP-G15 : Une rupture de possession peut intervenir selon les propriétés du lien et de la méthode employée.
+- CAP-G16 : Aucun renouvellement artificiel des PA, des tours ou des durées de contrôle.
+- CAP-G17 : Aucun effacement des blessures, afflictions ou états persistants lors d'un changement de contrôle.
+- CAP-G18 : Conserver la responsabilité causale des actions conformément à ARCH-12.5.
+- CAP-G19 : Aucun recrutement automatique d'une invocation par le seul recrutement de son maître.
+- CAP-G20 : Sauvegarder les identités, liens, états, captures et conséquences sans duplication ni nouveau tirage au rechargement.
+
+AUD-CAP-05 résolu en conception ; INV, ARCH-07, ARCH-12.5, CAP, INIT et V8.3 restent applicables. Aucun test runtime ni validation technique. AUD-CAP-06 reste ouvert.
+
+
+### Bloc 12.4 — CAP-HUB : transfert automatique après victoire (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — préséance normative sur toute clause incompatible antérieure.** Accords directs : « Tous les captifs sont envoyés au hub à la fin du combat » puis « Je valide l'option A pour le transfert automatique des captifs au hub. Réconcilie toutes les règles concernées. »
+
+- Tous les captifs encore détenus à la fin d'un combat victorieux sont automatiquement transférés au hub (Guilde). Aucun transfert automatique lors d'une retraite, défaite ou Game Over.
+- Aucun transport de captifs par la compagnie entre combats ; aucune capacité, équipement, surveillance ou incident de transport en exploration requis pour ce transfert. La compagnie peut poursuivre l'expédition sans retour obligatoire au hub.
+- Capture, sécurisation, évasion, blessures, défenses et liens de contrôle restent régis par CAP-A/B/C/D/F/G jusqu'au transfert. CAP-C11 reste applicable à la sécurisation elle-même.
+- Le transfert ne constitue pas un recrutement immédiat. ARCH-07, V7.59/60/69, conditions de détention au hub, prise en charge et délai de recrutement restent applicables ; capacité de détention au hub distincte de l'ancienne capacité de transport. Articulation d'une éventuelle saturation du hub avec le transfert de tous les captifs à préciser, sans exception implicite.
+- ARCH-09 : équipements suivant leur détenteur réel ; aucun transfert automatique au coffre, aucun transfert des objets déjà retirés. V8.3 : transfert transactionnel exactement une fois, sans duplication, nouveau tirage, guérison ou résurrection implicite. Bloc 12.2 et RET restent inchangés pour les héros ; aucune extension de ce transfert à ceux-ci ou au butin.
+
+**Table de préséance CAP-E (texte historique conservé, non applicable en cas de contradiction) :**
+- E01–E06 : remplacées pour la capacité et les moyens de transport des captifs.
+- E07 : libération/abandon volontaire conservé selon les règles applicables ; motif de libération de capacité de transport supprimé.
+- E08 : exclusion des captifs des quatre combattants actifs conservée, indépendamment du transport.
+- E09 : poursuite d'expédition conservée, sans captifs transportés.
+- E10–E13 : supprimées pour les incidents et l'exposition des captifs en exploration après victoire ; effets et ruptures pendant combat conservés selon CAP-B/C/D.
+- E14 : aucun tirage à la consultation de carte conservé ; aucun incident de transport en exploration à tirer.
+- E15 : information sur risques et conséquences applicables conservée.
+- E16 : remplacée par absence de transfert automatique lors de retraite ; devenir local précis des captifs restant à déterminer.
+- E17 : conservée, étendue explicitement à la défaite et à la retraite.
+- E18 : arrivée effective par transfert victorieux ; recrutement éligible selon V7.60/69, sans intégration immédiate.
+- E19–E20 : conservées pour identité, historique et persistance transactionnelle.
+
+**Préséance historique :** V7.58 règles 1–4, 6, 8–11 et 14 révisées uniquement pour le transport en exploration, l'interdiction de transfert automatique après victoire et les paramètres associés ; contention tactique, information, libération, identité et conséquences compatibles conservées. Règles 5, 7, 12, 13 conservées (retour des héros distinct ; pas de transfert automatique en défaite/Game Over). V7.60/69 : extraction éligible satisfaite par arrivée effective au hub après victoire, sans risque de transport en exploration. Les références antérieures à V7.58, notamment ARCH-07/09/10, et la synthèse initiale du bloc 12.4 sont historiques pour leurs clauses contraires ; possession réelle et restrictions NG+ inchangées.
+
+**Audit :** AUD-CAP-06 : absence de transfert automatique lors de retraite validée ; proposition CAP-H non validée abandonnée pour le transport pendant retraite, sort local des captifs à arbitrer séparément. AUD-CAP-07 : hors périmètre pour perte de capacité de transport en exploration ; ne pas réintroduire ce système. AUD-CAP-08 : bloc 12.5 doit définir la victoire et l'ordre de résolution des évasions, effets critiques et transfert, sans anticiper cet arbitrage. AUD-CAP-02 réserve sur déclencheur du resserrement conservée. Aucun nouveau choix sur saturation du hub, mort simultanée, devenir local après retraite/défaite ou mécanisme narratif de transfert.
+
+Contrôles à réaliser : victoire avec zéro/un/plusieurs captifs, évasion avant victoire, retraite/défaite/Game Over sans transfert automatique, persistance de possession et état, restriction NG+, reprise transactionnelle sans duplication, saturation du hub et ordre de fin de combat après arbitrage. Aucun test runtime ni assurance indépendante MC-007 exécutés.
+
+
+### Bloc 12.4 — CAP-J : accueil et détention au hub (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-J01 à CAP-J20.** Accord explicite : « Je valide l'option D et les vingt règles CAP-J01 à CAP-J20. Enregistre-les dans la PR #665, vérifie les contrôles et poursuis les arbitrages restants. »
+
+- CAP-J01 : Tous les captifs encore détenus après une victoire sont transférés au hub.
+- CAP-J02 : Aucune saturation des installations ne bloque leur transfert.
+- CAP-J03 : Distinguer accueil, détention spécialisée et réserves de combattants.
+- CAP-J04 : La capacité d'accueil ne possède aucune limite bloquante.
+- CAP-J05 : Les installations spécialisées possèdent une capacité limitée et évolutive.
+- CAP-J06 : Adapter les installations à la nature des créatures.
+- CAP-J07 : Prévoir un accueil provisoire compatible lorsque les installations sont saturées.
+- CAP-J08 : Aucun abandon ou décès automatique pour manque de place.
+- CAP-J09 : Aucun remplacement obligatoire d'un captif existant.
+- CAP-J10 : Le délai de recrutement commence après l'arrivée effective au hub.
+- CAP-J11 : L'accueil provisoire ne suspend pas la progression normale du recrutement.
+- CAP-J12 : Les installations spécialisées peuvent accélérer le recrutement selon leurs propriétés.
+- CAP-J13 : Respecter le délai maximal fini prévu par V7.69.
+- CAP-J14 : Les améliorations du hub peuvent augmenter les capacités spécialisées.
+- CAP-J15 : Le joueur peut réaffecter les captifs aux installations compatibles.
+- CAP-J16 : Les soins et recherches restent soumis à leurs règles propres.
+- CAP-J17 : Informer le joueur des capacités, occupations et délais de recrutement.
+- CAP-J18 : Conserver les possibilités volontaires de libération ou de remise à la recherche.
+- CAP-J19 : Les capacités des réserves de combattants restent distinctes des capacités de détention.
+- CAP-J20 : Sauvegarder les arrivées, affectations et progressions sans duplication ni nouveau tirage.
+
+Préséance : CAP-HUB, V7.59/60/69 et V8.3 réconciliés ; saturation du hub résolue en conception par accueil non bloquant, sans réintroduire le transport. Paramètres et modalités matérielles ouverts. CAP-I non validé ; AUD-CAP-02 et AUD-CAP-08 restent ouverts. Aucun test runtime ni assurance indépendante MC-007.
+
+
+### Bloc 12.4 — CAP-I : devenir local des captifs (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-I01 à CAP-I16.** Accord explicite : « Je valide l'option D et les seize règles CAP-I01 à CAP-I16 ainsi que l'option D et les douze règles CAP-K01 à CAP-K12. Enregistre les décisions sélectionnées dans la PR #665, vérifie les contrôles et poursuis l'audit transversal du bloc 12.4. »
+
+- CAP-I01 : Aucun transfert automatique des captifs après retraite, défaite ou Game Over.
+- CAP-I02 : Les captifs non transférés restent initialement sur le lieu du combat.
+- CAP-I03 : Aucun abandon ne provoque automatiquement une libération.
+- CAP-I04 : Aucun abandon ne provoque automatiquement un décès.
+- CAP-I05 : Les contentions encore fonctionnelles restent applicables.
+- CAP-I06 : Une évasion reste possible selon les propriétés réelles de la contention et du captif.
+- CAP-I07 : Une intervention extérieure compatible peut libérer un captif.
+- CAP-I08 : Les blessures, afflictions et états critiques restent soumis à leurs règles propres.
+- CAP-I09 : Les équipements restent soumis aux règles de possession réelle.
+- CAP-I10 : Informer le joueur avant une retraite volontaire que les captifs ne seront pas transférés au hub.
+- CAP-I11 : Aucun recrutement déclenché par la seule capture suivie d'une retraite ou d'une défaite.
+- CAP-I12 : Une créature retrouvée conserve son identité, son historique et ses particularités persistantes.
+- CAP-I13 : Les évolutions hors combat sont résolues aux événements et transitions pertinents, sans simulation continue obligatoire.
+- CAP-I14 : Une nouvelle capture reste possible si les conditions d'éligibilité sont satisfaites.
+- CAP-I15 : Les Némésis conservent leurs règles spécifiques de persistance et d'évolution.
+- CAP-I16 : Sauvegarder les états, événements et conséquences sans duplication, résurrection artificielle ni nouveau tirage au rechargement.
+
+AUD-CAP-06 résolu en conception ; CAP-HUB, RET, ARCH-05/06/07/09 et V8.3 restent applicables. CAP-K approuvé par le même accord mais texte exact à retrouver avant transcription. Aucun test runtime ni assurance indépendante.
+
+
+### Actualisation des statuts AUD-CAP (27 novembre 2026)
+
+Les mentions historiques « AUD-CAP-06 reste ouvert » et « CAP-I non validé » sont obsolètes depuis la validation explicite CAP-I enregistrée au commit ee68587581db9c58a397023de29255aea6676570. AUD-CAP-06 est résolu en conception ; CAP-J est également validé en conception. AUD-CAP-07 est hors périmètre (CAP-HUB). AUD-CAP-02 reste ouvert pour transcription fidèle ou nouvelle validation de CAP-K ; AUD-CAP-08 relève du bloc 12.5. Cette actualisation prévaut sur les anciens statuts sans effacer les preuves historiques. Aucun nouvel arbitrage ni validation technique.
+
+
+### Bloc 12.4 — CAP-K : capture et formations (27 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : option D et CAP-K01 à CAP-K12 reconstruits, nouvelle validation remplaçant le texte original introuvable.** Accord explicite : « Je valide explicitement la reconstruction de l'option D et des douze règles CAP-K01 à CAP-K12. Enregistre-les dans la PR #665 comme nouvelle validation remplaçant le texte original introuvable, puis exécute l'audit transversal automatisé du bloc 12.4. »
+
+- CAP-K01 : Distinguer retrait hostile actif et retrait physique du champ de bataille.
+- CAP-K02 : La capture ne libère pas automatiquement les rangs occupés.
+- CAP-K03 : L'encombrement du captif dépend de sa morphologie et de son état réel.
+- CAP-K04 : Un captif multirang conserve son identité unique et son occupation physique réelle.
+- CAP-K05 : Aucun déplacement automatique du captif du seul fait de sa capture.
+- CAP-K06 : Le resserrement reste possible uniquement dans les segments réellement accessibles.
+- CAP-K07 : Aucun franchissement artificiel d'un captif constituant un obstacle physique.
+- CAP-K08 : Le resserrement reste gratuit et conserve l'ordre relatif des combattants concernés.
+- CAP-K09 : Aucun dégât, PA supplémentaire ou renouvellement de tour provoqué automatiquement par le resserrement.
+- CAP-K10 : Les modifications simultanées d'occupation sont résolues avant un resserrement unique.
+- CAP-K11 : Une libération ne provoque aucun repositionnement ni renouvellement artificiel du tour ; les changements physiques réels restent pris en compte.
+- CAP-K12 : Sauvegarder les positions, occupations, contentions et conséquences sans duplication ni nouveau tirage au rechargement.
+
+Fondements : CAP-B01/02/03/12, FORM-07/09/10/13–19, CAP-D10/12/16, INIT-17/20 et AUD-CAP-02. AUD-CAP-02 résolu en conception ; cette décision prévaut sur les mentions antérieures de transcription manquante. AUD-CAP-08 reste réservé au bloc 12.5. Aucun test runtime ni assurance indépendante à ce stade.
+
+
+### Index de lecture consolidé du bloc 12.4 (27 novembre 2026)
+
+Les clauses historiques de transport dans ARCH-07 (extension capture), ARCH-09 (réconciliation V7.58), et la synthèse initiale du bloc 12.4 ne sont plus normatives pour le transport en exploration : appliquer CAP-HUB et CAP-J. Les restrictions NG+ et la possession réelle demeurent inchangées. Les réserves de CAP-HUB sur la saturation, le devenir local et le resserrement sont résolues respectivement par CAP-J, CAP-I et CAP-K. Les autres réserves, notamment AUD-CAP-08 et l'ordre de résolution de fin de combat, restent ouvertes. Aucun nouvel arbitrage.
+
+
+## Règle permanente de gouvernance — Audit borné et obligation de progression (28 novembre 2026)
+
+**Validée par l'utilisateur.** Un audit doit être limité dans le temps, proportionné aux risques et orienté vers une décision. Il ne doit jamais devenir un chantier permanent qui empêche le projet d'avancer. Cette règle complète la méthode V2.3 sans affaiblir ses garanties critiques.
+
+1. Définir avant chaque audit son périmètre, ses objectifs, ses critères de réussite et ses conditions de clôture.
+2. Limiter par défaut l'audit à trois cycles : audit initial et identification des anomalies ; correction et vérification ; contrôle final et décision de clôture.
+3. Ne jamais répéter un contrôle réussi sans modification pertinente, nouvelle preuve ou risque identifié.
+4. Chaque contrôle supplémentaire doit apporter une garantie nouvelle, mesurable et utile.
+5. Classer les anomalies selon leur gravité et leur caractère bloquant.
+6. Ne pas empêcher la progression pour des réserves non bloquantes ; les consigner avec leurs conditions de résolution.
+7. Si une anomalie bloquante persiste après trois cycles, changer de méthode, isoler le problème ou solliciter un arbitrage motivé.
+8. Ne jamais prolonger automatiquement un audit sans justification documentée.
+9. Clôturer dès que les critères d'acceptation sont satisfaits, sans exiger une certitude absolue inaccessible.
+10. Ne rouvrir un audit clos qu'en présence d'une modification significative, d'une nouvelle anomalie ou d'une preuve contradictoire.
+11. Ne jamais contourner une garantie critique de sécurité, d'intégrité, de sauvegarde ou de conformité pour respecter la limite des trois cycles.
+12. Toute clôture débouche sur une décision explicite et la prochaine étape productive.
+
+Application immédiate : dernier cycle documentaire du bloc 12.4 ; consigner les réserves techniques non bloquantes séparément, décider de MC-007 sur preuves, puis poursuivre le bloc 12.5. Cette règle ne constitue pas une clôture automatique de MC-007 ni une validation runtime.
+
+
+## Bloc 12.5 — Résolution de fin de combat (28 novembre 2026)
+
+**Option D validée explicitement par l'utilisateur :** résolution complète des conséquences engagées avant détermination de l'issue du combat.
+
+- FIN-01 : La neutralisation du dernier hostile actif déclenche une vérification de fin de combat, et non une victoire immédiate.
+- FIN-02 : Toute action engagée doit être intégralement résolue avant de déterminer l'issue du combat.
+- FIN-03 : Les conséquences simultanées d'une même action sont toutes prises en compte.
+- FIN-04 : Les réactions et interruptions valablement déclenchées sont résolues avant la décision finale.
+- FIN-05 : Les afflictions arrivées à leur moment normal de résolution sont appliquées.
+- FIN-06 : Aucun effet différé n'est artificiellement accéléré pour terminer le combat.
+- FIN-07 : Aucun round supplémentaire n'est imposé uniquement pour confirmer une victoire.
+- FIN-08 : Aucun nouveau PA ni renouvellement artificiel de tour n'est accordé pendant la résolution finale.
+- FIN-09 : Les états critiques, incapacités et décès sont déterminés conformément aux règles MORT.
+- FIN-10 : Les captifs restent soumis aux propriétés réelles de leurs contentions jusqu'à leur transfert effectif.
+- FIN-11 : Une évasion valablement déclenchée avant la confirmation de victoire doit être résolue.
+- FIN-12 : Si un hostile retrouve une capacité d'opposition active, les conditions de victoire sont réévaluées.
+- FIN-13 : Aucun tirage supplémentaire d'évasion, de survie ou d'affliction n'est effectué uniquement parce que le combat se termine.
+- FIN-14 : Une victoire exige que les conditions de réussite de la rencontre soient satisfaites.
+- FIN-15 : La défaite prévaut si les conditions de défaite sont effectivement réunies à l'issue de la résolution complète, même si le dernier hostile a été éliminé.
+- FIN-16 : Les invocations, possessions et contrôles sont traités selon leurs propriétés réelles et leurs règles spécifiques.
+- FIN-17 : Le transfert automatique des captifs au hub intervient uniquement après confirmation de la victoire.
+- FIN-18 : Les blessures, afflictions et états persistants ne disparaissent pas automatiquement à la fin du combat.
+- FIN-19 : Les récompenses, crédits, équipements et conséquences sont attribués selon les règles de causalité et de possession réelle.
+- FIN-20 : La résolution finale et ses conséquences sont sauvegardées de manière atomique, sans duplication, nouveau tirage ou double attribution.
+
+AUD-CAP-08 résolu en conception. Les priorités propres des réactions et interruptions restent applicables. Aucun test runtime ni autorisation d'implémentation ; réserves MC-007 maintenues.
+
+
+## Persistance et évolution du monde — PER (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : persistance hybride et évolution contextuelle.** Les conséquences sont conservées, mais le monde évolue selon ses propres règles physiques, écologiques, temporelles et narratives.
+
+- PER-01 : Le monde conserve les conséquences réelles des actions du joueur.
+- PER-02 : Quitter une zone ne provoque aucune réinitialisation automatique.
+- PER-03 : Les cadavres persistent selon leur nature et leur environnement.
+- PER-04 : La décomposition dépend des propriétés physiques, biologiques ou surnaturelles.
+- PER-05 : Certaines créatures peuvent consommer, déplacer ou transformer des cadavres.
+- PER-06 : Les équipements abandonnés persistent selon leur état et leur environnement.
+- PER-07 : Les objets ordinaires peuvent être récupérés, déplacés, dégradés ou détruits par des événements compatibles.
+- PER-08 : Aucun objet unique ne peut être dupliqué par régénération.
+- PER-09 : Les ennemis survivants conservent leur identité et leurs conséquences persistantes.
+- PER-10 : Aucun ennemi définitivement mort ne ressuscite par simple régénération.
+- PER-11 : De nouveaux ennemis peuvent coloniser les zones libérées.
+- PER-12 : Le renouvellement des populations respecte la cohérence écologique et territoriale.
+- PER-13 : Les Némésis conservent leurs règles spécifiques.
+- PER-14 : Les captifs abandonnés suivent les règles CAP-I.
+- PER-15 : Les ressources renouvelables suivent les règles temporelles V5.1.
+- PER-16 : Les événements majeurs peuvent transformer durablement une région.
+- PER-17 : Les évolutions hors présence du joueur sont résolues aux transitions et événements pertinents, sans simulation continue obligatoire.
+- PER-18 : Les transformations préservent les contraintes narratives et les accès obligatoires.
+- PER-19 : Le joueur reçoit les informations accessibles concernant les transformations du monde.
+- PER-20 : Les transformations sont sauvegardées sans duplication, réinitialisation artificielle ni nouveau tirage au rechargement.
+
+Validation de conception uniquement. Aucun barème temporel, algorithme ou test runtime validé par cette décision.
+
+
+## Horloge du monde — TEM (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : temps hybride.**
+
+- TEM-01 : Une horloge mondiale commune régit le temps du jeu.
+- TEM-02 : Le temps s'écoule continuellement pendant l'exploration active.
+- TEM-03 : Le temps des combats dépend des rounds résolus.
+- TEM-04 : Le temps de réflexion du joueur en combat n'affecte pas l'horloge mondiale.
+- TEM-05 : La pause suspend l'écoulement du temps.
+- TEM-06 : Les menus consultatifs suspendent le temps, sauf situation explicitement non interruptible.
+- TEM-07 : La navigation active dans le hub fait avancer le temps.
+- TEM-08 : Les activités du hub peuvent posséder une durée propre.
+- TEM-09 : Le repos peut accélérer l'écoulement du temps.
+- TEM-10 : L'attente volontaire est possible dans les lieux compatibles.
+- TEM-11 : Le joueur est informé des conséquences prévisibles d'une attente prolongée.
+- TEM-12 : Les déplacements rapides éventuels possèdent une durée cohérente.
+- TEM-13 : Les régions partagent la même chronologie mondiale.
+- TEM-14 : Les dimensions altérées peuvent posséder des règles temporelles spécifiques.
+- TEM-15 : Aucun temps ne s'écoule lorsque le jeu est fermé.
+- TEM-16 : Les événements temporisés progressent selon leur horloge applicable.
+- TEM-17 : Le temps écoulé ne suffit pas à contourner les conditions spécifiques de renouvellement ou de recrutement.
+- TEM-18 : Les événements simultanés respectent leurs dépendances causales.
+- TEM-19 : L'horloge et les échéances sont conservées dans la sauvegarde.
+- TEM-20 : Aucun rechargement ne provoque d'avancement temporel supplémentaire ni de nouveau tirage.
+
+Complète PER, V5.1 et ARCH-02. Durées et coefficients ouverts ; aucun test runtime ni autorisation d'implémentation.
+
+
+## Évolution écologique et repeuplement — ECO (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : évolution écologique et territoriale hybride.**
+
+- ECO-01 : Chaque région possède des populations compatibles avec son environnement.
+- ECO-02 : Chaque espèce possède des conditions d'habitat propres.
+- ECO-03 : Les populations peuvent évoluer selon les ressources et les dangers disponibles.
+- ECO-04 : Les relations de prédation, compétition, coopération et parasitisme peuvent influencer les populations.
+- ECO-05 : Les créatures peuvent migrer entre territoires accessibles et compatibles.
+- ECO-06 : Une zone libérée peut être colonisée par une autre population.
+- ECO-07 : Aucun ennemi mort définitivement ne réapparaît sous la même identité par simple renouvellement.
+- ECO-08 : Les nouveaux individus possèdent une identité distincte.
+- ECO-09 : Les populations peuvent diminuer, augmenter ou disparaître localement.
+- ECO-10 : La destruction d'un repaire peut réduire durablement la présence d'une population.
+- ECO-11 : Les repaires peuvent être reconstruits ou remplacés lorsque les conditions le permettent.
+- ECO-12 : Les factions intelligentes peuvent conquérir, défendre ou abandonner des territoires.
+- ECO-13 : Les créatures surnaturelles suivent leurs propriétés propres, sans obligation biologique universelle.
+- ECO-14 : Les événements majeurs peuvent modifier durablement les équilibres régionaux.
+- ECO-15 : Les conséquences des actions du joueur influencent les évolutions futures.
+- ECO-16 : Les populations respectent des limites compatibles avec leur environnement et les contraintes de génération.
+- ECO-17 : Les ennemis uniques, boss et Némésis conservent leurs règles particulières.
+- ECO-18 : Les renouvellements respectent les conditions d'ARCH-02, PER et TEM.
+- ECO-19 : Les changements significatifs peuvent être découverts par les observations, indices et connaissances accessibles au joueur.
+- ECO-20 : Les évolutions confirmées sont sauvegardées sans duplication ni nouveau tirage au rechargement.
+
+Paramètres numériques, fréquences de migration, densités et modèles propres aux espèces ouverts. Validation de conception uniquement ; aucun test runtime ni autorisation d'implémentation.
+
+
+## Devenir des dépouilles et équipements — DEP (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : évolution contextuelle.** Accord sur DEP-01 à DEP-19, puis validation explicite de DEP-20 le 28 novembre 2026.
+
+- DEP-01 : Chaque dépouille conserve une identité liée à l'individu décédé.
+- DEP-02 : La mort définitive reste irréversible, indépendamment du devenir du corps.
+- DEP-03 : La décomposition dépend de la nature physique, biologique ou surnaturelle de la dépouille.
+- DEP-04 : Les conditions environnementales peuvent accélérer, ralentir ou empêcher la décomposition.
+- DEP-05 : Certaines dépouilles peuvent se transformer en ossements ou autres vestiges.
+- DEP-06 : Les créatures compatibles peuvent consommer tout ou partie d'une dépouille.
+- DEP-07 : Les créatures peuvent déplacer des dépouilles selon leurs capacités et comportements.
+- DEP-08 : Les dépouilles des héros ne peuvent pas être rapportées au hub.
+- DEP-09 : Une réanimation hostile ne restaure ni l'identité jouable ni la progression du héros décédé.
+- DEP-10 : La disparition d'une dépouille ne provoque pas automatiquement celle de ses équipements.
+- DEP-11 : Les équipements suivent leur détenteur ou leur emplacement réel.
+- DEP-12 : Les créatures compatibles peuvent piller des équipements accessibles.
+- DEP-13 : Un équipement pillé peut être retrouvé auprès de son nouveau détenteur ou à son emplacement ultérieur.
+- DEP-14 : Les objets peuvent se dégrader selon leurs matériaux, propriétés et conditions environnementales.
+- DEP-15 : Les objets uniques respectent leurs règles spécifiques de conservation et de destruction.
+- DEP-16 : Les vestiges peuvent fournir des indices sur les événements survenus dans la zone.
+- DEP-17 : Les transformations des dépouilles suivent TEM et les événements écologiques admissibles.
+- DEP-18 : Les évolutions hors présence du joueur sont résolues sans simulation permanente obligatoire.
+- DEP-19 : La régénération procédurale respecte les conséquences persistantes
+- DEP-20 : Les transformations des dépouilles et les changements de possession, de dégradation ou de destruction des équipements sont sauvegardés de manière atomique, sans duplication, réapparition artificielle ni nouveau tirage au rechargement.
+
+Complète ARCH-09/10, FORM, bloc 12.2, PER, TEM et ECO. Aucun changement moteur ni test runtime.
+
+
+## Régénération des ressources et réapprovisionnement — RES (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : régénération hybride, différenciée et contextuelle.** Six catégories validées : ressources biologiques (croissance, climat, biome) ; minérales (réserves, accessibilité, propriétés du gisement) ; animales (populations et dépouilles) ; surnaturelles (propriétés particulières) ; réserves et coffres (catégorie et contexte territorial) ; ressources et objets uniques (aucun renouvellement ordinaire).
+
+- RES-01 : Chaque ressource appartient à une catégorie déterminant ses conditions de renouvellement.
+- RES-02 : Les ressources biologiques se régénèrent selon leurs propriétés et le temps du jeu.
+- RES-03 : Les conditions environnementales influencent la croissance et la disponibilité des ressources.
+- RES-04 : Une ressource biologique peut être temporairement ou durablement épuisée.
+- RES-05 : Les gisements minéraux possèdent des réserves propres.
+- RES-06 : Un gisement épuisé ne se reconstitue pas automatiquement par simple passage du temps.
+- RES-07 : De nouveaux gisements peuvent devenir accessibles à la suite de transformations compatibles du monde.
+- RES-08 : Les ressources animales dépendent des populations, des créatures et des dépouilles réelles.
+- RES-09 : Les ressources surnaturelles suivent leurs propriétés spécifiques.
+- RES-10 : Les coffres renouvelables sont distingués des coffres uniques et narratifs.
+- RES-11 : Le réapprovisionnement ordinaire des coffres respecte les conditions d'ARCH-02.
+- RES-12 : Le contenu renouvelable dépend du contexte, de la région et de la nature du coffre.
+- RES-13 : Les récompenses uniques déjà obtenues ne peuvent pas être générées une seconde fois par renouvellement ordinaire.
+- RES-14 : Les objets abandonnés ne sont pas assimilés automatiquement à des ressources renouvelables.
+- RES-15 : Les événements majeurs peuvent modifier durablement la disponibilité des ressources.
+- RES-16 : Les évolutions écologiques peuvent influencer l'abondance des ressources.
+- RES-17 : Les récoltes partielles conservent les quantités restantes réellement disponibles.
+- RES-18 : Aucun changement de mission, aller-retour ou rechargement ne provoque artificiellement un renouvellement.
+- RES-19 : Le joueur peut obtenir des informations sur la disponibilité et les conditions de renouvellement des ressources.
+- RES-20 : Les quantités, récoltes, échéances et résultats de renouvellement sont sauvegardés de manière atomique, sans duplication ni nouveau tirage au rechargement.
+
+Complète V5.0, V5.1, ARCH-02, PER, TEM, ECO et DEP. Durées, quantités, probabilités et fréquences ouvertes. Aucun test runtime ni autorisation d'implémentation.
+
+
+## Transformations physiques des donjons — STR (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : persistance structurelle contextuelle.**
+
+- STR-01 : Les structures persistantes possèdent une identité distincte de leur position dans la carte procédurale.
+- STR-02 : Les transformations physiques possèdent une cause identifiable.
+- STR-03 : Les transformations peuvent être temporaires ou permanentes.
+- STR-04 : Les portes et mécanismes conservent leur état tant qu'aucun événement compatible ne le modifie.
+- STR-05 : Les structures détruites ne sont pas automatiquement restaurées lors d'une nouvelle expédition.
+- STR-06 : Une structure peut être réparée, reconstruite ou remplacée lorsque les conditions le permettent.
+- STR-07 : Les obstacles physiques peuvent apparaître, disparaître ou évoluer selon le contexte.
+- STR-08 : Les pièges déclenchés conservent leur état réel.
+- STR-09 : Un piège ne peut être réarmé que selon ses propriétés ou une intervention compatible.
+- STR-10 : La découverte d'un passage secret reste distincte de son état d'ouverture.
+- STR-11 : Les connaissances acquises sur les structures et passages sont conservées.
+- STR-12 : Les renseignements géographiques peuvent devenir obsolètes après une transformation.
+- STR-13 : Les factions et créatures peuvent modifier leur environnement selon leurs capacités.
+- STR-14 : Les phénomènes naturels et surnaturels peuvent transformer les structures.
+- STR-15 : Les architectures impossibles et dimensions altérées suivent leurs propriétés spécifiques.
+- STR-16 : La recomposition procédurale respecte les transformations persistantes et leurs conséquences.
+- STR-17 : Les transformations ne doivent pas dupliquer ni supprimer arbitrairement les personnages, dépouilles ou objets persistants.
+- STR-18 : Chaque transformation respecte les contraintes narratives et les contrôles de validité V7.38.
+- STR-19 : Les changements significatifs sont révélés selon les connaissances et observations accessibles au joueur.
+- STR-20 : Les transformations et leurs conséquences sont sauvegardées de manière atomique, sans duplication, annulation artificielle ni nouveau tirage au rechargement.
+
+Complète ARCH-03, V7.43, V7.29, V7.38 et PER. Aucun test runtime ni autorisation d'implémentation.
+
+
+## Évolution des événements du monde — EVT (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : événements scénarisés, contextuels et émergents sous contraintes.** Huit familles validées : politiques et territoriaux ; écologiques ; naturels ; surnaturels ; économiques ; individuels ; narratifs ; consécutifs aux actions du joueur.
+
+- EVT-01 : Chaque événement possède une identité, une catégorie et une origine identifiable.
+- EVT-02 : Les événements peuvent être scénarisés, contextuels ou émergents.
+- EVT-03 : Chaque événement possède des conditions de déclenchement propres.
+- EVT-04 : Le déclenchement respecte l'état effectif du monde.
+- EVT-05 : Les événements temporisés utilisent les horloges définies par TEM.
+- EVT-06 : Les événements peuvent se produire indépendamment de la présence du joueur.
+- EVT-07 : Les actions du joueur peuvent déclencher, empêcher ou modifier des événements.
+- EVT-08 : Les événements peuvent provoquer d'autres événements selon des relations causales identifiables.
+- EVT-09 : Les événements incompatibles sont arbitrés selon leurs dépendances et contraintes.
+- EVT-10 : Les événements peuvent être locaux, régionaux, interrégionaux ou mondiaux.
+- EVT-11 : Les conséquences peuvent être immédiates, différées, temporaires ou permanentes.
+- EVT-12 : Les événements peuvent évoluer, être interrompus ou prendre fin selon leurs conditions propres.
+- EVT-13 : Les événements uniques ne peuvent pas être répétés artificiellement.
+- EVT-14 : Les événements récurrents respectent leurs conditions de renouvellement.
+- EVT-15 : Les conséquences narratives et les objectifs obligatoires respectent les contraintes de V7.38.
+- EVT-16 : Les événements respectent les règles particulières des Némésis, boss et personnages uniques.
+- EVT-17 : Les chaînes d'événements possèdent des limites empêchant les boucles infinies et les répétitions artificielles.
+- EVT-18 : Le joueur découvre les événements selon ses observations, renseignements et connaissances accessibles.
+- EVT-19 : Les événements significatifs et leurs conséquences conservent une trace historique consultable selon les connaissances du joueur.
+- EVT-20 : Les événements, leurs états, leurs relations causales et leurs conséquences sont sauvegardés de manière atomique, sans duplication ni nouveau tirage au rechargement.
+
+Complète ARCH-11, ARCH-12, V7.38, V7.43 et PER/TEM/ECO/DEP/RES/STR. Fréquences, probabilités, priorités détaillées et limites numériques ouvertes. Aucun test runtime ni autorisation d'implémentation.
+
+
+## Simulation hors présence du joueur — SIM (28 novembre 2026)
+
+**Option C explicitement validée par l'utilisateur : simulation hybride événementielle à plusieurs niveaux de détail.** Quatre niveaux : N1 simulation locale active (déplacements, combats, interactions et comportements détaillés) ; N2 simulation locale simplifiée (zones proches ou directement liées, interactions et déplacements pertinents) ; N3 simulation régionale événementielle (populations, factions, Némésis, ressources et transformations) ; N4 simulation mondiale abstraite (événements majeurs, échéances et conséquences interrégionales sans calcul individuel permanent).
+
+- SIM-01 : Le monde utilise plusieurs niveaux de détail de simulation.
+- SIM-02 : La zone occupée par le joueur bénéficie d'une simulation locale détaillée.
+- SIM-03 : Les zones proches ou directement liées peuvent utiliser une simulation simplifiée.
+- SIM-04 : Les régions éloignées évoluent principalement par simulation événementielle.
+- SIM-05 : Les évolutions mondiales peuvent être représentées de manière abstraite.
+- SIM-06 : Les niveaux de simulation dépendent de la proximité, de la pertinence et de l'importance des événements.
+- SIM-07 : Le changement de niveau de simulation ne modifie pas arbitrairement l'état réel du monde.
+- SIM-08 : Les identités et conséquences persistantes sont conservées à tous les niveaux.
+- SIM-09 : Les évolutions différées respectent l'horloge mondiale et les règles TEM.
+- SIM-10 : Les événements hors présence du joueur sont résolus selon leurs échéances et dépendances causales.
+- SIM-11 : Les événements déjà résolus ne sont jamais recalculés comme de nouveaux événements.
+- SIM-12 : Une zone est actualisée avant que le joueur puisse interagir avec son nouvel état.
+- SIM-13 : Les interactions entre régions respectent les capacités, déplacements et contraintes territoriales.
+- SIM-14 : Les personnages uniques et Némésis conservent leurs identités, états et positions cohérentes.
+- SIM-15 : Les populations ordinaires peuvent être représentées collectivement lorsque leurs identités individuelles ne sont pas nécessaires.
+- SIM-16 : Les évolutions différées peuvent être traitées par lots sans modifier leurs conséquences causales.
+- SIM-17 : La simulation possède des limites de calcul empêchant les blocages et les chaînes infinies.
+- SIM-18 : Les changements de niveau de simulation ne peuvent pas être exploités pour provoquer des renouvellements artificiels.
+- SIM-19 : En cas d'échec de résolution, le système préserve le dernier état valide et applique une procédure de reprise sécurisée.
+- SIM-20 : Les états, échéances, événements et transitions de simulation sont sauvegardés sans perte, duplication ni nouveau tirage des résultats confirmés.
+
+Budgets processeur, fréquences et seuils ouverts. Aucun test runtime ni autorisation d'implémentation.
+
+
+## Index de réconciliation PER à SIM — audit cycle 2
+
+Déductions documentaires des validations existantes ; aucune modification des 160 règles ni nouvel arbitrage.
+
+- REC-PER-01 : ARCH-02 prévaut sur les clauses historiques V5.0/V5.1 de renouvellement par nouvelle mission ; RES-11/18 et ECO-18 appliquent cette préséance.
+- REC-PER-02 : TEM-05 à TEM-15 résolvent les anciennes questions de V5.1 relatives aux pauses, menus, hub et hors connexion ; durées et coefficients restent ouverts.
+- REC-PER-03 : SIM-15 autorise uniquement une abstraction sans effacement des identités exigées par PER-09, ECO-07/08 et SIM-08/14 ; aucun captif, détenteur ou survivant suivi ne perd son identité.
+- REC-PER-04 : TEM-14/16 préservent les horloges particulières ; TEM-01/13/18 imposent la cohérence chronologique et causale de leurs interactions. Conversion non arbitrée.
+- REC-PER-05 : SIM-10/11/16/17 et EVT-08/09/17 respectent TEM-18 ; aucun traitement par lots ne change les dépendances ni ne rejoue un résultat confirmé.
+- REC-PER-06 : DEP-02/09 et ARCH-10 préservent la mort définitive et l'interdiction de recruter le héros réanimé, même en NG+ ; PER-10/ECO-07 interdisent la réapparition par renouvellement.
+- REC-PER-07 : CAP-I, CAP-J, FIN-17 et TEM-17 restent applicables : transfert seulement après victoire, recrutement selon ses conditions propres ; aucune progression par simple attente.
+- REC-PER-08 : V7.38 et ARCH-03 restent applicables à STR-16/18 et SIM-19 : nouvelle configuration sans perte de conséquences, contrôle avant utilisation, secours validé ou arrêt sécurisé.
+- REC-PER-09 : V8.3 s'applique à toutes les transitions persistantes ; aucune nouvelle architecture de sauvegarde ni garantie runtime déduite.
+
+
+## Réconciliation architecturale — carte à nœuds (28 novembre 2026)
+
+**Architecture active : exploration par grande carte à nœuds ramifiés, retours et chemins cachés ; combats 2D au tour par tour.** Décision n°1 du registre V8.1 conservé, également référencée comme V8.3 n°1. Toute exploration libre 3D isométrique est exclue du périmètre actif et du prototype BOU. Les références artistiques ou ergonomiques historiques ne rétablissent pas ce système.
+
+- PER, ECO, DEP, RES : les lieux, territoires, identités et conséquences persistantes restent applicables à la carte à nœuds et à ses connexions accessibles ; aucune obligation de déplacement libre 3D.
+- STR et EVT : les transformations des lieux et structures peuvent affecter l'accessibilité des nœuds et connexions, sous ARCH-03, V7.38 et RET-NAV-01 à 04 ; aucun passage artificiel.
+- SIM : les quatre niveaux décrivent le détail logique de simulation, non un rendu spatial 3D ; aucune obligation de simulation physique continue.
+- **Articulation TEM-02 — modèle validé explicitement par l'utilisateur le 28 novembre 2026** : consultation des cartes régionales et internes des donjons et réflexion sur l'itinéraire : temps suspendu ; déplacement entre nœuds : temps avance ; récolte : temps avance selon l'action ; interaction avec un lieu : selon sa nature ; événement actif : selon ses règles propres ; attente volontaire : temps avance ; combat : selon les rounds résolus ; menus consultatifs : temps suspendu sauf exception validée. Les vingt règles TEM sont conservées ; les durées, coefficients et modalités techniques restent ouverts.
+
+Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
+
+**Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
