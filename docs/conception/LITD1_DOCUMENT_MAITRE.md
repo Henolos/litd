@@ -4872,3 +4872,19 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-DE09 : les interactions entre pétrification, déséquilibre, chute et fracture ne doivent jamais engendrer de boucle infinie.
 - INT-DE10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
 - Validation explicite : « Je valide et passe à l’audit transversale ». Ces décisions prévalent sur la classification préliminaire INT-78. Couverture validée : 78/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit transversal, cycle 1
+
+Statut : constats documentaires et risques à arbitrer, aucune nouvelle règle validée. Relecture des 78 entrées préliminaires, des douze lots validés, de INT-R01 à INT-R06 et AFF-01 à AFF-20. Couverture conceptuelle 78/78 ; validation technique non effectuée.
+
+- AUD-01 : cycles fracture/déséquilibre/chute ; mécanisme de terminaison à spécifier (AFF-16, INT-FR09, INT-DE09).
+- AUD-02 : éviter les pénalités multiples d'une même limitation fonctionnelle (INT-R04, INT-GE09, INT-PA08, INT-CO09).
+- AUD-03 : distinguer affliction secondaire autonome, effet dépendant d'une source encore active et lésion persistante (INT-PO07, INT-GE10, AFF-14).
+- AUD-04 : préciser la portée des immunités face aux conséquences physiques et anatomiques (AFF-07, AFF-08, AFF-10, INT-R05), sans contourner une immunité validée.
+- AUD-05 : ordre déterministe des effets et traitements simultanés (AFF-11, AFF-14).
+- AUD-06 : vérifier le contrôle permanent par alternance d'afflictions malgré leurs plafonds individuels (AFF-06, AFF-12).
+- AUD-07 : matrice préliminaire non consolidée ; les lots validés prévalent, mais une matrice normative unique reste à produire et vérifier.
+- AUD-08 : préciser la consommation du trempage lors de sa transformation en gel et la persistance de l'immersion (INT-GE07).
+
+Priorité proposée : AUD-01, AUD-02 et AUD-03, puis ordre de résolution, immunités, contrôle, transformation et consolidation documentaire. Aucun coefficient fixé, aucune simulation, modification Godot ou fusion. Les constats ne constituent pas une validation des solutions.
