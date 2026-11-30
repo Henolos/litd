@@ -4131,3 +4131,14 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 8. L'ensemble conserve l'identité sino-gothico-dark fantasy de LITD.
 
 Ces règles complètent la réconciliation architecturale du 28 novembre et les contraintes de génération régionale et interne des donjons déjà validées. Elles ne modifient ni la navigation à nœuds, ni la persistance, ni les règles temporelles. Le nombre de régions et de biomes, leurs proportions, leurs frontières, leurs noms et les affectations précises des créatures restent à définir. Les maquettes artistiques ne sont pas validées par cette décision. Modification documentaire uniquement ; aucune validation runtime.
+
+## MAP-PT-001 — Direction artistique et cycles de génération (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — décision utilisateur.** La direction artistique cartographique est validée : rendu pictural sombre sino-gothico-dark fantasy, diversité mythologique et architecturale, plusieurs biomes par région, lisibilité des ramifications ; pas de statues monumentales systématiques. La validation de la DA ne vaut pas validation individuelle des maquettes.
+
+- Monde : génération procédurale uniquement au début d'une nouvelle partie ; géographie mondiale conservée pendant la partie.
+- Régions et donjons : génération procédurale au début de chaque quête. Aucun nouveau tirage lors du zoom, de la consultation, du retour en arrière ou du chargement. Préserver les conséquences persistantes et les identités durables.
+- Playtest : région de 13 nœuds, donjon de 15 nœuds. Autres cibles expérimentales : régions de 80 et 150, donjons de 60 et 120 nœuds ; aucune taille définitive de production imposée.
+- Réseau de navigation indépendant de l'illustration ; zoom et contrôles topologiques à réaliser. Conserver les règles de temps, de retours réels, de brouillard et de chemins secrets.
+
+**Réconciliation obligatoire avant fusion :** ARCH-01/02/03, V7.19, V7.24 et PR #667 emploient le cycle d'expédition ; le document contient aussi une règle selon laquelle les changements de mission ne relancent pas le tirage. La nouvelle décision fixe le début de quête comme déclencheur, mais l'articulation quête/mission/expédition, notamment plusieurs quêtes dans une même expédition, doit être explicitée avant implémentation. Ne pas assimiler ces termes silencieusement. Aucun changement moteur ni test runtime dans cet ajout.
