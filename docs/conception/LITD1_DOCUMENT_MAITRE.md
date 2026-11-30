@@ -4710,3 +4710,16 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-SA04 : ces trois interactions ne sont jamais systématiques. Elles dépendent des lésions, des résistances et de l'anatomie de la cible.
 - INT-SA05 : les neuf autres paires restent indépendantes, sans supprimer les traitements élémentaires précédemment validés : brûlure, poison, gel, paralysie, confusion, silence, aveuglement, trempage, pétrification.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires des paires INT-01 à INT-12. Couverture validée de cet audit : 12/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 2/12 : brûlure, validation explicite
+
+- INT-BR01 : la brûlure et le gel ne se neutralisent pas automatiquement. Leurs interactions thermiques nécessitent des conditions compatibles.
+- INT-BR02 : une brûlure peut provoquer une paralysie si elle endommage les fonctions nerveuses ou musculaires.
+- INT-BR03 : une brûlure peut provoquer un silence si elle affecte les organes nécessaires à la parole.
+- INT-BR04 : une brûlure peut provoquer un aveuglement si elle endommage les fonctions visuelles.
+- INT-BR05 : le trempage ne neutralise pas automatiquement une brûlure. Une application d'eau compatible peut néanmoins éteindre une brûlure thermique active.
+- INT-BR06 : une brûlure active ne fissure pas automatiquement les parties pétrifiées. Une exposition excessive au feu peut en revanche les endommager.
+- INT-BR07 : les cinq autres paires restent indépendantes : poison, corrosion, fracture, déséquilibre et pétrification (hors exposition au feu précisée par BR06).
+- INT-BR08 : toutes ces interactions respectent les conditions anatomiques, les résistances et les immunités de la cible.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-13 à INT-23. Couverture validée : 23/78. Aucun changement moteur, simulation ou fusion.
