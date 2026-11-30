@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-06 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-07 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5114,7 +5114,7 @@ Registre candidat ; EL-01 à EL-06 sont approuvées à ce stade. Vapeur, glace, 
 - EL-04 : Feu + Vent : propagation ou extinction — validé en conception
 - EL-05 : Feu + Terre : étouffement, protections et dégradation — validé en conception
 - EL-06 : Froid + Foudre : indépendance par défaut — validé en conception
-- EL-07 : Froid + Eau : congélation — candidat
+- EL-07 : Froid + Eau : synergie trempage et gel sans changement d'état simulé — validé en conception
 - EL-08 : Froid + Vent : refroidissement — candidat
 - EL-09 : Froid + Terre : résistance des matériaux — candidat
 - EL-10 : Foudre + Eau : propagation électrique — candidat
@@ -5242,3 +5242,23 @@ Accord « go » sur la proposition de validation.
 - EL-06-R10 : Aucune transformation d'état ni simulation de conductivité thermique.
 
 Amplification liée au trempage uniquement si celui-ci reste actif, conformément aux règles existantes. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-07 — Froid et Eau, validé
+
+Validation explicite : « je valide ».
+
+- EL-07-R01 : Le trempage augmente la vulnérabilité au froid.
+- EL-07-R02 : Le trempage facilite le déclenchement du gel.
+- EL-07-R03 : Un froid insuffisant maintient le trempage.
+- EL-07-R04 : Lorsque le seuil est atteint, le gel remplace le trempage concerné.
+- EL-07-R05 : Aucune transformation partielle.
+- EL-07-R06 : Aucune simulation de changement d'état de la matière.
+- EL-07-R07 : L'immersion maintient l'exposition à l'eau.
+- EL-07-R08 : L'eau peut aggraver le gel selon les conditions.
+- EL-07-R09 : La neutralisation du gel ne répare pas automatiquement les lésions.
+- EL-07-R10 : Les résistances et immunités restent applicables.
+- EL-07-R11 : Aucune création de surface glacée par cette interaction.
+- EL-07-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+R11 n'interdit pas les terrains naturellement glacés. Aucun coefficient, simulation, changement Godot ou fusion.
