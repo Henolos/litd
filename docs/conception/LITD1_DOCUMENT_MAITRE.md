@@ -4115,3 +4115,19 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+## Règles cartographiques — diversité régionale (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : décision explicitement approuvée par l'utilisateur.** Une région est un territoire géographique, culturel, historique et politique, et non un biome. Un biome peut être prédominant dans une région, sans exclure la diversité environnementale.
+
+1. Une région contient plusieurs biomes.
+2. Un même biome peut s'étendre sur plusieurs régions.
+3. Une région peut réunir plusieurs influences mythologiques.
+4. Les frontières politiques et culturelles ne correspondent pas nécessairement aux frontières naturelles.
+5. Les transitions entre biomes doivent être progressives et géographiquement cohérentes.
+6. Les créatures sont réparties selon leurs habitats, leur histoire et leurs comportements, pas uniquement leur mythologie d'origine.
+7. Les donjons possèdent leur propre diversité architecturale et environnementale.
+8. L'ensemble conserve l'identité sino-gothico-dark fantasy de LITD.
+
+Ces règles complètent la réconciliation architecturale du 28 novembre et les contraintes de génération régionale et interne des donjons déjà validées. Elles ne modifient ni la navigation à nœuds, ni la persistance, ni les règles temporelles. Le nombre de régions et de biomes, leurs proportions, leurs frontières, leurs noms et les affectations précises des créatures restent à définir. Les maquettes artistiques ne sont pas validées par cette décision. Modification documentaire uniquement ; aucune validation runtime.
