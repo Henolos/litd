@@ -4270,3 +4270,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - La maîtrise spécifique progresse plus rapidement que celle de l’école. Acquisition exclusivement en combat réel, proportionnée à la contribution effective ; une utilisation ratée apporte moins de progression qu’une utilisation réussie. Les sorts offensifs, curatifs et défensifs sont concernés.
 - Des évolutions et techniques spécifiques peuvent être débloquées par les maîtrises, dans le respect des arbres de compétences. Réutiliser le principe de double maîtrise des armes sans créer de système parallèle.
 - Écoles, seuils, coefficients, plafonds et modalités détaillées de progression à définir et vérifier par simulation. Aucun catalogue de sorts ni changement moteur validé ici.
+
+### Économie des sorts et contrepartie de puissance — décision du 30 novembre 2026
+
+- Aucun système de mana : le PA est l’unique ressource d’action nécessaire au lancement des sorts, conformément à V4.2 (un PA par combattant et par tour). Aucun coût supplémentaire en mana ni réserve magique dédiée.
+- Principe retenu pour l’équilibrage : au-delà d’un seuil de puissance du sort, appliquer un malus de précision proportionnel au dépassement. La maîtrise individuelle du sort demeure un facteur de précision.
+- Le rattachement du seuil à la maîtrise d’école, la distinction quantitative entre puissance intrinsèque et effective, les coefficients, les conséquences des échecs et les modalités par type de sort restent à arbitrer et à simuler. Aucun barème expérimental validé.
+- Aucun changement moteur ni simulation réalisé.
