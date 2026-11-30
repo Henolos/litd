@@ -4815,3 +4815,17 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-CR08 : les traitements par l'eau, la terre et le froid précédemment validés restent applicables.
 - INT-CR09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-64 à INT-68. Couverture validée : 68/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 9/12 : aveuglement, validation explicite
+
+- INT-AV01 : une fracture peut provoquer un aveuglement si elle endommage les structures anatomiques nécessaires à la vision.
+- INT-AV02 : le trempage ne neutralise pas automatiquement l'aveuglement.
+- INT-AV03 : l'aveuglement peut provoquer ou aggraver un déséquilibre terrestre ou aérien lorsque la cible dépend de sa vision pour s'orienter.
+- INT-AV04 : les créatures disposant de capacités perceptives alternatives peuvent compenser partiellement ou totalement leur aveuglement, selon leurs caractéristiques.
+- INT-AV05 : la pétrification peut provoquer un aveuglement lorsqu'elle affecte les fonctions visuelles.
+- INT-AV06 : neutraliser l'aveuglement ne régénère pas automatiquement les organes visuels endommagés ou détruits.
+- INT-AV07 : les traitements par l'eau et le vent précédemment validés restent applicables.
+- INT-AV08 : l'aveuglement ne modifie pas directement les compétences acquises ni leur maîtrise, mais peut empêcher leur utilisation normale.
+- INT-AV09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-69 à INT-72. Couverture validée : 72/78. Aucun changement moteur, simulation ou fusion.
