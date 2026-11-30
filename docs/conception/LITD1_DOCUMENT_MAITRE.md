@@ -4566,3 +4566,38 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - TRE-T09 : les lésions préexistantes persistent.
 - TRE-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
 - Validation explicite : « Oui la suite ». Onze traitements sur treize documentés ; déséquilibre et pétrification restent à détailler. Aucun changement moteur, simulation ou fusion.
+
+
+### Déséquilibre — interactions thérapeutiques validées le 30 novembre 2026
+
+- DES-T01 : la terre peut neutraliser le déséquilibre terrestre en stabilisant les appuis.
+- DES-T02 : le vent peut neutraliser le déséquilibre terrestre et aérien.
+- DES-T03 : le traitement agit immédiatement si sa puissance est suffisante.
+- DES-T04 : une puissance insuffisante réduit le degré de déséquilibre.
+- DES-T05 : une puissance excessive du vent peut aggraver le déséquilibre ou provoquer un déplacement forcé.
+- DES-T06 : l'eau et le froid peuvent aggraver le déséquilibre selon les conditions du terrain.
+- DES-T07 : neutraliser le déséquilibre aérien peut permettre de reprendre le vol si les conditions anatomiques et environnementales le permettent.
+- DES-T08 : les lésions et dégâts de chute déjà subis persistent.
+- DES-T09 : les trois degrés de déséquilibre terrestre et les trois degrés de déséquilibre aérien précédemment validés sont conservés.
+- DES-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Je valide, la suite ».
+
+### Pétrification — interactions thérapeutiques validées le 30 novembre 2026
+
+- PET-T01 : l'eau et la terre peuvent neutraliser la pétrification, respectivement par dissolution magique de la minéralisation et inversion magique du processus.
+- PET-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- PET-T03 : une puissance insuffisante réduit le degré de pétrification.
+- PET-T04 : la terre peut provoquer ou neutraliser la pétrification selon la nature de la compétence utilisée.
+- PET-T05 : les parties dépétrifiées retrouvent leurs fonctions anatomiques si elles sont intactes.
+- PET-T06 : les fissures, fractures et destructions anatomiques survenues pendant la pétrification persistent après le traitement.
+- PET-T07 : une exposition excessive au feu peut endommager les parties pétrifiées.
+- PET-T08 : le traitement est indépendant de l'origine de la pétrification.
+- PET-T09 : aucune modification des compétences acquises ni de leur maîtrise.
+- PET-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Je valide et mets le doc maître à jour ».
+
+### Bilan documentaire des traitements — 30 novembre 2026
+
+- Treize afflictions sur treize disposent de décisions thérapeutiques documentées : saignement, brûlure, poison, gel, paralysie, confusion, silence, corrosion, aveuglement, fracture, trempage, déséquilibre, pétrification.
+- Les règles transversales et arbitrages antérieurs restent applicables. Les bilans intermédiaires de couverture sont historiques.
+- Restent à contrôler la cohérence des interactions (78 paires distinctes), les conditions de résolution, les seuils et coefficients, puis les simulations et tests. La couverture documentaire ne vaut pas validation technique. Aucun changement Godot, simulation ou fusion dans cette intervention.
