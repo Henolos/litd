@@ -4475,3 +4475,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Eau : purification magique neutralisant immédiatement le silence.
 - Interactions indépendantes de l’origine du silence ; traitement dédié universel et immédiat. Aucune réparation automatique des lésions anatomiques ; les autres conditions d’incantation restent applicables. Seuils et coefficients à simuler.
 - Sept afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Corrosion — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : élimination immédiate de l’agent corrosif.
+- Terre : absorption et neutralisation immédiates de l’agent corrosif.
+- Froid : suspension immédiate et temporaire du processus de corrosion.
+- Dans le système de jeu, ces interactions s’appliquent indépendamment de l’origine de la corrosion et du matériau touché. Aucune réparation automatique des équipements ou tissus déjà endommagés. Seuils et coefficients à simuler.
+- Huit afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
