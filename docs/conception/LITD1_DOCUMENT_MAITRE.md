@@ -5106,13 +5106,13 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-04 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-05 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
 - EL-03 : Feu + Eau : séchage, extinction — validé sans changement d'état simulé
 - EL-04 : Feu + Vent : propagation ou extinction — validé en conception
-- EL-05 : Feu + Terre : étouffement, transformation thermique — candidat
+- EL-05 : Feu + Terre : étouffement, protections et dégradation — validé en conception
 - EL-06 : Froid + Foudre : conductivité conditionnelle — candidat
 - EL-07 : Froid + Eau : congélation — candidat
 - EL-08 : Froid + Vent : refroidissement — candidat
@@ -5202,5 +5202,25 @@ Validation explicite : « je valide mais pas de vapeur ni de condensation, on n�
 - EL-04-R10 : Les résistances et immunités restent applicables.
 - EL-04-R11 : Aucune propagation infinie.
 - EL-04-R12 : Les seuils seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-05 — Feu et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-05-R01 : La terre et le feu sont indépendants par défaut.
+- EL-05-R02 : La terre peut étouffer ou éteindre un feu compatible.
+- EL-05-R03 : Une protection de terre peut réduire les dégâts thermiques.
+- EL-05-R04 : Le feu peut dégrader une protection de terre.
+- EL-05-R05 : Le feu peut détériorer un pansement d'argile.
+- EL-05-R06 : Un pansement détruit peut laisser reprendre un saignement non guéri.
+- EL-05-R07 : Le feu peut endommager les parties pétrifiées selon leur résistance.
+- EL-05-R08 : Aucune transformation d'état de la matière.
+- EL-05-R09 : Aucun nouveau matériau produit par interaction.
+- EL-05-R10 : Les résistances et immunités restent applicables.
+- EL-05-R11 : Les lésions préexistantes persistent.
+- EL-05-R12 : Les seuils et coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
