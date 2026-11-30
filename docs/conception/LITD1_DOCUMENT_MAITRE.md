@@ -4374,3 +4374,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Pour toutes les afflictions, un traitement destiné à une affliction donnée agit indépendamment de son origine, de son agent causal et du mode d’application. Aucun traitement spécifique à une origine n’est requis pour une même affliction.
 - Cette règle s’applique aux afflictions existantes et futures et prévaut sur toute formulation antérieure incompatible concernant la compatibilité avec l’origine du mal.
 - Les résistances, immunités, intensités et durées restent distinctes ; traiter une affliction ne neutralise pas automatiquement les autres afflictions concomitantes ni ne répare automatiquement les dommages déjà occasionnés. Les modalités et l’efficacité restent à simuler.
+
+### Aveuglement — décision validée du 30 novembre 2026
+
+- Perte partielle ou totale de la vision selon intensité ; localisation possible sur un seul œil.
+- Difficultés de ciblage pour les actions nécessitant la vision ; maintien des actions ne nécessitant pas la vue ; prise en compte des sens alternatifs des créatures.
+- Intensité et durée indépendantes, cumul plafonné.
+- Traitement indépendant de l’origine conformément à la règle transversale ; les lésions anatomiques permanentes ne sont pas automatiquement réparées.
+- Aucune modification directe des compétences ni des maîtrises. Seuils et coefficients à simuler ; aucun changement moteur ni simulation réalisé.
