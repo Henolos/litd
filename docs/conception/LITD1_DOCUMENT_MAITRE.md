@@ -4786,3 +4786,18 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-CO10 : neutraliser la confusion ne supprime pas automatiquement les afflictions secondaires déjà déclenchées.
 - INT-CO11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-51 à INT-57. Couverture validée : 57/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 7/12 : silence, validation explicite
+
+- INT-SI01 : la corrosion peut provoquer un silence si elle endommage les fonctions anatomiques nécessaires à la parole.
+- INT-SI02 : le silence et l'aveuglement restent indépendants.
+- INT-SI03 : une fracture peut provoquer un silence si elle empêche le fonctionnement des organes nécessaires à la parole.
+- INT-SI04 : le trempage ne neutralise pas automatiquement le silence.
+- INT-SI05 : le silence et le déséquilibre restent indépendants. Une puissance excessive du vent utilisé comme traitement peut néanmoins provoquer un déséquilibre.
+- INT-SI06 : la pétrification peut provoquer un silence lorsqu'elle affecte les organes nécessaires à la parole.
+- INT-SI07 : neutraliser le silence ne restaure pas automatiquement les fonctions anatomiques endommagées, immobilisées ou détruites.
+- INT-SI08 : les sorts ne nécessitant aucune incantation vocale restent utilisables si leurs autres conditions sont réunies.
+- INT-SI09 : les traitements par l'eau et le vent précédemment validés restent applicables.
+- INT-SI10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-58 à INT-63. Couverture validée : 63/78. Aucun changement moteur, simulation ou fusion.
