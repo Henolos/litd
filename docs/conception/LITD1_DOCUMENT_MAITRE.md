@@ -4829,3 +4829,18 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-AV08 : l'aveuglement ne modifie pas directement les compétences acquises ni leur maîtrise, mais peut empêcher leur utilisation normale.
 - INT-AV09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-69 à INT-72. Couverture validée : 72/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 10/12 : fracture, validation explicite
+
+- INT-FR01 : le trempage ne soigne pas automatiquement une fracture.
+- INT-FR02 : la régénération magique par l'eau peut réparer une fracture, conformément aux règles précédemment validées.
+- INT-FR03 : une fracture peut provoquer ou aggraver un déséquilibre terrestre ou aérien selon sa localisation et sa gravité.
+- INT-FR04 : une chute provoquée par un déséquilibre peut occasionner une fracture selon les conditions de l'impact.
+- INT-FR05 : la pétrification ne répare pas une fracture préexistante.
+- INT-FR06 : une partie pétrifiée peut se fracturer si les contraintes mécaniques dépassent sa résistance structurelle.
+- INT-FR07 : neutraliser la pétrification ne répare pas automatiquement les fractures occasionnées pendant celle-ci.
+- INT-FR08 : l'immobilisation par la terre, le soulagement temporaire par le froid et la régénération magique par l'eau restent applicables.
+- INT-FR09 : les interactions entre fracture et déséquilibre ne doivent jamais engendrer de boucle infinie.
+- INT-FR10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-73 à INT-75. Couverture validée : 75/78. Aucun changement moteur, simulation ou fusion.
