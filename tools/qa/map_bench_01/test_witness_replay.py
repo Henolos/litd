@@ -6,7 +6,7 @@ sys.path.insert(0,str(ref))
 from secure_validator import analyze
 schema=json.loads((ref/"graph_v1_5.schema.json").read_text())
 def graph():
-    return dict(schema_version=5,map_id="witness",expedition_id="witness",region_id="region",entry_id="e",nodes=[{"id":"e","exit":True},{"id":"a"},{"id":"b"},{"id":"z","add_world":["scar"]}],edges=[{"from":"e","to":"b"},{"from":"b","to":"a"},{"from":"a","to":"b"},{"from":"a","to":"z","require_resources":{"key":1},"remove_resources":{"key":1},"reward_id":"door","cost_once":True},{"from":"z","to":"e"}],objectives=["z"],initial_resources={"key":1})
+    return dict(schema_version=5,map_id="witness",expedition_id="witness",region_id="region",entry_id="e",nodes=[{"id":"e","exit":True},{"id":"a"},{"id":"b"},{"id":"z","add_world":["scar"]}],edges=[{"from":"e","to":"b"},{"from":"b","to":"a"},{"from":"a","to":"b"},{"from":"a","to":"z","require_resources":{"key":1},"remove_resources":{"key":1},"reward_id":"door","cost_once":True},{"from":"z","to":"e"},{"from":"b","to":"e"}],objectives=["z"],initial_resources={"key":1})
 class Tests(unittest.TestCase):
     def test_snapshot(self):
         g=graph();steps,r=reconstruct(g,["e","a","z","e"])
