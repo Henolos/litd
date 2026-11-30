@@ -4209,6 +4209,8 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 
 ### Sélection des défenses passives — décision validée du 30 novembre 2026
 
-- Modèle D : sélection automatique et contextuelle des défenses passives, sans choix manuel à chaque attaque. Tenir compte des prédispositions de classe, caractéristiques, équipements, maîtrises, blessures, posture et propriétés de l’attaque.
+- Sélection automatique des défenses passives, sans choix manuel à chaque attaque. La classe détermine prioritairement la manière de se défendre ; les capacités individuelles du héros en affinent l’efficacité. Cette règle remplace le modèle D antérieur dans lequel la classe était un facteur contextuel parmi les autres.
+- Orientations validées : guerrier, blocage ; assassin, esquive ; bretteur, parade ; magicien, défense selon sa magie, ses compétences acquises et la répartition de ses points de compétence. Ces orientations ne réactivent aucun ancien catalogue de classes.
+- Caractéristiques, équipements, maîtrises, compétences, blessures et posture modulent la défense. La compatibilité avec les propriétés de l’attaque demeure obligatoire ; les conditions de recours à une défense secondaire restent à préciser. La distinction détaillée des protections magiques passives et sorts défensifs reste à étudier.
 - La sélection ne garantit pas la réussite de la défense. Les techniques défensives actives utilisent toujours le PA conformément à V4.2.
 - Cumul à déterminer après simulation ; algorithme de sélection, probabilités, ordre de résolution et durée des techniques actives restent à arbitrer. Aucun changement moteur ni simulation réalisé.
