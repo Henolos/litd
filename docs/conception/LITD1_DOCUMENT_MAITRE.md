@@ -4182,3 +4182,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Les barèmes numériques de maîtrise sont reportés aux simulations COM-BENCH : comparer progression continue, par paliers et hybride ; nombres de paliers, courbes, ratios de vitesse spécifique/générale, gains sur échec, bonus d’efficacité, difficulté, plafonds et seuils de déblocage. Les exemples précédemment proposés (3/5/7/10 paliers, ratios 1,5/2/3/5, gains sur échec 10/25/50 %) sont uniquement des candidats expérimentaux, non des valeurs validées.
 - Équilibrer conjointement caractéristiques, maîtrise, compétences, équipements, défense et anatomie avant de fixer les coefficients. Préserver les règles fonctionnelles validées, notamment acquisition en combat réel et un PA par combattant et par tour.
 - Reprendre la conception des statistiques défensives avant fixation des barèmes. Aucun benchmark, changement moteur ou résultat technique n’est revendiqué.
+
+### Principes défensifs — décision validée du 30 novembre 2026
+
+- Points de vie maximum déterminés par la constitution ; intégrité corporelle distincte des points de vie généraux.
+- Esquive déterminée par l’agilité ; parade influencée par la dextérité, l’arme et la maîtrise ; blocage influencé par la force, l’équipement et la maîtrise.
+- Protection physique localisée selon la couverture des équipements ; protection magique apportée par les équipements et effets magiques.
+- Robustesse corporelle influencée par la constitution ; stabilité influencée par la force, l’agilité, la masse et la posture.
+- Résistances et vulnérabilités dépendant également de l’anatomie et de la nature des créatures.
+- Les dix principes sont validés en conception. Formules, seuils, ordre de résolution, cumul des défenses, conditions de déclenchement, représentation de l’intégrité locale et modalités de réaction restent à arbitrer. V4.2 (un PA par combattant et par tour) et CIB-19 (exclusion de la simulation spécifique des organes vitaux) restent applicables. Aucune ancienne statistique n’est réintroduite ; aucune implémentation ni simulation n’est revendiquée.
