@@ -4432,3 +4432,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Récupération naturelle de l’équilibre ou traitement indépendant de l’origine ; aucune modification directe des compétences ni des maîtrises.
 - Conservation des trois degrés de déséquilibre aérien validés précédemment.
 - Treize afflictions définies et validées conceptuellement ; 78 paires distinctes à examiner. Seuils, coefficients et interactions à simuler ; aucun changement moteur ni simulation réalisé.
+
+### COM-BENCH V1 — interactions thérapeutiques validées le 30 novembre 2026
+
+- Les interactions thérapeutiques peuvent ralentir, suspendre ou supprimer une affliction sans réparer automatiquement les lésions. Elles s’appliquent aux héros et ennemis selon leurs propriétés et leur anatomie ; seuils et coefficients à simuler.
+- Saignement : feu par cautérisation (arrêt local possible, risque de brûlure supplémentaire) ; froid par ralentissement ou suspension temporaire, reprise possible au dégel ; terre par pansement d’argile, neutralisation uniquement tant que le pansement tient, reprise possible si celui-ci se détériore et que la plaie demeure. Le pansement remplace la pétrification comme mécanisme thérapeutique retenu.
+- Brûlure : eau pour éteindre une brûlure thermique active ; froid pour réduire celle-ci avec risque de brûlure par le froid en cas d’excès ; feu pour réchauffer progressivement et neutraliser l’exposition au froid responsable d’une brûlure par gel. Pas de réparation automatique des lésions. Les interactions élémentaires dépendent ici du mécanisme causal ; les traitements dédiés restent universels.
+- Poison : aucune distinction entre types de poisons pour le traitement. Terre : absorption et neutralisation immédiates ; eau : élimination immédiate ; froid : ralentissement immédiat mais temporaire de la propagation, sans neutralisation ; antidote dédié universel à neutralisation immédiate. Cette décision remplace toute proposition de traitement progressif ou limité à certains poisons. Intensités, durées et efficacité à simuler.
+- Trois afflictions sur treize traitées conceptuellement pour les interactions thérapeutiques. Aucun changement Godot ou SaveManager, aucune simulation ni fusion.
