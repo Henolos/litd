@@ -4490,3 +4490,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Vent : dissipation magique des obstacles à la vision, permettant de retrouver immédiatement la vue dans la limite des fonctions anatomiques disponibles.
 - Interactions indépendantes de l’origine de l’affliction ; traitement dédié universel et immédiat. Aucune régénération automatique des organes visuels détruits. Seuils et coefficients à simuler.
 - Neuf afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Fracture — interactions thérapeutiques validées le 30 novembre 2026
+
+- Terre : attelle minérale stabilisant immédiatement la fracture tant que l’attelle reste intacte.
+- Froid : réduction immédiate et temporaire de la douleur et des limitations associées, sans réparation de la fracture.
+- Eau : régénération magique réparant immédiatement la fracture ; cette réparation explicite constitue une exception à l’absence de réparation automatique des lésions.
+- Traitement dédié universel et immédiat, indépendamment de l’origine. Seuils et coefficients à simuler.
+- Dix afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
