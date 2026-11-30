@@ -25,6 +25,22 @@ def expected(events):
                 raise ValueError("invalid reward")
             state["rewards"].append(e["reward"])
             state["gold"]+=e["gold"]
+        elif e["kind"]=="succession":
+            if e["old"] not in state["dead"] or e["new"] in state["dead"] or e["old"]==e["new"]:
+                raise ValueError("invalid succession")
+            if state.get("protagonist",e["old"])!=e["old"]:
+                raise ValueError("wrong predecessor")
+            state["protagonist"]=e["new"]
+        elif e["kind"]=="transfer":
+            owners=state.setdefault("owners",{})
+            if owners.get(e["item"])!=e["from"] or e["to"] in state["dead"]:
+                raise ValueError("invalid ownership")
+            owners[e["item"]]=e["to"]
+        elif e["kind"]=="rng":
+            results=state.setdefault("results",{})
+            if e["key"] in results:
+                raise ValueError("reroll")
+            results[e["key"]]=deepcopy(e["value"])
         else:
             raise ValueError("unknown event")
         seen[tx]=deepcopy(e)
@@ -57,6 +73,23 @@ class OracleTests(unittest.TestCase):
     def test_gap(self):
         with self.assertRaises(ValueError):
             expected([dict(self.events[0],base=2)])
+
+    def test_extended(self):
+        events=self.events+[
+            {"id":"c","base":2,"kind":"succession","old":"h1","new":"h2"},
+            {"id":"d","base":3,"kind":"transfer","item":"sword","from":None,"to":"h2"},
+            {"id":"e","base":4,"kind":"rng","key":"hit1","value":17}]
+        truth=dict(self.truth,revision=5,protagonist="h2",owners={"sword":"h2"},results={"hit1":17})
+        verify(events,truth)
+        for key,value in [("protagonist","h1"),("owners",{"sword":"h3"}),("results",{"hit1":18})]:
+            with self.assertRaises(ValueError):
+                verify(events,dict(truth,**{key:value}))
+        for bad in [
+            {"id":"f","base":5,"kind":"rng","key":"hit1","value":18},
+            {"id":"f","base":5,"kind":"transfer","item":"sword","from":None,"to":"h3"},
+            {"id":"f","base":5,"kind":"succession","old":"h1","new":"h3"}]:
+            with self.assertRaises(ValueError):
+                expected(events+[bad])
 
 if __name__=="__main__":
     unittest.main()
