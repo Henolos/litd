@@ -4284,3 +4284,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Les conséquences sont propres à chaque sort, selon sa nature ; cette liste n’impose pas que chaque sort puisse produire toutes ces conséquences.
 - Le PA reste consommé en cas d’échec, conformément à V4.2. Aucun remboursement de PA ni coût en mana.
 - Les conséquences précises par sort, leurs conditions, probabilités, intensités et éventuels cumuls restent à définir et à vérifier par simulation. Aucun changement moteur ni simulation réalisé.
+
+### Conditions d’incantation — décision validée du 30 novembre 2026
+
+- Chaque sort possède ses propres conditions d’incantation : gestuelles, vocales, mentales, instrumentales ou combinées.
+- Les blessures réduisent les capacités d’incantation concernées ; les amputations empêchent les gestes anatomiquement impossibles. Les afflictions perturbent les incantations selon leur nature.
+- Les équipements influencent ou conditionnent certains sorts ; la posture et la stabilité influencent certains sorts.
+- Si le sort est impossible avant son lancement, le PA est conservé. Si le sort est lancé mais échoue, le PA est consommé, conformément à V4.2 et aux conséquences d’échec validées. Aucun mana ni PA supplémentaire.
+- Ces règles s’appliquent identiquement aux héros et aux ennemis, selon leurs capacités et leur anatomie. Les règles ANA, AFF et les principes de maîtrise restent applicables.
+- Exigences détaillées par sort, effets quantitatifs des blessures et afflictions, seuils et coefficients restent à définir et à simuler. Aucun changement moteur ni simulation réalisé.
