@@ -4199,3 +4199,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Les caractéristiques individuelles influencent les capacités défensives ; les équipements et maîtrises les modifient ; les blessures et postures les influencent également.
 - Les prédispositions et coefficients de chaque classe seront déterminés lors de leur conception et des simulations.
 - Les six principes sont validés en conception. Ils complètent les principes défensifs précédents sans réintroduire les anciens catalogues de classes ni modifier V4.2 (un PA par combattant et par tour). Choix automatique de la défense, déclenchement actif/passif, cumul, compatibilité contextuelle et formules restent à arbitrer. Aucun changement moteur ni simulation réalisé.
+
+### Modalités défensives — décision validée du 30 novembre 2026
+
+- Défenses passives et techniques défensives actives utilisant le PA du combattant. V4.2 demeure applicable : un seul PA par combattant et par tour ; aucune action active supplémentaire gratuite n’est autorisée par cette décision.
+- Cumul des défenses à déterminer après simulation.
+- Compatibilité entre attaque et défense déterminée par les propriétés de l’attaque et les capacités du défenseur.
+- Ces décisions complètent les prédispositions défensives des classes et les dix principes défensifs. Choix automatique, ordre de résolution, conditions précises, coefficients et durée des techniques restent à arbitrer. Aucun benchmark ni changement moteur réalisé.
