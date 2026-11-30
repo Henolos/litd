@@ -4159,4 +4159,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Chaque classe de héros utilise une famille d’armes associée, pour simplifier le système.
 - La maîtrise des armes comporte deux niveaux distincts : maîtrise générale de la famille d’armes et maîtrise spécifique de l’arme utilisée.
 - La maîtrise individuelle des sorts demeure applicable. Une éventuelle maîtrise générale par école magique n’est pas arbitrée.
-- Acquisition, progression, effets respectifs, identité de l’arme spécifique (type, modèle ou exemplaire), transfert, changement de classe et coefficients restent à définir. Aucun barème ni système parallèle n’est validé.
+- Effets respectifs, barèmes de progression, transfert, changement de classe et coefficients restent à définir. Les principes d’acquisition et d’identité sont précisés ci-dessous. Aucun système parallèle n’est validé.
+
+### Acquisition et identité des maîtrises — décision validée du 30 novembre 2026
+
+- Maîtrise spécifique hybride et individuelle : par modèle pour les armes ordinaires, par exemplaire pour les armes uniques ; aucune mutualisation de l’expérience entre héros.
+- La maîtrise spécifique progresse plus rapidement que la maîtrise générale de la famille ; vitesses et seuils exacts à déterminer.
+- Acquisition des maîtrises exclusivement en combat réel. L’entraînement à la Guilde ou au refuge ne confère aucun crédit de maîtrise ; cette décision prévaut sur la disposition historique d’entraînement complémentaire pour ces maîtrises.
+- Maîtrise individuelle des sorts maintenue ; maîtrise générale magique à étudier ultérieurement.
+- Critères de combat réel, contributions admissibles, prévention des répétitions artificielles, classification des armes uniques, conservation et effets numériques restent à préciser. Aucun benchmark ni changement moteur réalisé.
