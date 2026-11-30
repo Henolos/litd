@@ -4801,3 +4801,17 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-SI09 : les traitements par l'eau et le vent précédemment validés restent applicables.
 - INT-SI10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-58 à INT-63. Couverture validée : 63/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 8/12 : corrosion, validation explicite
+
+- INT-CR01 : la corrosion peut provoquer un aveuglement si elle endommage les fonctions visuelles.
+- INT-CR02 : la corrosion peut fragiliser les os ou les structures anatomiques équivalentes et provoquer une fracture si les contraintes mécaniques dépassent leur résistance restante.
+- INT-CR03 : le trempage ne neutralise pas automatiquement la corrosion.
+- INT-CR04 : la corrosion peut provoquer ou aggraver un déséquilibre terrestre ou aérien si elle affecte les fonctions correspondantes.
+- INT-CR05 : la corrosion peut endommager les parties pétrifiées si leur composition minérale est vulnérable.
+- INT-CR06 : la destruction d'une partie pétrifiée par corrosion ne constitue pas un traitement de la pétrification.
+- INT-CR07 : neutraliser la corrosion ne restaure pas les tissus, les structures anatomiques ou les équipements déjà endommagés.
+- INT-CR08 : les traitements par l'eau, la terre et le froid précédemment validés restent applicables.
+- INT-CR09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-64 à INT-68. Couverture validée : 68/78. Aucun changement moteur, simulation ou fusion.
