@@ -53,9 +53,10 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
     exe.chmod(0o755)
     import os
     env=dict(os.environ,LITD_SQLITE_LAB_DIR=str(project))
-    for args in [ ["--headless","--editor","--path",str(project),"--import"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
+    for args in [ ["--headless","--editor","--path",str(project),"--import","--quit"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
         result=subprocess.run([str(exe),*args],env=env,capture_output=True,text=True,timeout=180)
         log=result.stdout+"\n"+result.stderr
         print(log,flush=True)
-        assert result.returncode==0 and "SCRIPT ERROR:" not in log
+        print("GODOT_STAGE", args, "exit", result.returncode, flush=True)
+        assert result.returncode==0 and "SCRIPT ERROR:" not in log, f"Godot stage failed: {args}, exit={result.returncode}"
         if "--script" in args: assert "SQL_LAB_SMOKE_COMPLETE" in log
