@@ -4723,3 +4723,18 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-BR07 : les cinq autres paires restent indépendantes : poison, corrosion, fracture, déséquilibre et pétrification (hors exposition au feu précisée par BR06).
 - INT-BR08 : toutes ces interactions respectent les conditions anatomiques, les résistances et les immunités de la cible.
 - Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-13 à INT-23. Couverture validée : 23/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 3/12 : poison, validation explicite
+
+- INT-PO01 : le gel ne neutralise pas automatiquement le poison. Une application de froid adaptée peut ralentir temporairement sa propagation.
+- INT-PO02 : certains poisons peuvent provoquer une paralysie.
+- INT-PO03 : certains poisons peuvent provoquer une confusion.
+- INT-PO04 : certains poisons peuvent provoquer un silence.
+- INT-PO05 : certains poisons peuvent provoquer un aveuglement.
+- INT-PO06 : certains poisons peuvent provoquer un déséquilibre terrestre ou aérien.
+- INT-PO07 : neutraliser le poison ne supprime pas automatiquement les afflictions secondaires déjà déclenchées.
+- INT-PO08 : tous les traitements antipoison validés restent universels, indépendamment des effets du poison.
+- INT-PO09 : les interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- INT-PO10 : les cinq autres paires restent indépendantes : gel (hors traitement élémentaire PO01), corrosion, fracture, trempage et pétrification.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-24 à INT-33. Couverture validée : 33/78. Aucun changement moteur, simulation ou fusion.
