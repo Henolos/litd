@@ -4498,3 +4498,48 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Eau : régénération magique réparant immédiatement la fracture ; cette réparation explicite constitue une exception à l’absence de réparation automatique des lésions.
 - Traitement dédié universel et immédiat, indépendamment de l’origine. Seuils et coefficients à simuler.
 - Dix afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+
+### Complément de traçabilité — validations explicites GEL-T, PAR-T, CONF-T et SIL-T du 30 novembre 2026
+
+Les textes ci-dessous reproduisent les règles soumises puis explicitement validées dans la conversation de conception. Les divergences signalées restent ouvertes à réconciliation ; aucune suppression silencieuse des décisions antérieures.
+
+#### Gel
+- GEL-T01 : le feu réduit ou neutralise immédiatement le gel selon sa puissance.
+- GEL-T02 : un excès de chaleur peut provoquer une brûlure.
+- GEL-T03 : le vent chaud peut également traiter le gel.
+- GEL-T04 : le froid, le vent froid et l'eau dans certaines conditions peuvent aggraver le gel.
+- GEL-T05 : les lésions anatomiques persistent après neutralisation.
+- GEL-T06 : les seuils de puissance seront déterminés pendant l'équilibrage numérique.
+
+#### Paralysie
+- PAR-T01 : la foudre peut neutraliser immédiatement la paralysie si sa puissance est adaptée.
+- PAR-T02 : une puissance insuffisante peut réduire l'intensité de la paralysie.
+- PAR-T03 : une puissance excessive peut aggraver la paralysie ou provoquer de nouvelles lésions.
+- PAR-T04 : le froid peut aggraver la paralysie.
+- PAR-T05 : les lésions anatomiques persistent après neutralisation.
+- PAR-T06 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Confusion
+- CONF-T01 : l'eau, le froid et la foudre peuvent neutraliser la confusion.
+- CONF-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- CONF-T03 : une puissance insuffisante peut réduire l'intensité de la confusion.
+- CONF-T04 : une puissance excessive peut provoquer une nouvelle affliction selon l'élément utilisé.
+- CONF-T05 : les lésions anatomiques préexistantes persistent après le traitement.
+- CONF-T06 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Silence
+- SIL-T01 : le vent peut neutraliser le silence.
+- SIL-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- SIL-T03 : une puissance insuffisante peut réduire l'intensité de l'affliction.
+- SIL-T04 : une puissance excessive peut provoquer un déséquilibre ou des lésions.
+- SIL-T05 : les lésions anatomiques préexistantes persistent après le traitement.
+- SIL-T06 : le traitement ne restaure pas la capacité de parler si les organes nécessaires restent endommagés ou détruits.
+- SIL-T07 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Réserves de réconciliation
+- Paralysie : le tableau accompagnant PAR-T indiquait aucun traitement direct par le feu, alors que le document antérieur prévoit une stimulation thermique. Arbitrage utilisateur requis avant implémentation de cette interaction.
+- Silence : le tableau accompagnant SIL-T indiquait aucun traitement direct par l'eau, alors que le document antérieur prévoit une purification magique. Arbitrage utilisateur requis avant implémentation de cette interaction.
+- Les décisions thérapeutiques antérieures concernant saignement, brûlure, poison, corrosion, aveuglement et fracture sont conservées sans modification. Leur présence documentaire ne constitue pas une nouvelle authentification des validations historiques.
+- Les règles transversales d'immédiateté, d'indépendance de l'origine pour les traitements dédiés et de distinction entre neutralisation et réparation restent applicables.
+- Périmètre documentaire : dix afflictions sur treize disposent de sections thérapeutiques ; trempage, déséquilibre et pétrification restent à détailler. Aucun changement Godot, simulation ou fusion dans cette intervention.
