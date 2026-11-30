@@ -84,4 +84,6 @@ run_checked "Sauvegarde et chargement" bash tools/ci/run_godot_checked.sh --log 
 run_checked "Récupération après panne" bash tools/ci/run_godot_checked.sh --log "$sandbox_dir/recovery.log" --expect SAVE_RECOVERY_REGRESSION_OK -- godot --headless --path . res://scenes/tests/save_recovery_regression_smoke.tscn
 run_checked "Isolation des slots" bash tools/ci/run_godot_checked.sh --log "$sandbox_dir/delete.log" --expect SAVE_SLOT0_DELETE_REGRESSION_OK -- godot --headless --path . res://scenes/tests/save_slot0_delete_regression_smoke.tscn
 
+run_checked "Combat A expérimental" bash tools/ci/run_godot_checked.sh --log "$sandbox_dir/combat-a.log" --expect COMBAT_A_EXPERIMENT_OK -- godot --headless --path . --script res://tests/godot/test_combat_a_headless.gd
+
 echo "GODOT_CI_STRICT_OK"
