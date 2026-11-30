@@ -4415,3 +4415,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Traitement de la pétrification indépendant de son origine, conformément à la règle transversale ; aucune modification directe des compétences ni des maîtrises acquises.
 - Cette validation remplace le statut candidat indiqué précédemment. Catalogue : treize afflictions retenues, onze définies en détail ; immersion/trempage et déséquilibre terrestre à approfondir. 78 paires distinctes à examiner.
 - Seuils, durées, coefficients et interactions à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Trempage — décision validée du 30 novembre 2026
+
+- Déclenchement par exposition à l’eau, sans application systématique ; intensité et durée indépendantes.
+- Alourdissement possible de certains vêtements et équipements ; vulnérabilité accrue possible au froid et à la foudre.
+- Résistance spécifique au trempage ; dissipation naturelle par séchage ou traitement indépendant de l’origine.
+- Distinguer trempage, immersion et noyade ; les modalités propres à l’immersion et à la noyade restent à définir. Aucune modification directe des compétences ni des maîtrises.
+- Douze afflictions sur treize définies et validées ; déséquilibre terrestre à approfondir. Les coefficients, seuils et interactions restent à simuler. Aucun changement moteur ni simulation réalisé.
