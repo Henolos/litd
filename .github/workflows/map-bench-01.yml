@@ -53,3 +53,11 @@ jobs:
         with:
           name: map-bench-sector
           path: map-bench-sector.json
+      - name: Compare combined bitset and sector candidates
+        if: always()
+        run: python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: map-bench-combined
+          path: map-bench-combined.json
