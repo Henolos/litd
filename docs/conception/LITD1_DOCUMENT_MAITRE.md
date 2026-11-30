@@ -4601,3 +4601,91 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - Treize afflictions sur treize disposent de décisions thérapeutiques documentées : saignement, brûlure, poison, gel, paralysie, confusion, silence, corrosion, aveuglement, fracture, trempage, déséquilibre, pétrification.
 - Les règles transversales et arbitrages antérieurs restent applicables. Les bilans intermédiaires de couverture sont historiques.
 - Restent à contrôler la cohérence des interactions (78 paires distinctes), les conditions de résolution, les seuils et coefficients, puis les simulations et tests. La couverture documentaire ne vaut pas validation technique. Aucun changement Godot, simulation ou fusion dans cette intervention.
+
+
+### COM-BENCH V1 — matrice préliminaire des 78 paires (30 novembre 2026)
+
+Statut : étude, non validée comme ensemble de nouvelles règles. C = lien conditionnel documenté ; A = interaction élémentaire associée, pas nécessairement interaction directe entre états ; P = proposition à arbitrer ; I = indépendance par défaut. Les catégories conceptuelles validées restent indépendance, synergie, aggravation, antagonisme, transformation. Les codes C/A/P/I décrivent le statut de l'examen, pas un remplacement de ces catégories. Examiner les deux directions et les conditions anatomiques, sources, immunités et ordre de résolution avant implémentation. AFF-01 à AFF-20 conservées. Aucun coefficient, simulation ou changement moteur.
+
+| ID | Affliction A | Affliction B | Code | Observation |
+|---|---|---|---|---|
+| INT-01 | Saignement | Brûlure | A | Cautérisation par feu, risque de brûlure ; pas d'effet automatique de brûlure active. |
+| INT-02 | Saignement | Poison | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-03 | Saignement | Gel | A | Froid ralentit ou suspend saignement ; gel actif seul à préciser. |
+| INT-04 | Saignement | Paralysie | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-05 | Saignement | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-06 | Saignement | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-07 | Saignement | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-08 | Saignement | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-09 | Saignement | Fracture | P | Fracture ouverte pourrait provoquer saignement. |
+| INT-10 | Saignement | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-11 | Saignement | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-12 | Saignement | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-13 | Brûlure | Poison | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-14 | Brûlure | Gel | A | Antagonisme thermique conditionnel. |
+| INT-15 | Brûlure | Paralysie | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-16 | Brûlure | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-17 | Brûlure | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-18 | Brûlure | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-19 | Brûlure | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-20 | Brûlure | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-21 | Brûlure | Trempage | A | Feu sèche, eau éteint certaines brûlures ; pas d'automaticité. |
+| INT-22 | Brûlure | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-23 | Brûlure | Pétrification | P | Feu excessif endommage parties pétrifiées ; effet brûlure active à arbitrer. |
+| INT-24 | Poison | Gel | A | Froid ralentit poison ; gel actif à préciser. |
+| INT-25 | Poison | Paralysie | C | Certains poisons déclenchent paralysie. |
+| INT-26 | Poison | Confusion | C | Certains poisons déclenchent confusion. |
+| INT-27 | Poison | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-28 | Poison | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-29 | Poison | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-30 | Poison | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-31 | Poison | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-32 | Poison | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-33 | Poison | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-34 | Gel | Paralysie | A | Froid peut aggraver paralysie. |
+| INT-35 | Gel | Confusion | A | Froid traite confusion ; gel actif non automatique. |
+| INT-36 | Gel | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-37 | Gel | Corrosion | A | Froid suspend corrosion. |
+| INT-38 | Gel | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-39 | Gel | Fracture | A | Froid réduit temporairement limitations fracture. |
+| INT-40 | Gel | Trempage | C | Trempage augmente vulnérabilité au froid ; transformation possible en gel. |
+| INT-41 | Gel | Déséquilibre | P | Mobilité réduite ou glace pourrait favoriser déséquilibre. |
+| INT-42 | Gel | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-43 | Paralysie | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-44 | Paralysie | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-45 | Paralysie | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-46 | Paralysie | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-47 | Paralysie | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-48 | Paralysie | Trempage | C | Trempage peut amplifier effets foudre dont paralysie. |
+| INT-49 | Paralysie | Déséquilibre | P | Paralysie motrice pourrait compromettre appuis ou vol. |
+| INT-50 | Paralysie | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-51 | Confusion | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-52 | Confusion | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-53 | Confusion | Aveuglement | P | Limitations perceptives superposées ; éviter pénalités arbitraires. |
+| INT-54 | Confusion | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-55 | Confusion | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-56 | Confusion | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-57 | Confusion | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-58 | Silence | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-59 | Silence | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-60 | Silence | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-61 | Silence | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-62 | Silence | Déséquilibre | A | Vent excessif lors du traitement silence peut provoquer déséquilibre. |
+| INT-63 | Silence | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-64 | Corrosion | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-65 | Corrosion | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-66 | Corrosion | Trempage | A | Eau neutralise corrosion ; trempage actif non automatiquement thérapeutique. |
+| INT-67 | Corrosion | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-68 | Corrosion | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-69 | Aveuglement | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-70 | Aveuglement | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-71 | Aveuglement | Déséquilibre | P | Perte vision pourrait compromettre déplacements. |
+| INT-72 | Aveuglement | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-73 | Fracture | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-74 | Fracture | Déséquilibre | P | Fracture compromet appuis ; chute pourrait provoquer fracture. |
+| INT-75 | Fracture | Pétrification | C | Fractures pendant pétrification persistent après traitement. |
+| INT-76 | Trempage | Déséquilibre | P | Alourdissement ou terrain glissant pourrait favoriser déséquilibre. |
+| INT-77 | Trempage | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-78 | Déséquilibre | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+
+Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 interactions élémentaires associées, 8 propositions, 54 indépendances par défaut. Audit de cohérence approfondi et arbitrages encore requis. Ne pas confondre couverture et validation.
