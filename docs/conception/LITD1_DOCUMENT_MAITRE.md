@@ -4236,3 +4236,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Exemples : bras blessé du bretteur, parade affaiblie ; jambes blessées de l’assassin, esquive affaiblie ; bras portant le bouclier blessé du guerrier, blocage affaibli. Les protections magiques ne sont affectées que si la blessure entrave effectivement leur exécution.
 - La défense naturelle reste prioritaire tant qu’elle est réalisable, même affaiblie. Si un moyen devient impossible, vérifier les autres moyens de la même défense avant le recours à une défense secondaire compatible. Aucun second essai automatique après un échec.
 - Les pénalités, seuils fonctionnels et interactions seront déterminés par simulation selon l’anatomie et les capacités du combattant. V4.2 et CIB-19 restent applicables. Aucun changement moteur ni benchmark réalisé.
+
+### Initiative dynamique déterministe — décision validée du 30 novembre 2026
+
+- Cette décision remplace la composante aléatoire du modèle E du 26 novembre et les dispositions INIT-07, INIT-11, INIT-12, INIT-18 et INIT-19 relatives aux tirages. Les autres règles INIT restent applicables.
+- Recalcul au début de chaque round, ordre visible et verrouillé pendant le round. L’initiative dépend de l’agilité, du poids et de l’encombrement de l’équipement, des blessures, de la fatigue, des compétences et des effets magiques. Aucun tirage aléatoire dans le calcul ou le départage.
+- À initiative égale : priorité à la meilleure agilité, puis au moindre encombrement, puis à un identifiant stable attribué au début du combat. Vérifier par simulation l’absence de biais systématique entre héros et ennemis ; modalités d’attribution des identifiants des arrivants à préciser.
+- Conserver l’ordre du round et les données nécessaires au départage dans la sauvegarde ; aucun recalcul artificiel à la reprise. Le bonus collectif léger de guet-apens déjoué reste limité au premier round. Aucun PA supplémentaire.
+- Formules, coefficients et vérifications d’équilibrage restent ouverts. Aucun changement moteur ni benchmark réalisé.
