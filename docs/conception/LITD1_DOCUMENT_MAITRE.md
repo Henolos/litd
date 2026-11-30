@@ -4390,3 +4390,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Traitement indépendant de l’origine ; persistance après combat jusqu’à guérison, stabilisation temporaire possible.
 - Aucune modification directe des compétences ou maîtrises. Durées de guérison, seuils et conséquences fonctionnelles à simuler.
 - Les dix afflictions de cette série sont désormais validées sur le plan conceptuel. Aucun changement moteur ni simulation réalisé.
+
+### Extension des afflictions et interactions — décisions du 30 novembre 2026
+
+- Ajout validé de deux afflictions : immersion/trempage (eau) et déséquilibre (vent). Le vent doit pouvoir empêcher les créatures volantes de voler. Modalités, seuils, chute éventuelle et distinction immersion/trempage à détailler et valider ; aucun ajout de type de dégâts décidé ici.
+- Périmètre : douze afflictions, dont dix détaillées et deux à détailler ; 66 paires distinctes à examiner.
+- Cinq catégories d’interactions validées : indépendance par défaut, synergie, aggravation, antagonisme, transformation ; aucune propagation infinie.
+- Principe brûlure/gel validé : la chaleur peut réduire le gel, le froid peut réduire une brûlure thermique active sans effacer les lésions ; une brûlure due au froid ne relève pas automatiquement de cette neutralisation. Conditions et coefficients à simuler.
+- Règles transversales de traitement indépendant de l’origine et de préservation des compétences applicables. Aucun changement moteur ni simulation réalisé.
