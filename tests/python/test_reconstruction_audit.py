@@ -169,3 +169,17 @@ def test_guild_ui_prototype_cannot_authorize_retired_runtime(foundation):
 
 def test_real_repository_matches_reset_manifest():
     assert validate() == []
+
+
+def test_combat_a_exact_scope(foundation):
+    script = 'scripts/prototype/combat_a.gd'
+    scene = 'scenes/prototype/combat_a.tscn'
+    for name in (script, scene):
+        (foundation/name).parent.mkdir(parents=True, exist_ok=True)
+        (foundation/name).write_text('')
+    path = foundation/'docs/reconstruction/COMBAT_A_PROTOTYPE_MANIFEST.json'
+    assert any(e.startswith('technical_script_scope:') for e in validate(foundation))
+    path.write_text(json.dumps({'phase':'combat_a_experiment','scripts':[script],'scenes':[scene]}))
+    assert validate(foundation) == []
+    path.write_text(json.dumps({'phase':'combat_a_experiment','scripts':['scripts/ui/main.gd'],'scenes':[scene]}))
+    assert 'invalid_combat_a_prototype_manifest' in validate(foundation)
