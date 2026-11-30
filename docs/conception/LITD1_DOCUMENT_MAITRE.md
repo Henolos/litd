@@ -4888,3 +4888,13 @@ Statut : constats documentaires et risques à arbitrer, aucune nouvelle règle v
 - AUD-08 : préciser la consommation du trempage lors de sa transformation en gel et la persistance de l'immersion (INT-GE07).
 
 Priorité proposée : AUD-01, AUD-02 et AUD-03, puis ordre de résolution, immunités, contrôle, transformation et consolidation documentaire. Aucun coefficient fixé, aucune simulation, modification Godot ou fusion. Les constats ne constituent pas une validation des solutions.
+
+
+### COM-BENCH V1 — AUD-01 : garanties validées
+
+- AUD-01-R01 : chaque événement de combat possède un identifiant unique.
+- AUD-01-R02 : chaque conséquence secondaire conserve la référence de son événement d'origine.
+- AUD-01-R03 : une même interaction ne peut pas se déclencher indéfiniment à partir du même événement et du même état anatomique.
+- AUD-01-R04 : une nouvelle action ou une nouvelle modification réelle de l'état de la cible peut déclencher une nouvelle interaction.
+- AUD-01-R05 : le moteur dispose d'une limite de sécurité supplémentaire pour interrompre toute propagation anormale et enregistrer l'anomalie.
+- Validation explicite : « Je valide et corrigeons les risques et incohérence trouvés ». Garanties validées en conception ; terminaison effective, seuil de sécurité et tests non démontrés. Aucun changement moteur ni fusion.
