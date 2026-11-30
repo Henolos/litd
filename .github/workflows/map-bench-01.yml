@@ -37,3 +37,11 @@ jobs:
         with:
           name: map-bench-sweep
           path: map-bench-sweep.json
+      - name: Compare isolated optimization candidates
+        if: always()
+        run: python tools/qa/map_bench_01/compare.py reference-v110/tools/qa/litd_exploration_validator/v1_10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: map-bench-compare
+          path: map-bench-compare.json
