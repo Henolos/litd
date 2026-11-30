@@ -4720,7 +4720,7 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-BR04 : une brûlure peut provoquer un aveuglement si elle endommage les fonctions visuelles.
 - INT-BR05 : le trempage ne neutralise pas automatiquement une brûlure. Une application d'eau compatible peut néanmoins éteindre une brûlure thermique active.
 - INT-BR06 : une brûlure active ne fissure pas automatiquement les parties pétrifiées. Une exposition excessive au feu peut en revanche les endommager.
-- INT-BR07 : les cinq autres paires restent indépendantes : poison, corrosion, fracture, déséquilibre et pétrification (hors exposition au feu précisée par BR06).
+- INT-BR07 : les cinq autres paires restent indépendantes : poison, confusion, corrosion, fracture et déséquilibre.
 - INT-BR08 : toutes ces interactions respectent les conditions anatomiques, les résistances et les immunités de la cible.
 - Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-13 à INT-23. Couverture validée : 23/78. Aucun changement moteur, simulation ou fusion.
 
@@ -4931,7 +4931,7 @@ Conditions communes : chaque interaction conditionnelle respecte anatomie, maté
 | INT-11 | Saignement | Déséquilibre | Déséquilibre → chute → saignement | INT-SA03 | CT-11 |
 | INT-12 | Saignement | Pétrification | Indépendance | INT-SA05 | CT-12 |
 | INT-13 | Brûlure | Poison | Indépendance | INT-BR07 | CT-13 |
-| INT-14 | Brûlure | Gel | Antagonisme thermique conditionnel | INT-BR01 | CT-14 |
+| INT-14 | Brûlure | Gel | Aucune neutralisation automatique ; interaction thermique sous conditions compatibles | INT-BR01 | CT-14 |
 | INT-15 | Brûlure | Paralysie | Brûlure → paralysie anatomique | INT-BR02 | CT-15 |
 | INT-16 | Brûlure | Confusion | Indépendance | INT-BR07 | CT-16 |
 | INT-17 | Brûlure | Silence | Brûlure → silence anatomique | INT-BR03 | CT-17 |
@@ -4957,7 +4957,7 @@ Conditions communes : chaque interaction conditionnelle respecte anatomie, maté
 | INT-37 | Gel | Corrosion | Indépendance ; froid suspend corrosion | INT-GE04 | CT-37 |
 | INT-38 | Gel | Aveuglement | Gel → aveuglement | INT-GE05 | CT-38 |
 | INT-39 | Gel | Fracture | Indépendance ; froid soulage | INT-GE06 | CT-39 |
-| INT-40 | Gel | Trempage | Trempage → gel sous froid | INT-GE07 | CT-40 |
+| INT-40 | Gel | Trempage | Trempage augmente la vulnérabilité au froid ; transformation partielle ou complète sous froid compatible | INT-GE07, AUD-08 | CT-40 |
 | INT-41 | Gel | Déséquilibre | Gel → déséquilibre | INT-GE08 | CT-41 |
 | INT-42 | Gel | Pétrification | Indépendance | INT-GE09 | CT-42 |
 | INT-43 | Paralysie | Confusion | Indépendance | INT-PA01 | CT-43 |
@@ -4988,15 +4988,35 @@ Conditions communes : chaque interaction conditionnelle respecte anatomie, maté
 | INT-68 | Corrosion | Pétrification | Corrosion → dommage minéral compatible | INT-CR05, INT-CR06 | CT-68 |
 | INT-69 | Aveuglement | Fracture | Fracture → aveuglement | INT-AV01 | CT-69 |
 | INT-70 | Aveuglement | Trempage | Indépendance ; eau traite | INT-AV02 | CT-70 |
-| INT-71 | Aveuglement | Déséquilibre | Aveuglement → déséquilibre | INT-AV03 | CT-71 |
+| INT-71 | Aveuglement | Déséquilibre | Aveuglement → déséquilibre si orientation visuelle nécessaire ; compensation perceptive possible | INT-AV03, INT-AV04 | CT-71 |
 | INT-72 | Aveuglement | Pétrification | Pétrification → aveuglement | INT-AV05 | CT-72 |
 | INT-73 | Fracture | Trempage | Indépendance ; eau magique répare | INT-FR01, INT-FR02 | CT-73 |
 | INT-74 | Fracture | Déséquilibre | Fracture ↔ déséquilibre via chute | INT-FR03, INT-FR04 | CT-74 |
-| INT-75 | Fracture | Pétrification | Coexistence ; impact → fracture minérale | INT-FR05, INT-FR06, INT-FR07 | CT-75 |
+| INT-75 | Fracture | Pétrification | Coexistence ; contraintes mécaniques dépassant la résistance → fracture minérale ; aucune réparation automatique | INT-FR05, INT-FR06, INT-FR07 | CT-75 |
 | INT-76 | Trempage | Déséquilibre | Trempage → déséquilibre | INT-TR01, INT-TR02, INT-TR03 | CT-76 |
 | INT-77 | Trempage | Pétrification | Indépendance | INT-TR04, INT-TR05, INT-TR06 | CT-77 |
-| INT-78 | Déséquilibre | Pétrification | Pétrification → déséquilibre → chute → dommage minéral | INT-DE01, INT-DE02, INT-DE03, INT-DE04, INT-DE05 | CT-78 |
+| INT-78 | Déséquilibre | Pétrification | Pétrification → déséquilibre → chute → dommage minéral ; neutralisation sans restauration automatique de l'équilibre ni réparation des lésions | INT-DE01, INT-DE02, INT-DE03, INT-DE04, INT-DE05, INT-DE06, INT-DE07 | CT-78 |
 
 #### Contrôle documentaire cycle 2
 
 Contrôles structurels exécutés : 78 lignes, 78 identifiants uniques, 78 paires non ordonnées uniques, références de règles présentes dans le document. Vérification de fidélité sémantique indépendante et tests runtime non réalisés. AUD-01 à AUD-05 et AUD-08 : orientations validées, preuves techniques restantes ; AUD-06 : choix ouvert ; AUD-07 : consolidation produite, contrôle final de fidélité restant. Aucun coefficient fixé, aucune modification Godot, simulation ou fusion.
+
+
+### COM-BENCH V1 — étude comparative et corrections FID
+
+Synthèse de l'étude comparative précédente, sans nouvelle vérification externe lors de cette sauvegarde. Références communautaires et expérimentales à revalider avant choix définitif ; aucun accès au code source ni test direct des jeux.
+
+- Baldur's Gate 3 : groupes de compatibilité, priorités et moments de résolution.
+- Divinity: Original Sin 2 : protections et interactions élémentaires explicites.
+- Genshin Impact : quantités élémentaires, consommation et transformations partielles (modèle communautaire KQM).
+- Elden Ring : accumulation et seuils spécifiques.
+- Darkest Dungeon 1 : résistance temporaire aux contrôles et instances de dégâts persistants.
+- Darkest Dungeon 2 : lisibilité et résolution des dégâts persistants par tour.
+- Monster Hunter: World : seuils de tolérance croissants.
+- Guild Wars 2 : modes de cumul et barre de défiance.
+- Pokémon : distinction états persistants et temporaires.
+- Path of Exile : modes de cumul différenciés, conservation des instances.
+
+OPT-01 seuils spécifiques ; OPT-02 cumuls différenciés ; OPT-03 quantités élémentaires consommables ; OPT-04 tolérance croissante ; OPT-05 compatibilité et priorités ; OPT-06 moments de résolution ; OPT-07 prévisualisation ; OPT-08 journal causal. Toutes restent candidates, à examiner individuellement. Aucun changement des six éléments, treize afflictions, traitements immédiats, anatomie, persistance, initiative ou symétrie héros/ennemis.
+
+FID-01 à FID-06 : corrections éditoriales appliquées à BR07 et INT-14/40/71/75/78, sans nouvelle mécanique. BR07 : confusion rétablie conformément à INT-16 et à l'indépendance par défaut INT-R01/R03 ; pétrification reste traitée par BR06. Contrôle de relecture et unicité des 78 paires prévu après écriture. Aucun test runtime, coefficient, changement Godot ou fusion.
