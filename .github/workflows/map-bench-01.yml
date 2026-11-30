@@ -74,3 +74,6 @@ jobs:
       - name: Qualify campaign isolation and objective dependencies
         if: always()
         run: python tools/qa/map_bench_01/qualification.py reference-v110/tools/qa/litd_exploration_validator/v1_10
+      - name: Verify physical witness reconstruction
+        if: always()
+        run: python tools/qa/map_bench_01/test_physical_path.py
