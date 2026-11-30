@@ -4338,3 +4338,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Résistance à la paralysie indépendante de la résistance aux dégâts, notamment de foudre (AFF-08).
 - Neutralisation naturelle ou traitement compatible ; plafonnement des cumuls pour empêcher un contrôle indéfiniment renouvelé (AFF-06, AFF-12).
 - Durées, seuils, coefficients et modalités de cumul à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Confusion — décision validée du 30 novembre 2026
+
+- Perturbation de la perception ou de la concentration, sans modification directe des compétences acquises ni des maîtrises.
+- Erreurs de ciblage ou d’exécution possibles selon intensité, liées aux fonctions affectées ; aucune perte de contrôle ni attaque alliée systématique. Ces conséquences éventuelles restent à étudier par simulation.
+- Déclenchement possible par certains sorts, poisons ou capacités de créatures ; intensité et durée indépendantes ; résistance spécifique.
+- Aggravation possible avec cumul plafonné ; dissipation naturelle ou traitement compatible.
+- AFF-01 à AFF-20 et règle transversale sur les compétences conservées. Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
