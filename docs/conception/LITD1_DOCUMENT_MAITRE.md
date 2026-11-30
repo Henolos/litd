@@ -2254,6 +2254,8 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 
 Le joueur peut poursuivre plusieurs missions pendant une même expédition, à condition que leurs objectifs et leurs conditions soient compatibles.
 
+Précision MAP-PT-001 (30 novembre 2026) : toutes les quêtes acceptées avant un même départ de la Guilde partagent une seule génération ; les quêtes commencées après le départ ne déclenchent aucune recomposition.
+
 1. Une expédition peut permettre de poursuivre plusieurs missions.
 2. Les missions doivent respecter le périmètre régional de l'expédition.
 3. Une mission peut progresser sans être entièrement accomplie.
@@ -2337,7 +2339,7 @@ La carte et l'état effectif du monde sont communs aux missions compatibles. Acc
 **VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-03 concernant la génération procédurale hybride structurée des cartes, avec les douze règles complémentaires proposées. Enregistre cette décision et réconcilie V7.19 et V7.24. »
 
 1. Chaque région possède sa propre bibliothèque de lieux, rencontres et événements conçus manuellement.
-2. Chaque nouvelle expédition produit une nouvelle configuration procédurale.
+2. Chaque départ effectif de la Guilde pour une quête ou une expédition produit une seule configuration procédurale des régions et donjons concernés, quel que soit le nombre de quêtes. Voir MAP-PT-001 (30 novembre 2026).
 3. L'assemblage respecte l'identité artistique, écologique et territoriale de la région.
 4. Les contraintes narratives prévalent sur les choix aléatoires.
 5. Les objectifs obligatoires restent accessibles lorsque leurs prérequis sont réunis.
@@ -2353,7 +2355,7 @@ Les dimensions, la densité, les algorithmes et les proportions des différents 
 
 ### Réconciliation V7.19 et V7.24
 
-ARCH-03 confirme les principes communs de ces sections historiques : nouvelle configuration par expédition, stabilité intra-expédition, découverte progressive, identité régionale, assemblage sous contraintes et persistance. ARCH-03 fait autorité ; les formulations historiques ci-dessous sont conservées comme provenance, sans prétendre avoir retrouvé leurs accords originaux ni valider par transitivité leurs références. ARCH-01, ARCH-02, V7.38 et V7.43 restent applicables. Aucun changement de mission ne déclenche de recomposition automatique. Aucun code ou test runtime modifié.
+ARCH-03 confirme les principes communs de ces sections historiques : nouvelle configuration par départ de la Guilde pour une quête ou expédition, stabilité jusqu'au retour, découverte progressive, identité régionale, assemblage sous contraintes et persistance. MAP-PT-001 précise le déclencheur et prévaut sur les formulations historiques V7.19 et V7.24, conservées comme provenance. ARCH-03 fait autorité ; les formulations historiques ci-dessous sont conservées comme provenance, sans prétendre avoir retrouvé leurs accords originaux ni valider par transitivité leurs références. ARCH-01, ARCH-02, V7.38 et V7.43 restent applicables. Aucun changement de mission ne déclenche de recomposition automatique. Aucun code ou test runtime modifié.
 
 ### Sources historiques (commit f558dbf)
 
@@ -4141,4 +4143,4 @@ Ces règles complètent la réconciliation architecturale du 28 novembre et les 
 - Playtest : région de 13 nœuds, donjon de 15 nœuds. Autres cibles expérimentales : régions de 80 et 150, donjons de 60 et 120 nœuds ; aucune taille définitive de production imposée.
 - Réseau de navigation indépendant de l'illustration ; zoom et contrôles topologiques à réaliser. Conserver les règles de temps, de retours réels, de brouillard et de chemins secrets.
 
-**Arbitrage utilisateur du 30 novembre 2026 — déclencheur définitif en conception :** le départ de la Guilde pour une quête ou une expédition déclenche la génération régionale et des donjons concernés. Toute quête démarrant après ce départ, y compris une quête secondaire ou imbriquée, conserve la configuration procédurale existante. Cette règle remplace le critère antérieur d'absence de quête ou expédition active. Les transformations légitimes et conséquences persistantes restent applicables. La carte mondiale est générée uniquement au début d'une nouvelle partie. Tester ces invariants. Réconcilier ARCH-01/02/03, V7.19, V7.24 et PR #667 avant fusion ; aucun changement moteur ni test runtime dans cet ajout.
+**Arbitrage utilisateur du 30 novembre 2026 — déclencheur définitif en conception :** le départ de la Guilde pour une quête ou une expédition déclenche la génération régionale et des donjons concernés. Toute quête démarrant après ce départ, y compris une quête secondaire ou imbriquée, conserve la configuration procédurale existante. Cette règle remplace le critère antérieur d'absence de quête ou expédition active. Les transformations légitimes et conséquences persistantes restent applicables. La carte mondiale est générée uniquement au début d'une nouvelle partie. Tester ces invariants. ARCH-01 et ARCH-03 explicités dans ce document ; ARCH-02 conserve ses règles distinctes de renouvellement des rencontres et ressources, sans autoriser de recomposition supplémentaire. V7.19 et V7.24 historiques subordonnées au déclencheur MAP-PT-001. Réconcilier la PR #667 et les autres références historiques avant fusion ; aucun changement moteur ni test runtime dans cet ajout.
