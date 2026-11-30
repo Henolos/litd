@@ -22,4 +22,25 @@ class Tests(unittest.TestCase):
         steps,r=reconstruct(g,["e","a","z","e"]);self.assertEqual(steps,[0,1,4,5])
     def test_budget(self):
         with self.assertRaises(ValueError):reconstruct(graph(),["e","a","z"],limit=1)
+    def test_exact_target(self):
+        g=graph();g["edges"].insert(3,{"from":"a","to":"z"})
+        _,r=reconstruct(g,["e","a","z","e"])
+        target=r["state"].copy();target["resources"]={};target["rewards"]={"door"}
+        steps,actual=reconstruct(g,["e","a","z","e"],target=target)
+        self.assertEqual(actual["state"],target)
+        self.assertIn(4,steps)
+    def test_impossible_target(self):
+        g=graph()
+        with self.assertRaises(ValueError):reconstruct(g,["e","a","z"],target={})
+    def test_abandonment_closure(self):
+        from expedition_validator import PersistentState
+        g=graph();g["abandonable_objectives"]=["z"];g["abandon_closes_expedition"]=True;g["nodes"][0]["allow_abandon"]=True
+        r=analyze(g,schema,campaign_id="A")
+        self.assertEqual(r.status,"valid")
+        self.assertTrue(r.abandoned)
+        for snapshot in r.abandoned:
+            self.assertEqual(snapshot.campaign_id,"A")
+            self.assertIn("witness",snapshot.closures)
+            self.assertEqual(analyze(g,schema,snapshot,campaign_id="A").status,"closed")
+            self.assertEqual(analyze(g,schema,snapshot,campaign_id="B").status,"invalid_schema")
 if __name__=="__main__":unittest.main(verbosity=2)
