@@ -4153,3 +4153,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Pénétration dépendant des armes, sorts et compétences.
 - Une mécanique de maîtrise des armes et des sorts est obligatoire, distincte des six caractéristiques fondamentales. Étudier son articulation avec la maîtrise individuelle déjà documentée (situations résolues, contributions significatives, jalons, succession), sans créer de système parallèle ni réactiver les clauses historiques suspendues de classes, maîtrise et emplacements. Granularité, acquisition, seuils, effets, plafonds et règles de transfert à préciser explicitement avant implémentation.
 - Critiques sur les soins : à étudier. Aucun coefficient, formule, liste de familles d’armes, effet critique particulier ou barème de maîtrise n’est validé ici. V4.2 (un PA par tour) demeure inchangée.
+
+### Double maîtrise des armes — précision utilisateur du 30 novembre 2026
+
+- Chaque classe de héros utilise une famille d’armes associée, pour simplifier le système.
+- La maîtrise des armes comporte deux niveaux distincts : maîtrise générale de la famille d’armes et maîtrise spécifique de l’arme utilisée.
+- La maîtrise individuelle des sorts demeure applicable. Une éventuelle maîtrise générale par école magique n’est pas arbitrée.
+- Acquisition, progression, effets respectifs, identité de l’arme spécifique (type, modèle ou exemplaire), transfert, changement de classe et coefficients restent à définir. Aucun barème ni système parallèle n’est validé.
