@@ -5102,3 +5102,41 @@ Accord « go » en réponse à la proposition de validation des seize règles et
 - OPT-03-R16 : Les coefficients de transformation seront déterminés par simulation.
 
 Propriétés candidates : feu (intensité thermique, exposition), froid (refroidissement, exposition), foudre (puissance, conductivité, propagation), eau (quantité, saturation, immersion), vent (force, direction, durée), terre (quantité, masse, résistance, absorption). Les quinze paires élémentaires restent à examiner ; aucune nouvelle interaction approuvée par cette validation. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — Registre des quinze paires élémentaires
+
+Registre candidat ; seule EL-01 est approuvée à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+
+- EL-01 : Feu + Froid : opposition thermique — validé en conception
+- EL-02 : Feu + Foudre : inflammation conditionnelle — candidat
+- EL-03 : Feu + Eau : évaporation, extinction — candidat
+- EL-04 : Feu + Vent : propagation ou extinction — candidat
+- EL-05 : Feu + Terre : étouffement, transformation thermique — candidat
+- EL-06 : Froid + Foudre : conductivité conditionnelle — candidat
+- EL-07 : Froid + Eau : congélation — candidat
+- EL-08 : Froid + Vent : refroidissement — candidat
+- EL-09 : Froid + Terre : résistance des matériaux — candidat
+- EL-10 : Foudre + Eau : propagation électrique — candidat
+- EL-11 : Foudre + Vent : indépendance par défaut — candidat
+- EL-12 : Foudre + Terre : conduction ou isolation — candidat
+- EL-13 : Eau + Vent : dispersion, séchage — candidat
+- EL-14 : Eau + Terre : absorption, saturation, boue — candidat
+- EL-15 : Vent + Terre : dispersion, poussière, érosion — candidat
+
+#### EL-01 — Feu et Froid, validé
+
+Accord « go » sur les dix règles proposées.
+
+- EL-01-R01 : Le feu et le froid peuvent s'opposer thermiquement.
+- EL-01-R02 : Leur opposition dépend de leur puissance et de leur exposition effective.
+- EL-01-R03 : Les interactions tiennent compte de la localisation.
+- EL-01-R04 : Une neutralisation partielle est possible.
+- EL-01-R05 : Une puissance résiduelle peut provoquer une nouvelle affliction compatible.
+- EL-01-R06 : Le feu et le froid peuvent coexister sur des zones différentes.
+- EL-01-R07 : Les résistances, immunités et matériaux restent déterminants.
+- EL-01-R08 : Les lésions préexistantes persistent après neutralisation.
+- EL-01-R09 : Aucune transformation ne doit provoquer de boucle infinie.
+- EL-01-R10 : Les coefficients seront déterminés par simulation.
+
+Les traitements déjà validés restent applicables : feu contre gel, froid contre brûlure selon conditions ; excès susceptible de provoquer brûlure ou gel. Pas de neutralisation automatique entre afflictions, ni de réparation automatique. Aucun coefficient, simulation, changement Godot ou fusion.
