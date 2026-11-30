@@ -4222,3 +4222,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - La défense secondaire dépend des capacités individuelles, sans bonus artificiel de classe. Exemple : bretteur désarmé ou guerrier confronté à une attaque impossible à bloquer pouvant tenter une esquive compatible.
 - Pour les magiciens : protections magiques passives automatiques selon les compétences et effets disponibles ; sorts et techniques défensives actifs consommant le PA ; défense physique secondaire compatible selon capacités et équipement.
 - Ces règles ne fixent ni les probabilités, ni les coefficients, ni le cumul des protections, ni l’ordre de résolution détaillé : ces éléments restent à étudier par simulation. V4.2 demeure applicable. Aucun changement moteur ni benchmark réalisé.
+
+### Moyens d’exécution de la défense naturelle — décision validée du 30 novembre 2026
+
+- La classe détermine le type de défense naturelle, non un équipement unique pour son exécution. Avant de recourir à une défense secondaire, vérifier si la défense naturelle reste réalisable par un autre moyen compatible avec l’anatomie, l’équipement, les maîtrises et l’attaque.
+- Exemple : un guerrier bloque prioritairement avec son bouclier ; si le bras portant le bouclier est amputé, il peut encore bloquer avec son arme si celle-ci et ses capacités restantes le permettent. Si aucun moyen de blocage n’est réalisable, appliquer la règle de défense secondaire déjà validée. Un échec de blocage ne donne pas droit à une nouvelle tentative automatique.
+- Le blocage avec une arme et la parade constituent deux mécanismes distincts. Leurs conditions détaillées et différences d’efficacité seront étudiées en simulation.
+- Règle applicable aux héros et ennemis, sans PA supplémentaire pour les défenses passives. Aucun changement moteur ni benchmark réalisé.
