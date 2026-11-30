@@ -19,5 +19,34 @@
     "human_ethnic_diversity_required": true,
     "redesign_existing_four": false
   },
-  "note": "Mathilde, Marec, Anouk et Aurélien ne sont plus membres du quatuor de départ. La nouvelle composition n'est pas encore définie. Les quatre fiches restent des références de conception disponibles, sans statut de héros de départ."
+  "note": "L'ancien quatuor reste exclu. La composition narrative du prologue est confirmée ; le roster technique reste non assigné.",
+  "narrative_party": {
+    "status": "confirmed",
+    "decision_date": "2026-11-30",
+    "decision_ref": "docs/knowledge/decisions/ADR-20261130-compagnie-prologue.md",
+    "members": [
+      {
+        "role": "companion",
+        "provisional_name": "Mara",
+        "motivation": "Ouvrir une auberge et devenir une cheffe reconnue."
+      },
+      {
+        "role": "companion",
+        "provisional_name": "Wei",
+        "motivation": "Ne pas être oublié."
+      },
+      {
+        "role": "companion",
+        "provisional_name": "Sami",
+        "motivation": "Partager les savoirs dans une bibliothèque ouverte à tous."
+      },
+      {
+        "role": "player_created",
+        "provisional_name": null,
+        "motivation": null
+      }
+    ],
+    "technical_assignment": "pending",
+    "formation_order": "unassigned"
+  }
 }
