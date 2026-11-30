@@ -4131,4 +4131,13 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 | Intelligence | Puissance magique |
 | Chance | Taux de critique et de butin exceptionnel |
 
-**VALIDÉ EN CONCEPTION — décision complémentaire du 30 novembre 2026 :** suppression de l’Endurance comme caractéristique fondamentale (option D). Le référentiel comporte exactement les six caractéristiques ci-dessus. Cette suppression ne tranche pas l’existence éventuelle d’un système de fatigue distinct. Les fonctions secondaires, échelles, coefficients, progression, plafonds, modalités de chance collective et formules ne sont pas validés. Cette décision ne réintroduit aucune ancienne statistique ni aucun ancien ennemi. Elle ne modifie pas V4.2 : un PA par combattant et par tour, héros comme ennemis ; les propositions expérimentales à plusieurs PA ne constituent pas une règle de LITD. Les règles de fiche de caractéristiques (valeur effective puis détail des contributions) restent applicables. Aucune implémentation ni validation technique n'est revendiquée.
+**VALIDÉ EN CONCEPTION — décision complémentaire du 30 novembre 2026 :** suppression de l’Endurance comme caractéristique fondamentale (option D). Le référentiel comporte exactement les six caractéristiques ci-dessus. Cette suppression ne tranche pas l’existence éventuelle d’un système de fatigue distinct. Les fonctions secondaires, coefficients, plafonds, modalités de chance collective et formules restent à arbitrer. Les principes de progression et l’échelle sont précisés ci-dessous. Cette décision ne réintroduit aucune ancienne statistique ni aucun ancien ennemi. Elle ne modifie pas V4.2 : un PA par combattant et par tour, héros comme ennemis ; les propositions expérimentales à plusieurs PA ne constituent pas une règle de LITD. Les règles de fiche de caractéristiques (valeur effective puis détail des contributions) restent applicables. Aucune implémentation ni validation technique n'est revendiquée.
+
+### Progression des caractéristiques — décision validée du 30 novembre 2026
+
+- Échelle de référence : 1 à 20, sans préjuger du plafond absolu.
+- Attribution libre des points de caractéristiques obtenus par niveau ; bonus d’équipements et d’événements autorisés.
+- Plafond définitif, budget initial et nombre de points gagnés par niveau : à déterminer après simulation.
+- Répartition initiale des héros recrutés : à déterminer.
+- Les points de caractéristiques ne sont pas assimilés aux points de compétence ou aux emplacements passifs. Les règles existantes d’héritage du niveau et les éventuelles contraintes de classe devront être réconciliées explicitement avant implémentation ; aucun changement implicite de ces règles.
+- Aucune valeur expérimentale antérieure n’est validée par cette décision. Aucun benchmark ni changement moteur réalisé.
