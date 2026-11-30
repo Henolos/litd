@@ -4368,3 +4368,9 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Un traitement contre les brûlures traite toutes les brûlures, quelle que soit leur origine, y compris les brûlures dues au gel. Cette règle complète les décisions antérieures sur brûlure et gel et prévaut sur toute formulation incompatible.
 - Distinguer la brûlure due au froid de l’immobilisation par le gel : traiter une brûlure ne signifie pas automatiquement supprimer une autre affliction concomitante. Les modalités de guérison et de neutralisation restent distinctes selon les règles existantes.
 - Aucun changement moteur ni simulation réalisé.
+
+### Règle transversale obligatoire — traitements de toutes les afflictions (30 novembre 2026)
+
+- Pour toutes les afflictions, un traitement destiné à une affliction donnée agit indépendamment de son origine, de son agent causal et du mode d’application. Aucun traitement spécifique à une origine n’est requis pour une même affliction.
+- Cette règle s’applique aux afflictions existantes et futures et prévaut sur toute formulation antérieure incompatible concernant la compatibilité avec l’origine du mal.
+- Les résistances, immunités, intensités et durées restent distinctes ; traiter une affliction ne neutralise pas automatiquement les autres afflictions concomitantes ni ne répare automatiquement les dommages déjà occasionnés. Les modalités et l’efficacité restent à simuler.
