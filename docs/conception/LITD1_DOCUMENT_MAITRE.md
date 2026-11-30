@@ -4910,7 +4910,7 @@ Validation explicite : « je valise » en réponse à la validation commune AUD-
 - AUD-05 : ordre proposé validé en conception : identification action/sources, protections/résistances, calcul dégâts et traitements, effets directs, conséquences anatomiques, interactions secondaires, fonctions, survie/fin de combat, enregistrement. INIT et FIN restent applicables. Priorités intra-phase et tests restent ouverts.
 - AUD-06 : comparer résistance progressive, rendement décroissant et protection temporaire ; aucun mécanisme définitif sélectionné ; préserver les incapacités anatomiques réelles.
 - AUD-07 : matrice consolidée ci-dessous remplace la matrice préliminaire comme index normatif des paires ; les règles détaillées validées et traitements associés restent applicables. Les références CT sont des identifiants de scénarios à préparer, non des tests exécutés.
-- AUD-08 : froid insuffisant maintient trempage ; seuil atteint transforme intégralement l'état de trempage concerné en gel ; immersion maintenue si la cible demeure dans l'eau ; dégel au seuil peut rétablir le trempage selon l'eau disponible ; aucune transformation partielle, création artificielle d'eau ni boucle.
+- AUD-08 : froid insuffisant maintient trempage ; seuil atteint permet la transition de l'affliction trempage vers gel, sans simulation de changement d'état de la matière ; immersion maintenue si la cible demeure dans l'eau ; retour du trempage uniquement selon exposition ou eau disponible ; aucune boucle.
 
 #### Matrice consolidée des 78 paires
 
@@ -4957,7 +4957,7 @@ Conditions communes : chaque interaction conditionnelle respecte anatomie, maté
 | INT-37 | Gel | Corrosion | Indépendance ; froid suspend corrosion | INT-GE04 | CT-37 |
 | INT-38 | Gel | Aveuglement | Gel → aveuglement | INT-GE05 | CT-38 |
 | INT-39 | Gel | Fracture | Indépendance ; froid soulage | INT-GE06 | CT-39 |
-| INT-40 | Gel | Trempage | Trempage augmente la vulnérabilité au froid ; transformation binaire au seuil sous froid compatible | INT-GE07, AUD-08 | CT-40 |
+| INT-40 | Gel | Trempage | Trempage augmente la vulnérabilité au froid ; transition d'affliction au seuil, sans changement d'état de matière simulé | INT-GE07, AUD-08 | CT-40 |
 | INT-41 | Gel | Déséquilibre | Gel → déséquilibre | INT-GE08 | CT-41 |
 | INT-42 | Gel | Pétrification | Indépendance | INT-GE09 | CT-42 |
 | INT-43 | Paralysie | Confusion | Indépendance | INT-PA01 | CT-43 |
@@ -5089,7 +5089,7 @@ Accord « go » en réponse à la proposition de validation des seize règles et
 - OPT-03-R03 : Les quantités élémentaires restent distinctes des afflictions.
 - OPT-03-R04 : Une interaction peut consommer, transformer ou dissiper une quantité élémentaire.
 - OPT-03-R05 : Toute transformation respecte les quantités disponibles et les apports identifiés.
-- OPT-03-R06 : Les transformations élémentaires sont binaires par état concerné : seuil atteint, transformation complète ; sinon état inchangé. Les transformations partielles sont exclues.
+- OPT-03-R06 : Aucun changement d'état de la matière simulé, partiel ou complet. Les transitions explicites entre afflictions restent distinctes et binaires.
 - OPT-03-R07 : Plusieurs éléments peuvent coexister.
 - OPT-03-R08 : Les éléments peuvent être localisés sur une partie anatomique, un équipement ou une zone.
 - OPT-03-R09 : L'environnement peut alimenter continuellement une exposition élémentaire.
@@ -5106,12 +5106,12 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-03 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-04 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
-- EL-03 : Feu + Eau : évaporation, extinction — validé en conception avec exclusion des transformations partielles
-- EL-04 : Feu + Vent : propagation ou extinction — candidat
+- EL-03 : Feu + Eau : séchage, extinction — validé sans changement d'état simulé
+- EL-04 : Feu + Vent : propagation ou extinction — validé en conception
 - EL-05 : Feu + Terre : étouffement, transformation thermique — candidat
 - EL-06 : Froid + Foudre : conductivité conditionnelle — candidat
 - EL-07 : Froid + Eau : congélation — candidat
@@ -5168,19 +5168,39 @@ Validation explicite : « je valide mais je refuse les transformations partielle
 
 - EL-03-R01 : Le feu et l'eau peuvent s'opposer thermiquement.
 - EL-03-R02 : L'eau peut réduire ou éteindre un feu compatible.
-- EL-03-R03 : Le feu peut réchauffer ou évaporer l'eau.
-- EL-03-R04 : Les transformations élémentaires partielles sont exclues ; la transformation de l'état concerné est complète au seuil, sinon elle ne se produit pas.
+- EL-03-R03 : Le feu peut réchauffer et réduire le trempage, sans simulation d'évaporation.
+- EL-03-R04 : Aucun changement d'état de matière simulé.
 - EL-03-R05 : Les quantités disponibles et les apports extérieurs sont pris en compte.
 - EL-03-R06 : Le feu résiduel peut provoquer une brûlure.
-- EL-03-R07 : La vapeur constitue un produit d'interaction, pas un élément fondamental.
-- EL-03-R08 : La vapeur chaude peut provoquer des brûlures.
-- EL-03-R09 : La vapeur peut réduire la visibilité sans provoquer automatiquement un aveuglement.
-- EL-03-R10 : La condensation au seuil restitue l'eau disponible dans l'état de vapeur concerné, sans transformation partielle.
+- EL-03-R07 : Vapeur exclue des mécaniques.
+- EL-03-R08 : Retirée (aucune brûlure liée à une mécanique de vapeur).
+- EL-03-R09 : Retirée (aucune réduction de visibilité liée à une mécanique de vapeur).
+- EL-03-R10 : Condensation exclue.
 - EL-03-R11 : L'immersion maintient une exposition à l'eau tant que la cible reste immergée.
 - EL-03-R12 : Les traitements par l'eau précédemment validés restent applicables.
 - EL-03-R13 : L'extinction d'une brûlure ne répare pas automatiquement les lésions.
 - EL-03-R14 : Les résistances, immunités et matériaux restent déterminants.
 - EL-03-R15 : Aucune création artificielle de matière ni boucle infinie n'est autorisée.
 - EL-03-R16 : Les coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-04 — Feu et Vent, validé avec simplification générale
+
+Validation explicite : « je valide mais pas de vapeur ni de condensation, on n’ajoute pas de transformation d’état pour ne pas complexifier le jeu ». Cette décision prévaut sur toutes les propositions antérieures de changements d'état de matière, y compris les exemples de vapeur, condensation, évaporation, fonte et congélation physiques. Les transitions entre afflictions explicitement validées, les traitements, intensités et lésions restent distincts et conservés. Les références historiques de benchmark ne sont pas normatives. Aucun nouveau produit d'interaction simulé n'est ajouté automatiquement.
+
+- EL-04-R01 : Le vent peut amplifier un feu existant.
+- EL-04-R02 : Un vent suffisamment puissant peut éteindre un feu compatible.
+- EL-04-R03 : Le vent peut propager les flammes dans sa direction.
+- EL-04-R04 : La propagation nécessite des conditions compatibles.
+- EL-04-R05 : Le vent chaud peut traiter le gel.
+- EL-04-R06 : Un vent excessivement chaud peut provoquer une brûlure.
+- EL-04-R07 : Le vent peut disperser la fumée ; aucune mécanique de vapeur.
+- EL-04-R08 : Le vent seul ne crée pas de feu.
+- EL-04-R09 : Aucun changement d'état de matière simulé.
+- EL-04-R10 : Les résistances et immunités restent applicables.
+- EL-04-R11 : Aucune propagation infinie.
+- EL-04-R12 : Les seuils seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
