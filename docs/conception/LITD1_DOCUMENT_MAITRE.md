@@ -4460,3 +4460,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Feu : stimulation thermique fictive réduisant immédiatement certaines limitations musculaires liées à la paralysie, indépendamment de son origine.
 - Traitement dédié universel et immédiat ; aucune réparation automatique des lésions nerveuses ou musculaires. Seuils et coefficients à simuler.
 - Cinq afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Confusion — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : purification mentale magique réduisant ou supprimant immédiatement la confusion.
+- Froid : stimulation sensorielle fictive permettant de retrouver immédiatement sa lucidité.
+- Foudre : stimulation nerveuse magique supprimant immédiatement la confusion, avec risque de paralysie en cas de puissance excessive.
+- Interactions indépendantes de l’origine de la confusion ; traitement dédié universel et immédiat. Seuils et coefficients à simuler.
+- Six afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
