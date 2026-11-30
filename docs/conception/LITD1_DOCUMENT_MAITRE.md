@@ -4168,3 +4168,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Acquisition des maîtrises exclusivement en combat réel. L’entraînement à la Guilde ou au refuge ne confère aucun crédit de maîtrise ; cette décision prévaut sur la disposition historique d’entraînement complémentaire pour ces maîtrises.
 - Maîtrise individuelle des sorts maintenue ; maîtrise générale magique à étudier ultérieurement.
 - Critères de combat réel, contributions admissibles, prévention des répétitions artificielles, classification des armes uniques, conservation et effets numériques restent à préciser. Aucun benchmark ni changement moteur réalisé.
+
+### Effets, acquisition et conservation des maîtrises — décision validée du 30 novembre 2026
+
+- Progression selon la contribution réelle des actions en combat ; gain réduit lors des attaques manquées ; bonus pour les actions particulièrement efficaces. Les critères et barèmes restent à définir, sans crédit d’entraînement ni exploitation artificielle.
+- Les maîtrises influencent les dégâts et la précision ; la maîtrise générale améliore les techniques de la famille d’armes ; la maîtrise spécifique améliore les techniques propres à l’arme et peut débloquer des propriétés propres aux armes.
+- La maîtrise acquise est conservée lorsque l’arme est vendue ou perdue, selon son identité de modèle ordinaire ou d’exemplaire unique. Aucune transmission de maîtrise entre héros et aucune diminution avec le temps.
+- La mort définitive entraîne la perte des maîtrises personnelles du héros concerné ; aucune perte des maîtrises des survivants ni des connaissances collectives n’est impliquée.
+- Ces décisions précisent les principes précédents d’acquisition, d’effets et de conservation. Seuils, coefficients, conditions de déblocage, changement de classe, critères anti-abus et maîtrise générale magique restent à arbitrer. Aucun barème historique n’est réactivé ; aucune implémentation ou simulation n’est revendiquée.
