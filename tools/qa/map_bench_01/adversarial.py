@@ -47,7 +47,7 @@ def make(family,i):
         g["initial_world"]=[f"campaign_marker_{i}"]
         edges[-2]["require_world"]=[f"campaign_marker_{i}"]
     elif family=="diagnostic":
-        nodes.append({"id":"trap","require_resources":{"missing":1}})
+        nodes.append({"id":"trap"})
         link(b,"trap");expected="invalid"
     elif family=="dense":
         for j in range(i+2):
