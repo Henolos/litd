@@ -1,0 +1,54 @@
+name: Guild artwork integrity
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify artwork bytes and image metadata
+        run: |
+          mkdir -p reports
+          python3 - <<'PY' | tee reports/guild-artwork-integrity.txt
+          import hashlib, json, pathlib, struct, subprocess
+          root = pathlib.Path.cwd()
+          manifest = json.loads((root / 'assets/characters/guild_npcs/manifest.json').read_text())
+          targets = {'maitresse_armes', 'wei_shan'}
+          seen = set()
+          failures = []
+          for a in manifest['assets']:
+              if a['id'] not in targets:
+                  continue
+              if a['id'] in seen:
+                  raise SystemExit('Duplicate character')
+              seen.add(a['id'])
+              for entry in (a, a['portrait']):
+                  p = root / entry['path']
+                  data = p.read_bytes()
+                  digest = hashlib.sha256(data).hexdigest()
+                  # ImageMagick identifies actual format and dimensions, not extension.
+                  metadata = subprocess.check_output(['identify', '-ping', '-format', '%m %w %h', str(p)], text=True).split()
+                  expected_format = 'PNG' if p.suffix.lower() == '.png' else 'JPEG'
+                  ok = digest == entry['sha256'] and len(data) == entry['bytes'] and metadata == [expected_format, str(entry['width']), str(entry['height'])]
+                  print(f'{entry["path"]}: SHA256={digest} bytes={len(data)} metadata={metadata} result={"PASS" if ok else "FAIL"}')
+                  if not ok:
+                      failures.append(entry['path'])
+          if seen != targets or failures:
+              raise SystemExit(f'Integrity failure: missing={targets-seen}, mismatches={failures}')
+          print('GUILD_ARTWORK_INTEGRITY_OK')
+          PY
+        shell: bash
+      - name: Preserve verification report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: guild-artwork-integrity
+          path: reports/guild-artwork-integrity.txt
+          if-no-files-found: error
+          retention-days: 7
