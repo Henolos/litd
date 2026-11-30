@@ -4423,3 +4423,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Résistance spécifique au trempage ; dissipation naturelle par séchage ou traitement indépendant de l’origine.
 - Distinguer trempage, immersion et noyade ; les modalités propres à l’immersion et à la noyade restent à définir. Aucune modification directe des compétences ni des maîtrises.
 - Douze afflictions sur treize définies et validées ; déséquilibre terrestre à approfondir. Les coefficients, seuils et interactions restent à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Déséquilibre — décision validée du 30 novembre 2026
+
+- Déclenchement possible par vent, impact, explosion ou perte d’appui ; trois degrés terrestres : déstabilisation, perte d’équilibre, chute.
+- Limitation des actions nécessitant une posture stable ; déplacement forcé possible selon la puissance de l’impact.
+- Résistance dépendant notamment de la masse, de l’anatomie et des appuis ; aggravation possible avec cumul plafonné.
+- Récupération naturelle de l’équilibre ou traitement indépendant de l’origine ; aucune modification directe des compétences ni des maîtrises.
+- Conservation des trois degrés de déséquilibre aérien validés précédemment.
+- Treize afflictions définies et validées conceptuellement ; 78 paires distinctes à examiner. Seuils, coefficients et interactions à simuler ; aucun changement moteur ni simulation réalisé.
