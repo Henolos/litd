@@ -4115,3 +4115,20 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+---
+## COM-BENCH — Caractéristiques fondamentales (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION par décision explicite de l'utilisateur :**
+
+| Caractéristique | Fonction principale validée |
+|---|---|
+| Force | Puissance physique et poussées |
+| Constitution | Points de vie et robustesse corporelle |
+| Dextérité | Précision des gestes et des attaques physiques |
+| Agilité | Esquive, initiative et mobilité |
+| Intelligence | Puissance magique |
+| Chance | Taux de critique et de butin exceptionnel |
+
+**EN ATTENTE :** Endurance, dont la fonction et le maintien restent à arbitrer. Les fonctions secondaires, échelles, coefficients, progression, plafonds, modalités de chance collective et formules ne sont pas validés. Cette décision ne réintroduit aucune ancienne statistique ni aucun ancien ennemi. Elle ne modifie pas V4.2 : un PA par combattant et par tour, héros comme ennemis ; les propositions expérimentales à plusieurs PA ne constituent pas une règle de LITD. Les règles de fiche de caractéristiques (valeur effective puis détail des contributions) restent applicables. Aucune implémentation ni validation technique n'est revendiquée.
