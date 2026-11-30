@@ -148,6 +148,20 @@ def validate(root: Path = ROOT, group: str = 'all') -> list[str]:
                 or not (root / name).is_file()
             ):
                 errors.append('prototype_scope_invalid:' + str(name))
+    combat_manifest = root / 'docs/reconstruction/COMBAT_A_PROTOTYPE_MANIFEST.json'
+    if combat_manifest.is_file():
+        expected = {'phase': 'combat_a_experiment', 'scripts': ['scripts/prototype/combat_a.gd'], 'scenes': ['scenes/prototype/combat_a.tscn']}
+        try:
+            actual = json.loads(combat_manifest.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            actual = None
+        if actual != expected:
+            errors.append('invalid_combat_a_prototype_manifest')
+        else:
+            for name in expected['scripts'] + expected['scenes']:
+                if name in manifest['removed_runtime_files'] or not (root / name).is_file() or not (root / name).resolve().is_relative_to(root.resolve()):
+                    errors.append('prototype_scope_invalid:' + name)
+            allowed.update(expected['scripts'])
     production = {p.relative_to(root).as_posix() for p in (root / 'scripts').rglob('*.gd') if '/tests/' not in p.as_posix()}
     if production != allowed:
         errors.append('technical_script_scope:' + repr(sorted(production ^ allowed)))
