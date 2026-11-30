@@ -83,3 +83,6 @@ jobs:
       - name: Compare reconstructed witness with original oracle
         if: always()
         run: python tools/qa/map_bench_01/test_witness_replay.py reference-v110/tools/qa/litd_exploration_validator/v1_10
+      - name: Capture and replay exact diagnostic states
+        if: always()
+        run: python tools/qa/map_bench_01/diagnostic_capture.py reference-v110/tools/qa/litd_exploration_validator/v1_10
