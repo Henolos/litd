@@ -4406,3 +4406,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Déséquilibre aérien : trois degrés validés. Faible : perturbation des déplacements aériens ; modéré : impossibilité de décoller ou de maintenir le vol, avec atterrissage forcé ; fort : chute potentielle avec dégâts d’impact. Conséquences selon intensité, masse, anatomie et mode de vol naturel ou magique ; aucune perte de maîtrise du vol.
 - Pétrification associée à la terre : affliction candidate, définition détaillée en attente de validation. Le catalogue comprend douze afflictions retenues et une candidate ; 78 paires si cette dernière est validée, contre 66 actuellement.
 - Les règles transversales sur les compétences et les traitements indépendants de l’origine restent applicables. Aucun changement moteur ni simulation réalisé.
+
+### Pétrification — décision validée du 30 novembre 2026
+
+- Transformation progressive des tissus en matière minérale ; pétrification localisée, partielle ou totale.
+- Restriction progressive des fonctions anatomiques, jusqu’à immobilisation complète en cas de pétrification totale.
+- Résistance à la pétrification indépendante de la résistance aux dégâts de terre ; aggravation possible avec cumul plafonné.
+- Traitement de la pétrification indépendant de son origine, conformément à la règle transversale ; aucune modification directe des compétences ni des maîtrises acquises.
+- Cette validation remplace le statut candidat indiqué précédemment. Catalogue : treize afflictions retenues, onze définies en détail ; immersion/trempage et déséquilibre terrestre à approfondir. 78 paires distinctes à examiner.
+- Seuils, durées, coefficients et interactions à simuler. Aucun changement moteur ni simulation réalisé.
