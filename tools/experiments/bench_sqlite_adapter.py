@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 from pathlib import Path
 import json
-from bench_reference_oracle import expected, verify
+from bench_reference_oracle import expected
 
 class SQLiteAdapter:
     def __init__(self,path):
@@ -46,6 +46,13 @@ def main():
         assert a.recover()==[event]
         a.begin(); a.apply(event); a.commit()
         assert a.recover()==[event]
+        reward={"id":"b","base":1,"kind":"reward","reward":"r1","gold":7}
+        a.begin(); a.apply(reward); a.abort()
+        assert expected(a.recover())=={"revision":1,"dead":["h1"],"rewards":[],"gold":0}
+        a.begin(); a.apply(reward); a.commit(); a.close()
+        a=SQLiteAdapter(path)
+        assert a.recover()==[event,reward]
+        assert expected(a.recover())=={"revision":2,"dead":["h1"],"rewards":["r1"],"gold":7}
         a.close()
         print("BENCH_SQLITE_LEDGER_SMOKE PASS",sqlite3.sqlite_version)
 if __name__=="__main__": main()
