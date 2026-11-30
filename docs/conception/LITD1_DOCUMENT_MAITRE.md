@@ -4543,3 +4543,11 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - Les décisions thérapeutiques antérieures concernant saignement, brûlure, poison, corrosion, aveuglement et fracture sont conservées sans modification. Leur présence documentaire ne constitue pas une nouvelle authentification des validations historiques.
 - Les règles transversales d'immédiateté, d'indépendance de l'origine pour les traitements dédiés et de distinction entre neutralisation et réparation restent applicables.
 - Périmètre documentaire : dix afflictions sur treize disposent de sections thérapeutiques ; trempage, déséquilibre et pétrification restent à détailler. Aucun changement Godot, simulation ou fusion dans cette intervention.
+
+
+### Arbitrage explicite des réserves thérapeutiques — 30 novembre 2026
+
+- L'utilisateur valide explicitement le maintien des deux traitements supplémentaires proposés : paralysie par la foudre et le feu ; silence par le vent et l'eau.
+- Les réserves de réconciliation PAR-T et SIL-T ci-dessus sont levées pour ces deux interactions. Les mentions « aucun traitement direct » concernant respectivement le feu et l'eau sont remplacées dans ce seul périmètre. Les autres règles validées restent applicables.
+- Validation originale : « Je valide et passe à la suite », en réponse à la proposition de maintien des deux traitements supplémentaires.
+- Seuils et coefficients à simuler ; aucune validation technique ni fusion.
