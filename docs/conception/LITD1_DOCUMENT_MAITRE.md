@@ -4700,3 +4700,13 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-R05 : aucune interaction ne contourne les résistances et immunités applicables.
 - INT-R06 : aucune interaction ne peut engendrer une boucle infinie.
 - Validation explicite : « Je valide ». Les 78 paires restent à auditer individuellement ; aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 1/12 : saignement, validation explicite
+
+- INT-SA01 : la corrosion peut provoquer un saignement lorsqu'elle occasionne une lésion anatomique compatible.
+- INT-SA02 : une fracture ouverte peut provoquer un saignement.
+- INT-SA03 : une chute consécutive à un déséquilibre peut provoquer un saignement selon les blessures occasionnées.
+- INT-SA04 : ces trois interactions ne sont jamais systématiques. Elles dépendent des lésions, des résistances et de l'anatomie de la cible.
+- INT-SA05 : les neuf autres paires restent indépendantes, sans supprimer les traitements élémentaires précédemment validés : brûlure, poison, gel, paralysie, confusion, silence, aveuglement, trempage, pétrification.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires des paires INT-01 à INT-12. Couverture validée de cet audit : 12/78. Aucun changement moteur, simulation ou fusion.
