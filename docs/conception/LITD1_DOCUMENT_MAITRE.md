@@ -4844,3 +4844,16 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-FR09 : les interactions entre fracture et déséquilibre ne doivent jamais engendrer de boucle infinie.
 - INT-FR10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-73 à INT-75. Couverture validée : 75/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 11/12 : trempage, validation explicite
+
+- INT-TR01 : le trempage peut provoquer ou aggraver un déséquilibre terrestre lorsque l'adhérence ou la répartition du poids est suffisamment perturbée.
+- INT-TR02 : le trempage peut provoquer ou aggraver un déséquilibre aérien lorsque l'eau compromet les capacités de vol.
+- INT-TR03 : les conséquences du trempage dépendent de l'anatomie, des équipements et des matériaux de la cible.
+- INT-TR04 : le trempage ne neutralise pas automatiquement la pétrification.
+- INT-TR05 : le trempage et la pétrification peuvent coexister.
+- INT-TR06 : les traitements de la pétrification par l'eau et la terre restent applicables.
+- INT-TR07 : neutraliser le trempage ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-TR08 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-76 à INT-77. Couverture validée : 77/78. Aucun changement moteur, simulation ou fusion.
