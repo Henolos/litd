@@ -4398,3 +4398,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Cinq catégories d’interactions validées : indépendance par défaut, synergie, aggravation, antagonisme, transformation ; aucune propagation infinie.
 - Principe brûlure/gel validé : la chaleur peut réduire le gel, le froid peut réduire une brûlure thermique active sans effacer les lésions ; une brûlure due au froid ne relève pas automatiquement de cette neutralisation. Conditions et coefficients à simuler.
 - Règles transversales de traitement indépendant de l’origine et de préservation des compétences applicables. Aucun changement moteur ni simulation réalisé.
+
+
+### Élément terre et déséquilibre aérien — décisions validées du 30 novembre 2026
+
+- Ajout validé de la terre au catalogue élémentaire de combat : feu, froid, foudre, eau, vent et terre. Les types physiques, acide et poison précédemment validés sont conservés. Les modalités de dégâts de l’eau, du vent et de la terre restent à préciser et à simuler.
+- Déséquilibre aérien : trois degrés validés. Faible : perturbation des déplacements aériens ; modéré : impossibilité de décoller ou de maintenir le vol, avec atterrissage forcé ; fort : chute potentielle avec dégâts d’impact. Conséquences selon intensité, masse, anatomie et mode de vol naturel ou magique ; aucune perte de maîtrise du vol.
+- Pétrification associée à la terre : affliction candidate, définition détaillée en attente de validation. Le catalogue comprend douze afflictions retenues et une candidate ; 78 paires si cette dernière est validée, contre 66 actuellement.
+- Les règles transversales sur les compétences et les traitements indépendants de l’origine restent applicables. Aucun changement moteur ni simulation réalisé.
