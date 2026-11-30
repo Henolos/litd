@@ -4262,3 +4262,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Équipements, compétences et protections spécifiques : résistance aux dégâts et aux afflictions magiques selon leurs propriétés, la nature de la cible et la compatibilité de la protection. Distinguer résistance aux dégâts et aux afflictions conformément à AFF-08.
 - L’intelligence ne confère pas automatiquement une résistance magique universelle. Les règles de défense passive et active, de blessures localisées et de PA restent applicables.
 - Formules, coefficients, seuils et interactions quantitatives restent à déterminer et vérifier en simulation. Aucun changement moteur ni nouveau catalogue de sorts.
+
+### Double maîtrise magique — décision validée du 30 novembre 2026
+
+- Deux niveaux individuels par personnage : maîtrise générale d’une école de magie et maîtrise spécifique de chaque sort. Cette décision clôt l’arbitrage précédemment ouvert sur la maîtrise générale magique.
+- La maîtrise d’école améliore les capacités communes aux sorts de cette école ; la maîtrise spécifique améliore la puissance, la précision et l’efficacité du sort selon sa nature, en complément de l’intelligence et des règles magiques validées.
+- La maîtrise spécifique progresse plus rapidement que celle de l’école. Acquisition exclusivement en combat réel, proportionnée à la contribution effective ; une utilisation ratée apporte moins de progression qu’une utilisation réussie. Les sorts offensifs, curatifs et défensifs sont concernés.
+- Des évolutions et techniques spécifiques peuvent être débloquées par les maîtrises, dans le respect des arbres de compétences. Réutiliser le principe de double maîtrise des armes sans créer de système parallèle.
+- Écoles, seuils, coefficients, plafonds et modalités détaillées de progression à définir et vérifier par simulation. Aucun catalogue de sorts ni changement moteur validé ici.
