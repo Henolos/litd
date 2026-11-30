@@ -4689,3 +4689,14 @@ Statut : étude, non validée comme ensemble de nouvelles règles. C = lien cond
 | INT-78 | Déséquilibre | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
 
 Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 interactions élémentaires associées, 8 propositions, 54 indépendances par défaut. Audit de cohérence approfondi et arbitrages encore requis. Ne pas confondre couverture et validation.
+
+
+### COM-BENCH V1 — règles transversales d'interaction passive validées
+
+- INT-R01 : deux afflictions peuvent coexister sans interagir.
+- INT-R02 : une affliction ne produit pas automatiquement les propriétés de son élément d'origine.
+- INT-R03 : une interaction directe entre deux afflictions nécessite une règle explicite.
+- INT-R04 : les conséquences anatomiques et fonctionnelles peuvent se combiner sans modifier les compétences acquises.
+- INT-R05 : aucune interaction ne contourne les résistances et immunités applicables.
+- INT-R06 : aucune interaction ne peut engendrer une boucle infinie.
+- Validation explicite : « Je valide ». Les 78 paires restent à auditer individuellement ; aucun changement moteur, simulation ou fusion.
