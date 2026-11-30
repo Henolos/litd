@@ -4770,3 +4770,19 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-PA09 : neutraliser la paralysie ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
 - INT-PA10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-43 à INT-50. Couverture validée : 50/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 6/12 : confusion, validation explicite
+
+- INT-CO01 : la confusion et le silence restent indépendants.
+- INT-CO02 : la confusion et la corrosion restent indépendantes.
+- INT-CO03 : la confusion et l'aveuglement peuvent combiner leurs perturbations perceptives et augmenter les difficultés de ciblage.
+- INT-CO04 : la confusion et la fracture restent indépendantes.
+- INT-CO05 : le trempage ne neutralise pas automatiquement la confusion. Une purification magique par l'eau reste un traitement compatible.
+- INT-CO06 : la confusion peut provoquer ou aggraver un déséquilibre terrestre ou aérien si elle perturbe suffisamment l'orientation spatiale.
+- INT-CO07 : la confusion et la pétrification restent indépendantes.
+- INT-CO08 : aucune combinaison ne modifie directement les compétences acquises ni leur maîtrise.
+- INT-CO09 : les perturbations affectant une même fonction ne doivent pas entraîner de pénalités artificiellement multipliées.
+- INT-CO10 : neutraliser la confusion ne supprime pas automatiquement les afflictions secondaires déjà déclenchées.
+- INT-CO11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-51 à INT-57. Couverture validée : 57/78. Aucun changement moteur, simulation ou fusion.
