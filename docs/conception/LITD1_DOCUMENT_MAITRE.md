@@ -4293,3 +4293,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Si le sort est impossible avant son lancement, le PA est conservé. Si le sort est lancé mais échoue, le PA est consommé, conformément à V4.2 et aux conséquences d’échec validées. Aucun mana ni PA supplémentaire.
 - Ces règles s’appliquent identiquement aux héros et aux ennemis, selon leurs capacités et leur anatomie. Les règles ANA, AFF et les principes de maîtrise restent applicables.
 - Exigences détaillées par sort, effets quantitatifs des blessures et afflictions, seuils et coefficients restent à définir et à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Familles de dégâts, protections et résistances — décision validée du 30 novembre 2026
+
+- Types physiques validés : tranchants, perforants et contondants.
+- Autres types validés : feu, froid, foudre, acide et poison. Une attaque peut combiner plusieurs types de dégâts.
+- Distinguer dégâts directs, dégâts persistants et afflictions ; la persistance décrit un mode d’application et non une nature supplémentaire de dégâts. AFF-01 à AFF-20 restent applicables, notamment AFF-08 distinguant résistance aux dégâts et résistance aux afflictions.
+- Les protections varient selon les matériaux et leur couverture ; les résistances varient selon l’anatomie et la nature des créatures. Conserver les règles existantes relatives à la vulnérabilité du métal à la foudre, du bois au feu, à la conductivité des métaux et aux rebonds électriques. CIB-19 reste applicable : aucun système spécifique de ciblage des organes internes vitaux.
+- Magie arcanique, spirituelle et psychique : catégories candidates restant à étudier, non validées.
+- La matrice qualitative des matériaux, les associations détaillées dégâts/afflictions, l’ordre de résolution, les coefficients, les cumuls et les seuils restent à arbitrer et à simuler. Aucun changement moteur ni simulation réalisé.
