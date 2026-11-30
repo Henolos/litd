@@ -4229,3 +4229,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Exemple : un guerrier bloque prioritairement avec son bouclier ; si le bras portant le bouclier est amputé, il peut encore bloquer avec son arme si celle-ci et ses capacités restantes le permettent. Si aucun moyen de blocage n’est réalisable, appliquer la règle de défense secondaire déjà validée. Un échec de blocage ne donne pas droit à une nouvelle tentative automatique.
 - Le blocage avec une arme et la parade constituent deux mécanismes distincts. Leurs conditions détaillées et différences d’efficacité seront étudiées en simulation.
 - Règle applicable aux héros et ennemis, sans PA supplémentaire pour les défenses passives. Aucun changement moteur ni benchmark réalisé.
+
+### Influence des blessures localisées sur les défenses — décision validée du 30 novembre 2026
+
+- Pour tous les héros et ennemis, la localisation et la gravité des blessures réduisent progressivement l’efficacité des défenses dont l’exécution dépend des fonctions corporelles atteintes, jusqu’à leur impossibilité si ces fonctions sont perdues.
+- Exemples : bras blessé du bretteur, parade affaiblie ; jambes blessées de l’assassin, esquive affaiblie ; bras portant le bouclier blessé du guerrier, blocage affaibli. Les protections magiques ne sont affectées que si la blessure entrave effectivement leur exécution.
+- La défense naturelle reste prioritaire tant qu’elle est réalisable, même affaiblie. Si un moyen devient impossible, vérifier les autres moyens de la même défense avant le recours à une défense secondaire compatible. Aucun second essai automatique après un échec.
+- Les pénalités, seuils fonctionnels et interactions seront déterminés par simulation selon l’anatomie et les capacités du combattant. V4.2 et CIB-19 restent applicables. Aucun changement moteur ni benchmark réalisé.
