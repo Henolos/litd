@@ -4141,3 +4141,15 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Répartition initiale des héros recrutés : à déterminer.
 - Les points de caractéristiques ne sont pas assimilés aux points de compétence ou aux emplacements passifs. Les règles existantes d’héritage du niveau et les éventuelles contraintes de classe devront être réconciliées explicitement avant implémentation ; aucun changement implicite de ces règles.
 - Aucune valeur expérimentale antérieure n’est validée par cette décision. Aucun benchmark ni changement moteur réalisé.
+
+### Principes offensifs et maîtrise — décision validée du 30 novembre 2026
+
+- Puissance physique déterminée par la force, l’arme, sa maîtrise et la compétence utilisée.
+- Influence variable des caractéristiques selon les familles d’armes ; la dextérité contribue aux dégâts de certaines armes, en plus de la précision.
+- Intelligence déterminant la puissance des dégâts, soins et protections magiques.
+- Précision magique dépendant de la maîtrise du sort ; précision physique dépendant de la dextérité et de la maîtrise.
+- Difficulté de précision variable selon la zone anatomique.
+- Taux de critique déterminé par la chance ; multiplicateur critique dépendant de l’arme ou de la compétence ; effets critiques supplémentaires selon l’attaque et la cible.
+- Pénétration dépendant des armes, sorts et compétences.
+- Une mécanique de maîtrise des armes et des sorts est obligatoire, distincte des six caractéristiques fondamentales. Étudier son articulation avec la maîtrise individuelle déjà documentée (situations résolues, contributions significatives, jalons, succession), sans créer de système parallèle ni réactiver les clauses historiques suspendues de classes, maîtrise et emplacements. Granularité, acquisition, seuils, effets, plafonds et règles de transfert à préciser explicitement avant implémentation.
+- Critiques sur les soins : à étudier. Aucun coefficient, formule, liste de familles d’armes, effet critique particulier ou barème de maîtrise n’est validé ici. V4.2 (un PA par tour) demeure inchangée.
