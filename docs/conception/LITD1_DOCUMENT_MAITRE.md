@@ -4857,3 +4857,18 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-TR07 : neutraliser le trempage ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
 - INT-TR08 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
 - Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-76 à INT-77. Couverture validée : 77/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 12/12 : déséquilibre, validation explicite
+
+- INT-DE01 : la pétrification peut provoquer ou aggraver un déséquilibre terrestre lorsqu'elle compromet les appuis ou la répartition du poids.
+- INT-DE02 : la pétrification peut provoquer ou aggraver un déséquilibre aérien lorsqu'elle compromet les capacités de vol.
+- INT-DE03 : une chute peut fissurer, fracturer ou détruire une partie pétrifiée selon les conditions de l'impact.
+- INT-DE04 : le déséquilibre ne provoque pas directement de pétrification.
+- INT-DE05 : une chute ne constitue jamais un traitement de la pétrification.
+- INT-DE06 : neutraliser la pétrification ne rétablit pas automatiquement l'équilibre de la cible.
+- INT-DE07 : neutraliser le déséquilibre ne répare pas les lésions occasionnées par une chute.
+- INT-DE08 : les traitements du déséquilibre par la terre et le vent restent applicables.
+- INT-DE09 : les interactions entre pétrification, déséquilibre, chute et fracture ne doivent jamais engendrer de boucle infinie.
+- INT-DE10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide et passe à l’audit transversale ». Ces décisions prévalent sur la classification préliminaire INT-78. Couverture validée : 78/78. Aucun changement moteur, simulation ou fusion.
