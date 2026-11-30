@@ -5106,10 +5106,10 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; seule EL-01 est approuvée à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 et EL-02 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
-- EL-02 : Feu + Foudre : inflammation conditionnelle — candidat
+- EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
 - EL-03 : Feu + Eau : évaporation, extinction — candidat
 - EL-04 : Feu + Vent : propagation ou extinction — candidat
 - EL-05 : Feu + Terre : étouffement, transformation thermique — candidat
@@ -5140,3 +5140,23 @@ Accord « go » sur les dix règles proposées.
 - EL-01-R10 : Les coefficients seront déterminés par simulation.
 
 Les traitements déjà validés restent applicables : feu contre gel, froid contre brûlure selon conditions ; excès susceptible de provoquer brûlure ou gel. Pas de neutralisation automatique entre afflictions, ni de réparation automatique. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-02 — Feu et Foudre, validé
+
+Validation explicite de l'utilisateur : « Je valide ».
+
+- EL-02-R01 : Le feu et la foudre sont indépendants par défaut.
+- EL-02-R02 : La foudre peut produire un effet thermique.
+- EL-02-R03 : La foudre peut enflammer un matériau compatible.
+- EL-02-R04 : Le feu n'amplifie pas systématiquement la foudre.
+- EL-02-R05 : La foudre n'amplifie pas systématiquement le feu.
+- EL-02-R06 : Les dommages thermiques et électriques sont évalués séparément, sans double comptage.
+- EL-02-R07 : Les brûlures et la paralysie peuvent coexister.
+- EL-02-R08 : Les résistances et immunités propres à chaque effet restent applicables.
+- EL-02-R09 : Les matériaux et l'anatomie déterminent les conséquences possibles.
+- EL-02-R10 : Les sources initiales et secondaires restent identifiables.
+- EL-02-R11 : Aucune interaction ne doit produire de boucle infinie.
+- EL-02-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
