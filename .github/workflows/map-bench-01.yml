@@ -77,3 +77,6 @@ jobs:
       - name: Verify physical witness reconstruction
         if: always()
         run: python tools/qa/map_bench_01/test_physical_path.py
+      - name: Verify conditional state replay
+        if: always()
+        run: python tools/qa/map_bench_01/test_state_replay.py
