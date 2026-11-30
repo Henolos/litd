@@ -1,0 +1,62 @@
+name: Combat A isolated Windows playtest
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/combat-a-playtest.yml'
+      - 'scripts/prototype/combat_a.gd'
+      - 'scenes/prototype/combat_a.tscn'
+      - 'data/veilleurs/canonical_roster.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-and-export:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Audit unchanged repository
+        run: python3 tools/qa/reconstruction_audit.py
+      - name: Build isolated project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/combat-a-playtest/{scripts/prototype,scenes/prototype,data/veilleurs}
+          cp scripts/prototype/combat_a.gd /tmp/combat-a-playtest/scripts/prototype/
+          cp scenes/prototype/combat_a.tscn /tmp/combat-a-playtest/scenes/prototype/
+          cp data/veilleurs/canonical_roster.json /tmp/combat-a-playtest/data/veilleurs/
+          cat > /tmp/combat-a-playtest/project.godot <<'EOF'
+          config_version=5
+          [application]
+          config/name="LITD Combat A Playtest"
+          config/features=PackedStringArray("4.7", "GL Compatibility")
+          run/main_scene="res://scenes/prototype/combat_a.tscn"
+          config/use_custom_user_dir=true
+          config/custom_user_dir_name="LITD_Combat_A_Playtest"
+          [display]
+          window/size/viewport_width=1280
+          window/size/viewport_height=720
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("export_presets.cfg").read_text()
+          s=s[s.index("[preset.1]"):s.index("[preset.2]")]
+          s=s.replace("preset.1", "preset.0").replace('include_filter=""','include_filter="data/veilleurs/canonical_roster.json"').replace("build/windows/LightInTheDark.exe","CombatA.exe")
+          Path("/tmp/combat-a-playtest/export_presets.cfg").write_text(s)
+          PY
+          mkdir -p "$GITHUB_WORKSPACE/playtest-windows"
+          godot --headless --path /tmp/combat-a-playtest --import --quit
+          godot --headless --path /tmp/combat-a-playtest --export-debug "Windows Desktop" "$GITHUB_WORKSPACE/playtest-windows/CombatA.exe"
+          test -s playtest-windows/CombatA.exe
+          test -s playtest-windows/CombatA.pck
+          printf '%s\n' "$GITHUB_SHA" > playtest-windows/SOURCE_COMMIT.txt
+          (cd playtest-windows && sha256sum CombatA.exe CombatA.pck > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: LITD-Combat-A-Windows-debug
+          path: playtest-windows/
+          if-no-files-found: error
+          retention-days: 7
