@@ -4755,3 +4755,18 @@ Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 
 - INT-GE11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
 - Les traitements élémentaires précédemment validés restent intégralement applicables.
 - Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-34 à INT-42. Couverture validée : 42/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 5/12 : paralysie, validation explicite
+
+- INT-PA01 : la paralysie et la confusion restent indépendantes.
+- INT-PA02 : la paralysie peut provoquer un silence si elle affecte les fonctions nécessaires à la parole.
+- INT-PA03 : la paralysie et la corrosion restent indépendantes.
+- INT-PA04 : la paralysie peut provoquer un aveuglement si elle affecte les fonctions nécessaires à la vision.
+- INT-PA05 : la paralysie ne provoque pas directement de fracture. Une chute consécutive à la paralysie peut néanmoins occasionner une fracture.
+- INT-PA06 : le trempage peut amplifier les effets de la foudre et ainsi provoquer ou aggraver une paralysie. Le trempage seul ne provoque pas de paralysie.
+- INT-PA07 : la paralysie peut provoquer ou aggraver un déséquilibre terrestre ou aérien.
+- INT-PA08 : la paralysie et la pétrification restent indépendantes, sans doublement artificiel des limitations fonctionnelles.
+- INT-PA09 : neutraliser la paralysie ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-PA10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-43 à INT-50. Couverture validée : 50/78. Aucun changement moteur, simulation ou fusion.
