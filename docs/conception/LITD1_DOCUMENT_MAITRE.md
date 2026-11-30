@@ -4244,3 +4244,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - À initiative égale : priorité à la meilleure agilité, puis au moindre encombrement, puis à un identifiant stable attribué au début du combat. Vérifier par simulation l’absence de biais systématique entre héros et ennemis ; modalités d’attribution des identifiants des arrivants à préciser.
 - Conserver l’ordre du round et les données nécessaires au départage dans la sauvegarde ; aucun recalcul artificiel à la reprise. Le bonus collectif léger de guet-apens déjoué reste limité au premier round. Aucun PA supplémentaire.
 - Formules, coefficients et vérifications d’équilibrage restent ouverts. Aucun changement moteur ni benchmark réalisé.
+
+### Rattachement des capacités physiques aux caractéristiques fondamentales — décision validée du 30 novembre 2026
+
+- Agilité : mobilité, esquive, initiative.
+- Force : stabilité physique, puissance de projection, blocage.
+- Constitution : robustesse, points de vie, résistance aux déplacements forcés.
+- Dextérité : précision, parade.
+- Ces rattachements désignent les caractéristiques principales, sans exclusivité ni création de nouvelles caractéristiques indépendantes. La résistance aux projections dépend notamment aussi de la force, de la masse corporelle et des appuis ; la stabilité reste modulée par l’agilité, la masse, l’anatomie et la posture. Blessures localisées, équipement, compétences et effets pertinents modifient les capacités selon leur faisabilité réelle.
+- Complète les règles MOB, COL et les défenses validées ; aucun changement du coût des déplacements ni de l’économie de PA. Formules, coefficients et interactions quantitatives à vérifier en simulation. Aucun nouveau catalogue de compétences ni changement moteur.
