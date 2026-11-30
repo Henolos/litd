@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-07 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-08 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5115,7 +5115,7 @@ Registre candidat ; EL-01 à EL-07 sont approuvées à ce stade. Vapeur, glace, 
 - EL-05 : Feu + Terre : étouffement, protections et dégradation — validé en conception
 - EL-06 : Froid + Foudre : indépendance par défaut — validé en conception
 - EL-07 : Froid + Eau : synergie trempage et gel sans changement d'état simulé — validé en conception
-- EL-08 : Froid + Vent : refroidissement — candidat
+- EL-08 : Froid + Vent : synergie thermique conditionnelle — validé en conception
 - EL-09 : Froid + Terre : résistance des matériaux — candidat
 - EL-10 : Foudre + Eau : propagation électrique — candidat
 - EL-11 : Foudre + Vent : indépendance par défaut — candidat
@@ -5262,3 +5262,23 @@ Validation explicite : « je valide ».
 - EL-07-R12 : Les seuils et coefficients seront déterminés par simulation.
 
 R11 n'interdit pas les terrains naturellement glacés. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-08 — Froid et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-08-R01 : Le froid et le vent sont indépendants par défaut.
+- EL-08-R02 : Le vent froid peut provoquer ou aggraver le gel.
+- EL-08-R03 : Le vent neutre n'aggrave pas automatiquement le gel.
+- EL-08-R04 : Le vent chaud peut réduire ou neutraliser immédiatement le gel.
+- EL-08-R05 : Un vent excessivement chaud peut provoquer une brûlure.
+- EL-08-R06 : Les effets thermiques et mécaniques sont évalués séparément.
+- EL-08-R07 : Un vent puissant peut provoquer un déséquilibre ou une chute.
+- EL-08-R08 : Les limitations fonctionnelles ne sont pas artificiellement multipliées.
+- EL-08-R09 : Les résistances, immunités et particularités anatomiques restent applicables.
+- EL-08-R10 : Les lésions préexistantes persistent après traitement.
+- EL-08-R11 : Aucune transformation d'état ni simulation météorologique complexe.
+- EL-08-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
