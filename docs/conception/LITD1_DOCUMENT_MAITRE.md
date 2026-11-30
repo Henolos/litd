@@ -5106,14 +5106,14 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-05 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-06 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
 - EL-03 : Feu + Eau : séchage, extinction — validé sans changement d'état simulé
 - EL-04 : Feu + Vent : propagation ou extinction — validé en conception
 - EL-05 : Feu + Terre : étouffement, protections et dégradation — validé en conception
-- EL-06 : Froid + Foudre : conductivité conditionnelle — candidat
+- EL-06 : Froid + Foudre : indépendance par défaut — validé en conception
 - EL-07 : Froid + Eau : congélation — candidat
 - EL-08 : Froid + Vent : refroidissement — candidat
 - EL-09 : Froid + Terre : résistance des matériaux — candidat
@@ -5224,3 +5224,21 @@ Validation explicite : « je valide ».
 - EL-05-R12 : Les seuils et coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-06 — Froid et Foudre, validé
+
+Accord « go » sur la proposition de validation.
+
+- EL-06-R01 : Le froid et la foudre sont indépendants par défaut.
+- EL-06-R02 : Le froid ne modifie pas directement la puissance de la foudre.
+- EL-06-R03 : La foudre ne neutralise pas automatiquement le gel.
+- EL-06-R04 : Le froid peut aggraver les limitations fonctionnelles liées à la paralysie.
+- EL-06-R05 : Le gel et la paralysie peuvent coexister.
+- EL-06-R06 : Une même fonction ne subit pas de double pénalité artificielle.
+- EL-06-R07 : Les dégâts de froid et de foudre sont évalués séparément.
+- EL-06-R08 : Les traitements précédemment validés restent applicables.
+- EL-06-R09 : Les résistances, immunités et particularités anatomiques restent déterminantes.
+- EL-06-R10 : Aucune transformation d'état ni simulation de conductivité thermique.
+
+Amplification liée au trempage uniquement si celui-ci reste actif, conformément aux règles existantes. Aucun coefficient, simulation, changement Godot ou fusion.
