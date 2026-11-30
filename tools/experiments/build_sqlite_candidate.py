@@ -18,6 +18,44 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
         h=z.read(prefix+"sqlite3.h")
         print("sqlite3.h SHA256",hashlib.sha256(h).hexdigest(),flush=True)
         for name,data in [("sqlite3.c",c),("sqlite3.h",h)]: (root/"src/sqlite"/name).write_bytes(data)
+    cpp=root/"src/gdsqlite.cpp"
+    source=cpp.read_text(encoding="utf-8")
+    for name in ("enable_load_extension","load_extension"):
+        start=source.index("int SQLite::"+name+"(")
+        end=source.index("\n}",start)+2
+        body=source[start:end]
+        assert "sqlite3_"+name in body
+        source=source[:start]+body.split("{",1)[0]+"{ return SQLITE_ERROR; }"+source[end:]
+    cpp.write_text(source,encoding="utf-8")
+    sc=root/"SConstruct"
+    source=sc.read_text()
+    marker='env.Append(CPPPATH=["src/"])'
+    assert source.count(marker)==1
+    sc.write_text(source.replace(marker,marker+'\nenv.Append(CPPDEFINES=["SQLITE_OMIT_LOAD_EXTENSION"])'))
     call(sys.executable,"-m","SCons","platform="+("windows" if sys.platform=="win32" else "linux"),"target=template_debug","arch=x86_64","-j2",cwd=root)
     for p in (root/"demo/addons/godot-sqlite/bin").glob("*"):
         if p.is_file(): print(p.name,hashlib.sha256(p.read_bytes()).hexdigest())
+    project=pathlib.Path(tmp)/"project"
+    project.mkdir()
+    (project/"project.godot").write_text('config_version=5\n[application]\nconfig/name="DEV02 isolated SQLite"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n')
+    addon=project/"addons/godot-sqlite"
+    shutil.copytree(root/"demo/addons/godot-sqlite",addon)
+    shutil.copyfile(pathlib.Path(__file__).with_name("godot_sqlite_smoke.gd"),project/"smoke.gd")
+    binaries=list((addon/"bin").glob("*.dll" if sys.platform=="win32" else "*.so"))
+    assert binaries, "missing compiled library"
+    asset="Godot_v4.7.2-stable_"+("win64.exe.zip" if sys.platform=="win32" else "linux.x86_64.zip")
+    digest="731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953" if sys.platform=="win32" else "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+    engine=pathlib.Path(tmp)/"engine.zip"
+    urllib.request.urlretrieve("https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/"+asset,engine)
+    assert hashlib.sha256(engine.read_bytes()).hexdigest()==digest
+    with zipfile.ZipFile(engine) as z: z.extractall(pathlib.Path(tmp)/"engine")
+    exe=next((pathlib.Path(tmp)/"engine").rglob("*console.exe" if sys.platform=="win32" else "Godot_v4.7.2-stable_linux.x86_64"))
+    exe.chmod(0o755)
+    import os
+    env=dict(os.environ,LITD_SQLITE_LAB_DIR=str(project))
+    for args in [ ["--headless","--editor","--path",str(project),"--import"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
+        result=subprocess.run([str(exe),*args],env=env,capture_output=True,text=True,timeout=180)
+        log=result.stdout+"\n"+result.stderr
+        print(log,flush=True)
+        assert result.returncode==0 and "SCRIPT ERROR:" not in log
+        if "--script" in args: assert "SQL_LAB_SMOKE_COMPLETE" in log
