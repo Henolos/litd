@@ -4382,3 +4382,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Intensité et durée indépendantes, cumul plafonné.
 - Traitement indépendant de l’origine conformément à la règle transversale ; les lésions anatomiques permanentes ne sont pas automatiquement réparées.
 - Aucune modification directe des compétences ni des maîtrises. Seuils et coefficients à simuler ; aucun changement moteur ni simulation réalisé.
+
+### Fracture — décision validée du 30 novembre 2026
+
+- Localisation anatomique précise ; degrés de gravité de la fissure à la fracture complète ; déclenchement possible par impacts, chutes, écrasements ou capacités.
+- Résistance selon la structure anatomique ; limitation ou impossibilité des actions nécessitant la partie touchée ; aggravation possible lors de nouveaux traumatismes.
+- Traitement indépendant de l’origine ; persistance après combat jusqu’à guérison, stabilisation temporaire possible.
+- Aucune modification directe des compétences ou maîtrises. Durées de guérison, seuils et conséquences fonctionnelles à simuler.
+- Les dix afflictions de cette série sont désormais validées sur le plan conceptuel. Aucun changement moteur ni simulation réalisé.
