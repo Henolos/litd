@@ -61,3 +61,13 @@ jobs:
         with:
           name: map-bench-combined
           path: map-bench-combined.json
+      - name: Run 60 adversarial graph cases
+        if: always()
+        run: |
+          python tools/qa/map_bench_01/adversarial.py
+          python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10 tools/qa/map_bench_01/adversarial-fixtures.json map-bench-adversarial.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: map-bench-adversarial
+          path: map-bench-adversarial.json
