@@ -12,16 +12,21 @@ import expedition_validator as ev
 from secure_validator import analyze
 sys.path.insert(0,sys.argv[1])
 from witness_replay import reconstruct
+from physical_path import mapping
 schema=json.loads(Path("graph_v1_5.schema.json").read_text())
 tree=ast.parse((Path(sys.argv[1])/"sector.py").read_text())
 exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="contract"],type_ignores=[]),"<contract>","exec"))
-g=dict(schema_version=5,map_id="diagnostic",expedition_id="diagnostic",region_id="region",entry_id="e",nodes=[{"id":"e","exit":True},{"id":"a"},{"id":"b"},{"id":"z","add_world":["scar"]},{"id":"trap"}],edges=[{"from":"e","to":"b"},{"from":"b","to":"a"},{"from":"a","to":"b"},{"from":"a","to":"z","require_resources":{"key":1},"remove_resources":{"key":1},"reward_id":"door","cost_once":True},{"from":"z","to":"e"},{"from":"z","to":"trap"}],objectives=["z"],initial_resources={"key":1})
+g=dict(schema_version=5,map_id="diagnostic",expedition_id="diagnostic",region_id="region",entry_id="e",nodes=[{"id":"e","exit":True},{"id":"a"},{"id":"b"},{"id":"z","add_world":["scar"]},{"id":"trap"}],edges=[{"from":"e","to":"b"},{"from":"b","to":"a"},{"from":"a","to":"b"},{"from":"a","to":"z","require_resources":{"key":1},"remove_resources":{"key":1},"reward_id":"door","cost_once":True},{"from":"z","to":"e"},{"from":"z","to":"trap"},{"from":"b","to":"e"}],objectives=["z"],initial_resources={"key":1})
 h=contract(g) if sys.argv[2]=="sector" else g
 r=analyze(h,schema,campaign_id="A")
 assert (r.status,r.reason)==("invalid","irreversible_block"),r
 p,inv,vals,rewards,seen=ev.CAPTURED
 target={"resources":dict(inv),"rewards":set(rewards),**{k:set(v) for k,v in zip(ev.KINDS,vals)}}
-steps,actual=reconstruct(g,list(r.path),target=target)
+mapped=[]
+for node in r.path:
+    x=mapping(g)[node]
+    if not mapped or mapped[-1]!=x:mapped.append(x)
+steps,actual=reconstruct(g,mapped,target=target)
 assert actual["state"]==target
 assert actual["objectives"]==set(g["objectives"])&set(seen)
 assert actual["path"][-1]=="trap"
