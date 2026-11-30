@@ -2168,6 +2168,22 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 
 ---
 
+### Complément narratif — La Cueillette (réconciliation du 30 novembre 2026)
+
+Source : [référence narrative consolidée V0.4 du 18 novembre](../research/litd1_personnages/PROLOGUE_LA_CUEILLETTE_REFERENCE_NARRATIVE_CONSOLIDEE_V0_4.md), PR #622 ; confirmation utilisateur du 30 novembre sur la compagnie (PR #671, fusionnée le 30 novembre 2026). Décisions rapportées par ces sources, non validation runtime. V7.8 et les arbitrages explicites ultérieurs prévalent sur les formulations historiques incompatibles.
+
+- PRO-01 à 03 : Wei veut que son nom ne soit pas oublié (ambition et sortie de la pauvreté dans V0.4) ; Mara veut ouvrir une auberge et devenir cheffe reconnue ; Sami veut partager les savoirs dans une bibliothèque ouverte à tous. Noms provisoires, origines et roster technique non assignés.
+- PRO-04 : aucun passé, personnalité, réaction émotionnelle ou vengeance imposés au protagoniste.
+- PRO-05 à 06 : tutoriel organique (carte à nœuds, exploration, récolte, équipement, combats ordinaires) ; XP invisible, aucune notification de niveau ni Journal de quêtes pendant le prologue.
+- PRO-07 à 08 : Mara cuisine au premier feu de camp ; soins, repas et discussions ; aucune action Dormir, aucune cuisine autonome avant héritage.
+- PRO-09 à 11 : récolte achevée avant l'embuscade sur le retour ; perte partielle des champignons pendant le combat ; mort définitive des trois compagnons.
+- PRO-12 à 13 : récupérer les trois carnets après le combat, sans récompense joyeuse ; après la conclusion à la Guilde seulement, Wei débloque Techniques/progression, Mara cuisine autonome, Sami Archives/Bestiaire/Journal de quêtes.
+- PRO-14 à 15 : demi-prime pour livraison partielle ; révélation du rang S (Stagiaire, rang le plus bas) et de l'omelette personnelle du maître uniquement au retour ; erreur administrative, excuses sincères puis retour à sa préoccupation dérisoire. Guilde non intrinsèquement corrompue.
+
+**Combat final — contraintes rapportées par V0.4 :** combat 2D continu au tour par tour, sans cinématique intermédiaire (cinématique d'ouverture V7.8 conservée) ; majorité des attaques visant les compagnons, protagoniste pouvant être blessé mais devant survivre à cette seule rencontre ; élite trop puissante pour être vaincue par la compagnie, dégâts et amputations possibles selon les règles anatomiques, aucune immunité cachée. Issue narrative : trois décès définitifs, acquisition du statut Némésis, évolution en mini-boss et fuite.
+
+**Préséance et réserves :** ARCH-06 et ARCH-12 gouvernent attribution des décès et acquisition du statut dès le premier décès définitif attribuable ; promotions selon les règles existantes. ARCH-05/V7.41 gouvernent la fuite, ARCH-07 la capture et le recrutement. La fuite narrative obligatoire et la fuite normalement interruptible restent à réconcilier explicitement ; aucune exception supplémentaire autorisée ici. Protection du protagoniste contre afflictions et dégâts différés, conséquences physiques, cause de fuite, ciblage, équilibre extrême, dialogues, casting et conversion XP restent à spécifier/tester. La déstabilisation physiologique et la quête pilote restent des propositions. Aucun code ni test runtime réalisé par cette consolidation.
+
 ## V7.9 — Niveau des héros débloqués par la maîtresse d’armes (23 novembre 2026)
 
 **Décision validée :** tout héros débloqué grâce à la relation avec la maîtresse d’armes rejoint le groupe **au même niveau que le héros principal au moment de son recrutement**. Aucun rattrapage de niveau n’est requis pour cette catégorie de héros.
