@@ -43,4 +43,17 @@ class Tests(unittest.TestCase):
             self.assertIn("witness",snapshot.closures)
             self.assertEqual(analyze(g,schema,snapshot,campaign_id="A").status,"closed")
             self.assertEqual(analyze(g,schema,snapshot,campaign_id="B").status,"invalid_schema")
+    def test_replayed_abandonment(self):
+        from abandon_replay import abandon
+        from expedition_validator import PersistentState
+        g=graph();g["abandonable_objectives"]=["z"];g["abandon_closes_expedition"]=True;g["nodes"][0]["allow_abandon"]=True
+        oracle=analyze(g,schema,campaign_id="A")
+        candidate=PersistentState(**abandon(g,[],campaign_id="A"))
+        self.assertIn(candidate,oracle.abandoned)
+        with self.assertRaises(ValueError):abandon(g,[],campaign_id="A",prior=candidate)
+        with self.assertRaises(ValueError):abandon(g,[],campaign_id="B",prior=candidate)
+    def test_abandon_required(self):
+        from abandon_replay import abandon
+        g=graph();g["nodes"][0]["allow_abandon"]=True
+        with self.assertRaises(ValueError):abandon(g,[],campaign_id="A")
 if __name__=="__main__":unittest.main(verbosity=2)
