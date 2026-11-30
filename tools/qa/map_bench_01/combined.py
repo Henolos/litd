@@ -47,7 +47,7 @@ for mode in ("reference","sector","combined"):
         if mode=="combined":
             f=dest/"expedition_validator.py"
             f.write_text(ns["transform"](f.read_text(),"opt02"))
-        p=subprocess.run([sys.executable,"-c",worker,str(here/"sector.py"),str(here/"fixtures.json"),mode],cwd=dest,text=True,capture_output=True,timeout=240)
+        p=subprocess.run([sys.executable,"-c",worker,str(here/"sector.py"),str(Path(sys.argv[2]).resolve() if len(sys.argv)>2 else here/"fixtures.json"),mode],cwd=dest,text=True,capture_output=True,timeout=240)
         if p.returncode: raise RuntimeError(p.stderr)
         results[mode]=json.loads(p.stdout)
         for row in results[mode]:
@@ -56,5 +56,5 @@ diff=[]
 for mode in ("sector","combined"):
     for a,b in zip(results["reference"],results[mode],strict=True):
         if any(a[k]!=b[k] for k in ("id","status","reason","exits","abandoned")):diff.append([mode,a["id"]])
-Path("map-bench-combined.json").write_text(json.dumps({"results":results,"differences":diff},indent=2)+"\n")
+Path(sys.argv[3] if len(sys.argv)>3 else "map-bench-combined.json").write_text(json.dumps({"results":results,"differences":diff},indent=2)+"\n")
 sys.exit(int(bool(diff) or any(r["status"]!=r["expected"] for rows in results.values() for r in rows)))
