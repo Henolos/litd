@@ -14,9 +14,11 @@ jobs:
           persist-credentials: false
       - name: Verify artwork bytes and image metadata
         run: |
+          set -euo pipefail
+          command -v identify
           mkdir -p reports
           python3 - <<'PY' | tee reports/guild-artwork-integrity.txt
-          import hashlib, json, pathlib, struct, subprocess
+          import hashlib, json, pathlib, subprocess
           root = pathlib.Path.cwd()
           manifest = json.loads((root / 'assets/characters/guild_npcs/manifest.json').read_text())
           targets = {'maitresse_armes', 'wei_shan'}
