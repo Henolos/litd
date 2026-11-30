@@ -12,9 +12,9 @@
     {
       "path": "data/veilleurs/canonical_roster.json",
       "original_sha256": "641f1052757bb8ddc283964a2c2f138c4bd0b6838b4aca2bcdc05da71d2c1d30",
-      "authorized_sha256": "804949978ad8957c3310a62241065fe6db856773783a04f7bfa63ba706d2d2fa",
-      "evidence_ref": "docs/knowledge/decisions/ADR-0009-roster-de-depart-a-definir.md",
-      "reason": "The approved 2026-11-23 roster decision removes the former quartet designation; this exact document or data update records that decision while retaining the original reset hash for audit."
+      "authorized_sha256": "3bf28702f49fac40678ffbaca48a4a1aedd4b70c36fa801bc1155114bcaaeaa1",
+      "evidence_ref": "docs/knowledge/decisions/ADR-20261130-compagnie-prologue.md",
+      "reason": "Confirmed narrative composition on 2026-11-30; technical roster remains unassigned. Original reset hash retained."
     },
     {
       "path": "data/veilleurs/current_quartet_ultimate_sheets.json",
