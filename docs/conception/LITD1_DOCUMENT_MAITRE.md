@@ -4483,3 +4483,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Froid : suspension immédiate et temporaire du processus de corrosion.
 - Dans le système de jeu, ces interactions s’appliquent indépendamment de l’origine de la corrosion et du matériau touché. Aucune réparation automatique des équipements ou tissus déjà endommagés. Seuils et coefficients à simuler.
 - Huit afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Aveuglement — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : purification oculaire magique réduisant ou supprimant immédiatement l’aveuglement.
+- Vent : dissipation magique des obstacles à la vision, permettant de retrouver immédiatement la vue dans la limite des fonctions anatomiques disponibles.
+- Interactions indépendantes de l’origine de l’affliction ; traitement dédié universel et immédiat. Aucune régénération automatique des organes visuels détruits. Seuils et coefficients à simuler.
+- Neuf afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
