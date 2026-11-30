@@ -21,6 +21,9 @@ func _run() -> void:
     if not require(db.query("SELECT sqlite_version() AS v, sqlite_source_id() AS s"), "identity query"): return
     if not require(db.query_result[0].v == "3.51.3", "SQL-01"): return
     if not require(str(db.query_result[0].s).contains("737ae4a34738ffa0c3ff7f9bb18df914dd1cad163f28fd6b6e114a344fe6d618"), "SQL-02"): return
+    if not require(db.query("SELECT sqlite_compileoption_used('OMIT_LOAD_EXTENSION') AS omitted") and int(db.query_result[0].omitted)==1, "SQL-04 compile option"): return
+    if not require(db.enable_load_extension(true)!=0 and db.load_extension(folder.path_join("nonexistent"))!=0, "SQL-04 API refusal"): return
+    if not require(not db.query("SELECT load_extension('nonexistent')"), "SQL-04 SQL refusal"): return
     if not require(db.query("PRAGMA journal_mode=WAL"), "WAL query"): return
     if not require(str(db.query_result[0].journal_mode).to_lower() == "wal", "SQL-03 WAL available"): return
     if not require(db.query("PRAGMA synchronous=FULL"), "FULL set"): return
