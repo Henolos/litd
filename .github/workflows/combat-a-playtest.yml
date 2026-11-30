@@ -10,14 +10,22 @@ on:
 permissions:
   contents: read
 jobs:
-  audit-and-export:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Audit unchanged repository
+        run: python tools/qa/reconstruction_audit.py
+  export:
+    needs: audit
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.7.2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Audit unchanged repository
-        run: python3 tools/qa/reconstruction_audit.py
       - name: Build isolated project
         shell: bash
         run: |
@@ -40,13 +48,12 @@ jobs:
           [rendering]
           renderer/rendering_method="gl_compatibility"
           EOF
-          python3 - <<'PY'
-          from pathlib import Path
-          s=Path("export_presets.cfg").read_text()
-          s=s[s.index("[preset.1]"):s.index("[preset.2]")]
-          s=s.replace("preset.1", "preset.0").replace('include_filter=""','include_filter="data/veilleurs/canonical_roster.json"').replace("build/windows/LightInTheDark.exe","CombatA.exe")
-          Path("/tmp/combat-a-playtest/export_presets.cfg").write_text(s)
-          PY
+          sed -n '/^\[preset\.1\]$/,/^\[preset\.2\]$/{ /^\[preset\.2\]$/d; p; }' export_presets.cfg | sed -e 's/preset\.1/preset.0/g' -e 's|include_filter=""|include_filter="data/veilleurs/canonical_roster.json"|' -e 's|build/windows/LightInTheDark.exe|CombatA.exe|' > /tmp/combat-a-playtest/export_presets.cfg
+          grep -q '^name="Windows Desktop"$' /tmp/combat-a-playtest/export_presets.cfg
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          if [ ! -d "$HOME/.local/share/godot/export_templates/4.7.2.stable" ] && [ -d /root/.local/share/godot/export_templates/4.7.2.stable ]; then
+            cp -a /root/.local/share/godot/export_templates/4.7.2.stable "$HOME/.local/share/godot/export_templates/"
+          fi
           mkdir -p "$GITHUB_WORKSPACE/playtest-windows"
           godot --headless --path /tmp/combat-a-playtest --import --quit
           godot --headless --path /tmp/combat-a-playtest --export-debug "Windows Desktop" "$GITHUB_WORKSPACE/playtest-windows/CombatA.exe"
