@@ -4176,3 +4176,9 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - La maîtrise acquise est conservée lorsque l’arme est vendue ou perdue, selon son identité de modèle ordinaire ou d’exemplaire unique. Aucune transmission de maîtrise entre héros et aucune diminution avec le temps.
 - La mort définitive entraîne la perte des maîtrises personnelles du héros concerné ; aucune perte des maîtrises des survivants ni des connaissances collectives n’est impliquée.
 - Ces décisions précisent les principes précédents d’acquisition, d’effets et de conservation. Seuils, coefficients, conditions de déblocage, changement de classe, critères anti-abus et maîtrise générale magique restent à arbitrer. Aucun barème historique n’est réactivé ; aucune implémentation ou simulation n’est revendiquée.
+
+### Équilibrage conjoint et report des barèmes de maîtrise — décision du 30 novembre 2026
+
+- Les barèmes numériques de maîtrise sont reportés aux simulations COM-BENCH : comparer progression continue, par paliers et hybride ; nombres de paliers, courbes, ratios de vitesse spécifique/générale, gains sur échec, bonus d’efficacité, difficulté, plafonds et seuils de déblocage. Les exemples précédemment proposés (3/5/7/10 paliers, ratios 1,5/2/3/5, gains sur échec 10/25/50 %) sont uniquement des candidats expérimentaux, non des valeurs validées.
+- Équilibrer conjointement caractéristiques, maîtrise, compétences, équipements, défense et anatomie avant de fixer les coefficients. Préserver les règles fonctionnelles validées, notamment acquisition en combat réel et un PA par combattant et par tour.
+- Reprendre la conception des statistiques défensives avant fixation des barèmes. Aucun benchmark, changement moteur ou résultat technique n’est revendiqué.
