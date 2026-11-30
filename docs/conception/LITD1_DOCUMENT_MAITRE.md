@@ -5038,3 +5038,43 @@ Option D (modèle hybride) et dix règles approuvées par « go » en réponse �
 - OPT-01-R10 : les seuils, vitesses d'accumulation et vitesses de diminution seront déterminés par simulation.
 
 Les treize afflictions peuvent admettre un déclenchement immédiat et une accumulation compatible avec leur nature ; aucune jauge universelle imposée. Les modes précis de cumul restent à arbitrer dans OPT-02. Aucun coefficient, test runtime, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-02 validé en conception
+
+Accord « go » en réponse à la proposition de validation des six modes, de leur répartition et des seize règles. Modes : instances indépendantes, addition des intensités, addition des durées, effet dominant, renouvellement, cumul anatomique.
+
+| Affliction | Principal | Complémentaire |
+|---|---|---|
+| Saignement | Instances indépendantes | Localisation anatomique |
+| Brûlure | Intensité | Localisation anatomique |
+| Poison | Intensité plafonnée | Instances indépendantes |
+| Gel | Intensité | Extension anatomique |
+| Paralysie | Effet dominant par fonction | Durée plafonnée |
+| Confusion | Intensité plafonnée | Durée plafonnée |
+| Silence | Effet dominant par fonction | Durée plafonnée |
+| Corrosion | Intensité | Dégradation anatomique ou matérielle |
+| Aveuglement | Localisation anatomique | Capacité visuelle restante |
+| Fracture | Dégradation anatomique | Aggravation des lésions |
+| Trempage | Saturation plafonnée | Durée et exposition |
+| Déséquilibre | Intensité | Effet dominant par fonction |
+| Pétrification | Extension anatomique | Intensité |
+
+- OPT-02-R01 : Chaque affliction possède ses propres modes de cumul.
+- OPT-02-R02 : Plusieurs modes peuvent être combinés pour une même affliction.
+- OPT-02-R03 : Intensité, durée, accumulation préalable et localisation restent distinctes.
+- OPT-02-R04 : Chaque source d'application reste identifiable.
+- OPT-02-R05 : Les instances indépendantes peuvent expirer séparément.
+- OPT-02-R06 : Les cumuls d'intensité respectent des plafonds spécifiques.
+- OPT-02-R07 : Les cumuls de durée respectent des plafonds spécifiques.
+- OPT-02-R08 : Le renouvellement d'une affliction n'est jamais systématique.
+- OPT-02-R09 : Les afflictions dominantes peuvent masquer des effets plus faibles sans nécessairement les supprimer.
+- OPT-02-R10 : Les lésions anatomiques restent individualisées.
+- OPT-02-R11 : Une fonction totalement neutralisée ne peut pas subir de pénalité fonctionnelle supplémentaire.
+- OPT-02-R12 : Les afflictions peuvent continuer à occasionner des dommages physiques malgré une fonction déjà neutralisée.
+- OPT-02-R13 : Aucun cumul ne contourne une résistance ou une immunité.
+- OPT-02-R14 : Les traitements réussis conservent leur efficacité immédiate et leur universalité selon leur périmètre d'application.
+- OPT-02-R15 : Aucun cumul ne doit permettre un contrôle permanent artificiel.
+- OPT-02-R16 : Les plafonds et coefficients seront déterminés par simulation.
+
+Répartition approuvée comme modèle candidat à expérimenter ; aucune efficacité technique démontrée. AFF, ANA, AUD-02, AUD-03 et AUD-06 restent applicables. Aucun coefficient, simulation, changement Godot ou fusion.
