@@ -4253,3 +4253,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Dextérité : précision, parade.
 - Ces rattachements désignent les caractéristiques principales, sans exclusivité ni création de nouvelles caractéristiques indépendantes. La résistance aux projections dépend notamment aussi de la force, de la masse corporelle et des appuis ; la stabilité reste modulée par l’agilité, la masse, l’anatomie et la posture. Blessures localisées, équipement, compétences et effets pertinents modifient les capacités selon leur faisabilité réelle.
 - Complète les règles MOB, COL et les défenses validées ; aucun changement du coût des déplacements ni de l’économie de PA. Formules, coefficients et interactions quantitatives à vérifier en simulation. Aucun nouveau catalogue de compétences ni changement moteur.
+
+### Puissance, maîtrise et résistances magiques — décision validée du 30 novembre 2026
+
+- Intelligence : puissance des sorts offensifs, curatifs et défensifs (dégâts, soins, protections).
+- Maîtrise individuelle du sort : précision, efficacité et progression de son utilisation ; aucune maîtrise générale par école arbitrée ici.
+- Constitution : résistance corporelle aux conséquences physiques des attaques magiques, selon leur nature ; aucune immunité universelle aux effets magiques.
+- Équipements, compétences et protections spécifiques : résistance aux dégâts et aux afflictions magiques selon leurs propriétés, la nature de la cible et la compatibilité de la protection. Distinguer résistance aux dégâts et aux afflictions conformément à AFF-08.
+- L’intelligence ne confère pas automatiquement une résistance magique universelle. Les règles de défense passive et active, de blessures localisées et de PA restent applicables.
+- Formules, coefficients, seuils et interactions quantitatives restent à déterminer et vérifier en simulation. Aucun changement moteur ni nouveau catalogue de sorts.
