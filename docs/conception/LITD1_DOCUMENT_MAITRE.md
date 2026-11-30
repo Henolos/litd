@@ -4302,3 +4302,13 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Les protections varient selon les matériaux et leur couverture ; les résistances varient selon l’anatomie et la nature des créatures. Conserver les règles existantes relatives à la vulnérabilité du métal à la foudre, du bois au feu, à la conductivité des métaux et aux rebonds électriques. CIB-19 reste applicable : aucun système spécifique de ciblage des organes internes vitaux.
 - Magie arcanique, spirituelle et psychique : catégories candidates restant à étudier, non validées.
 - La matrice qualitative des matériaux, les associations détaillées dégâts/afflictions, l’ordre de résolution, les coefficients, les cumuls et les seuils restent à arbitrer et à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Protections, résistances, vulnérabilités, immunités et pénétration — décision validée du 30 novembre 2026
+
+- Protection anatomique naturelle, protection localisée par les équipements et protection magique.
+- Résistances spécifiques à chaque type de dégâts ; résistances aux afflictions indépendantes des résistances aux dégâts, conformément à AFF-08.
+- Vulnérabilités anatomiques, matérielles et magiques ; immunités spécifiques selon la nature des créatures, conformément à AFF-07.
+- Pénétration physique et magique, limitée aux protections compatibles. Une pénétration ordinaire ne permet pas de contourner une immunité.
+- Plusieurs sources de protection et de résistance peuvent se cumuler. Les modalités de cumul, plafonds et interactions restent à déterminer par simulation ; aucune addition ou multiplication systématique n’est validée.
+- Règles identiques pour les héros et les ennemis, selon leurs propriétés respectives. Conserver les règles de couverture anatomique, de matériaux, de défense naturelle, de vulnérabilités et de rebonds électriques déjà validées.
+- Les douze principes sont validés en conception. Formules, coefficients, ordre de résolution et paramètres restent à déterminer et à vérifier par simulation ; le calculateur illustratif ne constitue pas un barème validé. Aucun changement moteur ni simulation réalisé.
