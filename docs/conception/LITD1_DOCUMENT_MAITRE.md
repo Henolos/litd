@@ -4453,3 +4453,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Vent chaud : réduction ou suppression immédiate du gel selon la puissance ; le vent froid peut au contraire aggraver le gel.
 - Le dégel ne répare pas automatiquement les lésions anatomiques préexistantes. Règles transversales conservées ; seuils et coefficients à simuler.
 - Quatre afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Paralysie — interactions thérapeutiques validées le 30 novembre 2026
+
+- Foudre : stimulation nerveuse ou musculaire fictive permettant de réduire ou supprimer immédiatement la paralysie, avec risque d’aggravation si la puissance est excessive.
+- Feu : stimulation thermique fictive réduisant immédiatement certaines limitations musculaires liées à la paralysie, indépendamment de son origine.
+- Traitement dédié universel et immédiat ; aucune réparation automatique des lésions nerveuses ou musculaires. Seuils et coefficients à simuler.
+- Cinq afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
