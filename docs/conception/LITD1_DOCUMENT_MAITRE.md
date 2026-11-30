@@ -4551,3 +4551,18 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - Les réserves de réconciliation PAR-T et SIL-T ci-dessus sont levées pour ces deux interactions. Les mentions « aucun traitement direct » concernant respectivement le feu et l'eau sont remplacées dans ce seul périmètre. Les autres règles validées restent applicables.
 - Validation originale : « Je valide et passe à la suite », en réponse à la proposition de maintien des deux traitements supplémentaires.
 - Seuils et coefficients à simuler ; aucune validation technique ni fusion.
+
+
+### Trempage — interactions thérapeutiques validées le 30 novembre 2026
+
+- TRE-T01 : le feu, le vent et la terre peuvent neutraliser le trempage, respectivement par évaporation, séchage et absorption par une matière sèche compatible.
+- TRE-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- TRE-T03 : une puissance insuffisante réduit l'intensité du trempage.
+- TRE-T04 : une puissance excessive peut provoquer une autre affliction selon l'élément utilisé, notamment brûlure par le feu ou déséquilibre par le vent.
+- TRE-T05 : le froid peut transformer le trempage en gel.
+- TRE-T06 : la foudre peut exploiter le trempage pour amplifier ses effets, notamment dégâts électriques et paralysie.
+- TRE-T07 : une nouvelle exposition à l'eau peut aggraver le trempage.
+- TRE-T08 : traiter le trempage ne neutralise pas l'immersion si le personnage demeure dans l'eau.
+- TRE-T09 : les lésions préexistantes persistent.
+- TRE-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Oui la suite ». Onze traitements sur treize documentés ; déséquilibre et pétrification restent à détailler. Aucun changement moteur, simulation ou fusion.
