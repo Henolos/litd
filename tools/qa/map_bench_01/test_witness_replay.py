@@ -1,0 +1,25 @@
+import json,sys,unittest
+from pathlib import Path
+from witness_replay import reconstruct
+ref=Path(sys.argv.pop(1)).resolve()
+sys.path.insert(0,str(ref))
+from secure_validator import analyze
+schema=json.loads((ref/"graph_v1_5.schema.json").read_text())
+def graph():
+    return dict(schema_version=5,map_id="witness",expedition_id="witness",region_id="region",entry_id="e",nodes=[{"id":"e","exit":True},{"id":"a"},{"id":"b"},{"id":"z","add_world":["scar"]}],edges=[{"from":"e","to":"b"},{"from":"b","to":"a"},{"from":"a","to":"b"},{"from":"a","to":"z","require_resources":{"key":1},"remove_resources":{"key":1},"reward_id":"door","cost_once":True},{"from":"z","to":"e"}],objectives=["z"],initial_resources={"key":1})
+class Tests(unittest.TestCase):
+    def test_snapshot(self):
+        g=graph();steps,r=reconstruct(g,["e","a","z","e"])
+        self.assertEqual(steps,[0,1,3,4])
+        s=r["state"];oracle=analyze(g,schema,campaign_id="A")
+        self.assertEqual(oracle.status,"valid")
+        self.assertTrue(any(dict(x.resources)==s["resources"] and x.world==s["world"] and x.rewards==s["rewards"] and x.discoveries==s["discoveries"] and x.narrative==s["narrative"] for x in oracle.exits))
+    def test_missing_key(self):
+        g=graph();g["initial_resources"]={}
+        with self.assertRaises(ValueError):reconstruct(g,["e","a","z"])
+    def test_parallel(self):
+        g=graph();g["edges"].insert(3,{"from":"a","to":"z","require_resources":{"missing":1}})
+        steps,r=reconstruct(g,["e","a","z","e"]);self.assertEqual(steps,[0,1,4,5])
+    def test_budget(self):
+        with self.assertRaises(ValueError):reconstruct(graph(),["e","a","z"],limit=1)
+if __name__=="__main__":unittest.main(verbosity=2)
