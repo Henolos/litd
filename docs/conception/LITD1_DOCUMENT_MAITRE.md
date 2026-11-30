@@ -4206,3 +4206,9 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Cumul des défenses à déterminer après simulation.
 - Compatibilité entre attaque et défense déterminée par les propriétés de l’attaque et les capacités du défenseur.
 - Ces décisions complètent les prédispositions défensives des classes et les dix principes défensifs. Choix automatique, ordre de résolution, conditions précises, coefficients et durée des techniques restent à arbitrer. Aucun benchmark ni changement moteur réalisé.
+
+### Sélection des défenses passives — décision validée du 30 novembre 2026
+
+- Modèle D : sélection automatique et contextuelle des défenses passives, sans choix manuel à chaque attaque. Tenir compte des prédispositions de classe, caractéristiques, équipements, maîtrises, blessures, posture et propriétés de l’attaque.
+- La sélection ne garantit pas la réussite de la défense. Les techniques défensives actives utilisent toujours le PA conformément à V4.2.
+- Cumul à déterminer après simulation ; algorithme de sélection, probabilités, ordre de résolution et durée des techniques actives restent à arbitrer. Aucun changement moteur ni simulation réalisé.
