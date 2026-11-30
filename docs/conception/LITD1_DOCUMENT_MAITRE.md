@@ -5020,3 +5020,21 @@ Synthèse de l'étude comparative précédente, sans nouvelle vérification exte
 OPT-01 seuils spécifiques ; OPT-02 cumuls différenciés ; OPT-03 quantités élémentaires consommables ; OPT-04 tolérance croissante ; OPT-05 compatibilité et priorités ; OPT-06 moments de résolution ; OPT-07 prévisualisation ; OPT-08 journal causal. Toutes restent candidates, à examiner individuellement. Aucun changement des six éléments, treize afflictions, traitements immédiats, anatomie, persistance, initiative ou symétrie héros/ennemis.
 
 FID-01 à FID-06 : corrections éditoriales appliquées à BR07 et INT-14/40/71/75/78, sans nouvelle mécanique. BR07 : confusion rétablie conformément à INT-16 et à l'indépendance par défaut INT-R01/R03 ; pétrification reste traitée par BR06. Contrôle de relecture et unicité des 78 paires prévu après écriture. Aucun test runtime, coefficient, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-01 validé
+
+Option D (modèle hybride) et dix règles approuvées par « go » en réponse à la proposition explicite.
+
+- OPT-01-R01 : chaque affliction possède ses propres conditions de déclenchement.
+- OPT-01-R02 : une application suffisamment puissante peut déclencher immédiatement une affliction compatible.
+- OPT-01-R03 : plusieurs applications peuvent progressivement atteindre un seuil.
+- OPT-01-R04 : les seuils dépendent de la cible, de ses protections, de ses résistances et de son anatomie.
+- OPT-01-R05 : aucune accumulation ne contourne une immunité.
+- OPT-01-R06 : les accumulations peuvent diminuer naturellement selon la nature de l'affliction.
+- OPT-01-R07 : les accumulations peuvent être localisées ou globales.
+- OPT-01-R08 : l'accumulation préalable et l'intensité de l'affliction active sont deux données distinctes.
+- OPT-01-R09 : les traitements réussis conservent leur efficacité immédiate.
+- OPT-01-R10 : les seuils, vitesses d'accumulation et vitesses de diminution seront déterminés par simulation.
+
+Les treize afflictions peuvent admettre un déclenchement immédiat et une accumulation compatible avec leur nature ; aucune jauge universelle imposée. Les modes précis de cumul restent à arbitrer dans OPT-02. Aucun coefficient, test runtime, changement Godot ou fusion.
