@@ -4354,3 +4354,17 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Intensité et durée indépendantes, cumul plafonné ; dissipation naturelle ou traitement compatible.
 - Aucune modification directe des compétences ou maîtrises. Un sort impossible avant lancement ne consomme pas de PA ; les règles existantes sur les actions lancées restent applicables.
 - Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Corrosion — décision validée du 30 novembre 2026
+
+- Dégradation progressive des équipements et protections anatomiques sensibles ; déclenchement possible par acide, substances, sorts ou créatures.
+- Résistance propre au matériau ; localisation possible sur une pièce ou partie du corps ; intensité et durée indépendantes, aggravation possible et cumul plafonné.
+- Réduction de l’efficacité des équipements ou protections effectivement endommagés, jusqu’à inutilisabilité éventuelle ; aucune modification directe des compétences ou maîtrises.
+- Tout traitement anticorrosion neutralise la corrosion indépendamment du matériau et de l’agent causal. Neutraliser ne répare pas les dommages déjà subis.
+- Seuils et coefficients à simuler.
+
+### Traitements par nature d’affliction — précision validée du 30 novembre 2026
+
+- Un traitement contre les brûlures traite toutes les brûlures, quelle que soit leur origine, y compris les brûlures dues au gel. Cette règle complète les décisions antérieures sur brûlure et gel et prévaut sur toute formulation incompatible.
+- Distinguer la brûlure due au froid de l’immobilisation par le gel : traiter une brûlure ne signifie pas automatiquement supprimer une autre affliction concomitante. Les modalités de guérison et de neutralisation restent distinctes selon les règles existantes.
+- Aucun changement moteur ni simulation réalisé.
