@@ -4191,3 +4191,11 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Robustesse corporelle influencée par la constitution ; stabilité influencée par la force, l’agilité, la masse et la posture.
 - Résistances et vulnérabilités dépendant également de l’anatomie et de la nature des créatures.
 - Les dix principes sont validés en conception. Formules, seuils, ordre de résolution, cumul des défenses, conditions de déclenchement, représentation de l’intégrité locale et modalités de réaction restent à arbitrer. V4.2 (un PA par combattant et par tour) et CIB-19 (exclusion de la simulation spécifique des organes vitaux) restent applicables. Aucune ancienne statistique n’est réintroduite ; aucune implémentation ni simulation n’est revendiquée.
+
+### Prédispositions défensives des classes — décision validée du 30 novembre 2026
+
+- Chaque classe possède des prédispositions propres à l’esquive, à la parade et au blocage.
+- Ces prédispositions favorisent certaines défenses sans interdire systématiquement les autres.
+- Les caractéristiques individuelles influencent les capacités défensives ; les équipements et maîtrises les modifient ; les blessures et postures les influencent également.
+- Les prédispositions et coefficients de chaque classe seront déterminés lors de leur conception et des simulations.
+- Les six principes sont validés en conception. Ils complètent les principes défensifs précédents sans réintroduire les anciens catalogues de classes ni modifier V4.2 (un PA par combattant et par tour). Choix automatique de la défense, déclenchement actif/passif, cumul, compatibilité contextuelle et formules restent à arbitrer. Aucun changement moteur ni simulation réalisé.
