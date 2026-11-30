@@ -26,7 +26,7 @@ class Qualification(unittest.TestCase):
         self.assertEqual(check(graph(),PersistentState(campaign_id="A")).status,"valid")
     def test_other_campaign(self):
         r=check(graph(),PersistentState(campaign_id="B"))
-        self.assertEqual((r.status,r.reason),("invalid_schema","campaign_mismatch"))
+        self.assertEqual((r.status,r.reason),("invalid_schema","invalid_prior_identity"))
     def test_closed_campaign(self):
         r=check(graph(),PersistentState(campaign_id="A",closures=frozenset({"exp"})))
         self.assertEqual(r.status,"closed")
