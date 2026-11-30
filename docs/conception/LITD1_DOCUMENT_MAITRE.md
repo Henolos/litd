@@ -5078,3 +5078,27 @@ Accord « go » en réponse à la proposition de validation des six modes, de le
 - OPT-02-R16 : Les plafonds et coefficients seront déterminés par simulation.
 
 Répartition approuvée comme modèle candidat à expérimenter ; aucune efficacité technique démontrée. AFF, ANA, AUD-02, AUD-03 et AUD-06 restent applicables. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-03 validé en conception
+
+Accord « go » en réponse à la proposition de validation des seize règles et d'examen des quinze combinaisons élémentaires.
+
+- OPT-03-R01 : Chaque élément possède ses propres propriétés mesurables.
+- OPT-03-R02 : Aucune unité de mesure universelle n'est imposée.
+- OPT-03-R03 : Les quantités élémentaires restent distinctes des afflictions.
+- OPT-03-R04 : Une interaction peut consommer, transformer ou dissiper une quantité élémentaire.
+- OPT-03-R05 : Toute transformation respecte les quantités disponibles et les apports identifiés.
+- OPT-03-R06 : Les transformations partielles sont possibles.
+- OPT-03-R07 : Plusieurs éléments peuvent coexister.
+- OPT-03-R08 : Les éléments peuvent être localisés sur une partie anatomique, un équipement ou une zone.
+- OPT-03-R09 : L'environnement peut alimenter continuellement une exposition élémentaire.
+- OPT-03-R10 : Les propriétés des matériaux influencent les interactions.
+- OPT-03-R11 : La disparition d'un élément ne supprime pas automatiquement les afflictions autonomes.
+- OPT-03-R12 : Une transformation élémentaire ne répare pas automatiquement les lésions.
+- OPT-03-R13 : Les traitements validés conservent leur efficacité immédiate.
+- OPT-03-R14 : Les transformations ne doivent jamais produire de boucle infinie.
+- OPT-03-R15 : Les quantités persistantes et leurs sources doivent être sauvegardables.
+- OPT-03-R16 : Les coefficients de transformation seront déterminés par simulation.
+
+Propriétés candidates : feu (intensité thermique, exposition), froid (refroidissement, exposition), foudre (puissance, conductivité, propagation), eau (quantité, saturation, immersion), vent (force, direction, durée), terre (quantité, masse, résistance, absorption). Les quinze paires élémentaires restent à examiner ; aucune nouvelle interaction approuvée par cette validation. Aucun coefficient, simulation, changement Godot ou fusion.
