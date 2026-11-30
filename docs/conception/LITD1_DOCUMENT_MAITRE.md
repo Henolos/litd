@@ -4275,5 +4275,12 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 
 - Aucun système de mana : le PA est l’unique ressource d’action nécessaire au lancement des sorts, conformément à V4.2 (un PA par combattant et par tour). Aucun coût supplémentaire en mana ni réserve magique dédiée.
 - Principe retenu pour l’équilibrage : au-delà d’un seuil de puissance du sort, appliquer un malus de précision proportionnel au dépassement. La maîtrise individuelle du sort demeure un facteur de précision.
-- Le rattachement du seuil à la maîtrise d’école, la distinction quantitative entre puissance intrinsèque et effective, les coefficients, les conséquences des échecs et les modalités par type de sort restent à arbitrer et à simuler. Aucun barème expérimental validé.
+- Le rattachement du seuil à la maîtrise d’école, la distinction quantitative entre puissance intrinsèque et effective, les coefficients et les modalités détaillées par sort restent à arbitrer et à simuler. Les catégories d’échec autorisées sont validées ci-dessous. Aucun barème expérimental validé.
 - Aucun changement moteur ni simulation réalisé.
+
+### Conséquences des échecs magiques — décision validée du 30 novembre 2026
+
+- Conséquences autorisées : échec total, efficacité réduite, déviation, tir allié, contrecoup magique, durée réduite et effet indésirable.
+- Les conséquences sont propres à chaque sort, selon sa nature ; cette liste n’impose pas que chaque sort puisse produire toutes ces conséquences.
+- Le PA reste consommé en cas d’échec, conformément à V4.2. Aucun remboursement de PA ni coût en mana.
+- Les conséquences précises par sort, leurs conditions, probabilités, intensités et éventuels cumuls restent à définir et à vérifier par simulation. Aucun changement moteur ni simulation réalisé.
