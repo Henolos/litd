@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - run: python tools/experiments/sqlite_storage_lab.py
       - run: python tools/experiments/sqlite_anchor_migration_lab.py
+      - run: python tools/experiments/bench_reference_oracle.py -v
   candidate-build:
     strategy:
       fail-fast: false
