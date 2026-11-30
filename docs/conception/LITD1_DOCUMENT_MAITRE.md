@@ -4468,3 +4468,10 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 - Foudre : stimulation nerveuse magique supprimant immédiatement la confusion, avec risque de paralysie en cas de puissance excessive.
 - Interactions indépendantes de l’origine de la confusion ; traitement dédié universel et immédiat. Seuils et coefficients à simuler.
 - Six afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Silence — interactions thérapeutiques validées le 30 novembre 2026
+
+- Vent : rétablissement magique immédiat de la capacité à produire des sons et à prononcer des incantations.
+- Eau : purification magique neutralisant immédiatement le silence.
+- Interactions indépendantes de l’origine du silence ; traitement dédié universel et immédiat. Aucune réparation automatique des lésions anatomiques ; les autres conditions d’incantation restent applicables. Seuils et coefficients à simuler.
+- Sept afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
