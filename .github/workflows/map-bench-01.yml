@@ -29,3 +29,11 @@ jobs:
         with:
           name: map-bench-results
           path: map-bench-results.json
+      - name: Diagnostic state budget sweep
+        if: always()
+        run: python tools/qa/map_bench_01/sweep.py reference-v110/tools/qa/litd_exploration_validator/v1_10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: map-bench-sweep
+          path: map-bench-sweep.json
