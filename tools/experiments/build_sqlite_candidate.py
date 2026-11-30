@@ -53,6 +53,14 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
     exe.chmod(0o755)
     import os
     env=dict(os.environ,LITD_SQLITE_LAB_DIR=str(project))
+    # Differential control: identical engine, empty project, no extension.
+    control=pathlib.Path(tmp)/"control"
+    control.mkdir()
+    shutil.copyfile(project/"project.godot",control/"project.godot")
+    result=subprocess.run([str(exe),"--headless","--editor","--path",str(control),"--import","--quit"],env=env,capture_output=True,text=True,timeout=180)
+    print(result.stdout+"\n"+result.stderr,flush=True)
+    print("GODOT_CONTROL_EXIT",result.returncode,flush=True)
+    assert result.returncode==0, "engine-only control failed"
     for args in [ ["--headless","--editor","--path",str(project),"--import","--quit"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
         result=subprocess.run([str(exe),*args],env=env,capture_output=True,text=True,timeout=180)
         log=result.stdout+"\n"+result.stderr
