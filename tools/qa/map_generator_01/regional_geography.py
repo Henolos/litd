@@ -16,4 +16,8 @@ def generate_from_world(world,region_id,departure,quests):
     # Strict majority for the playtest only, not a production biome ratio.
     biomes={result["roles"][role]:dominant if i<7 else others[(i-7)%len(others)] for i,role in enumerate(roles)}
     result["geography"]={"region_id":region_id,"dominant_biome":dominant,"node_biomes":biomes,"elevation":r["elevation"],"moisture":r["moisture"],"coastal":r["coastal"],"world_position":deepcopy(r["position"])}
+    # Functional role stays independent of biome-specific display names.
+    names={"forest":"Forêt","plain":"Plaine","mountain":"Montagne","wetland":"Marais","coast":"Littoral"}
+    labels={"entry":"Départ de la Guilde","gate":"Porte","forest":"Lieu de collecte","bridge":"Passage","village":"Village","altar":"Autel","crossroads":"Carrefour","marsh":"Lieu de collecte","pagoda":"Ruines","dungeon":"Sanctuaire","tower":"Tour","exit_gate":"Porte ancienne","secret":"Sentier oublié"}
+    result["labels"]={node:labels[role]+" — "+names.get(biomes[node],biomes[node]) for role,node in result["roles"].items()}
     return result
