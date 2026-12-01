@@ -33,3 +33,33 @@ def metrics(graph,p,biomes):
 def choose(graph,biomes):
     candidates=[organic(graph,biomes,i) for i in range(12)]
     return min(candidates,key=lambda p:(metrics(graph,p,biomes)["crossings"],metrics(graph,p,biomes)["length"]))
+
+def screen_positions(p):
+    xmin=min(x for x,y in p.values());ymin=min(y for x,y in p.values())
+    s=min(740/max(.001,max(x for x,y in p.values())-xmin),460/max(.001,max(y for x,y in p.values())-ymin))
+    return {k:(80+(x-xmin)*s,65+(y-ymin)*s) for k,(x,y) in p.items()}
+def clearance(graph,p):
+    edges=sorted({tuple(sorted((e["from"],e["to"]))) for e in graph["edges"]})
+    def distance(a,b,c):
+        dx=b[0]-a[0];dy=b[1]-a[1]
+        t=max(0,min(1,((c[0]-a[0])*dx+(c[1]-a[1])*dy)/max(1e-12,dx*dx+dy*dy)))
+        return math.hypot(c[0]-a[0]-t*dx,c[1]-a[1]-t*dy)
+    hits=sum(distance(p[a],p[b],p[c])<18 for a,b in edges for c in p if c not in (a,b))
+    near=sum(math.dist(p[a],p[b])<36 for a in p for b in p if a<b)
+    return hits,near
+def choose_consolidated(graph,biomes):
+    candidates=[screen_positions(organic(graph,biomes,i)) for i in range(12)]
+    def score(p):
+        m=metrics(graph,p,biomes)
+        return (*clearance(graph,p),m["crossings"],m["length"])
+    p=min(candidates,key=score)
+    # Bounded local refinement, never accept a worse lexicographic score.
+    for step in (24,12,6):
+        for node in sorted(p):
+            x,y=p[node]
+            options=[p]
+            for dx,dy in ((step,0),(-step,0),(0,step),(0,-step)):
+                if 40<=x+dx<=860 and 35<=y+dy<=565:
+                    options.append({**p,node:(x+dx,y+dy)})
+            p=min(options,key=score)
+    return p
