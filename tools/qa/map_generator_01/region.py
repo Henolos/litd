@@ -51,6 +51,8 @@ class DepartureSession:
             from regional_geography import generate_from_world
             if world["seed"]!=seed:raise ValueError("world seed mismatch")
             result=generate_from_world(world,region,departure,sorted(self.pending))
+        from dungeon import attach_dungeon
+        result=attach_dungeon(seed,result)
         self.active=result;self.used.add(departure);self.pending.clear();self.discovered.clear();self.late_objectives.clear()
         return deepcopy(result)
     def discover_quest(self,quest):
