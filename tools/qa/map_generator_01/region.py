@@ -43,9 +43,14 @@ class DepartureSession:
         if self.active is not None:raise ValueError("not at guild")
         if type(quest) is not str or not quest:raise ValueError("invalid quest")
         self.pending.add(quest)
-    def depart(self,seed,region,departure):
+    def depart(self,seed,region,departure,*,world=None):
         if self.active is not None or departure in self.used:raise ValueError("duplicate departure")
-        result=generate_region(seed,region,departure,sorted(self.pending))
+        if world is None:
+            result=generate_region(seed,region,departure,sorted(self.pending))
+        else:
+            from regional_geography import generate_from_world
+            if world["seed"]!=seed:raise ValueError("world seed mismatch")
+            result=generate_from_world(world,region,departure,sorted(self.pending))
         self.active=result;self.used.add(departure);self.pending.clear();self.discovered.clear()
         return deepcopy(result)
     def discover_quest(self,quest):
