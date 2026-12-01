@@ -38,7 +38,7 @@ def generate_region(seed,region,departure,quests):
 class DepartureSession:
     """In-memory lifecycle prototype, not durable campaign state."""
     def __init__(self):
-        self.active=None;self.used=set();self.pending=set();self.discovered=set()
+        self.active=None;self.used=set();self.pending=set();self.discovered=set();self.late_objectives={}
     def accept_at_guild(self,quest):
         if self.active is not None:raise ValueError("not at guild")
         if type(quest) is not str or not quest:raise ValueError("invalid quest")
@@ -51,7 +51,7 @@ class DepartureSession:
             from regional_geography import generate_from_world
             if world["seed"]!=seed:raise ValueError("world seed mismatch")
             result=generate_from_world(world,region,departure,sorted(self.pending))
-        self.active=result;self.used.add(departure);self.pending.clear();self.discovered.clear()
+        self.active=result;self.used.add(departure);self.pending.clear();self.discovered.clear();self.late_objectives.clear()
         return deepcopy(result)
     def discover_quest(self,quest):
         if self.active is None:raise ValueError("no active expedition")
