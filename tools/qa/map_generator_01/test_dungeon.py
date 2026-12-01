@@ -27,7 +27,7 @@ class DungeonTests(unittest.TestCase):
         with patch("dungeon.attach_dungeon",side_effect=AssertionError("regeneration")):
             d=enter_dungeon(r,site)
             self.assertEqual(exit_dungeon(d,d["graph"]["entry_id"]),site)
-            with self.assertRaises(ValueError):exit_dungeon(d,d["roles"]["side_exit"])
+            with self.assertRaises(ValueError):exit_dungeon(d,d["roles"]["guardian"])
             with self.assertRaises(KeyError):enter_dungeon(r,r["roles"]["tower"])
             d["graph"]["nodes"].clear()
             self.assertEqual(len(enter_dungeon(r,site)["graph"]["nodes"]),15)
