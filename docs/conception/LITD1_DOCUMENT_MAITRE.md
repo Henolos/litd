@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-09 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-10 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5117,7 +5117,7 @@ Registre candidat ; EL-01 à EL-09 sont approuvées à ce stade. Vapeur, glace, 
 - EL-07 : Froid + Eau : synergie trempage et gel sans changement d'état simulé — validé en conception
 - EL-08 : Froid + Vent : synergie thermique conditionnelle — validé en conception
 - EL-09 : Froid + Terre : indépendance et complémentarité thérapeutique — validé en conception
-- EL-10 : Foudre + Eau : propagation électrique — candidat
+- EL-10 : Foudre + Eau : amplification et propagation électrique — validé en conception
 - EL-11 : Foudre + Vent : indépendance par défaut — candidat
 - EL-12 : Foudre + Terre : conduction ou isolation — candidat
 - EL-13 : Eau + Vent : dispersion, séchage — candidat
@@ -5300,3 +5300,27 @@ Validation explicite : « je valide ».
 - EL-09-R10 : Aucune transformation d'état ni création de nouveaux matériaux.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-10 — Foudre et Eau, validé
+
+Validation explicite : « je valide ».
+
+- EL-10-R01 : Le trempage augmente la vulnérabilité à la foudre.
+- EL-10-R02 : Le trempage peut amplifier les dégâts électriques.
+- EL-10-R03 : Le trempage augmente le risque de paralysie électrique.
+- EL-10-R04 : L'eau seule ne provoque pas de paralysie.
+- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices proches.
+- EL-10-R06 : Les cibles trempées, immergées ou portant du métal peuvent être conductrices.
+- EL-10-R07 : Trois rebonds maximum après l'impact initial.
+- EL-10-R08 : La puissance diminue à chaque rebond.
+- EL-10-R09 : Une même cible ne peut être touchée deux fois par la même chaîne.
+- EL-10-R10 : Les résistances et immunités sont évaluées individuellement.
+- EL-10-R11 : Le cumul des facteurs de conductivité est plafonné.
+- EL-10-R12 : La foudre ne supprime pas automatiquement le trempage.
+- EL-10-R13 : Aucune transformation d'état de la matière.
+- EL-10-R14 : Aucune propagation infinie.
+- EL-10-R15 : Les coefficients seront déterminés par simulation.
+- EL-10-R16 : La source initiale conserve l'attribution des dégâts indirects.
+
+Périmètre historique des rebonds limité aux ennemis conservé provisoirement ; dégâts collatéraux sur les alliés non arbitrés. Aucun coefficient, simulation, changement Godot ou fusion.
