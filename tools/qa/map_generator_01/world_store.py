@@ -2,6 +2,7 @@
 import hashlib,json,os,tempfile
 from pathlib import Path
 from world import generate
+from geography import enrich
 def encode(value):
     return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
 def load(path,campaign):
@@ -14,7 +15,7 @@ def initialize(path,campaign,seed,region_count=8):
     if type(campaign) is not str or not campaign:raise ValueError("invalid campaign")
     path=Path(path)
     if path.exists():raise FileExistsError(path)
-    world=generate(seed,region_count)
+    world=enrich(generate(seed,region_count))
     payload={"format":1,"campaign":campaign,"world":world}
     data=encode({"payload":payload,"sha256":hashlib.sha256(encode(payload)).hexdigest()})
     fd,tmp=tempfile.mkstemp(dir=path.parent)
