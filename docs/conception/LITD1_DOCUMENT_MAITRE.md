@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-14 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre des quinze combinaisons approuvées en conception ; audit transversal en cours. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5122,7 +5122,7 @@ Registre candidat ; EL-01 à EL-14 sont approuvées à ce stade. Vapeur, glace, 
 - EL-12 : Foudre + Terre : protection conditionnelle — validé en conception
 - EL-13 : Eau + Vent : séchage et complémentarité thérapeutique — validé en conception
 - EL-14 : Eau + Terre : absorption et complémentarité thérapeutique — validé en conception
-- EL-15 : Vent + Terre : dispersion, poussière, érosion — candidat
+- EL-15 : Vent + Terre : protection mécanique et stabilisation — validé en conception
 
 #### EL-01 — Feu et Froid, validé
 
@@ -5409,5 +5409,27 @@ Validation explicite : « je valide ».
 - EL-14-R14 : Aucune création de boue ni de nouveau produit élémentaire.
 - EL-14-R15 : Aucune simulation de changement d'état de la matière.
 - EL-14-R16 : Les coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-15 — Vent et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-15-R01 : Le vent et la terre sont indépendants par défaut.
+- EL-15-R02 : Une protection de terre peut réduire les effets mécaniques du vent.
+- EL-15-R03 : Un vent suffisamment puissant peut endommager une protection de terre.
+- EL-15-R04 : La terre peut neutraliser le déséquilibre terrestre en stabilisant les appuis.
+- EL-15-R05 : La terre ne neutralise pas directement le déséquilibre aérien.
+- EL-15-R06 : Le vent peut neutraliser le déséquilibre terrestre et aérien.
+- EL-15-R07 : Un vent excessif peut provoquer ou aggraver un déséquilibre.
+- EL-15-R08 : Le vent peut provoquer un déplacement forcé.
+- EL-15-R09 : Le vent ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
+- EL-15-R10 : Les lésions préexistantes persistent après traitement.
+- EL-15-R11 : Les résistances, immunités et matériaux restent déterminants.
+- EL-15-R12 : Aucun nouveau produit élémentaire ni changement d'état.
+- EL-15-R13 : Aucune simulation complexe d'érosion.
+- EL-15-R14 : Les seuils et coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
