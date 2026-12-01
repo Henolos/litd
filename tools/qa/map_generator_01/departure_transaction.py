@@ -9,6 +9,8 @@ def depart(session,path,campaign,world,region,departure):
         result=load(path,campaign,departure)
     except FileNotFoundError:
         candidate=generate_from_world(world,region,departure,pending)
+        from dungeon import attach_dungeon
+        candidate=attach_dungeon(world["seed"],candidate)
         candidate["world_seed"]=world["seed"]
         try:save(path,campaign,candidate)
         except FileExistsError:pass
