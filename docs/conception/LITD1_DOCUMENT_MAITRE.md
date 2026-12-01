@@ -4176,3 +4176,9 @@ Run 46591601864 : 17/17 tests réussis, trois exports réels de 32 régions (Alp
 - Workflow 46601187191 réussi, 33/33 tests. Artefact 15463752041, SHA-256 vérifié 200c1736b5041e575565942f3fbd10575ba827e59b5ecd5682edb327f17ad3e3. Six SVG examinés.
 - Segments partagés Alpha/Beta/Gamma : 68/45/80 ; points partagés : 130/107/174. Mesures incluant les zones proches des nœuds, non comparables directement à V1.
 - V2 orthogonale sur grille par identifiant non retenue comme rendu principal : longs détours, superpositions, lecture dégradée. Conserver les tests de préservation du graphe et de contournement. Priorité proposée : placement topologique et géographique, chemins courts, contrôle des croisements, A* en recours. Aucun changement de règles de gameplay ni validation artistique nouvelle. Prototype régional non clos.
+
+### MAP-LAYOUT-01 — Comparaison V1/V2/V3 (1 décembre 2026)
+
+- Workflow 46603125611 réussi, 34/34 tests, validation régionale réussie. Artefact 15464244235, SHA-256 vérifié b0f558415f56507af922be65b78aabc908365376c76b14702da773988515be6f ; neuf SVG convertis.
+- V1/V3 croisements stricts Alpha 3/4, Beta 2/2, Gamma 0/4 ; longueurs en pixels Alpha 4592/3254, Beta 4349/3372, Gamma 4018/2686. Espacement minimal V3 112/104/102 px. V3 réduit la longueur mais augmente les croisements stricts ; ne pas valider le rendu. Mesures ne couvrant pas les contacts colinéaires ni les textes. V2 non retenue comme rendu principal.
+- Priorité proposée : conserver V3 comme candidate et appliquer une correction ciblée des croisements, obstacles et textes avec critères mesurables, sans ouvrir une nouvelle famille algorithmique. Qualification à 150 nœuds et continuité des biomes encore non démontrées. Aucun changement de gameplay, Godot ou SaveManager ; aucune fusion.
