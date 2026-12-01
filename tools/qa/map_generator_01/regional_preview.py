@@ -74,7 +74,7 @@ def render_organic(result, consolidated=False):
     m=metrics(g,pos,b)
     m["node_hits"],m["near_pairs"]=clearance(g,pos)
     old=dict(zip(result["roles"].values(),[(450,45),(450,120),(180,210),(450,210),(720,210),(180,320),(450,320),(720,320),(180,430),(450,430),(720,430),(450,550),(65,500)]))
-    return "".join(parts)+"</svg>",{"v1":metrics(g,old,b),"v3":m,"v3_min_spacing":min(math.dist(pos[a],pos[c]) for a in pos for c in pos if a<c)}
+    return "".join(parts)+"</svg>",{"v1":metrics(g,old,b) if set(old)==set(pos) else None,"v3":m,"v3_min_spacing":min(math.dist(pos[a],pos[c]) for a in pos for c in pos if a<c)}
 if __name__=="__main__":
     out=Path("regional-previews");out.mkdir(exist_ok=True)
     for seed in ("litd-alpha","litd-beta","litd-gamma"):
