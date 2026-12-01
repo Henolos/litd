@@ -67,7 +67,9 @@ def render_organic(result, consolidated=False):
         parts.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{colors.get(b[node],"#aaa")}" stroke="#e1d8c0" stroke-width="2"/>')
         if node in g["objectives"]:parts.append(f'<circle cx="{x}" cy="{y}" r="15" fill="none" stroke="#e6bb58" stroke-width="2"/>')
         label=escape(result["labels"][node])
-        if consolidated:parts.append(f'<text x="{x}" y="{y+25}" fill="#eee7d8" stroke="#222825" stroke-width="4" paint-order="stroke" font-size="12" text-anchor="middle">{label}</text>')
+        if consolidated:
+            parts.append(f'<text x="{x}" y="{y+25}" fill="#222825" stroke="#222825" stroke-width="4" font-size="12" text-anchor="middle">{label}</text>')
+            parts.append(f'<text x="{x}" y="{y+25}" fill="#eee7d8" font-size="12" text-anchor="middle">{label}</text>')
         else:parts.append(f'<text x="{x}" y="{y+25}" fill="#eee7d8" font-size="12" text-anchor="middle">{label}</text>')
     m=metrics(g,pos,b)
     m["node_hits"],m["near_pairs"]=clearance(g,pos)
