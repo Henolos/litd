@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-13 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-14 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5121,7 +5121,7 @@ Registre candidat ; EL-01 à EL-13 sont approuvées à ce stade. Vapeur, glace, 
 - EL-11 : Foudre + Vent : indépendance par défaut — validé en conception
 - EL-12 : Foudre + Terre : protection conditionnelle — validé en conception
 - EL-13 : Eau + Vent : séchage et complémentarité thérapeutique — validé en conception
-- EL-14 : Eau + Terre : absorption, saturation, boue — candidat
+- EL-14 : Eau + Terre : absorption et complémentarité thérapeutique — validé en conception
 - EL-15 : Vent + Terre : dispersion, poussière, érosion — candidat
 
 #### EL-01 — Feu et Froid, validé
@@ -5385,5 +5385,29 @@ Validation explicite : « je valide ».
 - EL-13-R12 : Les résistances et immunités restent applicables.
 - EL-13-R13 : Aucune transformation d'état ni création de nouveau produit élémentaire.
 - EL-13-R14 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-14 — Eau et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-14-R01 : La terre peut neutraliser le trempage par absorption.
+- EL-14-R02 : Une puissance suffisante entraîne un traitement immédiat.
+- EL-14-R03 : Une puissance insuffisante réduit l'intensité du trempage.
+- EL-14-R04 : L'absorption ne neutralise pas l'immersion.
+- EL-14-R05 : L'eau peut dégrader une protection de terre compatible.
+- EL-14-R06 : L'eau peut détériorer un pansement d'argile.
+- EL-14-R07 : Un pansement détruit peut laisser reprendre un saignement non guéri.
+- EL-14-R08 : L'eau ne détériore pas automatiquement les attelles minérales.
+- EL-14-R09 : Les traitements du poison et de la corrosion peuvent se compléter.
+- EL-14-R10 : Les traitements de la pétrification restent applicables.
+- EL-14-R11 : La stabilisation et la régénération des fractures peuvent se compléter.
+- EL-14-R12 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-14-R13 : Les résistances, immunités et matériaux restent déterminants.
+- EL-14-R14 : Aucune création de boue ni de nouveau produit élémentaire.
+- EL-14-R15 : Aucune simulation de changement d'état de la matière.
+- EL-14-R16 : Les coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
