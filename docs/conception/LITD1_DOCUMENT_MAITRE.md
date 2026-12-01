@@ -5451,3 +5451,91 @@ Relecture des 191 références EL-R et confrontation aux règles AFF, ANA, FIN, 
 - AEL-10 : proposition d'expliciter la symétrie des interactions, traitements, résistances et afflictions entre héros et ennemis ; ANA-14 couvre déjà l'anatomie. Validation utilisateur restante.
 
 AEL-09 corrigée ; autres constats ouverts. Arbitrage des rebonds alliés, priorités intra-phase et contrôle permanent restent ouverts. Aucun coefficient, test runtime, changement Godot ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 3 : décisions utilisateur validées
+
+Validations explicites du 1er décembre 2026 dans la conversation de conception : AEL-06/07/08/10, option C pour les dégâts collatéraux, arrêt en extrémité de ligne, option A pour les obstacles non conducteurs et six compléments REB, dix garanties RES corrigées et dix garanties CTRL. Les identifiants RES proposés sont renommés COM-RES pour éviter la collision avec les ressources. Ce registre complète les cycles historiques sans les effacer ; leurs mentions d'arbitrages ouverts sont historiques pour ces décisions. Validation de conception uniquement.
+
+##### Immunités
+
+- AEL-06-R01 : Une immunité à une affliction est absolue, y compris face aux synergies.
+- AEL-06-R02 : Une immunité aux dégâts ne constitue pas automatiquement une immunité aux afflictions.
+- AEL-06-R03 : Une attaque entièrement bloquée ne déclenche pas une affliction exigeant une blessure effective.
+- AEL-06-R04 : Une affliction indépendante des dégâts peut être appliquée si ses propres conditions sont satisfaites, y compris par un sort dédié.
+
+##### Terminaison
+
+- AEL-07-R01 : Toutes les conséquences d'une action restent rattachées à son événement d'origine.
+- AEL-07-R02 : Une conséquence secondaire ne réinitialise pas les limites de propagation de cet événement.
+- AEL-07-R03 : Une modification anatomique réelle peut déclencher une nouvelle conséquence conformément à AUD-01.
+- AEL-07-R04 : La limite de sécurité couvre toute la chaîne, branches secondaires comprises.
+- AEL-07-R05 : L'interruption d'une propagation anormale ne supprime pas les blessures déjà valablement produites.
+- AEL-07-R06 : Les limites définitives seront déterminées et vérifiées par simulation.
+
+##### Fonctions
+
+- AEL-08-R01 : Chaque fonction possède une capacité effective de 0 à 100 %, interne et pas nécessairement affichée.
+- AEL-08-R02 : Plusieurs afflictions peuvent limiter une fonction sans comptabiliser plusieurs fois une incapacité identique.
+- AEL-08-R03 : Les blessures physiques restent distinctes de leurs conséquences fonctionnelles.
+- AEL-08-R04 : Une compensation restaure uniquement les capacités qu'elle permet effectivement de récupérer.
+- AEL-08-R05 : La disparition d'une affliction entraîne une réévaluation tenant compte des autres afflictions présentes.
+- AEL-08-R06 : Les formules de combinaison et coefficients restent soumis aux simulations.
+
+##### Symétrie
+
+- AEL-10-R01 : Héros et ennemis utilisent les mêmes règles fondamentales d'affliction.
+- AEL-10-R02 : Les interactions élémentaires suivent les mêmes règles pour les deux camps.
+- AEL-10-R03 : Les résistances et immunités dépendent des caractéristiques de la cible, non de son camp.
+- AEL-10-R04 : Les traitements suivent les mêmes conditions d'efficacité.
+- AEL-10-R05 : Les différences anatomiques, biologiques, magiques et matérielles restent applicables.
+- AEL-10-R06 : Un changement de camp ne modifie pas automatiquement les afflictions, blessures, résistances ou immunités.
+
+##### Rebonds
+
+- REB-01 : Une compétence précise si ses rebonds peuvent atteindre les alliés.
+- REB-02 : Par défaut les rebonds restent limités aux ennemis.
+- REB-03 : Une compétence autorisant les dégâts collatéraux peut atteindre les deux camps.
+- REB-04 : Les propriétés conductrices sont identiques pour tous les combattants.
+- REB-05 : Trois rebonds maximum après l'impact initial.
+- REB-06 : Une même cible ne peut être touchée deux fois dans une chaîne.
+- REB-07 : La puissance diminue à chaque rebond.
+- REB-08 : Protections, résistances et immunités s'appliquent individuellement.
+- REB-09 : Les rebonds suivent la disposition linéaire des combattants.
+- REB-10 : La propagation s'arrête au dernier ennemi ou héros de la ligne.
+- REB-11 : Aucun retour en arrière après avoir atteint l'extrémité.
+- REB-12 : Trois rebonds constituent un maximum, non une obligation.
+- REB-13 : Chaque chaîne possède une direction unique.
+- REB-14 : La propagation suit l'ordre des combattants dans cette direction.
+- REB-15 : Un combattant non conducteur interrompt la chaîne (option A).
+- REB-16 : Le trempage ou l'immersion peuvent rendre conducteur un combattant dépourvu de métal.
+- REB-17 : La conductivité est évaluée au moment de chaque rebond.
+- REB-18 : Les dégâts indirects restent attribués à la source initiale.
+
+##### Résolution
+
+- COM-RES-01 : Respect de l'ordre causal des événements.
+- COM-RES-02 : Respect des priorités explicites des compétences sans contourner immunités, conditions anatomiques ou garanties fondamentales.
+- COM-RES-03 : Les effets nuisibles précèdent les traitements uniquement en cas de simultanéité réelle sans ordre causal ni priorité explicite préexistante.
+- COM-RES-04 : Aucun effet différé n'est artificiellement anticipé.
+- COM-RES-05 : Aucun effet déjà résolu n'est appliqué une seconde fois.
+- COM-RES-06 : Les immunités restent absolues dans leur périmètre.
+- COM-RES-07 : Les conséquences secondaires respectent leurs propres protections et conditions de déclenchement.
+- COM-RES-08 : Aucun traitement ne guérit une lésion hors de son périmètre.
+- COM-RES-09 : À état initial, actions et tirages aléatoires identiques, le résultat est identique.
+- COM-RES-10 : La fin du combat ne peut interrompre une résolution valablement engagée.
+
+##### Contrôle permanent
+
+- CTRL-01 : Aucun contrôle artificiel ne doit neutraliser indéfiniment un combattant.
+- CTRL-02 : L'alternance des afflictions ne doit pas contourner cette protection.
+- CTRL-03 : Les effets sont évalués selon les fonctions réellement affectées.
+- CTRL-04 : Les incapacités anatomiques réelles restent applicables.
+- CTRL-05 : La protection contre le contrôle ne constitue pas un traitement.
+- CTRL-06 : Les dégâts physiques associés restent applicables selon leurs règles.
+- CTRL-07 : Les immunités naturelles restent absolues.
+- CTRL-08 : Les mêmes règles s'appliquent aux héros et ennemis.
+- CTRL-09 : Le mécanisme retenu doit être compréhensible par le joueur.
+- CTRL-10 : Les trois solutions sont comparées par simulation avant sélection définitive.
+
+AUD-05 : conserver les neuf phases existantes (identification, protections, calcul, effets directs, anatomie, interactions secondaires, fonctions, survie/fin, enregistrement). FIN, INIT et les garanties transactionnelles restent applicables. AEL-09 demeure applicable : aucune transformation d'état simulée ni produit élémentaire nouveau. AUD-06 : comparer résistance progressive, rendement décroissant (candidat prioritaire) et protection temporaire ; aucune sélection définitive avant simulation. Coefficients, seuils et preuves techniques restent ouverts. Gel documentaire non prononcé ; revue indépendante et contrôle sémantique exhaustif restent nécessaires. Aucun changement Godot, SaveManager, simulation ou fusion.
