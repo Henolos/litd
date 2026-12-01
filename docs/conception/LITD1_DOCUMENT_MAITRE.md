@@ -5310,7 +5310,7 @@ Validation explicite : « je valide ».
 - EL-10-R02 : Le trempage peut amplifier les dégâts électriques.
 - EL-10-R03 : Le trempage augmente le risque de paralysie électrique.
 - EL-10-R04 : L'eau seule ne provoque pas de paralysie.
-- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices conformément aux règles REB-01 à REB-19, qui définissent notamment l'ordre linéaire et les interruptions.
+- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices conformément aux règles REB-01 à REB-20, qui définissent notamment l'ordre linéaire et les interruptions.
 - EL-10-R06 : Les cibles trempées, immergées ou portant du métal peuvent être conductrices.
 - EL-10-R07 : Trois rebonds maximum après l'impact initial.
 - EL-10-R08 : La puissance diminue à chaque rebond.
@@ -5358,7 +5358,7 @@ Accord « go » sur la proposition de validation.
 - EL-12-R06 : La pétrification ne confère pas automatiquement une résistance électrique.
 - EL-12-R07 : La foudre ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
 - EL-12-R08 : Les règles de conductivité des métaux restent inchangées.
-- EL-12-R09 : Les règles de propagation électrique REB-01 à REB-19 restent applicables.
+- EL-12-R09 : Les règles de propagation électrique REB-01 à REB-20 restent applicables.
 - EL-12-R10 : Les résistances, immunités et matériaux restent déterminants.
 - EL-12-R11 : Aucune transformation d'état ni création de nouveaux matériaux.
 - EL-12-R12 : Aucune simulation complexe de conductivité des sols.
@@ -5512,6 +5512,7 @@ Validations explicites du 1er décembre 2026 dans la conversation de conception 
 - REB-17 : La conductivité est évaluée au moment de chaque rebond.
 - REB-18 : Les dégâts indirects restent attribués à la source initiale.
 - REB-19 : Un allié non ciblable par la compétence interrompt la chaîne, même s'il est conducteur ; aucun saut ni transmission sans dégâts à travers cet allié. Option A (ARB-03) explicitement validée le 1er décembre 2026.
+- REB-20 : Un combattant conducteur et ciblable, immunisé aux dégâts électriques, peut transmettre le rebond sans subir ces dégâts. L'immunité aux dégâts ne supprime pas automatiquement la conductivité ; les autres conditions de propagation et immunités aux afflictions restent applicables. CTG-04 option A explicitement validée le 1er décembre 2026.
 
 ##### Résolution
 
@@ -5566,3 +5567,8 @@ Les mentions historiques d'arbitrages ouverts ne prévalent pas sur ces décisio
 Socle de comparaison : commit 86666df9f0917758983ca0434dc3c4f3e85d96a1 et décisions historiques du 30 novembre et du 1er décembre 2026. Réconciliation CTG-01/02 et PAR-T : SIL-T01, PAR-T01, EL-13-R07/R08 harmonisés ; quatre mentions historiques contextualisées. Aucun nouvel arbitrage.
 
 Mandat du relecteur indépendant : vérifier les 78 paires normatives (et non la matrice préliminaire), 191 références EL dont deux retirées, 22 AEL, 19 REB, 10 COM-RES, 10 CTRL ; confronter AFF, ANA, AUD, INIT, FIN, ARCH-12 et les contrats de sauvegarde. Examiner les deux directions des interactions, les immunités, les lésions persistantes, les fonctions compensables, la terminaison, le contrôle permanent, les rebonds, l'ordre causal, la symétrie et la persistance. Vérifier la fidélité aux décisions originales et l'absence de nouvelles mécaniques implicites. Consigner chaque constat avec identifiant, preuve, gravité et correction proposée ; distinguer contradiction documentaire et hypothèse à tester. Ne pas modifier le moteur ni fixer les coefficients. Le gel exige résolution des contradictions bloquantes et revue indépendante effective ; les preuves de simulation et le choix du mécanisme CTRL restent à produire. Aucun gel prononcé.
+
+
+#### Addendum au dossier de revue indépendante — CTG-04
+
+CTG-04 option A validée explicitement ; REB-20 et renvois EL-10-R05/EL-12-R09 actualisés. Le périmètre de revue comprend désormais 20 REB et 62 garanties complémentaires (22 AEL, 20 REB, 10 COM-RES, 10 CTRL). Cas à vérifier : cible conductrice ciblable immunisée aux dégâts électriques, allié non ciblable, obstacle non conducteur, limite de trois rebonds et immunités aux afflictions. CTG-03 : vérifier qu'un traitement électrique ne réapplique pas automatiquement la paralysie ; CTG-05 : terminaison des transitions sous immersion continue ; CTG-06 : protection contre contrôle sans restauration anatomique. Ces trois cas restent à tester, pas de nouveau choix de gameplay. Revue indépendante non exécutée, gel non prononcé.
