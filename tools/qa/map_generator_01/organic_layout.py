@@ -51,7 +51,8 @@ def choose_consolidated(graph,biomes):
     candidates=[screen_positions(organic(graph,biomes,i)) for i in range(12)]
     def score(p):
         m=metrics(graph,p,biomes)
-        return (*clearance(graph,p),m["crossings"],m["length"])
+        spacing=min(math.dist(p[a],p[b]) for a in p for b in p if a<b)
+        return (*clearance(graph,p),m["crossings"],max(0,100-spacing),m["length"])
     p=min(candidates,key=score)
     # Bounded local refinement, never accept a worse lexicographic score.
     for step in (24,12,6):
