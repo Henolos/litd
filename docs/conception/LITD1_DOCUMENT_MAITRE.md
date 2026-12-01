@@ -4158,3 +4158,8 @@ Candidat expérimental retenu sous réserve : OPT-02 + OPT-04. Dernier contrôle
 ### Clôture de la qualification expérimentale MAP-PT-001
 
 Les runs 46503717709 et 46503660831 confirment la concordance exacte des diagnostics sur les trois configurations V1.10, OPT-04 et OPT-02 + OPT-04. Les répétitions 46503717698 et 46503660395 réussissent. Qualification expérimentale close pour le corpus testé ; candidat combiné retenu pour prototype isolé. CI principale toujours en échec sur le budget historique, fusion non autorisée. Aucune garantie universelle ni qualification de production. Prochaine étape : générateur procédural isolé, sans modification Godot ni SaveManager.
+
+
+### MAP-WORLD — Clôture du prototype logique mondial (1 décembre 2026)
+
+Run 46591601864 : 17/17 tests réussis, trois exports réels de 32 régions (Alpha 40 connexions, Bêta 41, Gamma 38 ; quatre routes fluviales chacun). Archive 15459726043 téléchargée, SHA-256 conforme à GitHub : 835998ee8ab091feeffcca5fc23ae0c47839bb6331a3c6fd69c51577a3f2ea4f. Analyse des JSON : dominantes Alpha forêt 18/plaine 11/montagne 3 ; Bêta forêt 19/marais 8/montagne 3/plaine 2 ; Gamma montagne 13/plaine 12/forêt 7. Littoraux 25/23/27 ; routes fluviales toutes de deux régions. Limites assumées du prototype : grille, littoraux surreprésentés, fleuves courts, palette réduite, pas de validation artistique, Windows ou Godot. Clôture du périmètre logique isolé, sans fusion ni qualification production. Prochaine priorité : générateur régional de 13 noeuds et cycle de départ unique de la Guilde. Aucun raffinement mondial supplémentaire avant playtest sauf défaut bloquant.
