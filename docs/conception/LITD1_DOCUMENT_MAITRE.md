@@ -5196,7 +5196,7 @@ Validation explicite : « je valide mais pas de vapeur ni de condensation, on n�
 - EL-04-R04 : La propagation nécessite des conditions compatibles, des quantités et apports identifiés, et respecte les matériaux et la causalité (OPT-03-R05, R10 ; AEL-07).
 - EL-04-R05 : Le vent chaud peut traiter le gel.
 - EL-04-R06 : Un vent excessivement chaud peut provoquer une brûlure.
-- EL-04-R07 : Le vent peut disperser la fumée ; aucune mécanique de vapeur.
+- EL-04-R07 : Le vent peut disperser un effet de fumée compatible explicitement défini par une compétence. Aucune simulation autonome de fumée, production automatique par interaction élémentaire ou propagation volumétrique ; aucune mécanique de vapeur (ARB-01, option A).
 - EL-04-R08 : Le vent seul ne crée pas de feu.
 - EL-04-R09 : Aucun changement d'état de matière simulé.
 - EL-04-R10 : Les résistances et immunités restent applicables.
@@ -5251,7 +5251,7 @@ Validation explicite : « je valide ».
 - EL-07-R01 : Le trempage augmente la vulnérabilité au froid.
 - EL-07-R02 : Le trempage facilite le déclenchement du gel.
 - EL-07-R03 : Un froid insuffisant maintient le trempage.
-- EL-07-R04 : Lorsque le seuil est atteint, le gel remplace le trempage concerné.
+- EL-07-R04 : Lorsque le seuil est atteint et que les conditions du gel sont satisfaites, le gel remplace le trempage concerné. Si l'immunité au gel empêche la transition, le trempage reste présent, sauf traitement compatible distinct (ARB-02, option A).
 - EL-07-R05 : Aucune transformation partielle.
 - EL-07-R06 : Aucune simulation de changement d'état de la matière.
 - EL-07-R07 : L'immersion maintient l'exposition à l'eau.
@@ -5550,3 +5550,12 @@ COR-F01 à COR-F05 : renvois complémentaires dans 26 entrées de la matrice nor
 #### Audit élémentaire — corrections rédactionnelles
 
 Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement magique du silence par l'eau confirmé par validation historique explicite ; EL-13-R08 : purification oculaire magique par l'eau et traitements antérieurement validés à respecter sans extension automatique. ARB-01 et ARB-02 restent ouverts ; ARB-03 enregistré dans REB-19. Revue indépendante et simulations non réalisées.
+
+
+#### Arbitrages élémentaires finaux — validation explicite du 1er décembre 2026
+
+- ARB-01 : option A validée. Fumée limitée aux effets explicitement définis par certaines compétences ; aucune simulation autonome, production automatique par interaction élémentaire ni propagation volumétrique. Dispersion par le vent uniquement pour un effet compatible. Effets tactiques précis à définir lors de la conception des compétences.
+- ARB-02 : option A validée. Si l'immunité au gel empêche la transition, le trempage est maintenu sauf traitement compatible distinct. L'immersion reste indépendante et maintient l'exposition. AEL-06, AUD-08, EL-07 et OPT-03 restent applicables.
+- ARB-03 : option A précédemment validée et enregistrée dans REB-19.
+
+Les mentions historiques d'arbitrages ouverts ne prévalent pas sur ces décisions. Validation de conception uniquement ; revue indépendante, contrôle transversal et simulations restent nécessaires avant gel ou intégration selon leurs critères respectifs.
