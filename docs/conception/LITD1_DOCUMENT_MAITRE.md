@@ -5132,11 +5132,11 @@ Accord « go » sur les dix règles proposées.
 - EL-01-R02 : Leur opposition dépend de leur puissance et de leur exposition effective.
 - EL-01-R03 : Les interactions tiennent compte de la localisation.
 - EL-01-R04 : Une neutralisation partielle est possible.
-- EL-01-R05 : Une puissance résiduelle peut provoquer une nouvelle affliction compatible.
+- EL-01-R05 : Une puissance résiduelle peut provoquer une nouvelle affliction compatible si ses conditions propres sont satisfaites, conformément à AEL-06 et COM-RES-07.
 - EL-01-R06 : Le feu et le froid peuvent coexister sur des zones différentes.
 - EL-01-R07 : Les résistances, immunités et matériaux restent déterminants.
 - EL-01-R08 : Les lésions préexistantes persistent après neutralisation.
-- EL-01-R09 : Aucune transformation ne doit provoquer de boucle infinie.
+- EL-01-R09 : Aucune interaction élémentaire ni transition d'affliction ne doit provoquer de boucle infinie (OPT-03-R14).
 - EL-01-R10 : Les coefficients seront déterminés par simulation.
 
 Les traitements déjà validés restent applicables : feu contre gel, froid contre brûlure selon conditions ; excès susceptible de provoquer brûlure ou gel. Pas de neutralisation automatique entre afflictions, ni de réparation automatique. Aucun coefficient, simulation, changement Godot ou fusion.
@@ -5171,7 +5171,7 @@ Validation explicite : « je valide mais je refuse les transformations partielle
 - EL-03-R03 : Le feu peut réchauffer et réduire le trempage, sans simulation d'évaporation.
 - EL-03-R04 : Aucun changement d'état de matière simulé.
 - EL-03-R05 : Les quantités disponibles et les apports extérieurs sont pris en compte.
-- EL-03-R06 : Le feu résiduel peut provoquer une brûlure.
+- EL-03-R06 : Le feu résiduel peut provoquer une brûlure sous réserve de ses conditions propres et des immunités (AEL-06).
 - EL-03-R07 : Vapeur exclue des mécaniques.
 - EL-03-R08 : Retirée (aucune brûlure liée à une mécanique de vapeur).
 - EL-03-R09 : Retirée (aucune réduction de visibilité liée à une mécanique de vapeur).
@@ -5193,7 +5193,7 @@ Validation explicite : « je valide mais pas de vapeur ni de condensation, on n�
 - EL-04-R01 : Le vent peut amplifier un feu existant.
 - EL-04-R02 : Un vent suffisamment puissant peut éteindre un feu compatible.
 - EL-04-R03 : Le vent peut propager les flammes dans sa direction.
-- EL-04-R04 : La propagation nécessite des conditions compatibles.
+- EL-04-R04 : La propagation nécessite des conditions compatibles, des quantités et apports identifiés, et respecte les matériaux et la causalité (OPT-03-R05, R10 ; AEL-07).
 - EL-04-R05 : Le vent chaud peut traiter le gel.
 - EL-04-R06 : Un vent excessivement chaud peut provoquer une brûlure.
 - EL-04-R07 : Le vent peut disperser la fumée ; aucune mécanique de vapeur.
@@ -5310,7 +5310,7 @@ Validation explicite : « je valide ».
 - EL-10-R02 : Le trempage peut amplifier les dégâts électriques.
 - EL-10-R03 : Le trempage augmente le risque de paralysie électrique.
 - EL-10-R04 : L'eau seule ne provoque pas de paralysie.
-- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices proches.
+- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices conformément aux règles REB-01 à REB-19, qui définissent notamment l'ordre linéaire et les interruptions.
 - EL-10-R06 : Les cibles trempées, immergées ou portant du métal peuvent être conductrices.
 - EL-10-R07 : Trois rebonds maximum après l'impact initial.
 - EL-10-R08 : La puissance diminue à chaque rebond.
@@ -5358,7 +5358,7 @@ Accord « go » sur la proposition de validation.
 - EL-12-R06 : La pétrification ne confère pas automatiquement une résistance électrique.
 - EL-12-R07 : La foudre ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
 - EL-12-R08 : Les règles de conductivité des métaux restent inchangées.
-- EL-12-R09 : Les règles de propagation électrique restent applicables.
+- EL-12-R09 : Les règles de propagation électrique REB-01 à REB-19 restent applicables.
 - EL-12-R10 : Les résistances, immunités et matériaux restent déterminants.
 - EL-12-R11 : Aucune transformation d'état ni création de nouveaux matériaux.
 - EL-12-R12 : Aucune simulation complexe de conductivité des sols.
@@ -5402,7 +5402,7 @@ Validation explicite : « je valide ».
 - EL-14-R07 : Un pansement détruit peut laisser reprendre un saignement non guéri.
 - EL-14-R08 : L'eau ne détériore pas automatiquement les attelles minérales.
 - EL-14-R09 : Les traitements du poison et de la corrosion peuvent se compléter.
-- EL-14-R10 : Les traitements de la pétrification restent applicables.
+- EL-14-R10 : Les traitements magiques de la pétrification (PET-T01 à PET-T10) restent applicables, sans simulation de changement d'état de la matière (OPT-03-R06).
 - EL-14-R11 : La stabilisation et la régénération des fractures peuvent se compléter.
 - EL-14-R12 : Aucun cumul thérapeutique ne crée de guérison artificielle.
 - EL-14-R13 : Les résistances, immunités et matériaux restent déterminants.
@@ -5545,3 +5545,8 @@ AUD-05 : conserver les neuf phases existantes (identification, protections, calc
 #### Audit final des interactions — corrections documentaires
 
 COR-F01 à COR-F05 : renvois complémentaires dans 26 entrées de la matrice normative ; harmonisation de TRE-T05 et INT-GE07. INT-R02 distingue affliction et élément actif ; AUD-04 et AEL-06 distinguent affliction interdite et incapacité anatomique réelle. Les traitements cités restent soumis à leurs conditions détaillées, sans extension automatique. AUD-01 et AEL-07 encadrent les chaînes INT-74 et INT-78 ; leur terminaison reste à démontrer par simulation. Aucune nouvelle mécanique ni coefficient. Revue indépendante et contrôle sémantique exhaustif des règles élémentaires restent ouverts.
+
+
+#### Audit élémentaire — corrections rédactionnelles
+
+Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement magique du silence par l'eau confirmé par validation historique explicite ; EL-13-R08 : purification oculaire magique par l'eau et traitements antérieurement validés à respecter sans extension automatique. ARB-01 et ARB-02 restent ouverts ; ARB-03 enregistré dans REB-19. Revue indépendante et simulations non réalisées.
