@@ -1,4 +1,4 @@
-use redb::{Database, TableDefinition, ReadableTable};
+use redb::{Database, TableDefinition, ReadableTable, ReadableDatabase};
 const LEDGER: TableDefinition<u64, &[u8]> = TableDefinition::new("ledger");
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let path = std::env::args_os().nth(1).ok_or("explicit isolated path required")?;
