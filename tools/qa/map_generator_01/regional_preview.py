@@ -46,6 +46,28 @@ def render(result):
         parts.append(f'<text x="{x}" y="{y+25}" fill="#eee7d8" font-size="12" text-anchor="middle">{label}</text>')
         if node in g["objectives"]:parts.append(f'<circle cx="{x}" cy="{y}" r="15" fill="none" stroke="#e6bb58" stroke-width="2"/>')
     return "".join(parts)+"</svg>"
+def render_organic(result):
+    from organic_layout import choose,metrics
+    g=result["graph"];b=result["geography"]["node_biomes"];raw=choose(g,b)
+    xmin=min(x for x,y in raw.values());ymin=min(y for x,y in raw.values())
+    scale=min(740/max(.001,max(x for x,y in raw.values())-xmin),460/max(.001,max(y for x,y in raw.values())-ymin))
+    pos={k:(80+(x-xmin)*scale,65+(y-ymin)*scale) for k,(x,y) in raw.items()}
+    colors={"forest":"#59745b","plain":"#a39970","mountain":"#81858b","wetland":"#567f80","coast":"#6a8da4"}
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">','<rect width="900" height="620" fill="#222825"/>']
+    seen=set()
+    for e in g["edges"]:
+        a,c=e["from"],e["to"];key=tuple(sorted((a,c)))
+        if key in seen:continue
+        seen.add(key);x,y=pos[a];xx,yy=pos[c]
+        dash=' stroke-dasharray="6 6"' if e.get("require_discoveries") else ''
+        parts.append(f'<line x1="{x}" y1="{y}" x2="{xx}" y2="{yy}" stroke="#b8af98" stroke-width="2"{dash}/>')
+    for node,(x,y) in pos.items():
+        parts.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{colors.get(b[node],"#aaa")}" stroke="#e1d8c0" stroke-width="2"/>')
+        if node in g["objectives"]:parts.append(f'<circle cx="{x}" cy="{y}" r="15" fill="none" stroke="#e6bb58" stroke-width="2"/>')
+        parts.append(f'<text x="{x}" y="{y+25}" fill="#eee7d8" font-size="12" text-anchor="middle">{escape(result["labels"][node])}</text>')
+    m=metrics(g,pos,b)
+    old=dict(zip(result["roles"].values(),[(450,45),(450,120),(180,210),(450,210),(720,210),(180,320),(450,320),(720,320),(180,430),(450,430),(720,430),(450,550),(65,500)]))
+    return "".join(parts)+"</svg>",{"v1":metrics(g,old,b),"v3":m,"v3_min_spacing":min(math.dist(pos[a],pos[c]) for a in pos for c in pos if a<c)}
 if __name__=="__main__":
     out=Path("regional-previews");out.mkdir(exist_ok=True)
     for seed in ("litd-alpha","litd-beta","litd-gamma"):
@@ -53,6 +75,9 @@ if __name__=="__main__":
         (out/(seed+".json")).write_text(json.dumps(r,ensure_ascii=False,indent=2))
         (out/(seed+".svg")).write_text(render(r))
         (out/(seed+"-before.svg")).write_text(render_before(r))
+        svg,comparison=render_organic(r)
+        (out/(seed+"-organic.svg")).write_text(svg)
+        (out/(seed+"-organic-metrics.json")).write_text(json.dumps(comparison))
         from map_layout import layout
         l=layout(r["graph"])
         (out/(seed+"-metrics.json")).write_text(json.dumps({k:l[k] for k in ("shared_segments","shared_vertices")}))
