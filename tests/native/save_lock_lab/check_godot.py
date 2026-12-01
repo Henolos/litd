@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 def main():
@@ -13,6 +14,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="litd-godot-lock-") as tmp:
         root = Path(tmp).resolve()
         env = dict(os.environ, APPDATA=tmp, LOCALAPPDATA=tmp, XDG_DATA_HOME=tmp)
+        for key in ("LITD_LOCK_INIT_ONLY", "LITD_LOCK_EMPTY_CLASS", "LITD_LOCK_CLASS_ONLY"):
+            env.pop(key, None)
         base = [exe, "--headless", "--path", str(project)]
         # Establish whether the editor crashes even without the extension.
         import shutil
@@ -122,8 +125,12 @@ def main():
                 lines.put(None)
             threading.Thread(target=reader, daemon=True).start()
             try:
+                deadline = time.monotonic() + 30
                 while True:
-                    line = lines.get(timeout=30)
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("Owner acquisition deadline exceeded")
+                    line = lines.get(timeout=remaining)
                     if line is None:
                         raise RuntimeError("Owner exited before acquiring lock")
                     print(line, end="")
