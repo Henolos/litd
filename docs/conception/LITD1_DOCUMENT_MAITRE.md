@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-08 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-09 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5116,7 +5116,7 @@ Registre candidat ; EL-01 à EL-08 sont approuvées à ce stade. Vapeur, glace, 
 - EL-06 : Froid + Foudre : indépendance par défaut — validé en conception
 - EL-07 : Froid + Eau : synergie trempage et gel sans changement d'état simulé — validé en conception
 - EL-08 : Froid + Vent : synergie thermique conditionnelle — validé en conception
-- EL-09 : Froid + Terre : résistance des matériaux — candidat
+- EL-09 : Froid + Terre : indépendance et complémentarité thérapeutique — validé en conception
 - EL-10 : Foudre + Eau : propagation électrique — candidat
 - EL-11 : Foudre + Vent : indépendance par défaut — candidat
 - EL-12 : Foudre + Terre : conduction ou isolation — candidat
@@ -5280,5 +5280,23 @@ Validation explicite : « je valide ».
 - EL-08-R10 : Les lésions préexistantes persistent après traitement.
 - EL-08-R11 : Aucune transformation d'état ni simulation météorologique complexe.
 - EL-08-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-09 — Froid et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-09-R01 : Le froid et la terre sont indépendants par défaut.
+- EL-09-R02 : Le froid ne fragilise pas automatiquement les protections de terre.
+- EL-09-R03 : La terre ne neutralise pas automatiquement le gel.
+- EL-09-R04 : Le froid n'aggrave pas automatiquement la pétrification.
+- EL-09-R05 : Le froid ne détériore pas spécifiquement les pansements d'argile.
+- EL-09-R06 : Les traitements du saignement par le froid et la terre peuvent coexister.
+- EL-09-R07 : Les traitements des fractures par le froid et la terre peuvent se compléter.
+- EL-09-R08 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-09-R09 : Les résistances, immunités et propriétés anatomiques restent applicables.
+- EL-09-R10 : Aucune transformation d'état ni création de nouveaux matériaux.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
