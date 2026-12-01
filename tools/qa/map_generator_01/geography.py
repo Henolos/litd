@@ -20,5 +20,22 @@ def enrich(world):
         r["biomes"]=list(dict.fromkeys([dominant,"forest","plain","coast" if coast else "mountain" if elevation>=.55 else "wetland"]))
     byid={r["id"]:r for r in g["regions"]}
     g["transitions"]=[{"regions":[a,b],"shared_biomes":sorted(set(byid[a]["biomes"])&set(byid[b]["biomes"]))} for a,b in g["connections"]]
-    g["geography_version"]=1
+    # Route a bounded number of rivers downhill to a coastal outlet.
+    adjacency={a:[] for a in byid}
+    for a,b in g["connections"]:
+        adjacency[a].append(b);adjacency[b].append(a)
+    rivers=[]
+    for source in sorted(byid,key=lambda a:(-byid[a]["elevation"],a)):
+        if byid[source]["coastal"]:continue
+        route=[source]
+        while not byid[route[-1]]["coastal"]:
+            a=route[-1]
+            lower=[b for b in adjacency[a] if byid[b]["elevation"]<byid[a]["elevation"]]
+            if not lower:break
+            route.append(min(lower,key=lambda b:(byid[b]["elevation"],b)))
+        if len(route)>1 and byid[route[-1]]["coastal"]:
+            rivers.append(route)
+        if len(rivers)>=max(1,len(byid)//8):break
+    g["rivers"]=rivers
+    g["geography_version"]=2
     return g
