@@ -8,8 +8,13 @@ def generate(seed, region_count=8):
         return hashlib.sha256((seed+"\0"+label).encode("utf-8")).hexdigest()
     ids=[f"region-{i:02d}" for i in range(region_count)]
     order=sorted(ids,key=rank)
-    width=4
-    positions={a:(i%width,i//width) for i,a in enumerate(order)}
+    # Grow a connected irregular landmass from a deterministic frontier.
+    cells={(0,0)}
+    positions={order[0]:(0,0)}
+    for a in order[1:]:
+        frontier={(x+dx,y+dy) for x,y in cells for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))}-cells
+        p=min(frontier,key=lambda p:(rank(a+":"+str(p)),p))
+        cells.add(p);positions[a]=p
     edges=[]
     for i,a in enumerate(order):
         x,y=positions[a]
@@ -23,7 +28,7 @@ def generate(seed, region_count=8):
         nearby={"forest":["plain","wetland"],"plain":["forest","mountain"],"mountain":["forest","plain"],"wetland":["forest","plain"]}
         palette=[dominant]+nearby[dominant]
         regions.append({"id":a,"position":[x,y],"dominant_biome":dominant,"biomes":palette})
-    return {"version":2,"seed":seed,"regions":regions,"connections":sorted(edges)}
+    return {"version":3,"seed":seed,"regions":regions,"connections":sorted(edges)}
 class WorldSession:
     """In-memory guard only; durable persistence is a separate requirement."""
     def __init__(self):
