@@ -14,7 +14,18 @@ def generate_region(seed,region,departure,quests):
     nodes[5]["add_discoveries"]=["hidden_route"]
     links=[("entry","gate"),("gate","forest"),("gate","bridge"),("gate","village"),("forest","altar"),("forest","crossroads"),("bridge","crossroads"),("village","marsh"),("village","crossroads"),("altar","pagoda"),("altar","crossroads"),("crossroads","dungeon"),("crossroads","marsh"),("marsh","tower"),("pagoda","dungeon"),("pagoda","exit_gate"),("dungeon","tower"),("tower","exit_gate")]
     extra=[("forest","village"),("bridge","pagoda"),("marsh","exit_gate")]
-    links.append(min(extra,key=lambda p:rank(":".join(p))))
+    # Select a seeded spanning tree, then restore alternative routes.
+    pool=links+extra
+    parent={r:r for r in roles}
+    def root(a):
+        while parent[a]!=a:a=parent[a]
+        return a
+    links=[];remaining=[]
+    for a,b in sorted(pool,key=lambda p:rank("edge:"+":".join(p))):
+        x,y=root(a),root(b)
+        if x!=y:parent[x]=y;links.append((a,b))
+        else:remaining.append((a,b))
+    links.extend(remaining[:5])
     edges=[]
     for a,b in links:
         edges.extend([{"from":ids[a],"to":ids[b]},{"from":ids[b],"to":ids[a]}])
