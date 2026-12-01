@@ -21,6 +21,7 @@ jobs:
       - run: python tools/experiments/sqlite_storage_lab.py
       - run: python tools/experiments/sqlite_anchor_migration_lab.py
       - run: python tools/experiments/bench_reference_oracle.py -v
+      - run: python tools/experiments/bench_namespace_oracle.py -v
       - run: python tools/experiments/bench_sqlite_adapter.py
   candidate-build:
     strategy:
