@@ -4170,3 +4170,9 @@ Run 46591601864 : 17/17 tests réussis, trois exports réels de 32 régions (Alp
 - Alpha, Beta, Gamma : 13 nœuds, 18 connexions bidirectionnelles dont deux secrètes, deux objectifs chacun. Alpha/Beta : forêt 7, plaine 3, littoral 3 ; Gamma : plaine 7, forêt 3, littoral 3. Répartition expérimentale, non normative.
 - Examen visuel des SVG réels : connexions traversant des nœuds, croisements ambigus, textes traversés, placement fixe et biomes dispersés. Rendu non validé pour le playtest. Corriger le routage et la lisibilité avant clôture régionale ; aucune validation artistique nouvelle.
 - Persistance expérimentale mono-écrivain : reçu immuable, journal des objectifs tardifs et fermeture, reprise d'un reçu fermé refusée dans le test. Suppression du journal, concurrence, état complet, Windows et panne réelle non qualifiés ; garanties de production renvoyées à DEV-02. Aucun changement Godot/SaveManager, aucune fusion.
+
+### MAP-LAYOUT-01 — Comparaison expérimentale V1/V2 (1 décembre 2026)
+
+- Workflow 46601187191 réussi, 33/33 tests. Artefact 15463752041, SHA-256 vérifié 200c1736b5041e575565942f3fbd10575ba827e59b5ecd5682edb327f17ad3e3. Six SVG examinés.
+- Segments partagés Alpha/Beta/Gamma : 68/45/80 ; points partagés : 130/107/174. Mesures incluant les zones proches des nœuds, non comparables directement à V1.
+- V2 orthogonale sur grille par identifiant non retenue comme rendu principal : longs détours, superpositions, lecture dégradée. Conserver les tests de préservation du graphe et de contournement. Priorité proposée : placement topologique et géographique, chemins courts, contrôle des croisements, A* en recours. Aucun changement de règles de gameplay ni validation artistique nouvelle. Prototype régional non clos.
