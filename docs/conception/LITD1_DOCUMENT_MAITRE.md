@@ -5095,11 +5095,11 @@ Accord « go » en réponse à la proposition de validation des seize règles et
 - OPT-03-R09 : L'environnement peut alimenter continuellement une exposition élémentaire.
 - OPT-03-R10 : Les propriétés des matériaux influencent les interactions.
 - OPT-03-R11 : La disparition d'un élément ne supprime pas automatiquement les afflictions autonomes.
-- OPT-03-R12 : Une transformation élémentaire ne répare pas automatiquement les lésions.
+- OPT-03-R12 : Une interaction élémentaire ne répare pas automatiquement les lésions ; les traitements réparateurs explicitement validés restent applicables.
 - OPT-03-R13 : Les traitements validés conservent leur efficacité immédiate.
-- OPT-03-R14 : Les transformations ne doivent jamais produire de boucle infinie.
+- OPT-03-R14 : Les interactions élémentaires et transitions entre afflictions ne doivent jamais produire de boucle infinie.
 - OPT-03-R15 : Les quantités persistantes et leurs sources doivent être sauvegardables.
-- OPT-03-R16 : Les coefficients de transformation seront déterminés par simulation.
+- OPT-03-R16 : Les coefficients des interactions élémentaires autorisées seront déterminés par simulation.
 
 Propriétés candidates : feu (intensité thermique, exposition), froid (refroidissement, exposition), foudre (puissance, conductivité, propagation), eau (quantité, saturation, immersion), vent (force, direction, durée), terre (quantité, masse, résistance, absorption). Les quinze paires élémentaires restent à examiner ; aucune nouvelle interaction approuvée par cette validation. Aucun coefficient, simulation, changement Godot ou fusion.
 
@@ -5438,3 +5438,16 @@ Aucun coefficient, simulation, changement Godot ou fusion.
 #### Audit transversal élémentaire — cycle 1
 
 Contrôle structurel : 15 combinaisons et 191 références EL-R, dont règles retirées conservées pour traçabilité. AEL-01 à AEL-05 : harmonisation TRE-T01, registre des produits candidats, OPT-03-R04 et R05, référence INT-23. Corrections documentaires conformes aux décisions explicites antérieures. Audit sémantique exhaustif, arbitrage des rebonds alliés, ordre intra-phase, coefficients et tests restent ouverts. Aucun changement Godot, simulation ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 2
+
+Relecture des 191 références EL-R et confrontation aux règles AFF, ANA, FIN, AUD et OPT-02/03. Constats documentaires, non preuves runtime.
+
+- AEL-06 : préciser les conditions de déclenchement d'une affliction lorsque les dégâts sont entièrement absorbés ; immunités distinctes et aucun contournement selon AUD-04. Arbitrage restant.
+- AEL-07 : démontrer la terminaison des chaînes malgré les modifications anatomiques successives ; AUD-01 applicable, tests à préparer.
+- AEL-08 : préciser la combinaison des limitations fonctionnelles partielles et compensations selon ANA et AUD-02 ; aucune double neutralisation.
+- AEL-09 : harmonisation documentaire OPT-03-R12, R14 et R16 avec exclusion des changements d'état simulés.
+- AEL-10 : proposition d'expliciter la symétrie des interactions, traitements, résistances et afflictions entre héros et ennemis ; ANA-14 couvre déjà l'anatomie. Validation utilisateur restante.
+
+AEL-09 corrigée ; autres constats ouverts. Arbitrage des rebonds alliés, priorités intra-phase et contrôle permanent restent ouverts. Aucun coefficient, test runtime, changement Godot ou fusion.
