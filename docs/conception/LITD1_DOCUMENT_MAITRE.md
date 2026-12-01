@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-11 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-12 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5119,7 +5119,7 @@ Registre candidat ; EL-01 à EL-11 sont approuvées à ce stade. Vapeur, glace, 
 - EL-09 : Froid + Terre : indépendance et complémentarité thérapeutique — validé en conception
 - EL-10 : Foudre + Eau : amplification et propagation électrique — validé en conception
 - EL-11 : Foudre + Vent : indépendance par défaut — validé en conception
-- EL-12 : Foudre + Terre : conduction ou isolation — candidat
+- EL-12 : Foudre + Terre : protection conditionnelle — validé en conception
 - EL-13 : Eau + Vent : dispersion, séchage — candidat
 - EL-14 : Eau + Terre : absorption, saturation, boue — candidat
 - EL-15 : Vent + Terre : dispersion, poussière, érosion — candidat
@@ -5342,5 +5342,26 @@ Validation explicite : « je valide ».
 - EL-11-R10 : Les résistances, immunités et particularités anatomiques restent applicables.
 - EL-11-R11 : Aucune création de foudre par le vent seul.
 - EL-11-R12 : Aucune transformation d'état de la matière.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-12 — Foudre et Terre, validé
+
+Accord « go » sur la proposition de validation.
+
+- EL-12-R01 : La foudre et la terre sont indépendantes par défaut.
+- EL-12-R02 : Une protection de terre adaptée peut réduire les dégâts électriques.
+- EL-12-R03 : La terre ne confère pas automatiquement une immunité électrique.
+- EL-12-R04 : La terre ne neutralise pas directement la paralysie.
+- EL-12-R05 : L'absorption du trempage par la terre réduit la vulnérabilité électrique associée.
+- EL-12-R06 : La pétrification ne confère pas automatiquement une résistance électrique.
+- EL-12-R07 : La foudre ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
+- EL-12-R08 : Les règles de conductivité des métaux restent inchangées.
+- EL-12-R09 : Les règles de propagation électrique restent applicables.
+- EL-12-R10 : Les résistances, immunités et matériaux restent déterminants.
+- EL-12-R11 : Aucune transformation d'état ni création de nouveaux matériaux.
+- EL-12-R12 : Aucune simulation complexe de conductivité des sols.
+- EL-12-R13 : Les coefficients de protection seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
