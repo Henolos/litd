@@ -61,7 +61,15 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
     print(result.stdout+"\n"+result.stderr,flush=True)
     print("GODOT_CONTROL_EXIT",result.returncode,flush=True)
     assert result.returncode==0, "engine-only control failed"
-    for args in [ ["--headless","--editor","--path",str(project),"--import","--quit"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
+    immediate=pathlib.Path(tmp)/"immediate"
+    shutil.copytree(project,immediate)
+    immediate_env=dict(env,LITD_SQLITE_LAB_DIR=str(immediate))
+    diagnostic=subprocess.run([str(exe),"--headless","--editor","--path",str(immediate),"--import","--quit"],env=immediate_env,capture_output=True,text=True,timeout=180)
+    print(diagnostic.stdout+"\n"+diagnostic.stderr,flush=True)
+    print("GODOT_IMMEDIATE_IMPORT_EXIT",diagnostic.returncode,flush=True)
+    if diagnostic.returncode != 0:
+        print("GODOT_IMMEDIATE_IMPORT_UNRESOLVED",flush=True)
+    for args in [ ["--headless","--editor","--path",str(project),"--import","--frame-delay","1000","--quit"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
         result=subprocess.run([str(exe),*args],env=env,capture_output=True,text=True,timeout=180)
         log=result.stdout+"\n"+result.stderr
         print(log,flush=True)
