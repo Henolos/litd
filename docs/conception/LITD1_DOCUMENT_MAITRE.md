@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-10 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-11 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5118,7 +5118,7 @@ Registre candidat ; EL-01 à EL-10 sont approuvées à ce stade. Vapeur, glace, 
 - EL-08 : Froid + Vent : synergie thermique conditionnelle — validé en conception
 - EL-09 : Froid + Terre : indépendance et complémentarité thérapeutique — validé en conception
 - EL-10 : Foudre + Eau : amplification et propagation électrique — validé en conception
-- EL-11 : Foudre + Vent : indépendance par défaut — candidat
+- EL-11 : Foudre + Vent : indépendance par défaut — validé en conception
 - EL-12 : Foudre + Terre : conduction ou isolation — candidat
 - EL-13 : Eau + Vent : dispersion, séchage — candidat
 - EL-14 : Eau + Terre : absorption, saturation, boue — candidat
@@ -5324,3 +5324,23 @@ Validation explicite : « je valide ».
 - EL-10-R16 : La source initiale conserve l'attribution des dégâts indirects.
 
 Périmètre historique des rebonds limité aux ennemis conservé provisoirement ; dégâts collatéraux sur les alliés non arbitrés. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-11 — Foudre et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-11-R01 : La foudre et le vent sont indépendants par défaut.
+- EL-11-R02 : Le vent ne dévie pas automatiquement la foudre.
+- EL-11-R03 : Le vent n'amplifie pas directement les dégâts électriques.
+- EL-11-R04 : La paralysie peut compromettre les capacités de vol.
+- EL-11-R05 : Le vent peut aggraver le déséquilibre d'une cible paralysée.
+- EL-11-R06 : Le séchage par le vent peut réduire la vulnérabilité électrique liée au trempage.
+- EL-11-R07 : Les effets électriques et mécaniques sont évalués séparément.
+- EL-11-R08 : Les limitations fonctionnelles ne sont pas artificiellement multipliées.
+- EL-11-R09 : Le vent ne modifie pas les règles de propagation électrique.
+- EL-11-R10 : Les résistances, immunités et particularités anatomiques restent applicables.
+- EL-11-R11 : Aucune création de foudre par le vent seul.
+- EL-11-R12 : Aucune transformation d'état de la matière.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
