@@ -5511,6 +5511,7 @@ Validations explicites du 1er décembre 2026 dans la conversation de conception 
 - REB-16 : Le trempage ou l'immersion peuvent rendre conducteur un combattant dépourvu de métal.
 - REB-17 : La conductivité est évaluée au moment de chaque rebond.
 - REB-18 : Les dégâts indirects restent attribués à la source initiale.
+- REB-19 : Un allié non ciblable par la compétence interrompt la chaîne, même s'il est conducteur ; aucun saut ni transmission sans dégâts à travers cet allié. Option A (ARB-03) explicitement validée le 1er décembre 2026.
 
 ##### Résolution
 
