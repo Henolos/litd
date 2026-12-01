@@ -14,6 +14,11 @@ def depart(session,path,campaign,world,region,departure):
         except FileExistsError:pass
         result=load(path,campaign,departure)
     if result["graph"]["region_id"]!=region or result.get("world_seed")!=world["seed"] or sorted(result["quest_objectives"])!=pending:raise ValueError("departure receipt conflict")
+    from expedition_journal import ExpeditionJournal
+    from pathlib import Path
+    journal=ExpeditionJournal(Path(str(path)+".journal"),path,campaign,departure)
+    if journal.read()["closed"]:raise ValueError("closed expedition")
+    session.late_objectives=journal.read()["late_objectives"]
     session.active=deepcopy(result);session.used.add(departure);session.pending.clear();session.discovered.clear()
     return deepcopy(result)
 def assign_discovered(session,quest,node):
