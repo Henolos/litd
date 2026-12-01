@@ -27,10 +27,16 @@ def attach_dungeon(seed,result):
     for a,b in [("altar","secret"),("secret","reliquary")]:
         edges.extend([{"from":ids[a],"to":ids[b],"require_discoveries":["dungeon_hidden_route"]},{"from":ids[b],"to":ids[a],"require_discoveries":["dungeon_hidden_route"]}])
     dg={"schema_version":5,"map_id":"dungeon:"+g["expedition_id"]+":"+site,"expedition_id":g["expedition_id"],"region_id":g["region_id"],"entry_id":ids["entry"],"nodes":nodes,"edges":edges,"objectives":[ids["reliquary"]]}
-    result["dungeons"]={site:{"graph":dg,"roles":ids,"regional_site":site,"return_node":site}}
+    exits={ids["entry"]:site}
+    if int(rank("alternate-exit"),16)%2==0:
+        target=result["roles"]["tower"]
+        exits[ids["side_exit"]]=target
+        next(n for n in nodes if n["id"]==ids["side_exit"])["exit"]=True
+    result["dungeons"]={site:{"graph":dg,"roles":ids,"regional_site":site,"return_node":site,"exits":exits}}
     return result
 def enter_dungeon(result,regional_node):
     return deepcopy(result["dungeons"][regional_node])
 def exit_dungeon(dungeon,node):
-    if node!=dungeon["graph"]["entry_id"]:raise ValueError("not a real exit")
-    return dungeon["return_node"]
+    exits=dungeon.get("exits",{dungeon["graph"]["entry_id"]:dungeon["return_node"]})
+    if node not in exits:raise ValueError("not a real exit")
+    return exits[node]
