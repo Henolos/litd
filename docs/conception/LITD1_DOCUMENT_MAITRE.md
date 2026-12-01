@@ -4555,7 +4555,7 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 
 ### Trempage — interactions thérapeutiques validées le 30 novembre 2026
 
-- TRE-T01 : le feu, le vent et la terre peuvent neutraliser le trempage, respectivement par évaporation, séchage et absorption par une matière sèche compatible.
+- TRE-T01 : le feu, le vent et la terre peuvent neutraliser le trempage, respectivement par séchage thermique, séchage par le vent et absorption par une matière sèche compatible, sans changement d'état simulé.
 - TRE-T02 : le traitement agit immédiatement si sa puissance est suffisante.
 - TRE-T03 : une puissance insuffisante réduit l'intensité du trempage.
 - TRE-T04 : une puissance excessive peut provoquer une autre affliction selon l'élément utilisé, notamment brûlure par le feu ou déséquilibre par le vent.
@@ -4940,7 +4940,7 @@ Conditions communes : chaque interaction conditionnelle respecte anatomie, maté
 | INT-20 | Brûlure | Fracture | Indépendance | INT-BR07 | CT-20 |
 | INT-21 | Brûlure | Trempage | Indépendance ; eau compatible éteint | INT-BR05 | CT-21 |
 | INT-22 | Brûlure | Déséquilibre | Indépendance | INT-BR07 | CT-22 |
-| INT-23 | Brûlure | Pétrification | Indépendance ; feu excessif endommage minéral | INT-BR06, INT-BR07 | CT-23 |
+| INT-23 | Brûlure | Pétrification | Indépendance ; feu excessif endommage minéral | INT-BR06 | CT-23 |
 | INT-24 | Poison | Gel | Indépendance ; froid ralentit poison | INT-PO01, INT-PO10 | CT-24 |
 | INT-25 | Poison | Paralysie | Poison → paralysie | INT-PO02 | CT-25 |
 | INT-26 | Poison | Confusion | Poison → confusion | INT-PO03 | CT-26 |
@@ -5087,8 +5087,8 @@ Accord « go » en réponse à la proposition de validation des seize règles et
 - OPT-03-R01 : Chaque élément possède ses propres propriétés mesurables.
 - OPT-03-R02 : Aucune unité de mesure universelle n'est imposée.
 - OPT-03-R03 : Les quantités élémentaires restent distinctes des afflictions.
-- OPT-03-R04 : Une interaction peut consommer, transformer ou dissiper une quantité élémentaire.
-- OPT-03-R05 : Toute transformation respecte les quantités disponibles et les apports identifiés.
+- OPT-03-R04 : Une interaction explicitement autorisée peut réduire, neutraliser ou dissiper une quantité élémentaire, sans changement d'état de matière simulé.
+- OPT-03-R05 : Toute interaction respecte les quantités disponibles et les apports identifiés ; les transitions entre afflictions suivent exclusivement leurs règles validées.
 - OPT-03-R06 : Aucun changement d'état de la matière simulé, partiel ou complet. Les transitions explicites entre afflictions restent distinctes et binaires.
 - OPT-03-R07 : Plusieurs éléments peuvent coexister.
 - OPT-03-R08 : Les éléments peuvent être localisés sur une partie anatomique, un équipement ou une zone.
@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre des quinze combinaisons approuvées en conception ; audit transversal en cours. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre des quinze combinaisons approuvées en conception ; audit transversal en cours. Aucun produit élémentaire ni changement d'état de matière n'est généré automatiquement ; les terrains et effets dédiés restent distincts.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5433,3 +5433,8 @@ Validation explicite : « je valide ».
 - EL-15-R14 : Les seuils et coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 1
+
+Contrôle structurel : 15 combinaisons et 191 références EL-R, dont règles retirées conservées pour traçabilité. AEL-01 à AEL-05 : harmonisation TRE-T01, registre des produits candidats, OPT-03-R04 et R05, référence INT-23. Corrections documentaires conformes aux décisions explicites antérieures. Audit sémantique exhaustif, arbitrage des rebonds alliés, ordre intra-phase, coefficients et tests restent ouverts. Aucun changement Godot, simulation ou fusion.
