@@ -4513,7 +4513,7 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - GEL-T06 : les seuils de puissance seront déterminés pendant l'équilibrage numérique.
 
 #### Paralysie
-- PAR-T01 : la foudre peut neutraliser immédiatement la paralysie si sa puissance est adaptée.
+- PAR-T01 : la foudre et le feu (stimulation thermique) peuvent neutraliser la paralysie immédiatement si leur puissance est adaptée, conformément à l'arbitrage explicite du 30 novembre 2026.
 - PAR-T02 : une puissance insuffisante peut réduire l'intensité de la paralysie.
 - PAR-T03 : une puissance excessive peut aggraver la paralysie ou provoquer de nouvelles lésions.
 - PAR-T04 : le froid peut aggraver la paralysie.
@@ -4529,7 +4529,7 @@ Les textes ci-dessous reproduisent les règles soumises puis explicitement valid
 - CONF-T06 : les seuils de puissance seront définis pendant l'équilibrage numérique.
 
 #### Silence
-- SIL-T01 : le vent peut neutraliser le silence.
+- SIL-T01 : le vent et l'eau (purification magique) peuvent neutraliser le silence, conformément à l'arbitrage explicite du 30 novembre 2026.
 - SIL-T02 : le traitement agit immédiatement si sa puissance est suffisante.
 - SIL-T03 : une puissance insuffisante peut réduire l'intensité de l'affliction.
 - SIL-T04 : une puissance excessive peut provoquer un déséquilibre ou des lésions.
@@ -5323,7 +5323,7 @@ Validation explicite : « je valide ».
 - EL-10-R15 : Les coefficients seront déterminés par simulation.
 - EL-10-R16 : La source initiale conserve l'attribution des dégâts indirects.
 
-Périmètre historique des rebonds limité aux ennemis conservé provisoirement ; dégâts collatéraux sur les alliés non arbitrés. Aucun coefficient, simulation, changement Godot ou fusion.
+Périmètre historique des rebonds limité aux ennemis conservé provisoirement ; dégâts collatéraux sur les alliés non arbitrés à cette date. Voir désormais REB-01 à REB-19 et ARB-03. Aucun coefficient, simulation, changement Godot ou fusion.
 
 
 #### EL-11 — Foudre et Vent, validé
@@ -5377,8 +5377,8 @@ Validation explicite : « je valide ».
 - EL-13-R04 : Une puissance excessive peut provoquer un déséquilibre.
 - EL-13-R05 : Le vent ne neutralise pas l'immersion tant que la cible demeure dans l'eau.
 - EL-13-R06 : Le séchage réduit les vulnérabilités associées au trempage.
-- EL-13-R07 : Les traitements du silence par l'eau et le vent peuvent se compléter.
-- EL-13-R08 : Les traitements de l'aveuglement par l'eau et le vent peuvent se compléter.
+- EL-13-R07 : Les traitements du silence par l'eau (purification magique) et le vent peuvent se compléter selon SIL-T01 à SIL-T07 et l'arbitrage du 30 novembre 2026.
+- EL-13-R08 : Les traitements de l'aveuglement par l'eau (purification oculaire magique) et le vent (dissipation magique des obstacles à la vision) peuvent se compléter dans la limite des fonctions anatomiques disponibles, sans régénération automatique des organes visuels détruits, selon la validation du 30 novembre 2026.
 - EL-13-R09 : Le vent peut exploiter des appuis fragilisés par l'eau.
 - EL-13-R10 : Aucun cumul thérapeutique ne crée de guérison artificielle.
 - EL-13-R11 : Les lésions préexistantes persistent.
@@ -5437,7 +5437,7 @@ Aucun coefficient, simulation, changement Godot ou fusion.
 
 #### Audit transversal élémentaire — cycle 1
 
-Contrôle structurel : 15 combinaisons et 191 références EL-R, dont règles retirées conservées pour traçabilité. AEL-01 à AEL-05 : harmonisation TRE-T01, registre des produits candidats, OPT-03-R04 et R05, référence INT-23. Corrections documentaires conformes aux décisions explicites antérieures. Audit sémantique exhaustif, arbitrage des rebonds alliés, ordre intra-phase, coefficients et tests restent ouverts. Aucun changement Godot, simulation ou fusion.
+Contrôle structurel : 15 combinaisons et 191 références EL-R, dont règles retirées conservées pour traçabilité. AEL-01 à AEL-05 : harmonisation TRE-T01, registre des produits candidats, OPT-03-R04 et R05, référence INT-23. Corrections documentaires conformes aux décisions explicites antérieures. Audit sémantique exhaustif, arbitrage des rebonds alliés, ordre intra-phase, coefficients et tests restaient ouverts à cette date ; voir les cycles suivants pour les décisions REB et COM-RES. Aucun changement Godot, simulation ou fusion.
 
 
 #### Audit transversal élémentaire — cycle 2
@@ -5450,7 +5450,7 @@ Relecture des 191 références EL-R et confrontation aux règles AFF, ANA, FIN, 
 - AEL-09 : harmonisation documentaire OPT-03-R12, R14 et R16 avec exclusion des changements d'état simulés.
 - AEL-10 : proposition d'expliciter la symétrie des interactions, traitements, résistances et afflictions entre héros et ennemis ; ANA-14 couvre déjà l'anatomie. Validation utilisateur restante.
 
-AEL-09 corrigée ; autres constats ouverts. Arbitrage des rebonds alliés, priorités intra-phase et contrôle permanent restent ouverts. Aucun coefficient, test runtime, changement Godot ou fusion.
+AEL-09 corrigée ; autres constats ouverts à cette date. Voir désormais le cycle 3, REB-01 à REB-19, COM-RES-01 à COM-RES-10 et CTRL-01 à CTRL-10 ; le mécanisme numérique de contrôle permanent reste à sélectionner après simulation. Aucun coefficient, test runtime, changement Godot ou fusion.
 
 
 #### Audit transversal élémentaire — cycle 3 : décisions utilisateur validées
@@ -5549,7 +5549,7 @@ COR-F01 à COR-F05 : renvois complémentaires dans 26 entrées de la matrice nor
 
 #### Audit élémentaire — corrections rédactionnelles
 
-Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement magique du silence par l'eau confirmé par validation historique explicite ; EL-13-R08 : purification oculaire magique par l'eau et traitements antérieurement validés à respecter sans extension automatique. ARB-01 et ARB-02 restent ouverts ; ARB-03 enregistré dans REB-19. Revue indépendante et simulations non réalisées.
+Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement magique du silence par l'eau confirmé par validation historique explicite ; EL-13-R08 : purification oculaire magique par l'eau et traitements antérieurement validés à respecter sans extension automatique. ARB-01 et ARB-02 restaient ouverts à cette date ; voir les arbitrages élémentaires finaux validés ci-dessous. ARB-03 enregistré dans REB-19. Revue indépendante et simulations non réalisées.
 
 
 #### Arbitrages élémentaires finaux — validation explicite du 1er décembre 2026
@@ -5559,3 +5559,10 @@ Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement m
 - ARB-03 : option A précédemment validée et enregistrée dans REB-19.
 
 Les mentions historiques d'arbitrages ouverts ne prévalent pas sur ces décisions. Validation de conception uniquement ; revue indépendante, contrôle transversal et simulations restent nécessaires avant gel ou intégration selon leurs critères respectifs.
+
+
+#### Dossier de revue indépendante avant gel — périmètre afflictions et éléments
+
+Socle de comparaison : commit 86666df9f0917758983ca0434dc3c4f3e85d96a1 et décisions historiques du 30 novembre et du 1er décembre 2026. Réconciliation CTG-01/02 et PAR-T : SIL-T01, PAR-T01, EL-13-R07/R08 harmonisés ; quatre mentions historiques contextualisées. Aucun nouvel arbitrage.
+
+Mandat du relecteur indépendant : vérifier les 78 paires normatives (et non la matrice préliminaire), 191 références EL dont deux retirées, 22 AEL, 19 REB, 10 COM-RES, 10 CTRL ; confronter AFF, ANA, AUD, INIT, FIN, ARCH-12 et les contrats de sauvegarde. Examiner les deux directions des interactions, les immunités, les lésions persistantes, les fonctions compensables, la terminaison, le contrôle permanent, les rebonds, l'ordre causal, la symétrie et la persistance. Vérifier la fidélité aux décisions originales et l'absence de nouvelles mécaniques implicites. Consigner chaque constat avec identifiant, preuve, gravité et correction proposée ; distinguer contradiction documentaire et hypothèse à tester. Ne pas modifier le moteur ni fixer les coefficients. Le gel exige résolution des contradictions bloquantes et revue indépendante effective ; les preuves de simulation et le choix du mécanisme CTRL restent à produire. Aucun gel prononcé.
