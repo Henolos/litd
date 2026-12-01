@@ -18,6 +18,11 @@ jobs:
       - run: python -m unittest discover -s tools/qa/map_generator_01 -v
       - run: python tools/qa/map_generator_01/preview.py
       - run: python tools/qa/map_generator_01/regional_preview.py
+      - run: python tools/qa/map_generator_01/dungeon_preview.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dungeon-previews
+          path: dungeon-previews/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: regional-previews
