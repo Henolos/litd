@@ -5106,7 +5106,7 @@ Propriétés candidates : feu (intensité thermique, exposition), froid (refroid
 
 ### COM-BENCH V1 — Registre des quinze paires élémentaires
 
-Registre candidat ; EL-01 à EL-12 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
+Registre candidat ; EL-01 à EL-13 sont approuvées à ce stade. Vapeur, glace, boue et poussière sont des produits ou états candidats, non de nouveaux éléments fondamentaux.
 
 - EL-01 : Feu + Froid : opposition thermique — validé en conception
 - EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
@@ -5120,7 +5120,7 @@ Registre candidat ; EL-01 à EL-12 sont approuvées à ce stade. Vapeur, glace, 
 - EL-10 : Foudre + Eau : amplification et propagation électrique — validé en conception
 - EL-11 : Foudre + Vent : indépendance par défaut — validé en conception
 - EL-12 : Foudre + Terre : protection conditionnelle — validé en conception
-- EL-13 : Eau + Vent : dispersion, séchage — candidat
+- EL-13 : Eau + Vent : séchage et complémentarité thérapeutique — validé en conception
 - EL-14 : Eau + Terre : absorption, saturation, boue — candidat
 - EL-15 : Vent + Terre : dispersion, poussière, érosion — candidat
 
@@ -5363,5 +5363,27 @@ Accord « go » sur la proposition de validation.
 - EL-12-R11 : Aucune transformation d'état ni création de nouveaux matériaux.
 - EL-12-R12 : Aucune simulation complexe de conductivité des sols.
 - EL-12-R13 : Les coefficients de protection seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-13 — Eau et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-13-R01 : Le vent peut neutraliser le trempage par séchage.
+- EL-13-R02 : Le traitement agit immédiatement si sa puissance est suffisante.
+- EL-13-R03 : Une puissance insuffisante réduit l'intensité du trempage.
+- EL-13-R04 : Une puissance excessive peut provoquer un déséquilibre.
+- EL-13-R05 : Le vent ne neutralise pas l'immersion tant que la cible demeure dans l'eau.
+- EL-13-R06 : Le séchage réduit les vulnérabilités associées au trempage.
+- EL-13-R07 : Les traitements du silence par l'eau et le vent peuvent se compléter.
+- EL-13-R08 : Les traitements de l'aveuglement par l'eau et le vent peuvent se compléter.
+- EL-13-R09 : Le vent peut exploiter des appuis fragilisés par l'eau.
+- EL-13-R10 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-13-R11 : Les lésions préexistantes persistent.
+- EL-13-R12 : Les résistances et immunités restent applicables.
+- EL-13-R13 : Aucune transformation d'état ni création de nouveau produit élémentaire.
+- EL-13-R14 : Les seuils et coefficients seront déterminés par simulation.
 
 Aucun coefficient, simulation, changement Godot ou fusion.
