@@ -10,7 +10,9 @@ func require(ok: bool, label: String) -> bool:
     return ok
 
 func _run() -> void:
-    if not require(Engine.get_version_info().get("string", "").begins_with("4.7.2."), "Godot version"): return
+    var version := Engine.get_version_info()
+    print("SQL_LAB Godot version info ", version)
+    if not require(version.get("major", -1) == 4 and version.get("minor", -1) == 7 and version.get("patch", -1) == 2 and version.get("status", "") == "stable", "Godot version"): return
     if not require(ClassDB.class_exists("SQLite"), "SQL-06 extension loaded"): return
     var folder := OS.get_environment("LITD_SQLITE_LAB_DIR")
     if not require(not folder.is_empty() and DirAccess.dir_exists_absolute(folder), "isolated path"): return
