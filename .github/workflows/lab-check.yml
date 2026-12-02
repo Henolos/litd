@@ -8,14 +8,28 @@ on:
 permissions:
   contents: read
 jobs:
-  integrity:
+  integrity-tests:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Verify historical sources and Python syntax without executing them
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: gameplay_lab/requirements.lock
+      - name: Audit pinned Python dependencies
+        uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266
+        with:
+          inputs: gameplay_lab/requirements.lock
+          require-hashes: true
+      - name: Install exact hashed dependencies
+        run: python -m pip install --require-hashes -r gameplay_lab/requirements.lock
+      - name: Verify historical sources and Python syntax
         working-directory: gameplay_lab
         run: |
           python3 -I - <<'PY'
@@ -31,4 +45,18 @@ jobs:
           for p in Path(".").rglob("*.py"):
               ast.parse(p.read_bytes(), filename=str(p))
           print("LAB_INTEGRITY_OK")
+          PY
+      - name: Run and count the 28 unit tests
+        working-directory: gameplay_lab
+        run: |
+          python - <<'PY'
+          import sys, unittest
+          suite = unittest.defaultTestLoader.discover(".", pattern="test_*.py")
+          count = suite.countTestCases()
+          if count != 28:
+              raise SystemExit(f"Expected 28 unit tests, discovered {count}")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful():
+              raise SystemExit(1)
+          print(f"LAB_UNITTESTS_OK {count}/28")
           PY
