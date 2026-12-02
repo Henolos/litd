@@ -69,6 +69,19 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
     print("GODOT_IMMEDIATE_IMPORT_EXIT",diagnostic.returncode,flush=True)
     if diagnostic.returncode != 0:
         print("GODOT_IMMEDIATE_IMPORT_UNRESOLVED",flush=True)
+    # Upstream reports a cold-start GDExtension documentation race on Godot 4.7.2.
+    # Pre-register the extension to test the documented CI containment separately.
+    prepared=pathlib.Path(tmp)/"prepared"
+    shutil.copytree(project,prepared)
+    cache=prepared/".godot"
+    cache.mkdir()
+    (cache/"extension_list.cfg").write_text("res://addons/godot-sqlite/gdsqlite.gdextension\\n",encoding="utf-8")
+    prepared_env=dict(env,LITD_SQLITE_LAB_DIR=str(prepared))
+    prepared_result=subprocess.run([str(exe),"--headless","--path",str(prepared),"--import","--quit"],env=prepared_env,capture_output=True,text=True,timeout=180)
+    prepared_log=prepared_result.stdout+"\\n"+prepared_result.stderr
+    print(prepared_log,flush=True)
+    print("GODOT_PRESEEDED_IMPORT_EXIT",prepared_result.returncode,flush=True)
+    assert prepared_result.returncode==0 and "SCRIPT ERROR:" not in prepared_log, "pre-seeded extension import failed"
     for args in [ ["--headless","--editor","--path",str(project),"--import","--frame-delay","1000","--quit"], ["--headless","--path",str(project),"--script","res://smoke.gd"] ]:
         result=subprocess.run([str(exe),*args],env=env,capture_output=True,text=True,timeout=180)
         log=result.stdout+"\n"+result.stderr
