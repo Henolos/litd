@@ -55,7 +55,7 @@ def run_smoke():
 
     with tempfile.TemporaryDirectory(prefix="litd-lmdb-bench-") as tmp:
         path = Path(tmp) / "candidate"
-        first = {"id": "a", "base": 0, "kind": "death", "hero": "h1"}
+        first = {"id": "a", "base": 0, "kind": "death", "hero": "h1", "amount": 0}
         reward = {"id": "b", "base": 1, "kind": "reward", "reward": "r1", "gold": 7}
 
         adapter = LMDBAdapter(path)
@@ -71,6 +71,7 @@ def run_smoke():
 
         adapter = LMDBAdapter(path)
         assert adapter.recover() == [first]
+        print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
         adapter.begin()
         adapter.apply(first)
         adapter.commit()

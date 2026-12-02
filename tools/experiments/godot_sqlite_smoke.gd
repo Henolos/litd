@@ -30,13 +30,16 @@ func _run() -> void:
     if not require(str(db.query_result[0].journal_mode).to_lower() == "wal", "SQL-03 WAL available"): return
     if not require(db.query("PRAGMA synchronous=FULL"), "FULL set"): return
     if not require(db.query("PRAGMA synchronous") and int(db.query_result[0].synchronous) == 2, "FULL readback"): return
-    if not require(db.query("CREATE TABLE events(id INTEGER PRIMARY KEY, dead INTEGER NOT NULL)"), "schema"): return
-    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES(1,1)") and db.query("COMMIT"), "commit"): return
-    if not require(db.query("BEGIN IMMEDIATE") and db.query("UPDATE events SET dead=0") and db.query("ROLLBACK"), "rollback"): return
+    if not require(db.query("CREATE TABLE events(id TEXT PRIMARY KEY, base INTEGER NOT NULL, kind TEXT NOT NULL, hero TEXT NOT NULL, amount INTEGER NOT NULL)"), "schema"): return
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('a',0,'death','h1',0)") and db.query("COMMIT"), "commit"): return
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'reward','r1',7)") and db.query("ROLLBACK"), "rollback"): return
     if not require(db.close_db(), "close"): return
     if not require(db.open_db(), "reopen"): return
-    if not require(db.query("SELECT dead FROM events WHERE id=1") and int(db.query_result[0].dead)==1, "persistent fixture"): return
+    if not require(db.query("SELECT id,base,kind,hero,amount FROM events ORDER BY id") and db.query_result.size()==1, "persistent fixture"): return
+    var row = db.query_result[0]
+    if not require(row.id=="a" and int(row.base)==0 and row.kind=="death" and row.hero=="h1" and int(row.amount)==0, "normalized readback"): return
     if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check=="ok", "integrity"): return
     db.close_db()
+    print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
     print("SQL_LAB_SMOKE_COMPLETE")
     quit(0)

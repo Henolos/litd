@@ -62,8 +62,13 @@ func _initialize() -> void:
     if FileAccess.file_exists(path):
         quit(1)
         return
-    var event := {"id": "a", "kind": "death", "hero": "h1"}
-    if append_frame(path, [event]) != OK or recover(path) != {"ok": true, "events": [event]}:
+    var event := {"id": "a", "base": 0, "kind": "death", "hero": "h1", "amount": 0}
+    var append_err := append_frame(path, [event])
+    var recovered := recover(path)
+    var events = recovered.get("events", [])
+    var row: Dictionary = events[0] if events.size() == 1 else {}
+    var exact_record: bool = row.get("id", "") == "a" and int(row.get("base", -1)) == 0 and row.get("kind", "") == "death" and row.get("hero", "") == "h1" and int(row.get("amount", -1)) == 0
+    if append_err != OK or not recovered.get("ok", false) or not exact_record:
         quit(1)
         return
     var f := FileAccess.open(path, FileAccess.READ_WRITE)
@@ -77,6 +82,7 @@ func _initialize() -> void:
         quit(1)
         return
     print("BENCH_GODOT_JOURNAL_SMOKE PASS")
+    print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
     quit(0)
 
 # Batch interface for the common Python driver. Each invocation reopens storage.
@@ -100,7 +106,7 @@ func common_batch(path: String, request: Dictionary) -> Dictionary:
                 break
         if duplicate:
             continue
-        if event["base"] != ledger.size():
+        if int(event["base"]) != ledger.size():
             return {"ok": false, "error": "revision"}
         ledger.append(event)
         pending.append(event)

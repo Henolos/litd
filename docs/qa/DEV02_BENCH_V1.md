@@ -61,3 +61,13 @@ Référence : run GitHub Actions `46925752079`, commit `0353e39347e2a0c2d660d190
 - import avec `--frame-delay 1000` et smoke runtime : code 0 ; SQL-01/02/03/04/06 et `SQL_LAB_SMOKE_COMPLETE` présents dans les journaux des deux OS.
 
 La mesure de confinement par préenregistrement est donc vérifiée sur Windows et Linux dans ce run. Elle n’élimine pas le crash à froid si le fichier de liste n’est pas préparé. Le run 28 exécute encore les smokes séparés : il ne couvre pas le pilote commun pour redb et le journal natif, ni les 40 scénarios x 4 candidats x 2 OS. Les quatre smokes candidats sont passés, mais aucune matrice commune de sélection n’est validée.
+
+## Pilote commun de persistance — premier cas
+
+Outil : `tools/experiments/bench_common_controller.py`. Le contrôleur lance le runner natif propre au candidat et exige le même marqueur canonique `BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0` : écriture confirmée d’un événement synthétique, fermeture/réouverture et relecture exacte. Les runners vérifient en outre l’annulation de l’écriture secondaire lorsqu’ils disposent de cette opération.
+
+Le workflow `.github/workflows/dev02-sqlite-lab.yml` appelle le contrôleur pour les quatre candidats dans sa matrice `ubuntu-24.04` / `windows-2022` : `sqlite-gdextension`, `lmdb`, `redb`, `godot-journal`. Les résultats de chaque job doivent contenir `BENCH_COMMON_CONTROLLER PASS <candidat>` et le marqueur canonique identique. Ce premier cas mesure uniquement la relecture persistante ; il ne valide pas les garanties de panne électrique ni les autres scénarios du contrat.
+
+Vérifications locales sur Linux, code de travail dérivé de la tête précédente de cette branche : contrôleur LMDB 3.0.0 PASS ; contrôleur journal Godot 4.7.2 PASS ; contrôleur SQLite GDExtension Godot 4.7.2 PASS ; six tests de l’oracle PASS. Le binaire SQLite du candidat a été compilé et le smoke a inclus le cas commun. Le contrôleur redb est raccordé au programme Rust, mais n’a pas été exécuté localement car Cargo n’est pas installé ; son résultat reste à obtenir en CI. Ces essais locaux ne remplacent pas le résultat des jobs Windows.
+
+**Périmètre restant** : le pilote commun ne couvre actuellement qu’un cas sur les 40 prévus. La validation croisée des quatre résultats sur Ubuntu et Windows, puis l’extension aux cas communs suivants, restent nécessaires. Aucun candidat n’est sélectionné ; aucune fusion ni modification du SaveManager n’est faite.
