@@ -83,7 +83,8 @@ Run PR GitHub Actions `46942886375`, tête `3616076bee55fa8281e8e45ceb29c42707b9
 - **LMDB 3.0.0** : le contrôleur commun et le smoke initial ont réussi sur les deux OS ; marqueur commun `BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0`.
 - **redb** : lockfile, arbre de dépendances, compilation et contrôleur commun ont réussi sur les deux OS ; même marqueur canonique.
 - **Journal natif Godot 4.7.2** : contrôleur commun réussi sur les deux OS ; même marqueur canonique.
-- **SQLite GDExtension** : le build et le contrôleur commun ont réussi sur Ubuntu 24.04 ; les journaux comprennent aussi `SQL_LAB_SMOKE_COMPLETE`, le contrôle d’import préenregistré à code 0 et le marqueur canonique. Le job Windows était encore en cours lors de la consultation ; son résultat n’est pas validé ici.
+- **SQLite GDExtension** : le build et le contrôleur commun ont réussi sur Ubuntu 24.04 et Windows Server 2022. Les deux journaux comprennent `SQL_LAB_SMOKE_COMPLETE`, le contrôle d’import préenregistré à code 0 et le marqueur canonique.
 - **Stockage/oracles existants** : les deux jobs Windows et Ubuntu du run PR se sont terminés avec succès. Six tests de l’oracle ont aussi été relancés localement et ont réussi.
+- **État du run** : les dix jobs du run PR `46942886375` se sont terminés avec succès (run conclu `success`).
 
 Le pilote valide un seul cas commun de relecture persistante, sur 40. Il ne valide ni les 320 combinaisons prévues (40 scénarios × 4 candidats × 2 OS), ni la durabilité après panne physique, ni une sélection de candidat. La répétition locale du contrôleur LMDB et du journal natif a également réussi sous Linux. Aucun changement du SaveManager ni aucune fusion n’ont été effectués.
