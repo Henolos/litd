@@ -4240,3 +4240,7 @@ Run GitHub Actions 46889175919, job smoke 143488299498, commit testé bef1a5dca0
 
 ### MAP-GEN-NATIVE-01 — Parité mondiale expérimentale
 Port GDScript : `scripts/prototype/map_world_generator.gd` (85aa0878). Référence indépendante : `tools/qa/map_generator_01/world_native_reference.py` ; 25 graines x 4 tailles (3,8,16,32), corpus généré `data/prototypes/world_native_reference.json`. Recette : `tests/godot/test_world_native_headless.gd`, intégrée au workflow existant `.github/workflows/map-godot-playtest.yml` (b608dfb). Comparaison structurelle complète, déterminisme et refus des paramètres invalides ; compilation et résultats non encore confirmés. Ne pas considérer les tailles expérimentales comme des choix définitifs. Aucun changement SaveManager.
+
+
+### MAP-GEN-NATIVE-01 — Qualification mondiale (2 décembre 2026)
+Run 46921022022 (#10), job 143602175204, commit 1eab05e18fc241df7b1131d921aa50f02e5d4aa6 : journaux directement vérifiés, WORLD_NATIVE_OK 100/100 et MAP_PLAYTEST_OK, job success. Parité mondiale expérimentale close pour le corpus défini, sans validation de la persistance ni du cycle campagne runtime. Recherche CI : préciser event=push pour les exécutions push ; le filtre pull_request par défaut ne suffit pas. Prochaine priorité : port régional. Aucun changement SaveManager.
