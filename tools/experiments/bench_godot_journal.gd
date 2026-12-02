@@ -54,6 +54,10 @@ func _initialize() -> void:
     if folder.is_empty() or not DirAccess.dir_exists_absolute(folder):
         quit(1)
         return
+    var stage := OS.get_environment("LITD_JOURNAL_INTERRUPT")
+    if not stage.is_empty():
+        interruption_entry(folder, stage)
+        return
     var request_path := OS.get_environment("LITD_JOURNAL_REQUEST")
     if not request_path.is_empty():
         common_entry(folder, request_path)
@@ -148,3 +152,26 @@ func common_entry(folder: String, request_path: String) -> void:
         result["events"] = recovered_events
     print("BENCH_COMMON_RESULT " + JSON.stringify(result))
     quit(0)
+
+# Experimental process kill checkpoints; no claim of physical durability.
+func interruption_entry(folder: String, stage: String) -> void:
+    var path := folder.path_join("journal.bin")
+    var first := {"id":"a","base":0,"kind":"death","hero":"h1"}
+    var batch := [{"id":"b","base":1,"kind":"reward","reward":"r1","gold":7}, {"id":"c","base":2,"kind":"reward","reward":"r2","gold":8}]
+    if stage == "seed":
+        quit(0 if not FileAccess.file_exists(path) and append_frame(path, [first]) == OK else 1)
+        return
+    if stage == "recover":
+        print("BENCH_INTERRUPT_READBACK " + JSON.stringify(recover(path)))
+        quit(0)
+        return
+    if stage != "before" and stage != "after":
+        quit(1)
+        return
+    if stage == "after" and append_frame(path, batch) != OK:
+        quit(1)
+        return
+    # Before: batch staged in memory, no frame appended.
+    print("BENCH_INTERRUPT_READY " + stage)
+    OS.delay_msec(30000)
+    quit(2)
