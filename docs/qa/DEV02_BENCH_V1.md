@@ -31,3 +31,21 @@ Référence : GitHub Actions run 46920207432, PR #669 head b3bbe6c4f8e69b3009bce
 
 ## Décision utilisateur — 2026-12-02 — option E
 SQLite favori provisoire, avec journal métier dans la même base transactionnelle ; maintien des quatre candidats et du benchmark complet. Aucun avantage de score lié à cette préférence. Pondérations ratifiées A/B/C/D/E/F/G/H = 30/20/15/15/10/5/3/2 ; volumes ratifiés 1/4/64/1024 KiB, historiques 1000/10000/100000, 10000 opérations de performance, 100 répétitions critiques. Représentativité et seuils de performance à établir avant sélection. Critères éliminatoires maintenus. Aucun choix définitif, aucune fusion ni modification SaveManager autorisés par cette décision. Pilote initial partagé : tools/experiments/bench_common_initial.py ; couverture partielle SQLite/LMDB, à valider en CI et étendre aux autres candidats.
+
+
+## Diagnostic local supplémentaire — Linux x86_64 — 2 décembre 2026
+
+Référence de code : tête de la branche PR #669 `5dac4e8aa67334ebb6b074c6a42fbb8f568b3774`. Binaire Godot : 4.7.2 stable officiel, hash `ed1daf0bf001b61586d9930840f2f1394092c079`. Extension reconstruite depuis le commit épinglé par le script ; SHA-256 du binaire produit `b63796f1b4220893f4aa99a5b840940ea2df51b3f589772ef936bdd10bc8122a`.
+
+- Projet témoin sans extension : import à froid PASS, code 0.
+- Projet neuf avec GDExtension et import immédiat : reproduit le crash, code -6.
+- Projet neuf avec `.godot/extension_list.cfg` précréé pour enregistrer l’extension : import PASS, code 0.
+- Import avec `--frame-delay 1000` : PASS, code 0.
+- Smoke runtime SQL : SQL-01/02/03/04/06 PASS ; marqueur `SQL_LAB_SMOKE_COMPLETE` observé.
+- Le pilote commun `bench_common_initial.py` et les six tests de l’oracle passent pour SQLite Python et LMDB 3.0.0 sur Linux. SQLite Python local rapporte 3.53.1 ; cela ne valide pas SQLite 3.51.3 embarqué dans l’extension.
+- Smoke du journal natif Godot : PASS sur Linux avec Godot 4.7.2 officiel.
+- Smoke redb local non exécuté : `cargo` absent de l’environnement local. Ses résultats CI du run 24 restent des smokes isolés.
+
+Ce diagnostic local reproduit le profil décrit dans le signalement Godot de génération de documentation GDExtension au premier import à froid. Il soutient la piste d’une course de cycle de vie, mais ne constitue pas une trace symbolisée de notre processus. Le contournement par `extension_list.cfg` est démontré uniquement sur Linux local et doit encore passer sur Windows dans CI. Il ne valide pas les scénarios complets de persistance ni la durabilité après panne physique.
+
+**État du benchmark** : seuls les cas communs du pilote initial pour SQLite Python et LMDB sont exécutés ici. Ils ne représentent pas 40 scénarios, les quatre candidats et les deux systèmes. Aucun candidat n’est sélectionné ; aucune modification du SaveManager ni fusion n’a été effectuée.
