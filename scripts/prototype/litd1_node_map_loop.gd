@@ -6,6 +6,13 @@ const ROUTE_PATH := "res://data/prototypes/litd1_node_map_loop.json"
 const GraphView = preload("res://scripts/prototype/map_graph_view.gd")
 const GENERATED_PATH := "res://data/prototypes/generated_map_playtest.json"
 var generated: Dictionary = {}
+var active_map: Dictionary = {}
+var regional_state: Dictionary = {}
+var dungeon_states: Dictionary = {}
+var active_site := ""
+var discoveries: Array = []
+var _transition: Button
+var _leave: Button
 var _graph_view: Control
 const HERO_HP := 12
 const ENEMY_HP := 8
@@ -84,6 +91,11 @@ func _load_route() -> bool:
 func start_expedition() -> bool:
 	if phase != "guild" or nodes_by_id.is_empty():
 		return false
+	if not generated.is_empty():
+		active_site = ""
+		regional_state.clear()
+		dungeon_states.clear()
+		_activate_generated(generated["region"], {})
 	current_node_id = String(route["start_node_id"])
 	visited_node_ids = [current_node_id]
 	completed_node_ids.clear()
@@ -95,6 +107,17 @@ func start_expedition() -> bool:
 func available_node_ids() -> Array[String]:
 	var result: Array[String] = []
 	if not nodes_by_id.has(current_node_id):
+		return result
+	if not active_map.is_empty():
+		for edge in active_map["graph"]["edges"]:
+			if edge["from"] != current_node_id:
+				continue
+			var permitted := true
+			for requirement in edge.get("require_discoveries", []):
+				if not discoveries.has(requirement):
+					permitted = false
+			if permitted and not result.has(String(edge["to"])):
+				result.append(String(edge["to"]))
 		return result
 	for value in nodes_by_id[current_node_id].get("next", []):
 		var node_id := String(value)
@@ -109,6 +132,9 @@ func select_node(node_id: String) -> bool:
 	if not visited_node_ids.has(node_id):
 		visited_node_ids.append(node_id)
 	var node: Dictionary = nodes_by_id[node_id]
+	for discovery in node.get("add_discoveries", []):
+		if not discoveries.has(discovery):
+			discoveries.append(discovery)
 	if completed_node_ids.has(node_id):
 		status_message = "Nœud déjà résolu : vous pouvez le revoir sans rejouer son événement."
 		phase = "node_complete"
@@ -311,6 +337,13 @@ func _build_map_page(page: VBoxContainer) -> void:
 	_graph_view.custom_minimum_size = Vector2(820, 400)
 	_graph_view.node_selected.connect(select_node)
 	page.add_child(_graph_view)
+	_transition = Button.new()
+	_transition.pressed.connect(_change_map)
+	page.add_child(_transition)
+	_leave = Button.new()
+	_leave.text = "Retour à la Guilde"
+	_leave.pressed.connect(_leave_generated)
+	page.add_child(_leave)
 
 func _build_node_page(page: VBoxContainer) -> void:
 	_node_title = _label("", 20)
@@ -403,7 +436,17 @@ func _render_map() -> void:
 		names[item["id"]] = item["label"]
 		for target in item["next"]:
 			edges.append({"from":item["id"],"to":target})
-	_graph_view.configure({"edges":edges},coords,names,names.keys(),available_node_ids(),[],current_node_id)
+	if not active_map.is_empty():
+		var shown: Array = names.keys()
+		var secret: String = active_map["roles"].get("secret","")
+		if not visited_node_ids.has(secret) and not available_node_ids().has(secret):
+			shown.erase(secret)
+		_graph_view.configure(active_map["graph"],active_map["positions"],names,shown,available_node_ids(),discoveries,current_node_id)
+	else:
+		_graph_view.configure({"edges":edges},coords,names,names.keys(),available_node_ids(),[],current_node_id)
+	_transition.visible = not active_map.is_empty() and ((active_site.is_empty() and active_map.get("dungeons",{}).has(current_node_id)) or (not active_site.is_empty() and active_map.get("exits",{}).has(current_node_id)))
+	_transition.text = "Entrer dans le donjon" if active_site.is_empty() else "Sortir du donjon"
+	_leave.visible = not active_map.is_empty() and active_site.is_empty() and current_node_id == route["start_node_id"]
 	_map_buttons.hide()
 	_map_status.text = "Nœud courant : %s\nNœuds visités : %s" % [String(nodes_by_id[current_node_id].get("label", current_node_id)), ", ".join(PackedStringArray(visited_node_ids))]
 	for child in _map_buttons.get_children():
@@ -469,3 +512,56 @@ func _panel_style() -> StyleBoxFlat:
 	style.set_border_width_all(2)
 	style.set_content_margin_all(28)
 	return style
+
+func _activate_generated(data: Dictionary, state: Dictionary) -> void:
+	active_map = data
+	var graph: Dictionary = data["graph"]
+	route = {"start_node_id":graph["entry_id"],"nodes":[]}
+	nodes_by_id.clear()
+	var names: Dictionary = data.get("labels",{})
+	for role in data["roles"]:
+		var id: String = data["roles"][role]
+		var item: Dictionary = {}
+		for raw in graph["nodes"]:
+			if raw["id"] == id:
+				item = raw.duplicate(true)
+				break
+		item["label"] = names.get(id,String(role))
+		item["kind"] = "combat" if role in ["bridge","guardian","guardroom"] else "choice"
+		item["next"] = []
+		nodes_by_id[id] = item
+		route["nodes"].append(item)
+	current_node_id = state.get("position",graph["entry_id"])
+	visited_node_ids.assign(state.get("visited",[current_node_id]))
+	completed_node_ids.assign(state.get("completed",[]))
+	discoveries = state.get("discoveries",[]).duplicate()
+
+func _map_state() -> Dictionary:
+	return {"position":current_node_id,"visited":visited_node_ids.duplicate(),"completed":completed_node_ids.duplicate(),"discoveries":discoveries.duplicate()}
+
+func _change_map() -> void:
+	if phase != "map" or active_map.is_empty():
+		return
+	if active_site.is_empty():
+		if not active_map.get("dungeons",{}).has(current_node_id):
+			return
+		regional_state = _map_state()
+		active_site = current_node_id
+		_activate_generated(active_map["dungeons"][active_site],dungeon_states.get(active_site,{}))
+	else:
+		if not active_map.get("exits",{}).has(current_node_id):
+			return
+		var destination: String = active_map["exits"][current_node_id]
+		var saved := _map_state()
+		saved["position"] = active_map["graph"]["entry_id"]
+		dungeon_states[active_site] = saved
+		active_site = ""
+		regional_state["position"] = destination
+		_activate_generated(generated["region"],regional_state)
+		if not visited_node_ids.has(destination):
+			visited_node_ids.append(destination)
+	_render()
+
+func _leave_generated() -> void:
+	if phase == "map" and not active_map.is_empty() and active_site.is_empty() and current_node_id == route["start_node_id"]:
+		_return_to_guild()
