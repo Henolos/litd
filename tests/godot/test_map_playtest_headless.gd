@@ -15,6 +15,13 @@ func run() -> void:
 	if not check(not game.generated.is_empty(),"fixture loaded"): return
 	if not check(game.start_expedition() and game.nodes_by_id.size()==13,"regional start"): return
 	var start: String = game.current_node_id
+	var snapshot: Dictionary = game._map_state()
+	var bundle: Dictionary = game.generated.duplicate(true)
+	game._toggle_world()
+	if not check(game.world_view and game._graph_view.visible_ids.size()==8,"world overview"): return
+	if not check(not game.select_node(game.available_node_ids()[0]),"world cannot travel"): return
+	game._toggle_world()
+	if not check(not game.world_view and game._map_state()==snapshot and game.generated==bundle,"world consultation preserves state"): return
 	var allowed: Array = game.available_node_ids()
 	var forbidden := ""
 	for id in game.nodes_by_id:
@@ -37,6 +44,10 @@ func run() -> void:
 	if not check(walk(game,site),"reach dungeon"): return
 	game._change_map()
 	if not check(game.nodes_by_id.size()==15 and game.active_site==site,"dungeon entry"): return
+	var dungeon_snapshot: Dictionary = game._map_state()
+	game._toggle_world()
+	game._toggle_world()
+	if not check(game.active_site==site and game._map_state()==dungeon_snapshot,"world consultation from dungeon"): return
 	var entry: String = game.current_node_id
 	var before: Dictionary = game.active_map.duplicate(true)
 	var dungeon_altar: String = game.active_map["roles"]["altar"]
