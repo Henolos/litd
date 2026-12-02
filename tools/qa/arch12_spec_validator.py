@@ -21,6 +21,9 @@ EXPECTED_IDS = tuple(f"S{i:02d}" for i in range(1, 71))
 # Frozen inventory for this specification revision. Change deliberately with
 # the source document and its review; do not silently accept relabeling.
 EXPECTED_ORACLE_COUNTS = {"O": 39, "P": 31, "D": 0}
+# Frozen per-scenario labels from the original specification.
+EXPECTED_O_IDS = frozenset(["S01","S02","S03","S04","S05","S06","S15","S17","S20","S21","S22","S23","S24","S25","S27","S28","S29","S30","S31","S34","S38","S41","S42","S43","S44","S48","S49","S50","S51","S54","S57","S58","S59","S60","S61","S62","S67","S68","S69"])
+EXPECTED_ORACLE_BY_ID = {sid: ("O" if sid in EXPECTED_O_IDS else "P") for sid in EXPECTED_IDS}
 
 
 def sha256(path: Path) -> str:
@@ -93,6 +96,10 @@ def validate_documents(spec: str, traceability: str) -> dict[str, Any]:
         issues.append(f"inventaire de traçabilité incorrect: manquants={missing}, inattendus={extra}")
     if ids and set(ids) != set(matrix_ids):
         issues.append("les identifiants de la spécification et de la matrice divergent")
+    for row in rows:
+        expected = EXPECTED_ORACLE_BY_ID.get(row["id"])
+        if expected is not None and row["oracle"] != expected:
+            issues.append(f"{row['id']}: catégorie attendue {expected}, obtenue {row['oracle']}")
     actual_counts = {label: counts.get(label, 0) for label in ("O", "P", "D")}
     if actual_counts != EXPECTED_ORACLE_COUNTS:
         issues.append(
