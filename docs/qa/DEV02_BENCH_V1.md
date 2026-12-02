@@ -113,3 +113,13 @@ Le contrôleur indépendant orchestre les scénarios communs et vérifie les ré
 Avant de proposer les prochains choix liés à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées.
 
 Priorité : étendre les cinq scénarios communs documentés aux 40 scénarios du contrat, avec résultats observés, identifiant du scénario, candidat, OS, version, commit et preuve CI. Ne pas assimiler un marqueur seul à une preuve indépendante. Réutiliser tools/experiments/bench_common_controller.py et bench_reference_oracle.py ; bench_common_initial.py reste un pilote fonctionnel. Le workflow existant est .github/workflows/dev02-sqlite-lab.yml. Les mesures de performance excluent les démarrages de processus intermédiaires sauf mesure explicite du coût d'intégration. Les 40 cellules documentées du pilote ne sont pas une qualification complète.
+
+
+### Interruption de processus — implémentations en attente de qualification
+
+- redb : `tools/experiments/bench_redb/src/main.rs`, commit `f779f277029d150d4743add62272032465d4b5ec`, arrêt interne avant/après commit et réouverture avec contrôle du registre, index et révision.
+- LMDB et témoin SQLite Python : `tools/experiments/bench_common_initial.py`, commit `e58eb38ec72237d918d3352e9f22c6523c835454`, sous-processus avec os._exit, relecture et oracle indépendant, dix répétitions provisoires par phase, option 1..100.
+- Journal Godot : `tools/experiments/bench_godot_journal.gd` (`4345b1a2f5f5c395f98ba0bfcba812a07ae44dff`) et `tools/experiments/run_godot_journal_lab.py` (`d357310c53d0481922c18ebd3d64f2d509de01ad`), arrêt externe au checkpoint et comparaison des événements récupérés.
+- SQLite GDExtension : `tools/experiments/godot_sqlite_smoke.gd` (`f73ab0096f6871107ad70f9d14277bf6a1860fd9`) et `tools/experiments/build_sqlite_candidate.py` (`fed14e57f97f3ed095b198e7449fa7239419fe86`), arrêt externe, WAL/FULL, intégrité et comparaison des lignes.
+
+Exécution via le contrôleur et workflow existants, sans nouvelle dépendance. Run `46960130262` : dix jobs réussis, six marqueurs d'atomicité LMDB/redb/journal directement consultés ; les deux journaux SQLite restent à inspecter. Run `46963605943` sur `fed14e57f97f3ed095b198e7449fa7239419fe86` en file d'attente lors du contrôle : aucune réussite des nouveaux tests revendiquée. Les mécanismes d'arrêt interne et externe ne sont pas équivalents ; harmonisation, répétitions critiques et interruption pendant écriture/commit restent ouvertes. Pas de preuve de panne électrique. Aucun changement SaveManager ni fusion.
