@@ -28,7 +28,7 @@ def command_for(candidate: str, temp: Path) -> list[str]:
     if candidate == "sqlite-gdextension":
         return [py, str(EXPERIMENTS / "build_sqlite_candidate.py")]
     if candidate == "lmdb":
-        return [py, str(EXPERIMENTS / "bench_lmdb_adapter.py")]
+        return [py, str(EXPERIMENTS / "bench_common_initial.py"), "lmdb"]
     if candidate == "redb":
         return [
             "cargo", "run", "--locked", "--manifest-path",
