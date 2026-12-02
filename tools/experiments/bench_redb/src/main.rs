@@ -15,44 +15,41 @@ fn revision(db: &Database) -> Result<u64, Box<dyn Error>> {
     Ok(value)
 }
 
-fn apply(db: &Database, id: &str, base: u64, event: &[u8]) -> Result<(), String> {
+fn apply_batch(db: &Database, events: &[(&str, u64, &[u8])], commit: bool) -> Result<(), String> {
     let tx = db.begin_write().map_err(|e| e.to_string())?;
-    let existing = {
-        let table = tx.open_table(TRANSACTIONS).map_err(|e| e.to_string())?;
-        match table.get(id).map_err(|e| e.to_string())? {
-            Some(value) => Some(value.value().to_vec()),
-            None => None,
+    for &(id, base, event) in events {
+        let existing = {
+            let table = tx.open_table(TRANSACTIONS).map_err(|e| e.to_string())?;
+            let value = table.get(id).map_err(|e| e.to_string())?;
+            value.map(|v| v.value().to_vec())
+        };
+        if let Some(old) = existing {
+            if old != event {
+                tx.abort().map_err(|e| e.to_string())?;
+                return Err("conflict".into());
+            }
+            continue;
         }
-    };
-    if let Some(old) = existing {
-        tx.abort().map_err(|e| e.to_string())?;
-        return if old == event { Ok(()) } else { Err("conflict".into()) };
-    }
-    let current = {
-        let table = tx.open_table(META).map_err(|e| e.to_string())?;
-        match table.get("revision").map_err(|e| e.to_string())? {
-            Some(value) => value.value(),
-            None => 0,
+        let current = {
+            let table = tx.open_table(META).map_err(|e| e.to_string())?;
+            let value = table.get("revision").map_err(|e| e.to_string())?;
+            value.map(|v| v.value()).unwrap_or(0)
+        };
+        if base != current {
+            tx.abort().map_err(|e| e.to_string())?;
+            return Err("revision".into());
         }
-    };
-    if base != current {
-        tx.abort().map_err(|e| e.to_string())?;
-        return Err("revision".into());
+        let next = current.checked_add(1).ok_or("revision overflow")?;
+        tx.open_table(LEDGER).map_err(|e| e.to_string())?.insert(next, event).map_err(|e| e.to_string())?;
+        tx.open_table(TRANSACTIONS).map_err(|e| e.to_string())?.insert(id, event).map_err(|e| e.to_string())?;
+        tx.open_table(META).map_err(|e| e.to_string())?.insert("revision", next).map_err(|e| e.to_string())?;
     }
-    {
-        let mut table = tx.open_table(LEDGER).map_err(|e| e.to_string())?;
-        table.insert(current + 1, event).map_err(|e| e.to_string())?;
-    }
-    {
-        let mut table = tx.open_table(TRANSACTIONS).map_err(|e| e.to_string())?;
-        table.insert(id, event).map_err(|e| e.to_string())?;
-    }
-    {
-        let mut table = tx.open_table(META).map_err(|e| e.to_string())?;
-        table.insert("revision", current + 1).map_err(|e| e.to_string())?;
-    }
-    tx.commit().map_err(|e| e.to_string())?;
-    Ok(())
+    if commit { tx.commit() } else { return tx.abort().map_err(|e| e.to_string()); }
+        .map_err(|e| e.to_string())
+}
+
+fn apply(db: &Database, id: &str, base: u64, event: &[u8]) -> Result<(), String> {
+    apply_batch(db, &[(id, base, event)], true)
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -127,6 +124,23 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
     println!("BENCH_COMMON_REVISION_GAP_REJECTED PASS");
+    let b = &b"b|1|reward|r1|7"[..];
+    let c = &b"c|2|reward|r2|8"[..];
+    if apply_batch(&db, &[("b", 1, b), ("c", 9, c)], true).is_ok() || revision(&db)? != 1 {
+        return Err("invalid batch was not rolled back".into());
+    }
+    apply_batch(&db, &[("b", 1, b), ("c", 2, c)], false)?;
+    if revision(&db)? != 1 { return Err("aborted batch persisted".into()); }
+    apply_batch(&db, &[("b", 1, b), ("c", 2, c)], true)?;
+    drop(db);
+    let db = Database::open(&path)?;
+    if revision(&db)? != 3 { return Err("batch revision mismatch".into()); }
+    let tx = db.begin_read()?;
+    let ledger = tx.open_table(LEDGER)?;
+    if ledger.get(2)?.ok_or("missing b")?.value() != b || ledger.get(3)?.ok_or("missing c")?.value() != c {
+        return Err("batch readback mismatch".into());
+    }
+    println!("BENCH_REDB_BATCH PASS");
     println!("BENCH_REDB_SMOKE PASS");
     Ok(())
 }
