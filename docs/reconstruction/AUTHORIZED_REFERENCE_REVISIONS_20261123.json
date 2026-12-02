@@ -134,6 +134,13 @@
       "authorized_sha256": "0b76f5592013d6efa72ca501fc8207ecb7d14e774b709bd91d34fd9ca538da88",
       "evidence_ref": "docs/knowledge/decisions/ADR-0009-roster-de-depart-a-definir.md",
       "reason": "The approved 2026-11-23 roster decision removes the former quartet designation; this exact document or data update records that decision while retaining the original reset hash for audit."
+    },
+    {
+      "path": "docs/COMBAT_ANATOMIE_AVANCEE.md",
+      "original_sha256": "be959614f21f9102ec8fd194ec23f66ffaf64d8fb577e636242948628cc49b63",
+      "authorized_sha256": "674049062160bac4c2e0db534c931d0e2b3944b8f73cbb960638539d46089617",
+      "evidence_ref": "docs/qa/evidence/ARCH-05_FUITE_NEMESIS_2026-12-01.md",
+      "reason": "Align section 5 with approved ARCH-05 exclusivity, established boss restriction and hybrid escape modalities; preserve original hash."
     }
   ]
 }
