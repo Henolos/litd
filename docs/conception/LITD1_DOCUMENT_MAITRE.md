@@ -218,7 +218,7 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 
 ## 2. Décisions explicitement confirmées
 ### Game Over
-- La mort des quatre combattants engagés dans une expédition termine définitivement la campagne, même si des recrues restent au refuge.
+- La mort des quatre combattants engagés dans une expédition termine définitivement la campagne, même si des recrues restent au refuge. **[Historique — BOU-J-EC01 : remplacé par V8.1 n°4 et 6 ; succession narrative, réservistes survivants.]**
 - Tant qu'au moins un combattant survit, une retraite peut préserver la campagne.
 
 ### Retraite
@@ -238,7 +238,7 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 - Les bâtiments du hub déjà débloqués et leurs niveaux d'amélioration persistent **à l'identique**.
 - Un coffre du hub conserve d'une campagne à l'autre les objets et l'or qui y ont été déposés.
 - La capacité du coffre augmente avec l'évolution du hub.
-- Les ressources et objets **non déposés dans le coffre** disparaissent lors du Game Over ; les héros de la campagne perdue ne reviennent pas.
+- Les ressources et objets **non déposés dans le coffre** disparaissent lors du Game Over ; les héros de la campagne perdue ne reviennent pas. **[Historique — BOU-J-EC03 : clause générale de disparition non applicable aux réservistes ni aux biens persistants régis par DEP/PER ; autres catégories non arbitrées explicitement à examiner.]**
 - Les améliorations de bâtiments et les connaissances du bestiaire sont des exceptions explicites à cette perte.
 
 ## 3. Tableau de vérification des cas
@@ -248,9 +248,15 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 | Retraite avec héros immobilisé, libéré | Groupe peut fuir avec le héros libéré |
 | Retraite avec héros immobilisé, abandonné | Survivants fuient ; biens du héros restent avec lui |
 | Mort des quatre combattants | Game Over définitif |
+
+**[Historique — BOU-J-EC01 : succession V8.1.]**
 | Nouvelle campagne après Game Over | Bestiaire, bâtiments/niveaux, contenu du coffre conservés |
 | Or ou objet hors coffre au Game Over | Perdu |
+
+**[Historique — BOU-J-EC03 : voir périmètre et réserve ci-dessous.]**
 | Équipement porté par les héros au Game Over | Perdu |
+
+**[Historique — BOU-J-EC03 : perdu pour la compagnie active, devenir physique selon DEP/PER.]**
 | Corps/objets abandonnés avant Game Over | Persistance possible dans le donjon tant que la campagne se poursuit |
 
 ## 4. Points ouverts, non décidés
@@ -288,7 +294,7 @@ Ce document rassemble les décisions explicitement retenues dans la discussion r
 - Barre de navigation horizontale **compacte en haut au centre**, inspirée de No Rest for the Wicked ; abandon de la navigation latérale précédemment proposée.
 - Icônes discrètes, noms accessibles au survol ; pas de grands titres persistants. Panneaux contextuels dimensionnés selon le besoin, détails à la demande.
 - Menu principal unique : inventaire, héros/groupe, compétences, bestiaire, bibliothèque/manuscrits, carte, options (organisation fine encore adaptable).
-- Pendant l'exploration, **le monde continue d'évoluer quand le menu est ouvert** : déplacements, détection et événements.
+- Pendant l'exploration, **le monde continue d'évoluer quand le menu est ouvert** : déplacements, détection et événements. **[Historique — BOU-J-EC04 : remplacé par TEM-02 du 28 novembre 2026 ; menus consultatifs suspendent le temps sauf exception validée.]**
 - Le menu se ferme automatiquement au déclenchement d'un combat ; aucune pénalité artificielle liée à sa consultation ; initiative et surprise suivent les règles normales.
 - Le dernier sous-menu consulté est mémorisé. Lorsqu'on sélectionne un autre héros, **le même sous-menu et les mêmes filtres** restent ouverts mais les informations correspondent immédiatement au nouveau héros.
 - Les informations collectives, notamment le sac commun, ne changent pas selon le héros sélectionné.
@@ -1961,7 +1967,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 ## V7.2 — Répartition des déblocages passifs (17 novembre 2026)
 
 ### Décision explicitement validée en conception
-1. **Deux emplacements passifs supplémentaires sont débloqués par la progression en niveaux du héros.**
+1. **Deux emplacements passifs supplémentaires sont débloqués par la progression en niveaux du héros.** **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 2. **Deux autres emplacements passifs supplémentaires sont débloqués par des accomplissements ou défis.**
 3. Le héros dispose initialement d'**un emplacement passif** ; la répartition **1 initial + 2 niveaux + 2 accomplissements = 5 emplacements maximum** respecte le plafond V7.0 et le principe hybride V7.1.
 
@@ -2041,7 +2047,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 4. La capacité maximale reste **1 initial + 2 liés à la progression personnelle par niveaux + 1 par défi individuel + 1 collectif = 5 emplacements passifs**, avec coût variable des passifs en emplacements.
 
 ### Vérification de cohérence avec V7.4
-- La progression personnelle requise par V7.4 est maintenue : le rattrapage ne signifie pas l'attribution automatique des deux emplacements liés aux niveaux à l'arrivée d'un héros expérimenté.
+- La progression personnelle requise par V7.4 est maintenue : le rattrapage ne signifie pas l'attribution automatique des deux emplacements liés aux niveaux à l'arrivée d'un héros expérimenté. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 - L'acquis collectif ne dépend pas de la participation individuelle de la recrue.
 - Les quatre emplacements actifs restent indépendants ; les spécialisations demeurent exclusives avant NG+ et combinables au sein d'une même classe en NG+.
 - **À surveiller lors de la conception :** ne pas permettre au rattrapage de contourner le jeu effectif avec le héros ou le défi individuel.
@@ -2065,7 +2071,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 2. L'entraînement dépend d'une **installation dédiée du refuge**, susceptible d'être construite ou débloquée au cours de la progression du refuge.
 3. Cette installation est **améliorable**. Ses améliorations accroissent à la fois l'efficacité de l'entraînement et le **nombre de recrues pouvant s'entraîner simultanément**.
 4. Le **nombre de niveaux de l'installation, les capacités exactes, les coûts et l'équilibrage** sont explicitement **reportés au chantier des bâtiments du refuge**. La suggestion de trois niveaux et les capacités illustratives de 1, 2 et 3 recrues **ne sont pas validées**.
-5. L'emplacement collectif demeure attribué automatiquement aux recrues tardives ; les deux emplacements personnels liés aux niveaux et l'emplacement lié au défi individuel nécessitent de jouer avec le héros.
+5. L'emplacement collectif demeure attribué automatiquement aux recrues tardives ; les deux emplacements personnels liés aux niveaux et l'emplacement lié au défi individuel nécessitent de jouer avec le héros. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 
 ### Orientation exprimée, non encore formalisée comme règle complète
 - Pour le défi individuel débloquant un emplacement passif, préférence exprimée pour **vaincre un ennemi précis, élite ou mini-boss, conçu comme une faiblesse / un contre de la classe du héros**. À confirmer et préciser avant de considérer le cahier des charges du défi comme clos.
@@ -2149,7 +2155,7 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 
 ### Cohérence avec les décisions antérieures
 - La maîtresse d'armes a une planche visuelle validée, mais son identité narrative complète et ses mécaniques détaillées restent à préciser.
-- Le déblocage de héros par affinité ne doit pas attribuer automatiquement les **deux emplacements passifs liés aux niveaux** ni celui du **défi individuel** : ils exigent une progression personnelle avec le héros concerné.
+- Le déblocage de héros par affinité ne doit pas attribuer automatiquement les **deux emplacements passifs liés aux niveaux** ni celui du **défi individuel** : ils exigent une progression personnelle avec le héros concerné. **[Historique — BOU-J-EC02 : la condition de niveau est remplacée par les jalons de maîtrise V8.2 n°14–19 ; les autres conditions restent applicables.]**
 - L'**emplacement passif collectif** est attribué automatiquement aux recrues tardives concernées, conformément aux décisions V7.4–V7.6.
 - Le plafond antérieurement validé demeure **cinq emplacements passifs** (un initial, deux niveaux, un défi individuel, un collectif).
 - Les héros recrutés tardivement disposent du **rattrapage hybride** déjà prévu (expéditions et entraînement au refuge), sans contourner leur progression personnelle.
@@ -4131,3 +4137,456 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+## BOU-A — Périmètre et objectifs de la boucle jouable minimale (28 novembre 2026)
+
+**Option C explicitement validée : tranche verticale progressivement extensible.** Accord utilisateur : « Je valide l'option C et les douze règles BOU-A01 à BOU-A12. Enregistre-les dans une nouvelle PR, vérifie les contrôles et passe à BOU-B. »
+
+- BOU-A01 : Réutiliser le prototype existant, sans créer de système parallèle.
+- BOU-A02 : Respecter toutes les décisions de conception actives.
+- BOU-A03 : Intégrer la Guilde et la préparation des expéditions.
+- BOU-A04 : Intégrer une carte régionale interactive à nœuds.
+- BOU-A05 : Intégrer une carte interne de donjon interactive à nœuds.
+- BOU-A06 : Réutiliser les mécanismes existants de génération hybride après vérification.
+- BOU-A07 : Intégrer les combats tactiques 2D au tour par tour.
+- BOU-A08 : Utiliser les héros, personnages, créatures et ressources artistiques validés, selon leurs conditions de disponibilité.
+- BOU-A09 : Respecter les règles de capture, recrutement, retraite et défaite.
+- BOU-A10 : Intégrer l'horloge mondiale et la persistance des conséquences.
+- BOU-A11 : Raccorder le système de sauvegarde existant après validation de sa fiabilité.
+- BOU-A12 : Valider chaque système séparément, puis leurs interactions et la boucle complète.
+
+ARB-13 : approche validée, périmètre détaillé et critères de succès encore ouverts. Aucun changement moteur, aucune validation runtime. Les réserves MC-007 restent applicables.
+
+
+## BOU-B — Représentation de la Guilde (28 novembre 2026)
+
+**Option C explicitement validée : Guilde hybride interactive.** Accord utilisateur : « Je valide l'option C et les seize règles BOU-B01 à BOU-B16. Enregistre-les dans la PR #667, vérifie les contrôles GitHub et passe à BOU-C. »
+
+- BOU-B01 : Le refuge constitue le centre opérationnel de la compagnie.
+- BOU-B02 : La Guilde constitue le bâtiment central du refuge.
+- BOU-B03 : Le refuge dispose d'une représentation générale illustrée et interactive.
+- BOU-B04 : Les bâtiments accessibles sont directement sélectionnables.
+- BOU-B05 : Les espaces intérieurs peuvent disposer de leurs propres illustrations interactives.
+- BOU-B06 : Aucun déplacement libre en 3D n'est nécessaire.
+- BOU-B07 : Les personnages présents peuvent être directement sélectionnés pour interagir avec eux.
+- BOU-B08 : Les installations disposent d'interfaces contextuelles adaptées à leurs fonctions.
+- BOU-B09 : Les tableaux des quêtes et du recrutement sont physiquement voisins dans la Guilde.
+- BOU-B10 : La salle des héros permet de consulter et de gérer les réservistes.
+- BOU-B11 : Les bâtiments et installations évoluent conformément aux règles de progression déjà validées.
+- BOU-B12 : Des événements narratifs peuvent modifier temporairement les interactions disponibles.
+- BOU-B13 : Le temps évolue conformément au modèle temporel précédemment validé.
+- BOU-B14 : La consultation des interfaces ne constitue pas en elle-même une activité consommant du temps.
+- BOU-B15 : Les règles existantes de persistance, de succession, de recrutement et de gestion des captifs restent applicables.
+- BOU-B16 : La représentation respecte l'identité sino-gothico-dark fantasy et reste indépendante de la logique fonctionnelle des services.
+
+Validation de conception uniquement ; aucun changement moteur ni test runtime. BOU-C reste à arbitrer. Réserves MC-007 maintenues.
+
+
+## BOU-C — Cartes régionales et internes des donjons (29 novembre 2026)
+
+**Option C explicitement validée : socle commun et spécialisations.** Accord utilisateur : « Je valide l'option C et les vingt-quatre règles BOU-C01 à BOU-C24. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-B et BOU-C, puis passe à BOU-D. »
+
+- BOU-C01 : Les cartes régionales et internes des donjons sont interactives et structurées en nœuds et connexions.
+- BOU-C02 : Elles partagent un socle fonctionnel commun, en réutilisant les mécanismes existants après vérification.
+- BOU-C03 : Chaque type de carte conserve ses propriétés et comportements spécifiques.
+- BOU-C04 : Les cartes peuvent comporter des embranchements, des boucles et des chemins cachés.
+- BOU-C05 : Le joueur peut revenir en arrière lorsque les conditions réelles le permettent.
+- BOU-C06 : Les connexions peuvent être conditionnelles ou directionnelles lorsque leur nature le justifie.
+- BOU-C07 : La génération respecte l'architecture hybride structurée ARCH-03.
+- BOU-C08 : Les identités persistantes des lieux sont distinctes de leur représentation procédurale.
+- BOU-C09 : La configuration reste stable pendant une expédition, sauf transformation contextuelle autorisée.
+- BOU-C10 : Le brouillard et les connaissances accessibles respectent V7.27.
+- BOU-C11 : La connaissance d'un lieu ne révèle pas automatiquement son itinéraire.
+- BOU-C12 : Les renseignements géographiques peuvent devenir obsolètes sans effacer les connaissances durables.
+- BOU-C13 : La consultation des cartes et la réflexion sur l'itinéraire suspendent le temps.
+- BOU-C14 : Les déplacements effectifs consomment du temps conformément à TEM.
+- BOU-C15 : Les interactions, récoltes et rencontres appliquent leurs propres règles temporelles.
+- BOU-C16 : L'entrée dans un donjon ouvre sa carte interne et conserve le contexte régional nécessaire.
+- BOU-C17 : La sortie d'un donjon respecte les accès et conditions réellement disponibles.
+- BOU-C18 : La retraite et le retour au refuge respectent RET-NAV et V7.49.
+- BOU-C19 : Les transformations des cartes respectent STR, EVT et les conséquences persistantes.
+- BOU-C20 : Les ennemis, dépouilles, ressources et objets suivent leurs règles de persistance respectives.
+- BOU-C21 : Un aller-retour, un changement de carte ou un rechargement ne provoque aucun renouvellement artificiel.
+- BOU-C22 : Les cartes générées respectent le double contrôle de validité V7.38 et son mécanisme de secours.
+- BOU-C23 : Un blocage stratégique légitime est distingué d'un défaut de génération ; aucun passage artificiel n'est créé pour le contourner.
+- BOU-C24 : Les déplacements, transitions et conséquences confirmées sont sauvegardés conformément à V8.3, sans duplication ni nouveau tirage au rechargement.
+
+Paramètres numériques ouverts. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-D — Intégration des combats tactiques 2D (29 novembre 2026)
+
+**Option C explicitement validée : intégration progressive sur architecture définitive.** Accord utilisateur : « Je valide l'option C, les trente règles BOU-D01 à BOU-D30 et le plan d'intégration en sept phases. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-C et BOU-D, puis passe à BOU-E. »
+
+- BOU-D01 : Réutiliser le système de combat existant après audit.
+- BOU-D02 : Ne créer aucun système de combat parallèle.
+- BOU-D03 : Les combats sont tactiques, en 2D et au tour par tour.
+- BOU-D04 : Une rencontre conserve son identité et son contexte d'origine.
+- BOU-D05 : Le déclenchement du combat conserve les états réels des participants.
+- BOU-D06 : Les conditions initiales respectent le contexte de la rencontre.
+- BOU-D07 : Respecter les règles validées d'initiative, de tours, de rounds et de PA.
+- BOU-D08 : Respecter les formations, rangs, tailles et encombrements.
+- BOU-D09 : Respecter les règles de mobilité, poussées et collisions.
+- BOU-D10 : Respecter les règles de ciblage anatomique.
+- BOU-D11 : Respecter les défenses, réactions et interruptions.
+- BOU-D12 : Respecter les afflictions, incapacités et règles de mortalité.
+- BOU-D13 : Respecter les règles de capture et de changement de contrôle.
+- BOU-D14 : Les héros et ennemis utilisent les mêmes mécanismes communs, sous réserve de leurs propriétés spécifiques.
+- BOU-D15 : Respecter la direction artistique sino-gothico-dark fantasy.
+- BOU-D16 : La représentation 2D présente une impression de profondeur et de relief.
+- BOU-D17 : Les personnages disposent de représentations adaptées aux deux orientations de combat.
+- BOU-D18 : Un changement de camp conserve l'identité et les propriétés du personnage.
+- BOU-D19 : Les équipements interchangeables sont pris en compte dans l'architecture visuelle.
+- BOU-D20 : Les portraits et références artistiques validés sont préservés.
+- BOU-D21 : Le HUD privilégie la lisibilité et l'accès aux informations tactiques autorisées.
+- BOU-D22 : Les animations représentent les résultats du système de combat sans modifier arbitrairement leur résolution logique.
+- BOU-D23 : La retraite respecte les règles collectives RET.
+- BOU-D24 : La fin du combat respecte intégralement FIN.
+- BOU-D25 : Les captifs sont automatiquement transférés au hub uniquement après confirmation de la victoire.
+- BOU-D26 : Les blessures, afflictions, morts et autres conséquences persistent selon leurs règles propres.
+- BOU-D27 : Les récompenses et crédits respectent la causalité et la possession réelle.
+- BOU-D28 : Le temps écoulé respecte TEM et les rounds résolus.
+- BOU-D29 : La reprise de l'exploration conserve le contexte et les conséquences de la rencontre.
+- BOU-D30 : La sauvegarde des actions et de la résolution finale respecte V8.3, sans duplication ni nouveau tirage.
+
+### Plan d'intégration validé
+
+- D1 — Audit du moteur existant — Identifier les scènes, scripts, ressources et tests réutilisables.
+- D2 — Noyau tactique — Initiative, tours, PA, formations et résolution des actions.
+- D3 — Mécanismes tactiques avancés — Mobilité, anatomie, défenses, afflictions et collisions.
+- D4 — États critiques et changements de contrôle — Mortalité, capture, retraite et persistance.
+- D5 — Présentation artistique — Personnages, équipements modulaires, orientations, animations, décors et HUD.
+- D6 — Résolution et raccordement — Fin de combat, récompenses, temps, cartes et sauvegarde.
+- D7 — Validation technique — Tests automatisés, non-régression et essais sur Windows.
+
+Validation de conception uniquement ; aucune phase exécutée, aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-E — Préparation des expéditions, équipements et compagnie (29 novembre 2026)
+
+**Option C explicitement validée : préparation libre avec synthèse et contrôles contextuels.** Accord utilisateur : « Je valide l'option C et les trente-deux règles BOU-E01 à BOU-E32. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-D et BOU-E, puis passe à BOU-F. »
+
+- BOU-E01 : La préparation des expéditions s'effectue depuis le refuge.
+- BOU-E02 : Le joueur choisit librement ses quatre combattants actifs parmi les personnages admissibles.
+- BOU-E03 : Aucun rôle tactique obligatoire n'est imposé.
+- BOU-E04 : Chaque héros conserve son identité unique, sa classe et son histoire.
+- BOU-E05 : La disponibilité dépend de l'état réel du personnage et des règles applicables.
+- BOU-E06 : Les réservistes ne remplacent pas automatiquement les combattants en expédition.
+- BOU-E07 : Les activités des réservistes respectent les règles de progression, de récupération et de temps.
+- BOU-E08 : Aucun personnage ne peut être dupliqué entre les différentes interfaces ou compositions.
+- BOU-E09 : Les équipements et compétences respectent les permissions de classe.
+- BOU-E10 : La personnalisation ne modifie pas l'identité narrative du héros.
+- BOU-E11 : L'architecture prend en charge les différentes catégories d'équipement validées.
+- BOU-E12 : Chaque équipement possède un détenteur ou un emplacement réel.
+- BOU-E13 : Un même équipement ne peut être porté simultanément par plusieurs personnages.
+- BOU-E14 : Les équipements conservent leur état physique réel.
+- BOU-E15 : Les objets uniques et légendaires respectent leurs règles particulières.
+- BOU-E16 : La représentation visuelle des personnages tient compte des équipements portés et de leur orientation.
+- BOU-E17 : Réutiliser le système d'inventaire commun après audit.
+- BOU-E18 : Respecter les capacités, empilements et contraintes de stockage validés.
+- BOU-E19 : Les transferts entre personnages, inventaire et installations préservent les quantités et identités.
+- BOU-E20 : Les réparations, améliorations et fabrications respectent les règles de la forge.
+- BOU-E21 : Le recyclage reste exclusivement accessible à la forge du refuge.
+- BOU-E22 : Les plans de fabrication appris restent acquis selon les règles existantes.
+- BOU-E23 : Les opérations consommant des ressources vérifient leur disponibilité réelle.
+- BOU-E24 : La consultation des interfaces ne consomme pas de temps par elle-même.
+- BOU-E25 : Plusieurs missions compatibles peuvent être poursuivies pendant une même expédition, conformément à ARCH-01.
+- BOU-E26 : Les incompatibilités réelles entre missions sont clairement signalées.
+- BOU-E27 : Le joueur peut préparer les différentes composantes de son expédition dans l'ordre souhaité.
+- BOU-E28 : Une synthèse présente la compagnie, les missions, les équipements et l'état de préparation avant le départ.
+- BOU-E29 : Les avertissements tactiques sont distingués des interdictions effectives.
+- BOU-E30 : Une composition inhabituelle ou jugée peu efficace ne constitue pas un motif de blocage.
+- BOU-E31 : Le départ transmet aux cartes et aux combats les états réels de la compagnie et de ses ressources.
+- BOU-E32 : Les opérations confirmées et le départ sont sauvegardés conformément à V8.3, sans duplication ni double consommation.
+
+Paramètres ouverts : capacité des réserves, formations enregistrables, emplacements d'accessoires, permissions détaillées de classe, coûts et durées des activités, disponibilité des blessés, équilibrage de l'inventaire. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-F — Récompenses, progression et conséquences des expéditions (29 novembre 2026)
+
+**Option C explicitement validée : attribution hybride selon la nature des acquis.** Accord utilisateur : « Je valide l'option C et les trente-six règles BOU-F01 à BOU-F36. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-E et BOU-F, puis passe à BOU-G. »
+
+- BOU-F01 : Chaque récompense respecte ses propres conditions d'obtention.
+- BOU-F02 : L'accomplissement d'une mission est distinct de la victoire au combat.
+- BOU-F03 : Plusieurs missions compatibles peuvent progresser pendant une expédition.
+- BOU-F04 : Chaque mission conserve son état de progression propre.
+- BOU-F05 : Une récompense déjà attribuée ne peut être obtenue une seconde fois pour le même accomplissement.
+- BOU-F06 : L'accomplissement d'une mission ne termine pas automatiquement l'expédition.
+- BOU-F07 : Chaque objet conserve une identité ou une quantité traçable selon sa nature.
+- BOU-F08 : Le butin respecte les capacités réelles de l'inventaire.
+- BOU-F09 : Les biens matériels suivent leur détenteur ou leur emplacement réel.
+- BOU-F10 : Les survivants conservent les biens effectivement emportés lors d'une retraite.
+- BOU-F11 : Aucun équipement perdu ou abandonné n'est transféré artificiellement à la Guilde.
+- BOU-F12 : Les objets perdus, pillés ou abandonnés suivent les règles DEP, RES et PER.
+- BOU-F13 : Chaque héros conserve sa progression personnelle selon les règles actives.
+- BOU-F14 : Les crédits de maîtrise sont attribués selon les contributions tactiques significatives.
+- BOU-F15 : Plusieurs héros peuvent être crédités pour une même situation si leurs contributions le justifient.
+- BOU-F16 : Les crédits validés sont conservés après retraite ou échec lorsque le héros survit.
+- BOU-F17 : Aucun nouveau crédit personnel n'est attribué après une mort définitive.
+- BOU-F18 : Le rattrapage des recrues respecte les exigences de progression personnelle.
+- BOU-F19 : Les acquis collectifs restent distincts des acquis personnels.
+- BOU-F20 : Les connaissances du bestiaire restent accessibles dans les archives de la Guilde.
+- BOU-F21 : Les déblocages collectifs sont transmis conformément aux règles existantes.
+- BOU-F22 : Les améliorations permanentes du refuge sont conservées.
+- BOU-F23 : La réputation collective reste distincte des relations personnelles.
+- BOU-F24 : Les récompenses collectives ne contournent pas les exigences de maîtrise individuelle.
+- BOU-F25 : La réussite des objectifs, la survie et les gains sont évalués séparément.
+- BOU-F26 : Un échec n'annule pas automatiquement les acquis légitimement obtenus.
+- BOU-F27 : Une victoire n'efface pas les blessures, morts ou pertes matérielles.
+- BOU-F28 : La retraite conserve les conséquences réellement survenues.
+- BOU-F29 : L'anéantissement de la compagnie active déclenche les règles de succession validées.
+- BOU-F30 : La succession préserve le monde, les quêtes générales et les acquis collectifs conformément à V8.1–V8.3.
+- BOU-F31 : Le retour au refuge présente une synthèse des résultats de l'expédition.
+- BOU-F32 : Le bilan distingue les gains, pertes, blessures, morts et objectifs accomplis.
+- BOU-F33 : Les conséquences encore inconnues ne sont pas révélées artificiellement au joueur.
+- BOU-F34 : Le bilan ne réattribue aucun acquis déjà enregistré.
+- BOU-F35 : Les récompenses et conséquences respectent les règles de causalité et de possession.
+- BOU-F36 : Les transactions confirmées sont sauvegardées conformément à V8.3, sans duplication ni nouveau tirage.
+
+Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues. Réconciliation ciblée restante : formulations historiques sur Game Over, maîtrise et biens hors coffre.
+
+
+## BOU-G — Sauvegarde, reprise et sécurité des états (29 novembre 2026)
+
+**Option C explicitement validée : architecture hybride transactionnelle sécurisée.** Accord utilisateur : « Je valide l'option C, les quarante règles BOU-G01 à BOU-G40 et les seize familles de tests critiques. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-F et BOU-G, puis passe à BOU-H. »
+
+- BOU-G01 : Auditer le gestionnaire de sauvegarde existant avant toute modification.
+- BOU-G02 : Ne créer aucun gestionnaire de sauvegarde parallèle.
+- BOU-G03 : Respecter l'architecture hybride validée dans V8.3.
+- BOU-G04 : Maintenir une sauvegarde active, un secours protégé et un registre transactionnel.
+- BOU-G05 : Identifier chaque campagne, transaction et révision de manière non ambiguë.
+- BOU-G06 : Enregistrer les modifications d'état dans des transactions cohérentes.
+- BOU-G07 : Une transaction incomplète ne peut être présentée comme confirmée.
+- BOU-G08 : La confirmation durable précède les actions dépendant d'une conséquence irréversible.
+- BOU-G09 : Les morts définitives font l'objet d'une journalisation durable prioritaire.
+- BOU-G10 : Les transitions de succession font l'objet d'une journalisation durable prioritaire.
+- BOU-G11 : Les crédits et récompenses confirmés ne sont attribués qu'une seule fois.
+- BOU-G12 : Les résultats aléatoires déjà confirmés sont conservés.
+- BOU-G13 : Les effets différés conservent leurs données de résolution et leur causalité.
+- BOU-G14 : Les objets, équipements et ressources conservent leur possession réelle.
+- BOU-G15 : Les déplacements, transitions de carte et modifications temporelles restent cohérents.
+- BOU-G16 : La sauvegarde couvre les états persistants de l'ensemble de la boucle jouable.
+- BOU-G17 : La reconstruction applique les transactions confirmées dans leur ordre valide.
+- BOU-G18 : La reconstruction ne rejoue pas les actions déjà résolues.
+- BOU-G19 : La réapplication d'une transaction confirmée est idempotente.
+- BOU-G20 : Les invariants fonctionnels sont contrôlés avant autorisation de reprise.
+- BOU-G21 : Une empreinte canonique permet de comparer les états persistants équivalents.
+- BOU-G22 : La représentation canonique est déterministe et versionnée.
+- BOU-G23 : Les empreintes d'intégrité ne remplacent pas les contrôles fonctionnels.
+- BOU-G24 : Une divergence non expliquée interdit la validation automatique de l'état restauré.
+- BOU-G25 : Chaque sauvegarde identifie sa version de format.
+- BOU-G26 : Les migrations sont explicites, contrôlées et testées.
+- BOU-G27 : Une migration préserve les conséquences permanentes et les identités.
+- BOU-G28 : Une migration échouée ne détruit pas la source de récupération.
+- BOU-G29 : Le secours technique ne constitue pas un mécanisme de retour arrière libre.
+- BOU-G30 : Une restauration ne peut annuler une conséquence irréversible confirmée.
+- BOU-G31 : Une récupération non démontrable entraîne un refus sécurisé.
+- BOU-G32 : Les erreurs de sauvegarde et de récupération sont signalées sans masquer leur gravité.
+- BOU-G33 : Tester les interruptions aux différentes frontières transactionnelles.
+- BOU-G34 : Tester les écritures incomplètes, les corruptions et les incohérences de révision.
+- BOU-G35 : Tester les tentatives de réapplication et de duplication des transactions.
+- BOU-G36 : Tester la conservation des morts, captures, récompenses et successions.
+- BOU-G37 : Tester la reprise des combats sans nouveau tirage des résultats confirmés.
+- BOU-G38 : Tester les migrations et la récupération depuis le secours technique.
+- BOU-G39 : Vérifier les garanties réelles de persistance sur la plateforme Windows ciblée.
+- BOU-G40 : Interdire la validation technique du système tant que les critères critiques de recette ne sont pas satisfaits.
+
+### Seize familles de tests critiques validées
+
+- G-T01 : Interruption avant écriture — Dernier état cohérent conservé. Non exécuté.
+- G-T02 : Interruption pendant écriture — Transaction incomplète non confirmée. Non exécuté.
+- G-T03 : Interruption après confirmation — Conséquence durable préservée. Non exécuté.
+- G-T04 : Sauvegarde active corrompue — Récupération cohérente ou refus. Non exécuté.
+- G-T05 : Journal corrompu — Détection et récupération contrôlée. Non exécuté.
+- G-T06 : Transaction appliquée deux fois — Aucune duplication. Non exécuté.
+- G-T07 : Mort définitive — Aucune résurrection. Non exécuté.
+- G-T08 : Succession — Aucun successeur dupliqué. Non exécuté.
+- G-T09 : Reprise de combat — Aucun nouveau tirage confirmé. Non exécuté.
+- G-T10 : Inventaire — Aucune création ou perte injustifiée. Non exécuté.
+- G-T11 : Migration de format — Conséquences conservées. Non exécuté.
+- G-T12 : Échec de migration — Source de récupération préservée. Non exécuté.
+- G-T13 : Déplacement entre cartes — Position et temps cohérents. Non exécuté.
+- G-T14 : Échec de reconstruction — Reprise refusée. Non exécuté.
+- G-T15 : Écriture Windows interrompue — Garanties de durabilité vérifiées. Non exécuté.
+- G-T16 : Comparaison des états — Invariants et empreintes conformes. Non exécuté.
+
+Paramètres ouverts : sérialisation, algorithme d'empreinte, granularité, fréquence des instantanés, synchronisation durable Windows, compactage, performances et politique de migration. Arbitrages 37 à 40 à consolider en détail ; les principes explicitement validés ci-dessus s'appliquent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-H — Interfaces et continuité de la boucle jouable (29 novembre 2026)
+
+**Option C explicitement validée : interface commune avec adaptation contextuelle.** Accord utilisateur : « Je valide l'option C, les trente-six règles BOU-H01 à BOU-H36 et les dix familles de tests ergonomiques. Enregistre-les dans la PR #667, consolide les contrôles de BOU-F, BOU-G et BOU-H, puis passe à BOU-I. »
+
+- BOU-H01 : Auditer les interfaces et scènes existantes avant modification.
+- BOU-H02 : Réutiliser les composants communs compatibles.
+- BOU-H03 : Ne créer aucun système de navigation parallèle inutile.
+- BOU-H04 : Adapter les interfaces au contexte réel du jeu.
+- BOU-H05 : Respecter la direction artistique sino-gothico-dark fantasy.
+- BOU-H06 : Privilégier la visibilité du jeu et la lisibilité des informations.
+- BOU-H07 : Conserver une barre de navigation horizontale compacte.
+- BOU-H08 : Utiliser un menu principal commun avec des accès contextuels.
+- BOU-H09 : Afficher les informations détaillées à la demande.
+- BOU-H10 : Mémoriser le dernier sous-menu consulté.
+- BOU-H11 : Conserver les filtres compatibles lors du changement de héros.
+- BOU-H12 : Actualiser immédiatement les informations propres au personnage sélectionné.
+- BOU-H13 : Les informations collectives restent indépendantes du héros sélectionné.
+- BOU-H14 : Les menus consultatifs respectent les règles temporelles récentes TEM.
+- BOU-H15 : Présenter le héros en entier dans sa fiche d'équipement.
+- BOU-H16 : Représenter les équipements, blessures, amputations et prothèses selon l'état réel du héros.
+- BOU-H17 : Le survol anatomique présente les informations rapides connues.
+- BOU-H18 : L'inspection approfondie permet d'accéder aux détails de la zone sélectionnée.
+- BOU-H19 : Les états et effets disposent d'une présentation unifiée et filtrable.
+- BOU-H20 : Les caractéristiques affichent leur valeur effective et leurs détails à la demande.
+- BOU-H21 : Le HUD de combat reste compact et contextuel.
+- BOU-H22 : Les informations tactiques essentielles restent visibles sans inspection supplémentaire.
+- BOU-H23 : L'ordre d'initiative respecte les règles INIT.
+- BOU-H24 : La sélection d'une compétence met en évidence les cibles et zones anatomiques accessibles.
+- BOU-H25 : Les probabilités et conséquences connues sont consultables avant l'action.
+- BOU-H26 : Le clic gauche sur une cible valide exécute la compétence offensive sélectionnée.
+- BOU-H27 : L'inspection contextuelle ne déclenche aucune attaque ni consommation de PA.
+- BOU-H28 : Échap permet d'annuler le ciblage non confirmé.
+- BOU-H29 : Les intentions ennemies sont révélées uniquement selon les connaissances et signaux autorisés.
+- BOU-H30 : Les secrets, passifs inconnus et informations non découvertes restent masqués.
+- BOU-H31 : Les transitions entre interfaces préservent les états réels du jeu.
+- BOU-H32 : Un changement d'écran ne déclenche aucune modification injustifiée des données.
+- BOU-H33 : Les actions confirmées respectent les transactions BOU-G et V8.3.
+- BOU-H34 : Les erreurs critiques et problèmes de sauvegarde sont clairement signalés.
+- BOU-H35 : Les commandes, tailles de texte et contrastes doivent être vérifiés sur les configurations ciblées.
+- BOU-H36 : La validation des interfaces nécessite des essais réels de navigation, de lisibilité et de non-régression.
+
+### Dix familles de tests ergonomiques validées
+
+- H-T01 : Navigation entre la Guilde et les cartes. Non exécuté.
+- H-T02 : Changement de héros et actualisation des données. Non exécuté.
+- H-T03 : Équipements et représentation anatomique. Non exécuté.
+- H-T04 : Lisibilité du HUD. Non exécuté.
+- H-T05 : Ciblage anatomique et annulation. Non exécuté.
+- H-T06 : Inspection sans consommation de PA. Non exécuté.
+- H-T07 : Respect du brouillard et des connaissances. Non exécuté.
+- H-T08 : Transitions sans modification des états. Non exécuté.
+- H-T09 : Affichage des erreurs de sauvegarde. Non exécuté.
+- H-T10 : Résolutions d'écran et accessibilité. Non exécuté.
+
+Paramètres ouverts : dimensions HUD, polices, animations, raccourcis et confirmations exceptionnelles. Réconciliation restante : ancienne évolution du monde pendant les menus versus TEM récent. Validation de conception uniquement ; aucun changement moteur ni test runtime. Réserves MC-007 maintenues.
+
+
+## BOU-I — Critères de recette et tests d'intégration (29 novembre 2026)
+
+**Option C explicitement validée : validation hybride multicouche.** Accord utilisateur : « Je valide l'option C, les quarante règles BOU-I01 à BOU-I40, les vingt-quatre scénarios de recette et les critères de validation. Enregistre-les dans la PR #667, vérifie les contrôles de BOU-H et BOU-I, puis lance BOU-J. »
+
+- BOU-I01 : Auditer les tests existants avant d'en créer de nouveaux.
+- BOU-I02 : Réutiliser les infrastructures de test compatibles.
+- BOU-I03 : Associer les exigences critiques à des preuves vérifiables.
+- BOU-I04 : Définir les résultats attendus avant l'exécution des tests.
+- BOU-I05 : Identifier précisément la version du code et des ressources testées.
+- BOU-I06 : Utiliser des données de test isolées des sauvegardes réelles.
+- BOU-I07 : Distinguer les tests réussis, échoués, ignorés, annulés et non exécutés.
+- BOU-I08 : Ne jamais présenter une absence d'erreur détectée comme une garantie absolue.
+- BOU-I09 : Tester les règles élémentaires indépendamment des interfaces.
+- BOU-I10 : Tester les comportements nominaux et les cas limites.
+- BOU-I11 : Vérifier les invariants de chaque système.
+- BOU-I12 : Tester les interactions entre les différents systèmes.
+- BOU-I13 : Vérifier les conséquences différées et les chaînes causales.
+- BOU-I14 : Utiliser des scénarios reproductibles avec des données maîtrisées.
+- BOU-I15 : Tester également plusieurs configurations et graines de génération.
+- BOU-I16 : Ajouter des tests de non-régression pour les anomalies corrigées.
+- BOU-I17 : Vérifier le parcours complet depuis la Guilde jusqu'au retour d'expédition.
+- BOU-I18 : Vérifier les cartes régionales et internes à nœuds.
+- BOU-I19 : Vérifier la continuité des états entre exploration et combat.
+- BOU-I20 : Vérifier les mécanismes de combat tactique applicables.
+- BOU-I21 : Vérifier les scénarios de victoire, d'échec et de retraite.
+- BOU-I22 : Vérifier les captures, morts définitives et successions.
+- BOU-I23 : Vérifier la progression, les récompenses et la possession des biens.
+- BOU-I24 : Vérifier la persistance du monde entre plusieurs expéditions.
+- BOU-I25 : Exécuter les seize familles de tests critiques BOU-G.
+- BOU-I26 : Injecter des interruptions aux frontières transactionnelles pertinentes.
+- BOU-I27 : Vérifier la récupération sans duplication ni nouveau tirage confirmé.
+- BOU-I28 : Vérifier l'intégrité des conséquences irréversibles.
+- BOU-I29 : Vérifier le refus sécurisé des restaurations incohérentes.
+- BOU-I30 : Tester la fermeture et la reprise sur la plateforme Windows ciblée.
+- BOU-I31 : Exécuter les dix familles de tests ergonomiques BOU-H.
+- BOU-I32 : Vérifier l'utilisation effective des ressources artistiques validées.
+- BOU-I33 : Vérifier les orientations, équipements et états visuels des personnages.
+- BOU-I34 : Vérifier la lisibilité du HUD et l'absence de chevauchements bloquants.
+- BOU-I35 : Préserver les originaux artistiques et contrôler leur intégrité.
+- BOU-I36 : Conserver les rapports, journaux et preuves d'exécution pertinents.
+- BOU-I37 : Classer les anomalies selon leur gravité et leur caractère bloquant.
+- BOU-I38 : Appliquer la règle permanente d'audit borné sans affaiblir les garanties critiques.
+- BOU-I39 : Appliquer les exigences MC-007 avec des preuves techniques complémentaires et examinables.
+- BOU-I40 : Interdire la validation de la boucle jouable tant que ses critères critiques de recette ne sont pas satisfaits.
+
+### Vingt-quatre scénarios de recette validés
+
+- I-T01 : Navigation dans le refuge. Non exécuté.
+- I-T02 : Recrutement et réservistes. Non exécuté.
+- I-T03 : Composition et équipements. Non exécuté.
+- I-T04 : Missions compatibles. Non exécuté.
+- I-T05 : Carte régionale. Non exécuté.
+- I-T06 : Carte interne du donjon. Non exécuté.
+- I-T07 : Génération, chemins et accessibilité. Non exécuté.
+- I-T08 : Temps, événements et persistance. Non exécuté.
+- I-T09 : Initiative, tours et PA. Non exécuté.
+- I-T10 : Formations, mobilité et anatomie. Non exécuté.
+- I-T11 : Défenses, afflictions et réactions. Non exécuté.
+- I-T12 : Capture et changement de contrôle. Non exécuté.
+- I-T13 : Victoire et résolution finale. Non exécuté.
+- I-T14 : Retraite et abandon. Non exécuté.
+- I-T15 : Mort définitive et succession. Non exécuté.
+- I-T16 : Récompenses, maîtrise et inventaire. Non exécuté.
+- I-T17 : Retour à la Guilde. Non exécuté.
+- I-T18 : Nouvelle expédition et persistance. Non exécuté.
+- I-T19 : Interruption et récupération. Non exécuté.
+- I-T20 : Intégrité et absence de duplication. Non exécuté.
+- I-T21 : Ergonomie et HUD. Non exécuté.
+- I-T22 : Intégrité et rendu des ressources artistiques. Non exécuté.
+- I-T23 : Exécution sur Windows. Non exécuté.
+- I-T24 : Boucle jouable complète. Non exécuté.
+
+### Critères obligatoires de validation
+
+- Tous les scénarios critiques applicables exécutés et réussis.
+- Aucune anomalie critique ou majeure non résolue.
+- Seize familles de tests de sauvegarde validées.
+- Dix familles de tests ergonomiques validées.
+- Aucune duplication ou résurrection injustifiée.
+- Ressources artistiques validées effectivement utilisées.
+- Boucle complète exécutée sur Windows.
+- Preuves techniques conservées et examinables.
+- Réserves non bloquantes identifiées et documentées.
+
+Validation de conception uniquement ; aucun changement moteur ni exécution de ces scénarios. Réserves MC-007 maintenues.
+
+
+## BOU-J — Réconciliation documentaire, cycles 1 et 2 (29 novembre 2026)
+
+- EC01 : V8.1 n°4/6 et BOU-F29/30 prévalent sur la fin définitive de campagne ; mort définitive des engagés, succession et réservistes conservés.
+- EC02 : V8.2 n°14–19 et BOU-F14/24 prévalent sur les déblocages par niveau seul ; maîtrise personnelle, autres conditions inchangées.
+- EC03 : V8.1 règles actives 4/6, DEP-10/11/13/15/20, PER-06/07 et BOU-F09/11/12 prévalent sur la disparition générale des biens hors coffre pour les catégories explicitement couvertes. Coffre et équipements des réservistes conservés ; biens abandonnés et équipements des morts suivent leur possession et devenir réel. Sort précis des autres catégories hors coffre non explicitement couvertes (notamment or et ressources du sac commun après anéantissement) : réserve à arbitrer, aucune suppression ni transfert automatique déduit.
+- EC04 : TEM-02 du 28 novembre et BOU-C13/E24/H14 prévalent sur le temps continu pendant les menus consultatifs.
+
+Contrôle de présence : 266 identifiants BOU-A à I, sans doublon ni manque. Les règles BOU restent textuellement inchangées. Les formulations historiques sont conservées et annotées. Fidélité A–D aux propositions originales à corroborer par sources conversationnelles complètes ; ne pas assimiler la présence à une preuve exhaustive de fidélité. BOU-I : sept workflows réussis sur 62f46b01f433b49abb1e67ea017de68e830eb17c. Réserves MC-007 et recette moteur/Windows maintenues. Cycle 2 partiel : contrôles du nouveau commit et réserve EC03 à traiter avant clôture.
+
+
+### BOU-J — EC03 : arbitrage complémentaire validé le 29 novembre 2026
+
+Accord explicite : « Je valide EC03 : l'or transporté et les ressources du sac commun restent sur le lieu de la défaite et suivent les règles de possession, de pillage, de persistance et de récupération. Enregistre cette décision, termine la vérification des 82 règles restantes, clôture le cycle 2 et lance le cycle 3 de BOU-J. »
+
+Cette décision lève la réserve EC03 relative à l'or transporté et aux ressources du sac commun. Elle prévaut sur la disparition automatique historique hors coffre. Les biens du coffre et les équipements des réservistes restent conservés ; DEP, RES, PER, BOU-F09/11/12 et V8.3 restent applicables. Aucun transfert automatique ni récupération garantie.
+
+Cycle 3 ouvert pour contrôle final : fidélité textuelle A–D encore à corroborer sur les propositions originales complètes (validation explicite retrouvée, texte intégral non restitué), CI finale et MC-007 à consolider. Cycle 2 : corrections enregistrées, clôture de vérification conditionnée aux preuves restantes. Aucun test runtime nouveau.
+
+
+### BOU-J — Décision de principe MC-007 et registre de transfert (29 novembre 2026)
+
+Accord utilisateur : « Je valide le principe de clôture documentaire avec réserves MC-007. Termine les vérifications J02, J03, J05, J07 et J08, enregistre les réserves techniques, actualise la PR #667 et fusionne-la uniquement si toutes les conditions documentaires et protections obligatoires sont satisfaites. Puis passe au développement effectif de la boucle jouable. »
+
+- RES-BOU-01 : audit du gestionnaire de sauvegarde existant.
+- RES-BOU-02 : seize familles de tests critiques de sauvegarde.
+- RES-BOU-03 : dix familles de tests ergonomiques.
+- RES-BOU-04 : vingt-quatre scénarios de recette transversaux.
+- RES-BOU-05 : intégrité et utilisation effective des ressources artistiques.
+- RES-BOU-06 : recette complète sous Windows.
+- RES-BOU-07 : consolidation des garanties techniques MC-007 ; aucune IV&V formelle revendiquée.
+
+Preuves : 82 règles A–D identiques aux versions historiques 4d90ffda1d79a04fa51b01b27df43a2ed86d8046 (A/B), ed3b046d04c99d59f0f38bbe201342cc3fa3e5d0 (C), 91f85611e8175b58590b0eb5a2676080273d1ed8 (D). Réserve J02 : texte conversationnel intégral non accessible, transcription initiale non certifiée. J03 : quatre contradictions connues réconciliées, cohérence exhaustive non démontrée. J05 : paramètres ouverts E (réserve, formations, accessoires, classes, activités, blessés, inventaire), G (sérialisation, empreintes, granularité, instantanés, durabilité Windows, compactage, performances, migration, détail G37–40), H (HUD, polices, animations, raccourcis, confirmations) restent ouverts ; aucun arbitrage implicite. J07 : 7/7 workflows réussis sur 6aac7703fc7ac34567a30050b3bb3ef148580f36 ; CI 46252390760, quality-full volontairement exclu des événements pull_request et merge_group par ci.yml, non exécuté. J08 : MC-004 exige pondération préalable ; avancement réel à évaluer, ratio historique 4/12 distinct. MC-007 et MC-008 interdisent la validation critique et la clôture si garanties obligatoires manquantes. La validation de principe ne vaut pas dérogation aux preuves documentaires manquantes. Fusion non autorisée tant que ces conditions restent ouvertes. Aucun changement moteur.
