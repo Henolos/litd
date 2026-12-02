@@ -152,3 +152,30 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
         if len(rows) != 1 or rows[0] != {"ok":True,"events":expected}:
             raise RuntimeError(f"journal interruption readback mismatch: {rows}")
         print("BENCH_GODOT_INTERRUPTION PASS", stage, flush=True)
+
+    # Deterministic torn-tail fixtures: corruption injection, not a physical crash.
+    import struct
+    folder = root / "torn-tail"
+    folder.mkdir()
+    subprocess.run(command, env=stage_env(folder,"seed"), check=True, timeout=30)
+    journal = folder / "journal.bin"
+    baseline = journal.read_bytes()
+    payload = json.dumps(batch, separators=(",",":")).encode()
+    frame = struct.pack("<I", len(payload)) + payload + hashlib.sha256(payload).digest()
+    for cut in (1, 3, 4, 5, 4+len(payload)-1, 4+len(payload), len(frame)-1):
+        journal.write_bytes(baseline + frame[:cut])
+        result = subprocess.run(command, env=stage_env(folder,"recover"), capture_output=True, text=True, check=True, timeout=30)
+        if "SCRIPT ERROR:" in result.stdout + result.stderr:
+            raise RuntimeError(result.stdout + result.stderr)
+        rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in result.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
+        if len(rows) != 1 or rows[0].get("ok") is not False:
+            raise RuntimeError(f"torn frame not rejected at {cut}: {rows}")
+        if journal.read_bytes() != baseline + frame[:cut]:
+            raise RuntimeError("recovery unexpectedly modified fixture")
+        print("BENCH_GODOT_TORN_TAIL_REJECTED", cut, flush=True)
+    journal.write_bytes(baseline + frame)
+    result = subprocess.run(command, env=stage_env(folder,"recover"), capture_output=True, text=True, check=True, timeout=30)
+    rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in result.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
+    if "SCRIPT ERROR:" in result.stdout + result.stderr or rows != [{"ok":True,"events":[first]+batch}]:
+        raise RuntimeError("complete frame positive control failed")
+    print("BENCH_GODOT_TORN_TAIL_POSITIVE_CONTROL PASS", flush=True)
