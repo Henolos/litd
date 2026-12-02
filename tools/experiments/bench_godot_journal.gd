@@ -91,6 +91,8 @@ func common_batch(path: String, request: Dictionary) -> Dictionary:
     if not recovered.get("ok", false):
         return {"ok": false, "error": "integrity"}
     var ledger: Array = recovered["events"]
+    if not normalize_integer_fields(ledger):
+        return {"ok": false, "error": "numeric"}
     if request.get("op") == "recover":
         return {"ok": true, "events": ledger}
     if request.get("op") != "commit" and request.get("op") != "abort":
