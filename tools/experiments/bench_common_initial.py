@@ -19,6 +19,7 @@ def run(factory):
         try:
             a.begin(); a.apply(first); a.abort()
             require(a.recover() == [], "aborted event persisted")
+            print("BENCH_COMMON_ABORT_INVISIBLE PASS")
             a.begin(); a.apply(first); a.apply(reward); a.commit()
         finally:
             a.close()
@@ -27,9 +28,14 @@ def run(factory):
             actual = a.recover()
             require(actual == [first,reward], "committed ledger mismatch")
             verify(actual, {"revision":2,"dead":["h1"],"rewards":["r1"],"gold":7})
+            print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
             a.begin(); a.apply(first); a.commit()
             require(a.recover() == [first,reward], "duplicate persisted")
-            for bad in [dict(first,hero="h2"),dict(reward,id="c",base=9)]:
+            print("BENCH_COMMON_IDEMPOTENT_REPLAY PASS")
+            for bad, marker in [
+                (dict(first,hero="h2"), "BENCH_COMMON_CONFLICT_REJECTED PASS"),
+                (dict(reward,id="c",base=9), "BENCH_COMMON_REVISION_GAP_REJECTED PASS"),
+            ]:
                 a.begin()
                 try:
                     a.apply(bad)
@@ -39,7 +45,8 @@ def run(factory):
                     raise AssertionError("invalid event accepted")
                 finally:
                     a.abort()
-            require(a.recover() == [first,reward], "rejected event changed ledger")
+                require(a.recover() == [first,reward], "rejected event changed ledger")
+                print(marker)
         finally:
             a.close()
 

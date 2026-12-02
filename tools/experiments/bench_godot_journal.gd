@@ -115,11 +115,28 @@ func common_batch(path: String, request: Dictionary) -> Dictionary:
             return {"ok": false, "error": "write"}
     return {"ok": true}
 
+func normalize_integer_fields(events: Array) -> bool:
+    for event in events:
+        if not event is Dictionary:
+            return false
+        for key in ["base", "amount", "gold"]:
+            if event.has(key):
+                var number := float(event[key])
+                if number != floor(number):
+                    return false
+                event[key] = int(number)
+    return true
+
 func common_entry(folder: String, request_path: String) -> void:
     var request = JSON.parse_string(FileAccess.get_file_as_string(request_path))
     if not request is Dictionary:
         quit(1)
         return
+    var events = request.get("events", [])
+    if not events is Array or not normalize_integer_fields(events):
+        quit(1)
+        return
+    request["events"] = events
     var result := common_batch(folder.path_join("journal.bin"), request)
     print("BENCH_COMMON_RESULT " + JSON.stringify(result))
     quit(0)

@@ -31,13 +31,38 @@ func _run() -> void:
     if not require(db.query("PRAGMA synchronous=FULL"), "FULL set"): return
     if not require(db.query("PRAGMA synchronous") and int(db.query_result[0].synchronous) == 2, "FULL readback"): return
     if not require(db.query("CREATE TABLE events(id TEXT PRIMARY KEY, base INTEGER NOT NULL, kind TEXT NOT NULL, hero TEXT NOT NULL, amount INTEGER NOT NULL)"), "schema"): return
+    if not require(db.query("CREATE TRIGGER validate_revision BEFORE INSERT ON events WHEN NOT EXISTS (SELECT 1 FROM events WHERE id=NEW.id) AND NEW.base != (SELECT COUNT(*) FROM events) BEGIN SELECT RAISE(ABORT, 'revision mismatch'); END"), "revision trigger"): return
     if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('a',0,'death','h1',0)") and db.query("COMMIT"), "commit"): return
     if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'reward','r1',7)") and db.query("ROLLBACK"), "rollback"): return
+    if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "abort invisible"): return
+    print("BENCH_COMMON_ABORT_INVISIBLE PASS")
     if not require(db.close_db(), "close"): return
     if not require(db.open_db(), "reopen"): return
     if not require(db.query("SELECT id,base,kind,hero,amount FROM events ORDER BY id") and db.query_result.size()==1, "persistent fixture"): return
     var row = db.query_result[0]
     if not require(row.id=="a" and int(row.base)==0 and row.kind=="death" and row.hero=="h1" and int(row.amount)==0, "normalized readback"): return
+    print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT OR IGNORE INTO events VALUES('a',0,'death','h1',0)") and db.query("COMMIT"), "idempotent replay"): return
+    if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "idempotency preserved"): return
+    print("BENCH_COMMON_IDEMPOTENT_REPLAY PASS")
+    if not require(db.query("BEGIN IMMEDIATE"), "conflict begin"): return
+    var conflict_inserted: bool = db.query("INSERT INTO events VALUES('a',0,'death','h2',0)")
+    if conflict_inserted:
+        db.query("ROLLBACK")
+        require(false, "conflicting duplicate rejected")
+        return
+    if not require(db.query("ROLLBACK"), "conflict rollback"): return
+    if not require(db.query("SELECT hero FROM events WHERE id='a'") and db.query_result.size()==1 and db.query_result[0].hero=="h1", "conflict preserved"): return
+    print("BENCH_COMMON_CONFLICT_REJECTED PASS")
+    if not require(db.query("BEGIN IMMEDIATE"), "gap begin"): return
+    var gap_inserted: bool = db.query("INSERT INTO events VALUES('c',9,'reward','h1',7)")
+    if gap_inserted:
+        db.query("ROLLBACK")
+        require(false, "revision gap rejected")
+        return
+    if not require(db.query("ROLLBACK"), "gap rollback"): return
+    if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "gap preserved"): return
+    print("BENCH_COMMON_REVISION_GAP_REJECTED PASS")
     if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check=="ok", "integrity"): return
     db.close_db()
     print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")

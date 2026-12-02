@@ -1,8 +1,8 @@
-"""One controller for the first common persistence-readback case.
+"""Common persistence pilot across isolated candidate runners.
 
-Each candidate keeps its native runner. The controller launches it, requires a
-successful process exit, and checks the same canonical record marker in every
-runner's output. This is a parity pilot, not the 40-scenario benchmark.
+Each candidate keeps its native runner. The controller requires identical
+markers for commit/readback, abort, idempotency, conflicts, and revision gaps.
+This is a parity pilot, not the 40-scenario benchmark.
 """
 import argparse
 import os
@@ -13,7 +13,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENTS = Path(__file__).resolve().parent
-EXPECTED = "BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0"
+EXPECTED = (
+    "BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0",
+    "BENCH_COMMON_ABORT_INVISIBLE PASS",
+    "BENCH_COMMON_IDEMPOTENT_REPLAY PASS",
+    "BENCH_COMMON_CONFLICT_REJECTED PASS",
+    "BENCH_COMMON_REVISION_GAP_REJECTED PASS",
+)
 
 
 def command_for(candidate: str, temp: Path) -> list[str]:
@@ -42,8 +48,10 @@ def run(candidate: str) -> None:
         print(output, end="" if output.endswith("\n") else "\n", flush=True)
         if result.returncode:
             raise RuntimeError(f"{candidate} runner exited {result.returncode}")
-        if EXPECTED not in output.splitlines():
-            raise RuntimeError(f"{candidate} did not emit the common readback result")
+        lines = set(output.splitlines())
+        missing = [marker for marker in EXPECTED if marker not in lines]
+        if missing:
+            raise RuntimeError(f"{candidate} omitted common results: {missing}")
         print("BENCH_COMMON_CONTROLLER PASS", candidate, flush=True)
 
 

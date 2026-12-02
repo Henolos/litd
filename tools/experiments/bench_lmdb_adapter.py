@@ -63,6 +63,7 @@ def run_smoke():
         adapter.apply(first)
         adapter.abort()
         assert adapter.recover() == []
+        print("BENCH_COMMON_ABORT_INVISIBLE PASS")
 
         adapter.begin()
         adapter.apply(first)
@@ -76,6 +77,7 @@ def run_smoke():
         adapter.apply(first)
         adapter.commit()
         assert adapter.recover() == [first]
+        print("BENCH_COMMON_IDEMPOTENT_REPLAY PASS")
 
         adapter.begin()
         try:
@@ -85,6 +87,19 @@ def run_smoke():
         else:
             adapter.abort()
             raise AssertionError("conflicting duplicate accepted")
+        assert adapter.recover() == [first]
+        print("BENCH_COMMON_CONFLICT_REJECTED PASS")
+
+        adapter.begin()
+        try:
+            adapter.apply(dict(reward, id="c", base=9))
+        except ValueError:
+            adapter.abort()
+        else:
+            adapter.abort()
+            raise AssertionError("revision gap accepted")
+        assert adapter.recover() == [first]
+        print("BENCH_COMMON_REVISION_GAP_REJECTED PASS")
 
         adapter.begin()
         adapter.apply(reward)
