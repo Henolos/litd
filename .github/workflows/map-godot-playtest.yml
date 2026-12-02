@@ -1,0 +1,24 @@
+name: MAP-GODOT-PLAYTEST
+on:
+  pull_request:
+    paths:
+      - 'scripts/prototype/**'
+      - 'tests/godot/test_map_playtest_headless.gd'
+      - 'tools/qa/map_generator_01/**'
+      - '.github/workflows/map-godot-playtest.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python tools/qa/map_generator_01/export_godot.py
+      - run: godot --headless --path . --import --quit
+      - run: bash tools/ci/run_godot_checked.sh --log /tmp/map-playtest.log --expect MAP_PLAYTEST_OK -- godot --headless --path . --script res://tests/godot/test_map_playtest_headless.gd
