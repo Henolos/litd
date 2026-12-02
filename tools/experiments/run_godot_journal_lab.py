@@ -21,4 +21,8 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
     print(log,flush=True)
     if result.returncode or "SCRIPT ERROR:" in log or "BENCH_GODOT_JOURNAL_SMOKE PASS" not in log: raise RuntimeError(f"journal failed: {result.returncode}")
 
-    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("bench_common_initial.py")), "godot", "--command", str(exe), "--headless", "--path", str(project), "--script", "res://journal.gd"], env=env, check=True, timeout=600)
+    # Keep the transaction driver away from the damaged smoke journal above.
+    common_data = root / "common-data"
+    common_data.mkdir()
+    common_env = dict(env, LITD_JOURNAL_LAB_DIR=str(common_data))
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("bench_common_initial.py")), "godot", "--command", str(exe), "--headless", "--path", str(project), "--script", "res://journal.gd"], env=common_env, check=True, timeout=600)
