@@ -49,3 +49,15 @@ Référence de code : tête de la branche PR #669 `5dac4e8aa67334ebb6b074c6a42fb
 Ce diagnostic local reproduit le profil décrit dans le signalement Godot de génération de documentation GDExtension au premier import à froid. Il soutient la piste d’une course de cycle de vie, mais ne constitue pas une trace symbolisée de notre processus. Le contournement par `extension_list.cfg` est démontré uniquement sur Linux local et doit encore passer sur Windows dans CI. Il ne valide pas les scénarios complets de persistance ni la durabilité après panne physique.
 
 **État du benchmark** : seuls les cas communs du pilote initial pour SQLite Python et LMDB sont exécutés ici. Ils ne représentent pas 40 scénarios, les quatre candidats et les deux systèmes. Aucun candidat n’est sélectionné ; aucune modification du SaveManager ni fusion n’a été effectuée.
+
+
+## Run CI DEV-02 — run 28 — 2 décembre 2026
+
+Référence : run GitHub Actions `46925752079`, commit `0353e39347e2a0c2d660d19025a2ebf7b781a632`. Les dix jobs ont réussi sur Ubuntu 24.04 et Windows Server 2022. Les journaux détaillés des deux jobs `candidate-build` confirment les mêmes constats sur les deux plateformes :
+
+- contrôle sans GDExtension : `GODOT_CONTROL_EXIT 0` ;
+- import à froid avec extension : crash reproduit (Linux `-6`, Windows `3221225477`) ;
+- import après précréation de `.godot/extension_list.cfg` : `GODOT_PRESEEDED_IMPORT_EXIT 0` ;
+- import avec `--frame-delay 1000` et smoke runtime : code 0 ; SQL-01/02/03/04/06 et `SQL_LAB_SMOKE_COMPLETE` présents dans les journaux des deux OS.
+
+La mesure de confinement par préenregistrement est donc vérifiée sur Windows et Linux dans ce run. Elle n’élimine pas le crash à froid si le fichier de liste n’est pas préparé. Le run 28 exécute encore les smokes séparés : il ne couvre pas le pilote commun pour redb et le journal natif, ni les 40 scénarios x 4 candidats x 2 OS. Les quatre smokes candidats sont passés, mais aucune matrice commune de sélection n’est validée.
