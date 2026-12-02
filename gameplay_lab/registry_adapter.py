@@ -43,9 +43,11 @@ def select(registry, manifest, mode="validated"):
 def run(root, mode="validated"):
     root = Path(root)
     registry = json.loads((root/"registry/modules.json").read_text())
-    manifest = json.loads((root/"manifest04.json").read_text())
+    source_kind = "experimental" if mode == "experimental" else "legacy"
+    manifest_path = "manifest_experimental.json" if source_kind == "experimental" else "manifest04.json"
+    manifest = json.loads((root/manifest_path).read_text())
     specs = select(registry, manifest, mode)
     if not specs:
         return {"status":"no_enabled_scenarios","results":[]}
-    results = execute(root, specs, manifest)
+    results = execute(root, specs, manifest, source_kind=source_kind)
     return {"status":"completed" if all(r["status"] in ("completed","reused") for r in results) else "failed","results":results}
