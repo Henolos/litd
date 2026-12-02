@@ -71,3 +71,6 @@ Le workflow `.github/workflows/dev02-sqlite-lab.yml` appelle le contrôleur pour
 Vérifications locales sur Linux, code de travail dérivé de la tête précédente de cette branche : contrôleur LMDB 3.0.0 PASS ; contrôleur journal Godot 4.7.2 PASS ; contrôleur SQLite GDExtension Godot 4.7.2 PASS ; six tests de l’oracle PASS. Le binaire SQLite du candidat a été compilé et le smoke a inclus le cas commun. Le contrôleur redb est raccordé au programme Rust, mais n’a pas été exécuté localement car Cargo n’est pas installé ; son résultat reste à obtenir en CI. Ces essais locaux ne remplacent pas le résultat des jobs Windows.
 
 **Périmètre restant** : le pilote commun ne couvre actuellement qu’un cas sur les 40 prévus. La validation croisée des quatre résultats sur Ubuntu et Windows, puis l’extension aux cas communs suivants, restent nécessaires. Aucun candidat n’est sélectionné ; aucune fusion ni modification du SaveManager n’est faite.
+
+
+Implémentation pilote du contrôleur commun préparée dans le commit `ee0f6d6683ac044f23fea694a5611518a2bb78bd` ; déclenchement CI sur Windows et Linux attendu. Ce commit conserve aussi l’interface batch native du journal ajoutée en parallèle.
