@@ -318,3 +318,7 @@ Les 266 lignes ont été renseignées ; cette couverture documentaire ne certifi
 | AUD-BOU-06 | Distinguer compagnie narrative du prologue et composition libre ultérieure | Narration / préparation | Réconciliation documentaire |
 
 J02 provenance conversationnelle incomplète ; J03 corrections ciblées ci-dessus ; J05 paramètres ouverts à enregistrer ; J07 CI exacte à exécuter ; J08 critères de clôture et pondération à vérifier. MC-007 reste ouverte. Ne pas répéter l'inventaire des 266 lignes sauf changement de périmètre ou preuve nouvelle. Aucun test nouveau ni fusion. La lecture du chemin supposé du script hub a échoué ; inspection runtime non exhaustive. Les responsables sont proposés, non des arbitrages utilisateur.
+
+## Arrêt de l'audit borné — 2 décembre 2026
+
+Revue documentaire close avec réserves, conformément à V2.3 section 50 et guide MC-004/007/008, MT-010. Couverture 266/266, 75 P, 191 D ; six écarts traités dans le maître. CI du commit c5993aa47ac0501cca7cd7db3b6b08f9ed1a8c34 : 8 workflows réussis, quality 1575 tests réussis, 2 avertissements, godot-smoke réussi, quality-full ignoré. Ces résultats ne couvrent pas le présent ajout. J02 provenance originale incomplète ; J08 pondération préalable non retrouvée ; MC-007 indépendance critique non démontrée ; MC-008 fusion non autorisée tant que conditions obligatoires non satisfaites. #667 et #681 restent ouvertes. Aucun nouvel audit général sans preuve nouvelle ; poursuivre #668 et autres travaux indépendants. Aucun test runtime ni validation technique revendiqués.
