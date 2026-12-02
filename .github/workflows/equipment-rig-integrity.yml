@@ -1,0 +1,44 @@
+name: Equipment rig integrity
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify candidate PNG bytes and manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, struct
+          root = pathlib.Path('art/candidates/litd1_equipment_rig')
+          m = json.loads((root / 'equipment_manifest.json').read_text())
+          assert m['status'] == 'prototype_review_only_not_canonical'
+          expected = {'mathilde_katana_tip_left.png', 'mathilde_katana_tip_right.png', 'mathilde_open_helmet.png', 'seth_open_headguard.png'}
+          assert len(m['assets']) == 4
+          assert {a['file'] for a in m['assets']} == expected
+          assert {p.name for p in root.glob('*.png')} == expected
+          for a in m['assets']:
+              b = (root / a['file']).read_bytes()
+              assert b[:8] == b'\x89PNG\r\n\x1a\n'
+              assert b[12:16] == b'IHDR'
+              w,h = struct.unpack('>II', b[16:24])
+              assert w > 0 and h > 0
+              digest = hashlib.sha256(b).hexdigest()
+              assert digest == a['sha256'], a['file']
+              print(a['file'], w, h, digest)
+          PY
+  preview:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and launch isolated preview
+        run: |
+          godot --headless --editor --path . --import --quit
+          godot --headless --path . res://scenes/tests/combatant_equipment_rig_preview.tscn --quit-after 10
