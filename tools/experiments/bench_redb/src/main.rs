@@ -1,4 +1,4 @@
-use redb::{Database, ReadableDatabase, ReadableTable, TableDefinition};
+use redb::{Database, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition};
 use std::error::Error;
 
 const LEDGER: TableDefinition<u64, &[u8]> = TableDefinition::new("ledger");
