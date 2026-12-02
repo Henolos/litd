@@ -140,7 +140,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if ledger.get(2)?.ok_or("missing b")?.value() != b || ledger.get(3)?.ok_or("missing c")?.value() != c {
         return Err("batch readback mismatch".into());
     }
-    println!("BENCH_REDB_BATCH PASS");
+    println!("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS");
     println!("BENCH_REDB_SMOKE PASS");
     Ok(())
 }

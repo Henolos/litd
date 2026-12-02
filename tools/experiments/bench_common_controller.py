@@ -1,7 +1,7 @@
 """Common persistence pilot across isolated candidate runners.
 
 Each candidate keeps its native runner. The controller requires identical
-markers for commit/readback, abort, idempotency, conflicts, and revision gaps.
+markers for readback, abort, idempotency, conflicts, revision gaps, and batch atomicity.
 This is a parity pilot, not the 40-scenario benchmark.
 """
 import argparse
@@ -19,6 +19,7 @@ EXPECTED = (
     "BENCH_COMMON_IDEMPOTENT_REPLAY PASS",
     "BENCH_COMMON_CONFLICT_REJECTED PASS",
     "BENCH_COMMON_REVISION_GAP_REJECTED PASS",
+    "BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS",
 )
 
 

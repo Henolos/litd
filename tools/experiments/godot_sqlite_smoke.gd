@@ -63,6 +63,20 @@ func _run() -> void:
     if not require(db.query("ROLLBACK"), "gap rollback"): return
     if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "gap preserved"): return
     print("BENCH_COMMON_REVISION_GAP_REJECTED PASS")
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'batch','h1',1)"), "invalid batch first event staged"): return
+    var invalid_second: bool = db.query("INSERT INTO events VALUES('c',99,'batch','h1',1)")
+    if not require(not invalid_second, "invalid batch second event rejected"): return
+    if not require(db.query("ROLLBACK") and db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "invalid batch fully rolled back"): return
+
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'batch','h1',1)") and db.query("INSERT INTO events VALUES('c',2,'batch','h1',1)"), "valid batch staged"): return
+    if not require(db.query("ROLLBACK") and db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "valid batch abort invisible"): return
+
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'batch','h1',1)") and db.query("INSERT INTO events VALUES('c',2,'batch','h1',1)") and db.query("COMMIT"), "valid batch commit"): return
+    if not require(db.close_db() and db.open_db(), "batch close and reopen"): return
+    if not require(db.query("SELECT id,base FROM events ORDER BY id") and db.query_result.size()==3, "batch readback count"): return
+    if not require(db.query_result[1].id=="b" and int(db.query_result[1].base)==1 and db.query_result[2].id=="c" and int(db.query_result[2].base)==2, "batch readback exact"): return
+    print("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS")
+
     if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check=="ok", "integrity"): return
     db.close_db()
     print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")

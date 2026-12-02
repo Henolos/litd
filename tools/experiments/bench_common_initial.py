@@ -47,6 +47,32 @@ def run(factory):
                     a.abort()
                 require(a.recover() == [first,reward], "rejected event changed ledger")
                 print(marker)
+
+            batch_one = {"id":"c","base":2,"kind":"batch_probe","value":"one"}
+            batch_two = {"id":"d","base":3,"kind":"batch_probe","value":"two"}
+            baseline = [first, reward]
+
+            a.begin()
+            a.apply(batch_one)
+            try:
+                a.apply(dict(batch_two, base=99))
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("invalid second batch event accepted")
+            finally:
+                a.abort()
+            require(a.recover() == baseline, "invalid batch partially persisted")
+
+            a.begin(); a.apply(batch_one); a.apply(batch_two); a.abort()
+            require(a.recover() == baseline, "aborted valid batch persisted")
+
+            a.begin(); a.apply(batch_one); a.apply(batch_two); a.commit()
+            a.close()
+            a = factory(path)
+            expected_batch = baseline + [batch_one, batch_two]
+            require(a.recover() == expected_batch, "committed batch readback mismatch")
+            print("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS")
         finally:
             a.close()
 
