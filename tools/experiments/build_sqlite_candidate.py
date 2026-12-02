@@ -75,10 +75,10 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
     shutil.copytree(project,prepared)
     cache=prepared/".godot"
     cache.mkdir()
-    (cache/"extension_list.cfg").write_text("res://addons/godot-sqlite/gdsqlite.gdextension\\n",encoding="utf-8")
+    (cache/"extension_list.cfg").write_text("res://addons/godot-sqlite/gdsqlite.gdextension\n",encoding="utf-8")
     prepared_env=dict(env,LITD_SQLITE_LAB_DIR=str(prepared))
     prepared_result=subprocess.run([str(exe),"--headless","--path",str(prepared),"--import","--quit"],env=prepared_env,capture_output=True,text=True,timeout=180)
-    prepared_log=prepared_result.stdout+"\\n"+prepared_result.stderr
+    prepared_log=prepared_result.stdout+"\n"+prepared_result.stderr
     print(prepared_log,flush=True)
     print("GODOT_PRESEEDED_IMPORT_EXIT",prepared_result.returncode,flush=True)
     assert prepared_result.returncode==0 and "SCRIPT ERROR:" not in prepared_log, "pre-seeded extension import failed"
