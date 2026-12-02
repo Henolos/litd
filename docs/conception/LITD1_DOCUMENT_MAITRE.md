@@ -4155,3 +4155,8 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Exécution locale Linux : `cd gameplay_lab && python -m unittest discover -v` ; dépendances observées Python 3.13.5, jsonschema 4.26.0, NumPy 2.3.5, SciPy 1.17.0 (pas de verrouillage exhaustif ni audit de vulnérabilités validé).
 - Contrôles : 17/17 SHA-256 originaux conformes au manifeste ; 25/25 blobs techniques conformes à l'archive 08 ; nouvelle recette locale 19/19 en 18,465 s. Échec historique V11 conservé. Pas de recette GitHub Actions.
 - Réserves : Linux/fcntl, absence de confinement système, schémas historiques incomplets, audit des dépendances et revue indépendante restant à effectuer. Ne pas activer de CI sensible ni fusionner avant décision et contrôles requis. Mettre à jour ce registre lors de tout déplacement.
+
+### GAMEPLAY-LAB-01 — Interface du registre (2026-12-02)
+- `gameplay_lab/registry_adapter.py` (blob `6c2781fcabb297a52496678da93292df8bdf3879`) et `gameplay_lab/test_registry_adapter.py` (blob `17d0bb7fe0b7e6bbc49222b54c48f25d52862ee0`), commit `d6dc2bac823579ac67f7faa86b3213ecf424f019`, PR #682.
+- Interface de sélection par maturité, activation explicite, contrôle des dépendances, chemins, délais et schémas ; registre `gameplay_lab/registry/modules.json` ; recherche `gameplay_lab/registry/research.md`.
+- Recette locale sur copies conformes aux blobs Git : `python -m unittest discover -v`, 28/28 en 17,928 s ; test complémentaire réel sur scénario synthétique isolé : completed puis reused. Aucun scénario historique activé, aucune CI exécutée. Plafond provisoire de 3600 secondes par scénario, non validé définitivement. Réserves de sécurité antérieures maintenues.
