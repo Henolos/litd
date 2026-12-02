@@ -1,29 +1,49 @@
-"""Independent preliminary trace checks; no candidate transition imports."""
+"""Preliminary independent trace contract, not a complete gameplay oracle."""
+from jsonschema import Draft202012Validator
+
+STATE = {"type":"object","required":["immunities","injuries","afflictions","capacities"],"properties":{
+    "immunities":{"type":"array","items":{"type":"string"},"uniqueItems":True},
+    "injuries":{"type":"object"}, "afflictions":{"type":"object"},
+    "capacities":{"type":"object","minProperties":1,"additionalProperties":{"type":"number","minimum":0,"maximum":100}}
+}}
+EVENT = {"type":"object","required":["id","actor","kind","before","after"],"properties":{
+    "id":{"type":"integer","minimum":0},"actor":{"type":"string","minLength":1},
+    "kind":{"enum":["affliction","protection","damage","treatment","tick"]},
+    "before":STATE,"after":STATE,"cause":{"type":"integer","minimum":0},
+    "affliction":{"type":"string","minLength":1},"applied":{"type":"boolean"}
+},"allOf":[{"if":{"properties":{"kind":{"const":"affliction"}}},"then":{"required":["affliction","applied"]}}]}
+TRACE = {"type":"array","minItems":1,"items":EVENT}
+Draft202012Validator.check_schema(TRACE)
+
 def check_trace(events):
+    if not Draft202012Validator(TRACE).is_valid(events):
+        return [(-1,"MALFORMED_TRACE")]
     errors = []
     previous = {}
+    seen = set()
     for i, e in enumerate(events):
-        try:
-            actor = e["actor"]
-            before, after = e["before"], e["after"]
-            if actor in previous and previous[actor] != before:
-                errors.append((i, "STATE_DISCONTINUITY"))
-            if e["kind"] == "affliction":
-                if e["affliction"] in before["immunities"] and e["applied"]:
-                    errors.append((i, "IMMUNITY_BYPASS"))
-            if e["kind"] == "protection":
-                if before["injuries"] != after["injuries"]:
-                    errors.append((i, "PROTECTION_CHANGED_INJURY"))
-                if before["afflictions"] != after["afflictions"]:
-                    errors.append((i, "PROTECTION_CHANGED_AFFLICTION"))
-            for state in (before, after):
-                for value in state["capacities"].values():
-                    if type(value) not in (int, float) or not 0 <= value <= 100:
-                        errors.append((i, "INVALID_CAPACITY"))
-            previous[actor] = after
-        except (KeyError, TypeError, AttributeError):
-            errors.append((i, "MALFORMED_TRACE"))
+        actor = e["actor"]
+        before, after = e["before"], e["after"]
+        if e["id"] in seen or (i and e["id"] <= events[i-1]["id"]):
+            errors.append((i,"EVENT_ORDER"))
+        if "cause" in e and e["cause"] not in seen:
+            errors.append((i,"INVALID_CAUSE"))
+        seen.add(e["id"])
+        if actor in previous and previous[actor] != before:
+            errors.append((i,"STATE_DISCONTINUITY"))
+        if e["kind"] == "affliction" and e["affliction"] in before["immunities"]:
+            a = e["affliction"]
+            if e["applied"] or before["afflictions"].get(a) != after["afflictions"].get(a):
+                errors.append((i,"IMMUNITY_BYPASS"))
+        if e["kind"] == "protection":
+            if before["injuries"] != after["injuries"]:
+                errors.append((i,"PROTECTION_CHANGED_INJURY"))
+            if before["afflictions"] != after["afflictions"]:
+                errors.append((i,"PROTECTION_CHANGED_AFFLICTION"))
+        previous[actor] = after
     return errors
 
 def compare_replays(left, right):
+    if check_trace(left) or check_trace(right):
+        return ["INVALID_REPLAY"]
     return [] if left == right else ["REPLAY_DIVERGENCE"]
