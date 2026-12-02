@@ -3,6 +3,10 @@ extends Control
 # Playable but deliberately provisional vertical slice: guild -> node map -> combat -> guild.
 # No canon heroes, art, recruitment, campaign save, or Game Over persistence are simulated.
 const ROUTE_PATH := "res://data/prototypes/litd1_node_map_loop.json"
+const GraphView = preload("res://scripts/prototype/map_graph_view.gd")
+const GENERATED_PATH := "res://data/prototypes/generated_map_playtest.json"
+var generated: Dictionary = {}
+var _graph_view: Control
 const HERO_HP := 12
 const ENEMY_HP := 8
 const ATTACK_DAMAGE := 4
@@ -41,6 +45,10 @@ var _status_label: Label
 func _ready() -> void:
 	if not _load_route():
 		phase = "error"
+	if FileAccess.file_exists(GENERATED_PATH):
+		var bundle: Variant = JSON.parse_string(FileAccess.get_file_as_string(GENERATED_PATH))
+		if bundle is Dictionary and bundle.get("status") == "generated_playtest_fixture":
+			generated = bundle
 	_build_ui()
 	_render()
 
@@ -299,6 +307,10 @@ func _build_map_page(page: VBoxContainer) -> void:
 	_map_buttons = VBoxContainer.new()
 	_map_buttons.add_theme_constant_override("separation", 8)
 	page.add_child(_map_buttons)
+	_graph_view = GraphView.new()
+	_graph_view.custom_minimum_size = Vector2(820, 400)
+	_graph_view.node_selected.connect(select_node)
+	page.add_child(_graph_view)
 
 func _build_node_page(page: VBoxContainer) -> void:
 	_node_title = _label("", 20)
@@ -384,6 +396,15 @@ func _render() -> void:
 		_pages["defeat"].visible = true
 
 func _render_map() -> void:
+	var coords := {"guild_road":[100,310],"ash_path":[300,140],"shelter":[300,480],"crossroads":[550,310],"return_to_guild":[780,310]}
+	var edges: Array = []
+	var names: Dictionary = {}
+	for item in route["nodes"]:
+		names[item["id"]] = item["label"]
+		for target in item["next"]:
+			edges.append({"from":item["id"],"to":target})
+	_graph_view.configure({"edges":edges},coords,names,names.keys(),available_node_ids(),[],current_node_id)
+	_map_buttons.hide()
 	_map_status.text = "Nœud courant : %s\nNœuds visités : %s" % [String(nodes_by_id[current_node_id].get("label", current_node_id)), ", ".join(PackedStringArray(visited_node_ids))]
 	for child in _map_buttons.get_children():
 		_map_buttons.remove_child(child)
