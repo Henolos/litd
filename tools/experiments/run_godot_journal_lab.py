@@ -101,3 +101,6 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
     common_data.mkdir()
     common_env = dict(env, LITD_JOURNAL_LAB_DIR=str(common_data))
     subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("bench_common_initial.py")), "godot", "--command", str(exe), "--headless", "--path", str(project), "--script", "res://journal.gd"], env=common_env, check=True, timeout=600)
+
+    for stage in ("before", "after"):
+        run_interrupt_case(exe, project, root, stage)
