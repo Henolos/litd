@@ -20,3 +20,5 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
     log=result.stdout+"\n"+result.stderr
     print(log,flush=True)
     if result.returncode or "SCRIPT ERROR:" in log or "BENCH_GODOT_JOURNAL_SMOKE PASS" not in log: raise RuntimeError(f"journal failed: {result.returncode}")
+
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("bench_common_initial.py")), "godot", "--command", str(exe), "--headless", "--path", str(project), "--script", "res://journal.gd"], env=env, check=True, timeout=600)
