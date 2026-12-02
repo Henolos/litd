@@ -303,3 +303,18 @@ P = preuve partielle, D = exigence sans preuve suffisante. #673 391fda4f368764d5
 ## BOU-H/I — Revue documentaire finale du périmètre (2 décembre 2026)
 
 36 H et 40 I qualifiées. Bible UX/UI sur main, version 2026-09-10 : §10.1 ancien hub physique à réconcilier avec BOU-B03–06 ; §3.4 clic inspection à contextualiser avec H26–28 ; §6 liste équipement ancienne à compléter selon catégories validées. Aucun arbitrage nouveau. Lecture du chemin supposé scripts/hub/game_hub.gd : 404, audit des scènes non achevé ; ne pas déduire absence du hub. Contrat data/qa/validation_contract.json sur main version 1.1.0-draft ; aucune promotion des 129 statuts. I-T01–24 restent non exécutés dans le maître. Les preuves partielles ne valent pas recette intégrée. Audit documentaire borné à 266 lignes ; corrections ciblées et contrôles de fusion ensuite, preuves runtime transférées aux chantiers responsables. MC-007 et J02/J03/J05/J07/J08 restent ouverts jusqu'à décision documentée.
+
+## Synthèse de sortie de revue bornée
+
+Les 266 lignes ont été renseignées ; cette couverture documentaire ne certifie ni fidélité exhaustive aux conversations ni recette fonctionnelle. Corrections ciblées avant candidature à la fusion :
+
+| Écart | Action | Responsable proposé | Porte |
+|---|---|---|---|
+| AUD-BOU-01 | Expliciter génération unique au départ effectif et préséance #670 | BOU-J / cartographie | Réconciliation documentaire |
+| AUD-BOU-02 | Référencer corpus afflictions #673 et exclusions, sans fixer CTRL | Combat | Réconciliation documentaire ; simulation ultérieure |
+| AUD-BOU-03 | Distinguer maîtrise, causalité et Némésis | BOU-J / ARCH12 | Réconciliation documentaire |
+| AUD-BOU-04 | Préserver SaveManager unique et frontières transactionnelles | DEV-02 | Qualification technique avant intégration |
+| AUD-BOU-05 | Marquer ancien hub physique, clic inspection et liste équipement comme historiques ou à réconcilier | UX/UI | Réconciliation documentaire |
+| AUD-BOU-06 | Distinguer compagnie narrative du prologue et composition libre ultérieure | Narration / préparation | Réconciliation documentaire |
+
+J02 provenance conversationnelle incomplète ; J03 corrections ciblées ci-dessus ; J05 paramètres ouverts à enregistrer ; J07 CI exacte à exécuter ; J08 critères de clôture et pondération à vérifier. MC-007 reste ouverte. Ne pas répéter l'inventaire des 266 lignes sauf changement de périmètre ou preuve nouvelle. Aucun test nouveau ni fusion. La lecture du chemin supposé du script hub a échoué ; inspection runtime non exhaustive. Les responsables sont proposés, non des arbitrages utilisateur.
