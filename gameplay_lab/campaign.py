@@ -65,3 +65,4 @@ def execute(root,registry,manifest):
   reports=root/'reports';reports.mkdir(exist_ok=True);
   if reports.is_symlink():raise ValueError('symlink reports')
   save(reports/(uuid.uuid4().hex+'.json'),results);return results
+
