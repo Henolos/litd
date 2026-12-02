@@ -4131,3 +4131,16 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+### Registre des outils de développement — ARCH-12 (2026-12-02)
+
+Inventaire technique non normatif, sans validation de gameplay :
+
+- `docs/qa/validate_arch12_traceability.py` — contrôle structurel des 80 règles ; tests `tests/test_arch12_traceability.py`.
+- `tools/qa/arch12_spec_validator.py` — inventaire et catégories des 70 scénarios ; tests `tests/python/test_arch12_spec_validator.py`.
+- `tools/qa/arch12_reference_model.py` — modèle abstrait des branches causales résolues ; tests `tests/python/test_arch12_reference_model.py`.
+- `docs/qa/v110_evidence_assurance.py` — assurance historique V1.10, distincte du runtime ARCH-12.
+- Référentiel : `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md` et `docs/qa/ARCH12_FUNCTIONAL_TEST_SPEC_2026-11-26.md`.
+
+MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exécuté. Les outils ne constituent pas une implémentation du jeu.
