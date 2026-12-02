@@ -74,3 +74,8 @@ Vérifications locales sur Linux, code de travail dérivé de la tête précéde
 
 
 Implémentation pilote du contrôleur commun préparée dans le commit `ee0f6d6683ac044f23fea694a5611518a2bb78bd` ; déclenchement CI sur Windows et Linux attendu. Ce commit conserve aussi l’interface batch native du journal ajoutée en parallèle.
+
+
+### Déclenchement CI du pilote — état au 2 décembre 2026
+
+Le contrôleur est raccordé au workflow dans le commit code `ee0f6d6683ac044f23fea694a5611518a2bb78bd`. Aucun run Actions ni statut de contrôle n’est retourné pour ce commit ou pour le commit documentaire `a1471580fe07fe9c489e1b2fc619730d91301e7d`. L’environnement local ne dispose pas d’une session `gh` authentifiée ni de `GITHUB_TOKEN` ; le connecteur a bien actualisé la branche mais aucun déclenchement n’est visible. Le workflow n’expose pas `workflow_dispatch` depuis `main`. Il faut un push authentifié du commit courant pour déclencher la matrice Ubuntu/Windows. Les essais locaux Linux restent des résultats distincts et ne remplacent pas cette CI.
