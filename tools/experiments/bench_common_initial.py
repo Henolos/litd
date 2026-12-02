@@ -122,9 +122,57 @@ class BatchAdapter:
     def close(self):
         self.abort()
 
+
+def interruption_events():
+    return [
+        {"id":"a","base":0,"kind":"death","hero":"h1"},
+        {"id":"b","base":1,"kind":"reward","reward":"r1","gold":7},
+        {"id":"c","base":2,"kind":"reward","reward":"r2","gold":8},
+    ]
+
+def interruption_child(factory, path, stage):
+    import os
+    a = factory(path)
+    a.begin()
+    for event in interruption_events()[1:]:
+        a.apply(event)
+    if stage == "after":
+        a.commit()
+    os._exit(18 if stage == "after" else 17)
+
+def run_interruptions(factory, name, repetitions):
+    import subprocess, sys
+    events = interruption_events()
+    with tempfile.TemporaryDirectory(prefix="litd-interrupt-") as tmp:
+        for stage in ("before", "after"):
+            for i in range(repetitions):
+                path = Path(tmp) / f"{stage}-{i}"
+                a = factory(path)
+                try:
+                    a.begin(); a.apply(events[0]); a.commit()
+                finally:
+                    a.close()
+                result = subprocess.run([sys.executable, __file__, name,
+                    "--interrupt-child", str(path), stage], timeout=30)
+                require(result.returncode == (18 if stage == "after" else 17),
+                        "unexpected interruption exit")
+                a = factory(path)
+                try:
+                    actual = a.recover()
+                    require(actual == (events if stage == "after" else events[:1]),
+                            "interruption readback mismatch")
+                    verify(actual, {"revision":3 if stage == "after" else 1,
+                        "dead":["h1"], "rewards":["r1","r2"] if stage == "after" else [],
+                        "gold":15 if stage == "after" else 0})
+                finally:
+                    a.close()
+            print(f"BENCH_{name.upper()}_INTERRUPTION PASS {stage} repetitions={repetitions}")
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("candidate", choices=["sqlite","lmdb","godot","redb"])
+    p.add_argument("--interrupt-child", nargs=2)
+    p.add_argument("--interrupt-repetitions", type=int, default=10)
     p.add_argument("--command", nargs=argparse.REMAINDER)
     args = p.parse_args()
     name = args.candidate
@@ -136,5 +184,13 @@ if __name__ == "__main__":
         if not args.command:
             p.error("--command required for external candidate")
         factory = lambda path: BatchAdapter(path, args.command)
+    if args.interrupt_child:
+        if name not in ("sqlite","lmdb") or args.interrupt_child[1] not in ("before","after"):
+            p.error("invalid interruption child")
+        interruption_child(factory, Path(args.interrupt_child[0]), args.interrupt_child[1])
     run(factory)
+    if name in ("sqlite","lmdb"):
+        if not 1 <= args.interrupt_repetitions <= 100:
+            p.error("repetitions must be 1..100")
+        run_interruptions(factory, name, args.interrupt_repetitions)
     print("BENCH_COMMON_INITIAL PASS", name)
