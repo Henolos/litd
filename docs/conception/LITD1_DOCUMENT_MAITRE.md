@@ -4225,3 +4225,10 @@ Outils : `tools/qa/map_generator_01/dungeon_references.py` et `test_dungeon_refe
 
 ### MAP-GODOT-01 — Recette moteur expérimentale (2 décembre 2026)
 Workflow `.github/workflows/map-godot-playtest.yml` ; test `tests/godot/test_map_playtest_headless.gd` ; export préalable via `tools/qa/map_generator_01/export_godot.py`. Tests écrits : chargement, adjacency, refus de téléportation, découverte, entrée/sortie physique et conservation en mémoire. Commit tests bb8a5769785f5be5f0ecdba1e3754747b71e501c. Aucun résultat CI disponible pour 40bc471 lors du contrôle ; compilation et exécution non validées. Zoom réel, sortie alternative, temps, génération native et persistance durable restent à qualifier. Aucun changement SaveManager.
+
+
+### MAP-GODOT-01 — Navigation trois échelles (2 décembre 2026)
+- Recette initiale au commit 7c6a0077 : succès MAP_PLAYTEST_OK communiqué par le responsable du projet ; journaux non contrôlés indépendamment dans cette intervention.
+- Vue mondiale consultative ajoutée au contrôleur existant (4cd6f2730e3984a29a1babfa69c42808abe83818), tests de non-mutation de la position et du bundle (0467cd57d7e056836a7a9b2dcf43e49933bf8dfd). Aucun résultat de workflow retourné pour cette dernière révision.
+- Contrat de génération runtime à respecter : monde une fois par nouvelle campagne ; cartes locales une fois par départ effectif de la Guilde, ensemble des quêtes acceptées pris en compte ; aucune régénération pour les quêtes découvertes après départ, consultation, zoom, transitions, retour ou rechargement. Le bundle CI fixe ne satisfait pas encore la génération runtime. Réutiliser les générateurs expérimentaux comme référence, sans créer de propriétaire concurrent de la persistance DEV-02.
+- Ordre de livraison : recette navigation, génération native et vérification des cycles, intégration artistique selon DA validée, export Windows et playtest. Aucun changement SaveManager ni fusion.
