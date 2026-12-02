@@ -129,3 +129,15 @@ def test_mutation_kill_resurrects_entity_during_archive_recognition():
     mutant = MODEL.EntityState("E1", True, before.stats, before.nemesis, before.promotions, True)
     with pytest.raises(AssertionError):
         assert mutant.alive is False
+
+
+def test_ineligible_principal_preserves_prior_statuses():
+    result = MODEL.resolve_death(kind=MODEL.EvidenceKind.UNIQUE, contributors=("A", "B"), unique_principal="A", principal_eligible=False, prior_nemesis_statuses=("B",))
+    assert result.principal == "A"
+    assert result.nemesis_statuses == frozenset({"B"})
+
+
+def test_posthumous_recognition_is_idempotent():
+    before = MODEL.EntityState("E1", False, (10,), True, 2)
+    once = MODEL.recognize_posthumously(before)
+    assert MODEL.recognize_posthumously(once) == once
