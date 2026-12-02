@@ -76,6 +76,14 @@ Vérifications locales sur Linux, code de travail dérivé de la tête précéde
 Implémentation pilote du contrôleur commun préparée dans le commit `ee0f6d6683ac044f23fea694a5611518a2bb78bd` ; déclenchement CI sur Windows et Linux attendu. Ce commit conserve aussi l’interface batch native du journal ajoutée en parallèle.
 
 
-### Déclenchement CI du pilote — état au 2 décembre 2026
+### Résultats CI du pilote commun — état au 2 décembre 2026
 
-Le contrôleur est raccordé au workflow dans le commit code `ee0f6d6683ac044f23fea694a5611518a2bb78bd`. Aucun run Actions ni statut de contrôle n’est retourné pour ce commit ou pour le commit documentaire `a1471580fe07fe9c489e1b2fc619730d91301e7d`. L’environnement local ne dispose pas d’une session `gh` authentifiée ni de `GITHUB_TOKEN` ; le connecteur a bien actualisé la branche mais aucun déclenchement n’est visible. Le workflow n’expose pas `workflow_dispatch` depuis `main`. Il faut un push authentifié du commit courant pour déclencher la matrice Ubuntu/Windows. Les essais locaux Linux restent des résultats distincts et ne remplacent pas cette CI.
+Run PR GitHub Actions `46942886375`, tête `3616076bee55fa8281e8e45ceb29c42707b9d7ee`, workflow `.github/workflows/dev02-sqlite-lab.yml`, matrice Ubuntu 24.04 / Windows Server 2022.
+
+- **LMDB 3.0.0** : le contrôleur commun et le smoke initial ont réussi sur les deux OS ; marqueur commun `BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0`.
+- **redb** : lockfile, arbre de dépendances, compilation et contrôleur commun ont réussi sur les deux OS ; même marqueur canonique.
+- **Journal natif Godot 4.7.2** : contrôleur commun réussi sur les deux OS ; même marqueur canonique.
+- **SQLite GDExtension** : le build et le contrôleur commun ont réussi sur Ubuntu 24.04 ; les journaux comprennent aussi `SQL_LAB_SMOKE_COMPLETE`, le contrôle d’import préenregistré à code 0 et le marqueur canonique. Le job Windows était encore en cours lors de la consultation ; son résultat n’est pas validé ici.
+- **Stockage/oracles existants** : les deux jobs Windows et Ubuntu du run PR se sont terminés avec succès. Six tests de l’oracle ont aussi été relancés localement et ont réussi.
+
+Le pilote valide un seul cas commun de relecture persistante, sur 40. Il ne valide ni les 320 combinaisons prévues (40 scénarios × 4 candidats × 2 OS), ni la durabilité après panne physique, ni une sélection de candidat. La répétition locale du contrôleur LMDB et du journal natif a également réussi sous Linux. Aucun changement du SaveManager ni aucune fusion n’ont été effectués.
