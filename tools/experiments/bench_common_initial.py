@@ -43,13 +43,65 @@ def run(factory):
         finally:
             a.close()
 
+
+class BatchAdapter:
+    """Single-writer experimental bridge; backend validates each pending batch."""
+    def __init__(self, path, command):
+        self.path = path
+        self.command = command
+        self.pending = None
+    def call(self, op, events=()):
+        import json, subprocess, os
+        self.path.mkdir(exist_ok=True)
+        request = self.path / "request.json"
+        request.write_text(json.dumps({"op":op,"events":list(events)}), encoding="utf-8")
+        env = dict(os.environ, LITD_JOURNAL_LAB_DIR=str(self.path), LITD_JOURNAL_REQUEST=str(request))
+        result = subprocess.run(self.command, env=env, capture_output=True, text=True, timeout=120, check=True)
+        if "SCRIPT ERROR:" in result.stdout + result.stderr:
+            raise RuntimeError(result.stdout + result.stderr)
+        rows = [line.removeprefix("BENCH_COMMON_RESULT ") for line in result.stdout.splitlines() if line.startswith("BENCH_COMMON_RESULT ")]
+        if len(rows) != 1:
+            raise RuntimeError("missing or ambiguous backend result")
+        response = json.loads(rows[0])
+        if not response.get("ok"):
+            if response.get("error") in ("conflict","revision"):
+                raise ValueError(response["error"])
+            raise RuntimeError(response)
+        return response
+    def begin(self):
+        if self.pending is not None:
+            raise RuntimeError("transaction active")
+        self.pending = []
+    def apply(self, event):
+        if self.pending is None:
+            raise RuntimeError("no transaction")
+        self.call("abort", self.pending + [event])
+        self.pending.append(event)
+    def commit(self):
+        if self.pending is None:
+            raise RuntimeError("no transaction")
+        self.call("commit", self.pending)
+        self.pending = None
+    def abort(self):
+        self.pending = None
+    def recover(self):
+        return self.call("recover")["events"]
+    def close(self):
+        self.abort()
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("candidate", choices=["sqlite","lmdb"])
-    name = p.parse_args().candidate
+    p.add_argument("candidate", choices=["sqlite","lmdb","godot","redb"])
+    p.add_argument("--command", nargs=argparse.REMAINDER)
+    args = p.parse_args()
+    name = args.candidate
     if name == "sqlite":
         from bench_sqlite_adapter import SQLiteAdapter as factory
-    else:
+    elif name == "lmdb":
         from bench_lmdb_adapter import LMDBAdapter as factory
+    else:
+        if not args.command:
+            p.error("--command required for external candidate")
+        factory = lambda path: BatchAdapter(path, args.command)
     run(factory)
     print("BENCH_COMMON_INITIAL PASS", name)
