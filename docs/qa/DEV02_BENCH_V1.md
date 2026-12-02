@@ -88,3 +88,17 @@ Run PR GitHub Actions `46942886375`, tête `3616076bee55fa8281e8e45ceb29c42707b9
 - **État du run** : les dix jobs du run PR `46942886375` se sont terminés avec succès (run conclu `success`).
 
 Le pilote valide un seul cas commun de relecture persistante, sur 40. Il ne valide ni les 320 combinaisons prévues (40 scénarios × 4 candidats × 2 OS), ni la durabilité après panne physique, ni une sélection de candidat. La répétition locale du contrôleur LMDB et du journal natif a également réussi sous Linux. Aucun changement du SaveManager ni aucune fusion n’ont été effectués.
+
+
+### Extension commune — pilote 5 scénarios — 2 décembre 2026
+
+Référence de code testée : tête PR #669 `68be58f56140435df8a67567edd04791ab49cd8a`. Run GitHub Actions `46954927799` : 10/10 jobs terminés avec succès sous Ubuntu 24.04 et Windows Server 2022. Les journaux des jobs candidats comprennent chacun les cinq marqueurs communs attendus et `BENCH_COMMON_CONTROLLER PASS` pour leur adaptateur.
+
+Scénarios exécutés : (1) commit puis fermeture/réouverture et lecture exacte, (2) annulation invisible, (3) rejeu exact idempotent, (4) même identifiant avec contenu différent refusé sans altérer l’état confirmé, (5) saut de révision refusé sans altérer l’état confirmé. Les contrôles utilisent des données synthétiques et un stockage isolé.
+
+- **SQLite GDExtension** : les cinq marqueurs passent sous Ubuntu et Windows avec Godot 4.7.2 et SQLite 3.51.3 ; les contrôles SQL-01/02/03/04/06 passent aussi. Le contrôle sans extension réussit. L’import à froid échoue toujours (Ubuntu code -6 ; Windows code 3221225477), consigné comme diagnostic non résolu ; l’import préenregistré retourne 0 et les smokes/runtime passent sur les deux OS.
+- **LMDB** : contrôleur commun et pilote initial réussis sous Ubuntu et Windows, dépendance python-lmdb 3.0.0.
+- **redb** : contrôleur commun réussi sous Ubuntu et Windows ; lockfile, arbre de dépendances et compilation verrouillée passent, version candidate 4.3.0.
+- **Journal natif Godot** : contrôleur commun réussi sous Ubuntu et Windows avec Godot 4.7.2. Exécution locale additionnelle sous Linux : les cinq marqueurs et `BENCH_COMMON_INITIAL PASS godot`, code 0.
+
+Cela représente les 40 cellules du pilote courant (5 scénarios × 4 adaptateurs × 2 OS), soit 12,5 % des 320 cellules prévues pour les 40 scénarios. La couverture commune doit encore être étendue de 5 à 40 scénarios. Ce pilote ne simule ni arrêt brutal du processus ni reboot, et ne valide pas la panne électrique réelle, les barrières physiques de synchronisation, la récupération après corruption, le gameplay, la migration ou la performance. Aucun candidat n’est sélectionné ; aucun changement du SaveManager et aucune fusion n’ont été réalisés. La PR #669 reste ouverte et en brouillon.
