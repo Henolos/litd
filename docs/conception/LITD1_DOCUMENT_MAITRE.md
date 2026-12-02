@@ -4144,3 +4144,11 @@ Inventaire technique non normatif, sans validation de gameplay :
 - Référentiel : `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md` et `docs/qa/ARCH12_FUNCTIONAL_TEST_SPEC_2026-11-26.md`.
 
 MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exécuté. Les outils ne constituent pas une implémentation du jeu.
+
+### Registre des outils de développement — banc équipements 2D (#668)
+
+- Scène isolée : `scenes/tests/combatant_equipment_rig_preview.tscn` ; lancement `godot --path . res://scenes/tests/combatant_equipment_rig_preview.tscn`.
+- Script : `scripts/tests/combatant_equipment_rig_preview.gd` ; Skeleton2D/Bone2D et ancres tête/main.
+- Candidats non canoniques et empreintes : `art/candidates/litd1_equipment_rig/equipment_manifest.json` et quatre PNG associés.
+- Contrôle : `.github/workflows/equipment-rig-integrity.yml` (commit ce751639023cde19510209f093047b60999a2030), résultats à vérifier.
+- Révision du banc initial : c6e70620717030c83413516c0b7e77e77793055b. Mannequins géométriques, pas de clips animés, arme de Seth non définie ; aucun équipement canonique ni scène de production modifiés. Contrôle graphique historique rapporté dans #668, non reproduit ici. Ne pas assimiler ce banc à un rig générique par physionomie.
