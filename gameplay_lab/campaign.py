@@ -25,8 +25,9 @@ def environment():
  return {**{k:os.environ[k] for k in ('SYSTEMROOT','WINDIR') if k in os.environ},'PYTHONHASHSEED':'0','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','PYTHONNOUSERSITE':'1'}
 def runtime():
  return [sys.version,platform.platform(),sha(Path(__file__)),sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions() if d.metadata['Name'])]
-def execute(root,registry,manifest):
- root=Path(root).resolve();source=root/'legacy';runs=root/'runs';runs.mkdir(exist_ok=True)
+def execute(root,registry,manifest,*,source_kind='legacy'):
+ if source_kind not in ('legacy','experimental'):raise ValueError('unknown source kind')
+ root=Path(root).resolve();source=root/source_kind;runs=root/'runs';runs.mkdir(exist_ok=True)
  if runs.is_symlink() or source.is_symlink():raise ValueError('symlink directory')
  for n in manifest:name(n)
  for spec in registry:
@@ -36,7 +37,7 @@ def execute(root,registry,manifest):
  with campaign_lock(root):
   results=[];rt=runtime()
   for spec in registry:
-   fingerprint=hashlib.sha256(json.dumps([spec,manifest,rt],sort_keys=True).encode()).hexdigest()
+   fingerprint=hashlib.sha256(json.dumps([spec,manifest,rt,source_kind],sort_keys=True).encode()).hexdigest()
    d=runs/uuid.uuid4().hex;d.mkdir();w=d/'work';w.mkdir();s={'id':d.name,'scenario':spec['id'],'fingerprint':fingerprint,'status':'running'};save(d/'state.json',s)
    try:
     for n,h in manifest.items():
