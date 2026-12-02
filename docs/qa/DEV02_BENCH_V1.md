@@ -102,3 +102,14 @@ Scénarios exécutés : (1) commit puis fermeture/réouverture et lecture exacte
 - **Journal natif Godot** : contrôleur commun réussi sous Ubuntu et Windows avec Godot 4.7.2. Exécution locale additionnelle sous Linux : les cinq marqueurs et `BENCH_COMMON_INITIAL PASS godot`, code 0.
 
 Cela représente les 40 cellules du pilote courant (5 scénarios × 4 adaptateurs × 2 OS), soit 12,5 % des 320 cellules prévues pour les 40 scénarios. La couverture commune doit encore être étendue de 5 à 40 scénarios. Ce pilote ne simule ni arrêt brutal du processus ni reboot, et ne valide pas la panne électrique réelle, les barrières physiques de synchronisation, la récupération après corruption, le gameplay, la migration ou la performance. Aucun candidat n’est sélectionné ; aucun changement du SaveManager et aucune fusion n’ont été réalisés. La PR #669 reste ouverte et en brouillon.
+
+
+## Décision utilisateur — option C en complément de E — 2026-12-02
+
+Validation explicite : « Je valide explicitement l’option C, en complément de l’option E. Enregistre cette décision dans le document maître et poursuis les travaux conformément à V2.3, sans validation intermédiaire inutile. »
+
+Le contrôleur indépendant orchestre les scénarios communs et vérifie les résultats normalisés issus des exécutions natives. Les interfaces intermédiaires ne sont pas un objectif ; conserver celles qui apportent une utilité démontrée aux tests fonctionnels, sans imposer leur coût aux mesures de performance. Distinguer performance native et intégration Godot. Conserver les quatre candidats, les critères éliminatoires et les acquis de E ; aucune sélection définitive, fusion ou modification SaveManager. Les pondérations et budgets mentionnés comme ratifiés dans E nécessitent une preuve de validation explicite distincte avant sélection si celle-ci n'est pas retrouvée.
+
+Avant de proposer les prochains choix liés à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées.
+
+Priorité : étendre les cinq scénarios communs documentés aux 40 scénarios du contrat, avec résultats observés, identifiant du scénario, candidat, OS, version, commit et preuve CI. Ne pas assimiler un marqueur seul à une preuve indépendante. Réutiliser tools/experiments/bench_common_controller.py et bench_reference_oracle.py ; bench_common_initial.py reste un pilote fonctionnel. Le workflow existant est .github/workflows/dev02-sqlite-lab.yml. Les mesures de performance excluent les démarrages de processus intermédiaires sauf mesure explicite du coût d'intégration. Les 40 cellules documentées du pilote ne sont pas une qualification complète.
