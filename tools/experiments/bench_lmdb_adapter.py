@@ -45,3 +45,60 @@ class LMDBAdapter:
     def close(self):
         if self.tx is not None: self.abort()
         self.env.close()
+
+
+def run_smoke():
+    import tempfile
+    from pathlib import Path
+    from bench_reference_oracle import expected
+    import lmdb
+
+    with tempfile.TemporaryDirectory(prefix="litd-lmdb-bench-") as tmp:
+        path = Path(tmp) / "candidate"
+        first = {"id": "a", "base": 0, "kind": "death", "hero": "h1"}
+        reward = {"id": "b", "base": 1, "kind": "reward", "reward": "r1", "gold": 7}
+
+        adapter = LMDBAdapter(path)
+        adapter.begin()
+        adapter.apply(first)
+        adapter.abort()
+        assert adapter.recover() == []
+
+        adapter.begin()
+        adapter.apply(first)
+        adapter.commit()
+        adapter.close()
+
+        adapter = LMDBAdapter(path)
+        assert adapter.recover() == [first]
+        adapter.begin()
+        adapter.apply(first)
+        adapter.commit()
+        assert adapter.recover() == [first]
+
+        adapter.begin()
+        try:
+            adapter.apply(dict(first, hero="h2"))
+        except ValueError:
+            adapter.abort()
+        else:
+            adapter.abort()
+            raise AssertionError("conflicting duplicate accepted")
+
+        adapter.begin()
+        adapter.apply(reward)
+        adapter.commit()
+        adapter.close()
+
+        adapter = LMDBAdapter(path)
+        actual = adapter.recover()
+        assert actual == [first, reward]
+        assert expected(actual) == {
+            "revision": 2, "dead": ["h1"], "rewards": ["r1"], "gold": 7
+        }
+        adapter.close()
+    print("BENCH_LMDB_LEDGER_SMOKE PASS", lmdb.__version__)
+
+
+if __name__ == "__main__":
+    run_smoke()
