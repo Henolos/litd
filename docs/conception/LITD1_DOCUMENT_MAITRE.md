@@ -4144,3 +4144,14 @@ Inventaire technique non normatif, sans validation de gameplay :
 - Référentiel : `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md` et `docs/qa/ARCH12_FUNCTIONAL_TEST_SPEC_2026-11-26.md`.
 
 MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exécuté. Les outils ne constituent pas une implémentation du jeu.
+
+
+## Registre des outils de développement — GAMEPLAY-LAB-01
+
+- Dépôt : Henolos/litd ; branche dev/gameplay-lab-01 ; PR #682 (brouillon, non fusionnée).
+- Référence technique vérifiée : commit `8d3ded50c1ce783b58fc72e45d956e47bdbb1d64`.
+- Emplacement : `gameplay_lab/` ; orchestrateur `gameplay_lab/campaign.py` ; simulateurs et résultats historiques `gameplay_lab/legacy/` ; manifeste `gameplay_lab/manifest04.json` ; tests `gameplay_lab/test_campaign.py` et `gameplay_lab/test_security.py` ; preuve historique `gameplay_lab/tests.log`.
+- Fonction : laboratoire expérimental transversal, conservation des simulateurs de combat V2 à V18, exécution isolée par répertoire et reprise au niveau du scénario. Aucun raccordement au moteur Godot.
+- Exécution locale Linux : `cd gameplay_lab && python -m unittest discover -v` ; dépendances observées Python 3.13.5, jsonschema 4.26.0, NumPy 2.3.5, SciPy 1.17.0 (pas de verrouillage exhaustif ni audit de vulnérabilités validé).
+- Contrôles : 17/17 SHA-256 originaux conformes au manifeste ; 25/25 blobs techniques conformes à l'archive 08 ; nouvelle recette locale 19/19 en 18,465 s. Échec historique V11 conservé. Pas de recette GitHub Actions.
+- Réserves : Linux/fcntl, absence de confinement système, schémas historiques incomplets, audit des dépendances et revue indépendante restant à effectuer. Ne pas activer de CI sensible ni fusionner avant décision et contrôles requis. Mettre à jour ce registre lors de tout déplacement.
