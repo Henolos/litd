@@ -2926,7 +2926,7 @@ Un ennemi déjà Némésis conserve son statut. Toute nouvelle mort définitive 
 
 Les Archives conservent le héros décédé, la cause de sa mort, son responsable et les circonstances pertinentes.
 
-La décision précédemment validée reste applicable : le Némésis conserve définitivement son nom rouge et sa tête de mort rouge dans les Archives, même après sa propre mort.
+L'index conversationnel accessible rapporte le 16 novembre 2026 qu'un Némésis est affiché avec son nom rouge dans les Archives après sa mort; un autre extrait rapporte la demande d'une tête de mort rouge à côté du nom. Cet index est un résumé, pas le verbatim complet de la conversation. La règle 19 d'ARCH-12 formalise explicitement la conservation du nom rouge et de la tête de mort rouge dans les Archives après la mort du Némésis. La validation de cet ensemble est rapportée dans les sources versionnées du dépôt; faute du transcript brut de validation, sa conformité mot pour mot à la conversation ne peut pas être certifiée.
 
 **Règle 20 — Résolution déterministe**
 
@@ -3038,7 +3038,7 @@ Le système doit identifier le véritable responsable d'une mort définitive lor
 - ARCH-04/07/09/10/11 : mort définitive, restrictions NG+, possession des équipements, dépouilles et simulation événementielle inchangées.
 - V8.3 et Archives : conserver identité, provenance, justification et résolution durable sans duplication ni nouveau tirage au chargement.
 - Cas de contrôle à préparer : poison antérieur au recrutement, recrue décédée, deux poisons conjointement mortels, Némésis existants à égalité, intervention indépendante, piège à installateur distinct du déclencheur, environnement sans responsable, sauvegarde/reprise. Aucun test runtime effectué.
-- Réserve historique conservée : « La méthode technique de comparaison des contributions causales, le changement de maître d'une invocation et la provenance historique du marquage rouge restent à préciser ou vérifier. » ARCH-12.5 résout en conception la question du transfert de responsabilité selon le maître au moment de l'action. Restent ouverts les paramètres techniques de prise de contrôle, durée, coût, résistance et autonomie, ainsi que la méthode de comparaison causale et la provenance antérieure du marquage rouge. Le verbatim des vingt règles initiales ARCH-12 reste à certifier. Ces réserves ne sont pas de nouvelles décisions.
+- Réserve historique conservée à titre de trace : « La méthode technique de comparaison des contributions causales, le changement de maître d'une invocation et la provenance historique du marquage rouge restent à préciser ou vérifier. » Résolutions de conception : ARCH-12.4 règle le traitement des égalités (contributeurs multiples possibles, zéro ou un responsable principal, sans départage arbitraire) ; ARCH-12.5 fixe l'attribution d'une action au maître qui contrôlait effectivement l'invocation à cet instant. Restent ouverts la méthode technique de comparaison des contributions, les paramètres techniques de prise de contrôle (conditions, durée, coût, résistance et autonomie) et la provenance antérieure indépendante du marquage rouge. Le texte brut des validations conversationnelles n'est pas accessible dans les sources consultées : la conformité mot pour mot aux messages de validation reste donc non certifiée. En revanche, la comparaison des 80 règles versionnées dans les propositions des PR #649–#651 avec les 80 règles de ce document est consignée dans la matrice de traçabilité. Ces réserves ne constituent pas de nouvelles décisions.
 
 
 ### Vérification de provenance — règle 19 ARCH-12
@@ -4131,3 +4131,16 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+### Registre des outils de développement — ARCH-12 (2026-12-02)
+
+Inventaire technique non normatif, sans validation de gameplay :
+
+- `docs/qa/validate_arch12_traceability.py` — contrôle structurel des 80 règles ; tests `tests/test_arch12_traceability.py`.
+- `tools/qa/arch12_spec_validator.py` — inventaire et catégories des 70 scénarios ; tests `tests/python/test_arch12_spec_validator.py`.
+- `tools/qa/arch12_reference_model.py` — modèle abstrait des branches causales résolues ; tests `tests/python/test_arch12_reference_model.py`.
+- `docs/qa/v110_evidence_assurance.py` — assurance historique V1.10, distincte du runtime ARCH-12.
+- Référentiel : `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md` et `docs/qa/ARCH12_FUNCTIONAL_TEST_SPEC_2026-11-26.md`.
+
+MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exécuté. Les outils ne constituent pas une implémentation du jeu.
