@@ -37,3 +37,8 @@ def test_duplicate_scenario_identifier_is_rejected():
     mutated = TRACE.replace("| S02 |", "| S01 |", 1)
     errors = checker.validate_texts(mutated, MASTER)
     assert any("70 identifiants distincts" in error for error in errors)
+
+
+def test_out_of_range_scenario_identifier_is_rejected():
+    mutated = TRACE.replace("| S70 |", "| S99 |", 1)
+    assert any("70 identifiants distincts" in error for error in checker.validate_texts(mutated, MASTER))
