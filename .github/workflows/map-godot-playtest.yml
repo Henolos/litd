@@ -1,5 +1,9 @@
 name: MAP-GODOT-PLAYTEST
 on:
+  workflow_dispatch:
+  push:
+    branches:
+      - docs/cartographie-diversite-biomes-20261130
   pull_request:
     paths:
       - 'scripts/prototype/**'
