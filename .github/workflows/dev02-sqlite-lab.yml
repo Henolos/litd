@@ -1,5 +1,8 @@
 name: DEV02 SQLite isolated lab
 on:
+  push:
+    branches:
+      - test/dev01-save-characterization
   pull_request:
     paths:
       - 'tools/experiments/**'
