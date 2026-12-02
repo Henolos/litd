@@ -47,3 +47,14 @@ def compare_replays(left, right):
     if check_trace(left) or check_trace(right):
         return ["INVALID_REPLAY"]
     return [] if left == right else ["REPLAY_DIVERGENCE"]
+
+def compare_camps(left, right, actor_map):
+    """Compare traces after explicit bijective actor relabeling."""
+    if check_trace(left) or check_trace(right):
+        return ["INVALID_REPLAY"]
+    actors = {e["actor"] for e in left}
+    targets = {e["actor"] for e in right}
+    if set(actor_map) != actors or set(actor_map.values()) != targets or len(actor_map) != len(targets):
+        return ["INVALID_ACTOR_MAP"]
+    normalized = [dict(e, actor=actor_map[e["actor"]]) for e in left]
+    return [] if normalized == right else ["CAMP_DIVERGENCE"]
