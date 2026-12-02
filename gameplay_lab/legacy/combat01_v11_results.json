@@ -1,0 +1,6423 @@
+{
+  "checks": 8,
+  "rows": {
+    "A:eliminate:front:front": {
+      "outcomes": {
+        "-1": 17,
+        "0": 1,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1955,
+        "rank_0": 637,
+        "hit_hp": 1415,
+        "mark_set": 564,
+        "mark_used": 476,
+        "rank_1": 529,
+        "rank_2": 544,
+        "rank_3": 245
+      }
+    },
+    "A:eliminate:front:protect": {
+      "outcomes": {
+        "-1": 17,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 89,
+        "target_hp": 1925,
+        "rank_0": 662,
+        "hit_hp": 1393,
+        "rank_1": 483,
+        "mark_set": 583,
+        "mark_used": 504,
+        "rank_2": 543,
+        "rank_3": 237
+      }
+    },
+    "A:eliminate:front:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1762,
+        "rank_0": 636,
+        "hit_hp": 1148,
+        "target_arm": 331,
+        "rank_3": 408,
+        "target_leg": 369,
+        "hit_leg": 228,
+        "rank_2": 671,
+        "hit_arm": 171,
+        "mark_set": 457,
+        "mark_used": 391,
+        "rank_1": 747
+      }
+    },
+    "A:eliminate:front:maneuver": {
+      "outcomes": {
+        "0": 4,
+        "-1": 16
+      },
+      "coverage": {
+        "target_hp": 1983,
+        "rank_0": 515,
+        "hit_hp": 1382,
+        "rank_3": 286,
+        "move": 290,
+        "mark_set": 212,
+        "mark_used": 197,
+        "rank_1": 765,
+        "rank_2": 417
+      }
+    },
+    "A:eliminate:front:combo": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1657,
+        "rank_0": 582,
+        "hit_hp": 1183,
+        "rank_3": 188,
+        "combo": 249,
+        "mark_set": 312,
+        "mark_used": 279,
+        "rank_1": 555,
+        "rank_2": 332
+      }
+    },
+    "A:eliminate:front:adaptive": {
+      "outcomes": {
+        "-1": 12,
+        "1": 8
+      },
+      "coverage": {
+        "target_hp": 1631,
+        "rank_0": 554,
+        "hit_hp": 1178,
+        "rank_3": 189,
+        "combo": 249,
+        "mark_set": 308,
+        "mark_used": 272,
+        "rank_1": 556,
+        "rank_2": 332,
+        "recover": 39
+      }
+    },
+    "A:eliminate:protect:front": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "reserve": 90,
+        "target_hp": 1906,
+        "rank_0": 654,
+        "hit_hp": 1376,
+        "rank_1": 485,
+        "mark_set": 569,
+        "mark_used": 492,
+        "rank_2": 534,
+        "rank_3": 233
+      }
+    },
+    "A:eliminate:protect:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 515,
+        "target_hp": 1797,
+        "rank_1": 659,
+        "intercept": 235,
+        "hit_hp": 1299,
+        "mark_set": 588,
+        "mark_used": 492,
+        "rank_0": 582,
+        "rank_2": 478,
+        "rank_3": 78
+      }
+    },
+    "A:eliminate:protect:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 340,
+        "target_arm": 381,
+        "rank_3": 302,
+        "target_hp": 1468,
+        "rank_1": 583,
+        "hit_hp": 960,
+        "rank_2": 512,
+        "hit_arm": 200,
+        "mark_set": 466,
+        "target_leg": 391,
+        "hit_leg": 226,
+        "mark_used": 414,
+        "rank_0": 843,
+        "intercept": 212
+      }
+    },
+    "A:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 400,
+        "target_hp": 1781,
+        "rank_3": 245,
+        "hit_hp": 1254,
+        "rank_1": 1137,
+        "move": 386,
+        "mark_set": 253,
+        "mark_used": 235,
+        "rank_2": 282,
+        "intercept": 203,
+        "rank_0": 117
+      }
+    },
+    "A:eliminate:protect:combo": {
+      "outcomes": {
+        "1": 10,
+        "-1": 10
+      },
+      "coverage": {
+        "reserve": 384,
+        "target_hp": 1622,
+        "rank_3": 195,
+        "hit_hp": 1161,
+        "rank_1": 658,
+        "combo": 97,
+        "mark_set": 308,
+        "mark_used": 273,
+        "rank_2": 228,
+        "intercept": 149,
+        "rank_0": 541
+      }
+    },
+    "A:eliminate:protect:adaptive": {
+      "outcomes": {
+        "1": 11,
+        "-1": 9
+      },
+      "coverage": {
+        "reserve": 389,
+        "target_hp": 1573,
+        "rank_3": 195,
+        "hit_hp": 1138,
+        "rank_1": 654,
+        "combo": 97,
+        "mark_set": 303,
+        "mark_used": 269,
+        "rank_2": 229,
+        "intercept": 148,
+        "rank_0": 495,
+        "recover": 57
+      }
+    },
+    "A:eliminate:diverse:front": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 368,
+        "rank_3": 363,
+        "target_hp": 1753,
+        "rank_0": 695,
+        "hit_hp": 1133,
+        "rank_2": 643,
+        "hit_arm": 208,
+        "mark_set": 448,
+        "rank_1": 774,
+        "mark_used": 387,
+        "target_leg": 354,
+        "hit_leg": 204,
+        "recover": 9
+      }
+    },
+    "A:eliminate:diverse:protect": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "reserve": 363,
+        "target_arm": 391,
+        "rank_3": 302,
+        "target_leg": 409,
+        "rank_1": 648,
+        "intercept": 243,
+        "hit_leg": 236,
+        "target_hp": 1456,
+        "hit_hp": 948,
+        "rank_0": 859,
+        "hit_arm": 200,
+        "mark_set": 428,
+        "rank_2": 447,
+        "mark_used": 368
+      }
+    },
+    "A:eliminate:diverse:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 1016,
+        "rank_3": 783,
+        "target_leg": 1043,
+        "rank_1": 777,
+        "hit_leg": 531,
+        "rank_0": 803,
+        "hit_arm": 481,
+        "target_hp": 1029,
+        "hit_hp": 654,
+        "rank_2": 725,
+        "mark_set": 389,
+        "mark_used": 364
+      }
+    },
+    "A:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "-1": 17,
+        "0": 3
+      },
+      "coverage": {
+        "target_arm": 370,
+        "rank_3": 683,
+        "target_hp": 1404,
+        "hit_hp": 896,
+        "move": 357,
+        "target_leg": 440,
+        "rank_0": 291,
+        "hit_leg": 262,
+        "hit_arm": 201,
+        "mark_set": 196,
+        "rank_2": 774,
+        "mark_used": 181,
+        "rank_1": 466
+      }
+    },
+    "A:eliminate:diverse:combo": {
+      "outcomes": {
+        "-1": 16,
+        "0": 1,
+        "1": 3
+      },
+      "coverage": {
+        "target_arm": 316,
+        "rank_3": 456,
+        "target_hp": 1486,
+        "hit_hp": 914,
+        "combo": 300,
+        "rank_2": 575,
+        "hit_arm": 165,
+        "rank_0": 466,
+        "mark_set": 263,
+        "target_leg": 307,
+        "hit_leg": 177,
+        "mark_used": 244,
+        "rank_1": 612
+      }
+    },
+    "A:eliminate:diverse:adaptive": {
+      "outcomes": {
+        "-1": 17,
+        "0": 2,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 310,
+        "rank_3": 465,
+        "target_hp": 1450,
+        "hit_hp": 914,
+        "combo": 294,
+        "rank_2": 572,
+        "hit_arm": 160,
+        "rank_0": 435,
+        "mark_set": 256,
+        "target_leg": 312,
+        "hit_leg": 181,
+        "mark_used": 239,
+        "rank_1": 600,
+        "recover": 62
+      }
+    },
+    "A:eliminate:maneuver:front": {
+      "outcomes": {
+        "-1": 18,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1992,
+        "rank_3": 265,
+        "hit_hp": 1410,
+        "rank_0": 433,
+        "move": 276,
+        "mark_set": 237,
+        "mark_used": 217,
+        "rank_1": 775,
+        "rank_2": 519
+      }
+    },
+    "A:eliminate:maneuver:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 400,
+        "target_hp": 1783,
+        "rank_3": 259,
+        "hit_hp": 1249,
+        "move": 388,
+        "rank_1": 1092,
+        "mark_set": 256,
+        "mark_used": 242,
+        "rank_2": 288,
+        "intercept": 186,
+        "rank_0": 144
+      }
+    },
+    "A:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1381,
+        "rank_3": 636,
+        "hit_hp": 920,
+        "target_arm": 385,
+        "move": 358,
+        "target_leg": 379,
+        "rank_0": 274,
+        "hit_leg": 227,
+        "hit_arm": 213,
+        "mark_set": 202,
+        "rank_1": 572,
+        "rank_2": 663,
+        "mark_used": 189
+      }
+    },
+    "A:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 2281,
+        "rank_3": 2061,
+        "hit_hp": 1563,
+        "move": 797,
+        "mark_set": 392,
+        "mark_used": 360,
+        "rank_2": 166,
+        "rank_1": 52,
+        "rank_0": 2
+      }
+    },
+    "A:eliminate:maneuver:combo": {
+      "outcomes": {
+        "1": 3,
+        "-1": 17
+      },
+      "coverage": {
+        "target_hp": 1851,
+        "rank_3": 846,
+        "hit_hp": 1287,
+        "move": 343,
+        "combo": 194,
+        "mark_set": 247,
+        "mark_used": 228,
+        "rank_2": 463,
+        "rank_1": 465,
+        "rank_0": 77
+      }
+    },
+    "A:eliminate:maneuver:adaptive": {
+      "outcomes": {
+        "1": 4,
+        "-1": 16
+      },
+      "coverage": {
+        "target_hp": 1830,
+        "rank_3": 840,
+        "hit_hp": 1277,
+        "move": 342,
+        "combo": 194,
+        "mark_set": 242,
+        "mark_used": 218,
+        "rank_2": 454,
+        "rank_1": 455,
+        "recover": 34,
+        "rank_0": 81
+      }
+    },
+    "A:eliminate:combo:front": {
+      "outcomes": {
+        "0": 6,
+        "-1": 13,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1671,
+        "rank_3": 215,
+        "hit_hp": 1212,
+        "rank_0": 543,
+        "combo": 230,
+        "mark_set": 322,
+        "mark_used": 285,
+        "rank_2": 383,
+        "rank_1": 530
+      }
+    },
+    "A:eliminate:combo:protect": {
+      "outcomes": {
+        "0": 10,
+        "-1": 10
+      },
+      "coverage": {
+        "reserve": 385,
+        "target_hp": 1608,
+        "rank_3": 195,
+        "hit_hp": 1144,
+        "combo": 109,
+        "rank_1": 649,
+        "mark_set": 310,
+        "mark_used": 280,
+        "rank_2": 233,
+        "rank_0": 531,
+        "intercept": 145
+      }
+    },
+    "A:eliminate:combo:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1478,
+        "rank_3": 408,
+        "hit_hp": 948,
+        "target_arm": 310,
+        "combo": 366,
+        "target_leg": 317,
+        "hit_leg": 182,
+        "rank_0": 489,
+        "mark_set": 255,
+        "hit_arm": 166,
+        "rank_2": 518,
+        "mark_used": 235,
+        "rank_1": 690
+      }
+    },
+    "A:eliminate:combo:maneuver": {
+      "outcomes": {
+        "0": 5,
+        "-1": 15
+      },
+      "coverage": {
+        "target_hp": 1787,
+        "rank_3": 807,
+        "hit_hp": 1246,
+        "combo": 204,
+        "move": 322,
+        "mark_set": 226,
+        "mark_used": 212,
+        "rank_2": 453,
+        "rank_1": 400,
+        "rank_0": 127
+      }
+    },
+    "A:eliminate:combo:combo": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1539,
+        "rank_3": 361,
+        "hit_hp": 1105,
+        "combo": 290,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 359,
+        "rank_1": 561,
+        "rank_0": 258
+      }
+    },
+    "A:eliminate:combo:adaptive": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1517,
+        "rank_3": 361,
+        "hit_hp": 1096,
+        "combo": 290,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 359,
+        "rank_1": 551,
+        "rank_0": 246,
+        "recover": 27
+      }
+    },
+    "A:eliminate:adaptive:front": {
+      "outcomes": {
+        "0": 6,
+        "-1": 13,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1644,
+        "rank_3": 217,
+        "hit_hp": 1198,
+        "rank_0": 515,
+        "combo": 229,
+        "mark_set": 307,
+        "mark_used": 274,
+        "rank_2": 385,
+        "rank_1": 527,
+        "recover": 34
+      }
+    },
+    "A:eliminate:adaptive:protect": {
+      "outcomes": {
+        "0": 11,
+        "-1": 9
+      },
+      "coverage": {
+        "reserve": 388,
+        "target_hp": 1562,
+        "rank_3": 195,
+        "hit_hp": 1126,
+        "combo": 109,
+        "rank_1": 647,
+        "mark_set": 305,
+        "mark_used": 269,
+        "rank_2": 233,
+        "rank_0": 487,
+        "intercept": 144,
+        "recover": 56
+      }
+    },
+    "A:eliminate:adaptive:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1429,
+        "rank_3": 407,
+        "hit_hp": 921,
+        "target_arm": 307,
+        "combo": 347,
+        "target_leg": 317,
+        "hit_leg": 182,
+        "rank_0": 458,
+        "mark_set": 248,
+        "hit_arm": 160,
+        "rank_2": 516,
+        "mark_used": 226,
+        "rank_1": 672,
+        "recover": 76
+      }
+    },
+    "A:eliminate:adaptive:maneuver": {
+      "outcomes": {
+        "0": 7,
+        "-1": 13
+      },
+      "coverage": {
+        "target_hp": 1758,
+        "rank_3": 801,
+        "hit_hp": 1232,
+        "combo": 204,
+        "move": 322,
+        "mark_set": 225,
+        "mark_used": 210,
+        "rank_2": 440,
+        "rank_1": 392,
+        "recover": 29,
+        "rank_0": 125
+      }
+    },
+    "A:eliminate:adaptive:combo": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1513,
+        "rank_3": 361,
+        "hit_hp": 1097,
+        "combo": 290,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 359,
+        "rank_1": 555,
+        "rank_0": 238,
+        "recover": 31
+      }
+    },
+    "A:eliminate:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 1485,
+        "rank_3": 361,
+        "hit_hp": 1075,
+        "combo": 290,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 359,
+        "rank_1": 546,
+        "rank_0": 219,
+        "recover": 60
+      }
+    },
+    "A:hold:front:front": {
+      "outcomes": {
+        "0": 11,
+        "1": 8,
+        "-1": 1
+      },
+      "coverage": {
+        "target_hp": 1121,
+        "rank_0": 637,
+        "hit_hp": 843,
+        "mark_set": 242,
+        "mark_used": 191,
+        "rank_1": 448,
+        "rank_2": 36,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:front:protect": {
+      "outcomes": {
+        "0": 13,
+        "-1": 3,
+        "1": 4
+      },
+      "coverage": {
+        "reserve": 89,
+        "target_hp": 1038,
+        "rank_0": 559,
+        "hit_hp": 784,
+        "rank_1": 458,
+        "mark_set": 248,
+        "mark_used": 202,
+        "rank_2": 21,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:front:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 840,
+        "rank_0": 474,
+        "hit_hp": 592,
+        "target_arm": 179,
+        "rank_3": 145,
+        "target_leg": 191,
+        "hit_leg": 122,
+        "rank_2": 140,
+        "hit_arm": 89,
+        "mark_set": 207,
+        "mark_used": 162,
+        "rank_1": 451,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:front:maneuver": {
+      "outcomes": {
+        "0": 13,
+        "-1": 7
+      },
+      "coverage": {
+        "target_hp": 988,
+        "rank_0": 356,
+        "hit_hp": 736,
+        "rank_3": 256,
+        "move": 153,
+        "mark_set": 130,
+        "mark_used": 119,
+        "rank_1": 203,
+        "rank_2": 173,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:front:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 900,
+        "rank_0": 322,
+        "hit_hp": 676,
+        "rank_3": 176,
+        "combo": 159,
+        "mark_set": 150,
+        "mark_used": 126,
+        "rank_1": 236,
+        "rank_2": 166,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:front:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 900,
+        "rank_0": 322,
+        "hit_hp": 676,
+        "rank_3": 176,
+        "combo": 159,
+        "mark_set": 150,
+        "mark_used": 126,
+        "rank_1": 236,
+        "rank_2": 166,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:protect:front": {
+      "outcomes": {
+        "1": 7,
+        "0": 8,
+        "-1": 5
+      },
+      "coverage": {
+        "reserve": 90,
+        "target_hp": 1033,
+        "rank_0": 554,
+        "hit_hp": 782,
+        "rank_1": 449,
+        "mark_set": 247,
+        "mark_used": 202,
+        "rank_2": 30,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:protect:protect": {
+      "outcomes": {
+        "0": 9,
+        "-1": 5,
+        "1": 6
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 869,
+        "rank_1": 647,
+        "intercept": 229,
+        "hit_hp": 655,
+        "mark_set": 247,
+        "mark_used": 187,
+        "rank_0": 222,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:protect:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 199,
+        "rank_3": 137,
+        "target_hp": 660,
+        "rank_1": 385,
+        "hit_hp": 477,
+        "rank_2": 131,
+        "hit_arm": 107,
+        "mark_set": 217,
+        "target_leg": 186,
+        "hit_leg": 113,
+        "mark_used": 174,
+        "rank_0": 392,
+        "intercept": 102,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 18,
+        "0": 2
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 854,
+        "rank_3": 245,
+        "hit_hp": 631,
+        "rank_1": 397,
+        "move": 178,
+        "mark_set": 126,
+        "mark_used": 116,
+        "rank_2": 206,
+        "objective_hold": 20,
+        "intercept": 5,
+        "rank_0": 6
+      }
+    },
+    "A:hold:protect:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 830,
+        "rank_3": 195,
+        "hit_hp": 625,
+        "rank_1": 315,
+        "combo": 97,
+        "mark_set": 156,
+        "mark_used": 124,
+        "rank_2": 215,
+        "intercept": 29,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:protect:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 830,
+        "rank_3": 195,
+        "hit_hp": 625,
+        "rank_1": 315,
+        "combo": 97,
+        "mark_set": 156,
+        "mark_used": 124,
+        "rank_2": 215,
+        "intercept": 29,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:front": {
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "target_arm": 207,
+        "rank_3": 147,
+        "target_hp": 834,
+        "rank_0": 531,
+        "hit_hp": 581,
+        "rank_2": 138,
+        "hit_arm": 114,
+        "mark_set": 198,
+        "rank_1": 402,
+        "mark_used": 160,
+        "target_leg": 177,
+        "hit_leg": 108,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:protect": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 180,
+        "rank_3": 149,
+        "target_leg": 188,
+        "rank_1": 408,
+        "intercept": 98,
+        "hit_leg": 115,
+        "target_hp": 684,
+        "hit_hp": 483,
+        "rank_0": 347,
+        "hit_arm": 97,
+        "mark_set": 190,
+        "rank_2": 148,
+        "mark_used": 151,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 326,
+        "target_leg": 426,
+        "rank_1": 333,
+        "hit_leg": 258,
+        "rank_0": 321,
+        "hit_arm": 211,
+        "target_hp": 438,
+        "hit_hp": 295,
+        "rank_2": 297,
+        "mark_set": 177,
+        "mark_used": 138,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 17,
+        "0": 3
+      },
+      "coverage": {
+        "target_arm": 186,
+        "rank_3": 467,
+        "target_hp": 646,
+        "hit_hp": 442,
+        "move": 190,
+        "target_leg": 205,
+        "rank_0": 148,
+        "hit_leg": 129,
+        "hit_arm": 111,
+        "mark_set": 131,
+        "rank_2": 279,
+        "mark_used": 112,
+        "rank_1": 143,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:combo": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 182,
+        "rank_3": 348,
+        "target_hp": 667,
+        "hit_hp": 463,
+        "combo": 158,
+        "rank_2": 345,
+        "hit_arm": 103,
+        "rank_0": 133,
+        "mark_set": 145,
+        "target_leg": 159,
+        "hit_leg": 98,
+        "mark_used": 127,
+        "rank_1": 182,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:diverse:adaptive": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 182,
+        "rank_3": 348,
+        "target_hp": 667,
+        "hit_hp": 463,
+        "combo": 158,
+        "rank_2": 345,
+        "hit_arm": 103,
+        "rank_0": 133,
+        "mark_set": 145,
+        "target_leg": 159,
+        "hit_leg": 98,
+        "mark_used": 127,
+        "rank_1": 182,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:maneuver:front": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 986,
+        "rank_3": 242,
+        "hit_hp": 739,
+        "rank_0": 356,
+        "move": 151,
+        "mark_set": 147,
+        "mark_used": 127,
+        "rank_1": 202,
+        "rank_2": 186,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:maneuver:protect": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 860,
+        "rank_3": 259,
+        "hit_hp": 632,
+        "move": 176,
+        "rank_1": 396,
+        "mark_set": 127,
+        "mark_used": 122,
+        "rank_2": 195,
+        "intercept": 2,
+        "objective_hold": 20,
+        "rank_0": 10
+      }
+    },
+    "A:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 16,
+        "1": 4
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 446,
+        "hit_hp": 459,
+        "target_arm": 196,
+        "move": 194,
+        "target_leg": 188,
+        "rank_0": 126,
+        "hit_leg": 122,
+        "hit_arm": 112,
+        "mark_set": 132,
+        "rank_1": 153,
+        "rank_2": 295,
+        "mark_used": 115,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 920,
+        "rank_3": 920,
+        "hit_hp": 690,
+        "move": 360,
+        "mark_set": 151,
+        "mark_used": 147,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:maneuver:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 848,
+        "rank_3": 616,
+        "hit_hp": 629,
+        "move": 171,
+        "combo": 160,
+        "mark_set": 133,
+        "mark_used": 113,
+        "rank_2": 232,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:maneuver:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 848,
+        "rank_3": 616,
+        "hit_hp": 629,
+        "move": 171,
+        "combo": 160,
+        "mark_set": 133,
+        "mark_used": 113,
+        "rank_2": 232,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:combo:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 915,
+        "rank_3": 183,
+        "hit_hp": 687,
+        "rank_0": 317,
+        "combo": 158,
+        "mark_set": 154,
+        "mark_used": 126,
+        "rank_2": 184,
+        "rank_1": 231,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:combo:protect": {
+      "outcomes": {
+        "1": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 828,
+        "rank_3": 195,
+        "hit_hp": 610,
+        "combo": 102,
+        "rank_1": 325,
+        "mark_set": 158,
+        "mark_used": 128,
+        "rank_2": 212,
+        "rank_0": 96,
+        "intercept": 30,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:combo:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 650,
+        "rank_3": 307,
+        "hit_hp": 454,
+        "target_arm": 176,
+        "combo": 158,
+        "target_leg": 172,
+        "hit_leg": 104,
+        "rank_0": 123,
+        "mark_set": 131,
+        "hit_arm": 101,
+        "rank_2": 389,
+        "mark_used": 113,
+        "rank_1": 179,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:combo:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 845,
+        "rank_3": 607,
+        "hit_hp": 619,
+        "combo": 159,
+        "move": 165,
+        "mark_set": 128,
+        "mark_used": 113,
+        "rank_2": 230,
+        "objective_hold": 20,
+        "rank_1": 8
+      }
+    },
+    "A:hold:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:adaptive:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 915,
+        "rank_3": 183,
+        "hit_hp": 687,
+        "rank_0": 317,
+        "combo": 158,
+        "mark_set": 154,
+        "mark_used": 126,
+        "rank_2": 184,
+        "rank_1": 231,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:adaptive:protect": {
+      "outcomes": {
+        "1": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 828,
+        "rank_3": 195,
+        "hit_hp": 610,
+        "combo": 102,
+        "rank_1": 325,
+        "mark_set": 158,
+        "mark_used": 128,
+        "rank_2": 212,
+        "rank_0": 96,
+        "intercept": 30,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:adaptive:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 650,
+        "rank_3": 307,
+        "hit_hp": 454,
+        "target_arm": 176,
+        "combo": 158,
+        "target_leg": 172,
+        "hit_leg": 104,
+        "rank_0": 123,
+        "mark_set": 131,
+        "hit_arm": 101,
+        "rank_2": 389,
+        "mark_used": 113,
+        "rank_1": 179,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:adaptive:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 845,
+        "rank_3": 607,
+        "hit_hp": 619,
+        "combo": 159,
+        "move": 165,
+        "mark_set": 128,
+        "mark_used": 113,
+        "rank_2": 230,
+        "objective_hold": 20,
+        "rank_1": 8
+      }
+    },
+    "A:hold:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_hold": 20
+      }
+    },
+    "A:hold:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_hold": 20
+      }
+    },
+    "A:escort:front:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 1121,
+        "rank_0": 637,
+        "hit_hp": 843,
+        "mark_set": 242,
+        "mark_used": 191,
+        "rank_1": 448,
+        "rank_2": 36,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:front:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 89,
+        "target_hp": 1038,
+        "rank_0": 559,
+        "hit_hp": 784,
+        "rank_1": 458,
+        "mark_set": 248,
+        "mark_used": 202,
+        "rank_2": 21,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:front:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 840,
+        "rank_0": 474,
+        "hit_hp": 592,
+        "target_arm": 179,
+        "rank_3": 145,
+        "target_leg": 191,
+        "hit_leg": 122,
+        "rank_2": 140,
+        "hit_arm": 89,
+        "mark_set": 207,
+        "mark_used": 162,
+        "rank_1": 451,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 13,
+        "1": 7
+      },
+      "coverage": {
+        "target_hp": 988,
+        "rank_0": 356,
+        "hit_hp": 736,
+        "rank_3": 256,
+        "move": 153,
+        "mark_set": 130,
+        "mark_used": 119,
+        "rank_1": 203,
+        "rank_2": 173,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:front:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 900,
+        "rank_0": 322,
+        "hit_hp": 676,
+        "rank_3": 176,
+        "combo": 159,
+        "mark_set": 150,
+        "mark_used": 126,
+        "rank_1": 236,
+        "rank_2": 166,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:front:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 900,
+        "rank_0": 322,
+        "hit_hp": 676,
+        "rank_3": 176,
+        "combo": 159,
+        "mark_set": 150,
+        "mark_used": 126,
+        "rank_1": 236,
+        "rank_2": 166,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:protect:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 90,
+        "target_hp": 1033,
+        "rank_0": 554,
+        "hit_hp": 782,
+        "rank_1": 449,
+        "mark_set": 247,
+        "mark_used": 202,
+        "rank_2": 30,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:protect:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 869,
+        "rank_1": 647,
+        "intercept": 229,
+        "hit_hp": 655,
+        "mark_set": 247,
+        "mark_used": 187,
+        "rank_0": 222,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 199,
+        "rank_3": 137,
+        "target_hp": 660,
+        "rank_1": 385,
+        "hit_hp": 477,
+        "rank_2": 131,
+        "hit_arm": 107,
+        "mark_set": 217,
+        "target_leg": 186,
+        "hit_leg": 113,
+        "mark_used": 174,
+        "rank_0": 392,
+        "intercept": 102,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 854,
+        "rank_3": 245,
+        "hit_hp": 631,
+        "rank_1": 397,
+        "move": 178,
+        "mark_set": 126,
+        "mark_used": 116,
+        "rank_2": 206,
+        "objective_escort": 20,
+        "intercept": 5,
+        "rank_0": 6
+      }
+    },
+    "A:escort:protect:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 830,
+        "rank_3": 195,
+        "hit_hp": 625,
+        "rank_1": 315,
+        "combo": 97,
+        "mark_set": 156,
+        "mark_used": 124,
+        "rank_2": 215,
+        "intercept": 29,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:protect:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 830,
+        "rank_3": 195,
+        "hit_hp": 625,
+        "rank_1": 315,
+        "combo": 97,
+        "mark_set": 156,
+        "mark_used": 124,
+        "rank_2": 215,
+        "intercept": 29,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 207,
+        "rank_3": 147,
+        "target_hp": 834,
+        "rank_0": 531,
+        "hit_hp": 581,
+        "rank_2": 138,
+        "hit_arm": 114,
+        "mark_set": 198,
+        "rank_1": 402,
+        "mark_used": 160,
+        "target_leg": 177,
+        "hit_leg": 108,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 180,
+        "rank_3": 149,
+        "target_leg": 188,
+        "rank_1": 408,
+        "intercept": 98,
+        "hit_leg": 115,
+        "target_hp": 684,
+        "hit_hp": 483,
+        "rank_0": 347,
+        "hit_arm": 97,
+        "mark_set": 190,
+        "rank_2": 148,
+        "mark_used": 151,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 326,
+        "target_leg": 426,
+        "rank_1": 333,
+        "hit_leg": 258,
+        "rank_0": 321,
+        "hit_arm": 211,
+        "target_hp": 438,
+        "hit_hp": 295,
+        "rank_2": 297,
+        "mark_set": 177,
+        "mark_used": 138,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 16,
+        "1": 4
+      },
+      "coverage": {
+        "target_arm": 186,
+        "rank_3": 467,
+        "target_hp": 646,
+        "hit_hp": 442,
+        "move": 190,
+        "target_leg": 205,
+        "rank_0": 148,
+        "hit_leg": 129,
+        "hit_arm": 111,
+        "mark_set": 131,
+        "rank_2": 279,
+        "mark_used": 112,
+        "rank_1": 143,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 182,
+        "rank_3": 348,
+        "target_hp": 667,
+        "hit_hp": 463,
+        "combo": 158,
+        "rank_2": 345,
+        "hit_arm": 103,
+        "rank_0": 133,
+        "mark_set": 145,
+        "target_leg": 159,
+        "hit_leg": 98,
+        "mark_used": 127,
+        "rank_1": 182,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:diverse:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 182,
+        "rank_3": 348,
+        "target_hp": 667,
+        "hit_hp": 463,
+        "combo": 158,
+        "rank_2": 345,
+        "hit_arm": 103,
+        "rank_0": 133,
+        "mark_set": 145,
+        "target_leg": 159,
+        "hit_leg": 98,
+        "mark_used": 127,
+        "rank_1": 182,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:maneuver:front": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 986,
+        "rank_3": 242,
+        "hit_hp": 739,
+        "rank_0": 356,
+        "move": 151,
+        "mark_set": 147,
+        "mark_used": 127,
+        "rank_1": 202,
+        "rank_2": 186,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 860,
+        "rank_3": 259,
+        "hit_hp": 632,
+        "move": 176,
+        "rank_1": 396,
+        "mark_set": 127,
+        "mark_used": 122,
+        "rank_2": 195,
+        "intercept": 2,
+        "objective_escort": 20,
+        "rank_0": 10
+      }
+    },
+    "A:escort:maneuver:diverse": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 446,
+        "hit_hp": 459,
+        "target_arm": 196,
+        "move": 194,
+        "target_leg": 188,
+        "rank_0": 126,
+        "hit_leg": 122,
+        "hit_arm": 112,
+        "mark_set": 132,
+        "rank_1": 153,
+        "rank_2": 295,
+        "mark_used": 115,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 920,
+        "rank_3": 920,
+        "hit_hp": 690,
+        "move": 360,
+        "mark_set": 151,
+        "mark_used": 147,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:maneuver:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 848,
+        "rank_3": 616,
+        "hit_hp": 629,
+        "move": 171,
+        "combo": 160,
+        "mark_set": 133,
+        "mark_used": 113,
+        "rank_2": 232,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:maneuver:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 848,
+        "rank_3": 616,
+        "hit_hp": 629,
+        "move": 171,
+        "combo": 160,
+        "mark_set": 133,
+        "mark_used": 113,
+        "rank_2": 232,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:combo:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 915,
+        "rank_3": 183,
+        "hit_hp": 687,
+        "rank_0": 317,
+        "combo": 158,
+        "mark_set": 154,
+        "mark_used": 126,
+        "rank_2": 184,
+        "rank_1": 231,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:combo:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 828,
+        "rank_3": 195,
+        "hit_hp": 610,
+        "combo": 102,
+        "rank_1": 325,
+        "mark_set": 158,
+        "mark_used": 128,
+        "rank_2": 212,
+        "rank_0": 96,
+        "intercept": 30,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:combo:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 650,
+        "rank_3": 307,
+        "hit_hp": 454,
+        "target_arm": 176,
+        "combo": 158,
+        "target_leg": 172,
+        "hit_leg": 104,
+        "rank_0": 123,
+        "mark_set": 131,
+        "hit_arm": 101,
+        "rank_2": 389,
+        "mark_used": 113,
+        "rank_1": 179,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:combo:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 845,
+        "rank_3": 607,
+        "hit_hp": 619,
+        "combo": 159,
+        "move": 165,
+        "mark_set": 128,
+        "mark_used": 113,
+        "rank_2": 230,
+        "objective_escort": 20,
+        "rank_1": 8
+      }
+    },
+    "A:escort:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:adaptive:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 915,
+        "rank_3": 183,
+        "hit_hp": 687,
+        "rank_0": 317,
+        "combo": 158,
+        "mark_set": 154,
+        "mark_used": 126,
+        "rank_2": 184,
+        "rank_1": 231,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:adaptive:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 828,
+        "rank_3": 195,
+        "hit_hp": 610,
+        "combo": 102,
+        "rank_1": 325,
+        "mark_set": 158,
+        "mark_used": 128,
+        "rank_2": 212,
+        "rank_0": 96,
+        "intercept": 30,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:adaptive:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 650,
+        "rank_3": 307,
+        "hit_hp": 454,
+        "target_arm": 176,
+        "combo": 158,
+        "target_leg": 172,
+        "hit_leg": 104,
+        "rank_0": 123,
+        "mark_set": 131,
+        "hit_arm": 101,
+        "rank_2": 389,
+        "mark_used": 113,
+        "rank_1": 179,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:adaptive:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 845,
+        "rank_3": 607,
+        "hit_hp": 619,
+        "combo": 159,
+        "move": 165,
+        "mark_set": 128,
+        "mark_used": 113,
+        "rank_2": 230,
+        "objective_escort": 20,
+        "rank_1": 8
+      }
+    },
+    "A:escort:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_escort": 20
+      }
+    },
+    "A:escort:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 742,
+        "rank_3": 361,
+        "hit_hp": 559,
+        "combo": 274,
+        "mark_set": 60,
+        "mark_used": 59,
+        "rank_2": 320,
+        "rank_1": 61,
+        "objective_escort": 20
+      }
+    },
+    "B:eliminate:front:front": {
+      "outcomes": {
+        "-1": 13,
+        "0": 6,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1772,
+        "rank_0": 580,
+        "hit_hp": 1359,
+        "mark_set": 587,
+        "mark_used": 492,
+        "rank_1": 460,
+        "rank_2": 439,
+        "rank_3": 293
+      }
+    },
+    "B:eliminate:front:protect": {
+      "outcomes": {
+        "-1": 7,
+        "0": 12,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1723,
+        "rank_0": 595,
+        "hit_hp": 1311,
+        "rank_1": 443,
+        "mark_set": 554,
+        "mark_used": 471,
+        "rank_2": 409,
+        "rank_3": 276
+      }
+    },
+    "B:eliminate:front:diverse": {
+      "outcomes": {
+        "0": 14,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 1529,
+        "rank_0": 518,
+        "hit_hp": 1088,
+        "target_arm": 281,
+        "rank_3": 549,
+        "target_leg": 277,
+        "hit_leg": 171,
+        "rank_2": 491,
+        "hit_arm": 143,
+        "mark_set": 413,
+        "mark_used": 330,
+        "rank_1": 529
+      }
+    },
+    "B:eliminate:front:maneuver": {
+      "outcomes": {
+        "-1": 13,
+        "0": 5,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1785,
+        "rank_0": 511,
+        "hit_hp": 1359,
+        "rank_3": 265,
+        "move": 257,
+        "mark_set": 222,
+        "mark_used": 204,
+        "rank_1": 649,
+        "rank_2": 360
+      }
+    },
+    "B:eliminate:front:combo": {
+      "outcomes": {
+        "1": 17,
+        "-1": 3
+      },
+      "coverage": {
+        "target_hp": 1483,
+        "rank_0": 589,
+        "hit_hp": 1122,
+        "rank_3": 173,
+        "combo": 214,
+        "mark_set": 292,
+        "mark_used": 270,
+        "rank_2": 290,
+        "rank_1": 431
+      }
+    },
+    "B:eliminate:front:adaptive": {
+      "outcomes": {
+        "1": 15,
+        "-1": 5
+      },
+      "coverage": {
+        "target_hp": 1473,
+        "rank_0": 571,
+        "hit_hp": 1121,
+        "rank_3": 177,
+        "combo": 214,
+        "mark_set": 287,
+        "mark_used": 263,
+        "rank_2": 294,
+        "rank_1": 431,
+        "recover": 29
+      }
+    },
+    "B:eliminate:protect:front": {
+      "outcomes": {
+        "1": 12,
+        "-1": 7,
+        "0": 1
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1710,
+        "rank_0": 589,
+        "hit_hp": 1307,
+        "rank_1": 453,
+        "mark_set": 545,
+        "mark_used": 462,
+        "rank_2": 417,
+        "rank_3": 251
+      }
+    },
+    "B:eliminate:protect:protect": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 473,
+        "target_hp": 1722,
+        "rank_1": 637,
+        "intercept": 226,
+        "hit_hp": 1312,
+        "mark_set": 621,
+        "mark_used": 523,
+        "rank_0": 500,
+        "rank_2": 406,
+        "rank_3": 179
+      }
+    },
+    "B:eliminate:protect:diverse": {
+      "outcomes": {
+        "1": 2,
+        "0": 4,
+        "-1": 14
+      },
+      "coverage": {
+        "reserve": 300,
+        "target_arm": 339,
+        "rank_3": 352,
+        "target_hp": 1345,
+        "rank_1": 568,
+        "hit_hp": 987,
+        "rank_2": 488,
+        "hit_arm": 193,
+        "mark_set": 472,
+        "target_leg": 343,
+        "hit_leg": 217,
+        "mark_used": 410,
+        "rank_0": 619,
+        "intercept": 190
+      }
+    },
+    "B:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      },
+      "coverage": {
+        "reserve": 390,
+        "target_hp": 1648,
+        "rank_3": 230,
+        "hit_hp": 1236,
+        "rank_1": 923,
+        "move": 360,
+        "mark_set": 252,
+        "mark_used": 236,
+        "rank_2": 235,
+        "intercept": 163,
+        "rank_0": 260
+      }
+    },
+    "B:eliminate:protect:combo": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "reserve": 341,
+        "target_hp": 1420,
+        "rank_3": 187,
+        "hit_hp": 1079,
+        "rank_1": 600,
+        "combo": 92,
+        "mark_set": 284,
+        "mark_used": 256,
+        "rank_2": 223,
+        "intercept": 142,
+        "rank_0": 410
+      }
+    },
+    "B:eliminate:protect:adaptive": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "reserve": 348,
+        "target_hp": 1407,
+        "rank_3": 187,
+        "hit_hp": 1070,
+        "rank_1": 592,
+        "combo": 92,
+        "mark_set": 282,
+        "mark_used": 254,
+        "rank_2": 222,
+        "intercept": 138,
+        "rank_0": 406,
+        "recover": 30
+      }
+    },
+    "B:eliminate:diverse:front": {
+      "outcomes": {
+        "1": 12,
+        "-1": 7,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 284,
+        "rank_3": 534,
+        "target_hp": 1572,
+        "rank_0": 557,
+        "hit_hp": 1090,
+        "rank_2": 513,
+        "hit_arm": 163,
+        "mark_set": 433,
+        "rank_1": 525,
+        "mark_used": 354,
+        "target_leg": 273,
+        "hit_leg": 166
+      }
+    },
+    "B:eliminate:diverse:protect": {
+      "outcomes": {
+        "-1": 14,
+        "1": 3,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 325,
+        "target_arm": 354,
+        "rank_3": 351,
+        "target_leg": 343,
+        "rank_1": 571,
+        "intercept": 200,
+        "hit_leg": 218,
+        "target_hp": 1363,
+        "hit_hp": 967,
+        "rank_0": 627,
+        "hit_arm": 189,
+        "mark_set": 453,
+        "rank_2": 511,
+        "mark_used": 393
+      }
+    },
+    "B:eliminate:diverse:diverse": {
+      "outcomes": {
+        "1": 5,
+        "-1": 8,
+        "0": 7
+      },
+      "coverage": {
+        "target_arm": 835,
+        "rank_3": 584,
+        "target_leg": 848,
+        "rank_1": 604,
+        "hit_leg": 496,
+        "rank_0": 745,
+        "hit_arm": 439,
+        "target_hp": 845,
+        "hit_hp": 601,
+        "rank_2": 595,
+        "mark_set": 357,
+        "mark_used": 319
+      }
+    },
+    "B:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "-1": 14,
+        "0": 5,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 328,
+        "rank_3": 563,
+        "target_hp": 1276,
+        "hit_hp": 898,
+        "move": 336,
+        "target_leg": 376,
+        "rank_0": 324,
+        "hit_leg": 235,
+        "hit_arm": 194,
+        "mark_set": 209,
+        "rank_2": 561,
+        "mark_used": 194,
+        "rank_1": 532
+      }
+    },
+    "B:eliminate:diverse:combo": {
+      "outcomes": {
+        "1": 13,
+        "-1": 6,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 257,
+        "rank_3": 385,
+        "target_hp": 1239,
+        "hit_hp": 870,
+        "combo": 257,
+        "rank_2": 394,
+        "hit_arm": 142,
+        "rank_0": 522,
+        "mark_set": 263,
+        "target_leg": 242,
+        "hit_leg": 152,
+        "mark_used": 241,
+        "rank_1": 437
+      }
+    },
+    "B:eliminate:diverse:adaptive": {
+      "outcomes": {
+        "1": 14,
+        "-1": 5,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 258,
+        "rank_3": 383,
+        "target_hp": 1223,
+        "hit_hp": 865,
+        "combo": 255,
+        "rank_2": 400,
+        "hit_arm": 146,
+        "rank_0": 504,
+        "mark_set": 263,
+        "target_leg": 245,
+        "hit_leg": 153,
+        "mark_used": 240,
+        "rank_1": 439,
+        "recover": 39
+      }
+    },
+    "B:eliminate:maneuver:front": {
+      "outcomes": {
+        "-1": 11,
+        "1": 6,
+        "0": 3
+      },
+      "coverage": {
+        "target_hp": 1815,
+        "rank_3": 274,
+        "hit_hp": 1375,
+        "rank_0": 511,
+        "move": 255,
+        "mark_set": 224,
+        "mark_used": 207,
+        "rank_1": 623,
+        "rank_2": 407
+      }
+    },
+    "B:eliminate:maneuver:protect": {
+      "outcomes": {
+        "0": 7,
+        "-1": 13
+      },
+      "coverage": {
+        "reserve": 393,
+        "target_hp": 1626,
+        "rank_3": 240,
+        "hit_hp": 1232,
+        "move": 315,
+        "rank_1": 877,
+        "mark_set": 261,
+        "mark_used": 242,
+        "rank_2": 282,
+        "intercept": 183,
+        "rank_0": 227
+      }
+    },
+    "B:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1295,
+        "rank_3": 562,
+        "hit_hp": 910,
+        "target_arm": 332,
+        "move": 338,
+        "target_leg": 320,
+        "rank_0": 303,
+        "hit_leg": 210,
+        "hit_arm": 191,
+        "mark_set": 214,
+        "rank_1": 571,
+        "rank_2": 511,
+        "mark_used": 198
+      }
+    },
+    "B:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 7,
+        "0": 7,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 1987,
+        "rank_3": 1611,
+        "hit_hp": 1494,
+        "move": 671,
+        "mark_set": 372,
+        "mark_used": 329,
+        "rank_2": 242,
+        "rank_1": 74,
+        "rank_0": 60
+      }
+    },
+    "B:eliminate:maneuver:combo": {
+      "outcomes": {
+        "1": 6,
+        "0": 4,
+        "-1": 10
+      },
+      "coverage": {
+        "target_hp": 1678,
+        "rank_3": 670,
+        "hit_hp": 1262,
+        "move": 295,
+        "combo": 171,
+        "mark_set": 260,
+        "mark_used": 233,
+        "rank_2": 455,
+        "rank_1": 346,
+        "rank_0": 207
+      }
+    },
+    "B:eliminate:maneuver:adaptive": {
+      "outcomes": {
+        "1": 7,
+        "0": 5,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1666,
+        "rank_3": 668,
+        "hit_hp": 1255,
+        "move": 293,
+        "combo": 171,
+        "mark_set": 259,
+        "mark_used": 235,
+        "rank_2": 452,
+        "rank_1": 335,
+        "rank_0": 211,
+        "recover": 25
+      }
+    },
+    "B:eliminate:combo:front": {
+      "outcomes": {
+        "0": 10,
+        "1": 3,
+        "-1": 7
+      },
+      "coverage": {
+        "target_hp": 1493,
+        "rank_3": 239,
+        "hit_hp": 1132,
+        "rank_0": 495,
+        "combo": 196,
+        "mark_set": 291,
+        "mark_used": 252,
+        "rank_2": 330,
+        "rank_1": 429
+      }
+    },
+    "B:eliminate:combo:protect": {
+      "outcomes": {
+        "0": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 343,
+        "target_hp": 1410,
+        "rank_3": 181,
+        "hit_hp": 1074,
+        "combo": 95,
+        "rank_1": 577,
+        "mark_set": 291,
+        "mark_used": 267,
+        "rank_2": 192,
+        "rank_0": 460,
+        "intercept": 127
+      }
+    },
+    "B:eliminate:combo:diverse": {
+      "outcomes": {
+        "0": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 1180,
+        "rank_3": 352,
+        "hit_hp": 838,
+        "target_arm": 252,
+        "combo": 288,
+        "target_leg": 250,
+        "hit_leg": 157,
+        "rank_0": 518,
+        "mark_set": 242,
+        "hit_arm": 145,
+        "rank_2": 379,
+        "mark_used": 219,
+        "rank_1": 433
+      }
+    },
+    "B:eliminate:combo:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 5,
+        "0": 5
+      },
+      "coverage": {
+        "target_hp": 1623,
+        "rank_3": 705,
+        "hit_hp": 1214,
+        "combo": 172,
+        "move": 299,
+        "mark_set": 240,
+        "mark_used": 221,
+        "rank_2": 391,
+        "rank_1": 274,
+        "rank_0": 253
+      }
+    },
+    "B:eliminate:combo:combo": {
+      "outcomes": {
+        "0": 3,
+        "-1": 15,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1459,
+        "rank_3": 347,
+        "hit_hp": 1102,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 340,
+        "rank_1": 469,
+        "rank_0": 303
+      }
+    },
+    "B:eliminate:combo:adaptive": {
+      "outcomes": {
+        "0": 4,
+        "-1": 13,
+        "1": 3
+      },
+      "coverage": {
+        "target_hp": 1430,
+        "rank_3": 347,
+        "hit_hp": 1089,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 340,
+        "rank_1": 462,
+        "rank_0": 281,
+        "recover": 27
+      }
+    },
+    "B:eliminate:adaptive:front": {
+      "outcomes": {
+        "0": 9,
+        "1": 3,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1481,
+        "rank_3": 239,
+        "hit_hp": 1127,
+        "rank_0": 482,
+        "combo": 196,
+        "mark_set": 284,
+        "mark_used": 246,
+        "rank_2": 333,
+        "rank_1": 427,
+        "recover": 21
+      }
+    },
+    "B:eliminate:adaptive:protect": {
+      "outcomes": {
+        "0": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 353,
+        "target_hp": 1401,
+        "rank_3": 181,
+        "hit_hp": 1068,
+        "combo": 95,
+        "rank_1": 577,
+        "mark_set": 289,
+        "mark_used": 266,
+        "rank_2": 192,
+        "rank_0": 451,
+        "intercept": 127,
+        "recover": 37
+      }
+    },
+    "B:eliminate:adaptive:diverse": {
+      "outcomes": {
+        "0": 14,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 1167,
+        "rank_3": 350,
+        "hit_hp": 828,
+        "target_arm": 255,
+        "combo": 285,
+        "target_leg": 255,
+        "hit_leg": 159,
+        "rank_0": 512,
+        "mark_set": 242,
+        "hit_arm": 148,
+        "rank_2": 378,
+        "mark_used": 220,
+        "rank_1": 437,
+        "recover": 33
+      }
+    },
+    "B:eliminate:adaptive:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 6,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 1601,
+        "rank_3": 698,
+        "hit_hp": 1204,
+        "combo": 172,
+        "move": 295,
+        "mark_set": 241,
+        "mark_used": 223,
+        "rank_2": 385,
+        "rank_1": 274,
+        "rank_0": 244,
+        "recover": 19
+      }
+    },
+    "B:eliminate:adaptive:combo": {
+      "outcomes": {
+        "0": 3,
+        "-1": 14,
+        "1": 3
+      },
+      "coverage": {
+        "target_hp": 1440,
+        "rank_3": 347,
+        "hit_hp": 1091,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 340,
+        "rank_1": 465,
+        "rank_0": 288,
+        "recover": 27
+      }
+    },
+    "B:eliminate:adaptive:adaptive": {
+      "outcomes": {
+        "0": 3,
+        "-1": 15,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1416,
+        "rank_3": 347,
+        "hit_hp": 1079,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 340,
+        "rank_1": 460,
+        "rank_0": 269,
+        "recover": 56
+      }
+    },
+    "B:hold:front:front": {
+      "outcomes": {
+        "0": 9,
+        "-1": 6,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1095,
+        "rank_0": 580,
+        "hit_hp": 853,
+        "mark_set": 247,
+        "mark_used": 195,
+        "rank_1": 436,
+        "rank_2": 79,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:front:protect": {
+      "outcomes": {
+        "-1": 4,
+        "0": 13,
+        "1": 3
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1022,
+        "rank_0": 526,
+        "hit_hp": 798,
+        "rank_1": 436,
+        "mark_set": 251,
+        "mark_used": 201,
+        "rank_2": 60,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:front:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 826,
+        "rank_0": 431,
+        "hit_hp": 609,
+        "target_arm": 182,
+        "rank_3": 134,
+        "target_leg": 175,
+        "hit_leg": 110,
+        "rank_2": 184,
+        "hit_arm": 92,
+        "mark_set": 206,
+        "mark_used": 155,
+        "rank_1": 434,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:front:maneuver": {
+      "outcomes": {
+        "0": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 972,
+        "rank_0": 316,
+        "hit_hp": 755,
+        "rank_3": 235,
+        "move": 146,
+        "mark_set": 142,
+        "mark_used": 127,
+        "rank_1": 231,
+        "rank_2": 190,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:front:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:front:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:protect:front": {
+      "outcomes": {
+        "1": 10,
+        "0": 8,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1022,
+        "rank_0": 535,
+        "hit_hp": 793,
+        "rank_1": 435,
+        "mark_set": 253,
+        "mark_used": 203,
+        "rank_2": 52,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:protect:protect": {
+      "outcomes": {
+        "0": 9,
+        "-1": 5,
+        "1": 6
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 864,
+        "rank_1": 633,
+        "intercept": 224,
+        "hit_hp": 664,
+        "mark_set": 249,
+        "mark_used": 189,
+        "rank_0": 231,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:protect:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 193,
+        "rank_3": 144,
+        "target_hp": 655,
+        "rank_1": 364,
+        "hit_hp": 501,
+        "rank_2": 132,
+        "hit_arm": 109,
+        "mark_set": 227,
+        "target_leg": 184,
+        "hit_leg": 115,
+        "mark_used": 186,
+        "rank_0": 392,
+        "intercept": 100,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 17,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 846,
+        "rank_3": 230,
+        "hit_hp": 650,
+        "rank_1": 399,
+        "move": 177,
+        "mark_set": 134,
+        "mark_used": 123,
+        "rank_2": 208,
+        "intercept": 12,
+        "objective_hold": 20,
+        "rank_0": 9
+      }
+    },
+    "B:hold:protect:combo": {
+      "outcomes": {
+        "0": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:protect:adaptive": {
+      "outcomes": {
+        "0": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_arm": 192,
+        "rank_3": 142,
+        "target_hp": 827,
+        "rank_0": 452,
+        "hit_hp": 613,
+        "rank_2": 183,
+        "hit_arm": 109,
+        "mark_set": 210,
+        "rank_1": 417,
+        "mark_used": 160,
+        "target_leg": 175,
+        "hit_leg": 102,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:protect": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 189,
+        "rank_3": 138,
+        "target_leg": 175,
+        "rank_1": 383,
+        "intercept": 104,
+        "hit_leg": 110,
+        "target_hp": 675,
+        "hit_hp": 499,
+        "rank_0": 379,
+        "hit_arm": 103,
+        "mark_set": 210,
+        "rank_2": 139,
+        "mark_used": 173,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 324,
+        "target_leg": 424,
+        "rank_1": 334,
+        "hit_leg": 273,
+        "rank_0": 320,
+        "hit_arm": 221,
+        "target_hp": 437,
+        "hit_hp": 321,
+        "rank_2": 296,
+        "mark_set": 187,
+        "mark_used": 148,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_arm": 180,
+        "rank_3": 418,
+        "target_hp": 638,
+        "hit_hp": 471,
+        "move": 189,
+        "target_leg": 198,
+        "rank_0": 139,
+        "hit_leg": 127,
+        "hit_arm": 109,
+        "mark_set": 126,
+        "rank_2": 323,
+        "mark_used": 115,
+        "rank_1": 136,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:combo": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 174,
+        "rank_3": 325,
+        "target_hp": 658,
+        "hit_hp": 485,
+        "combo": 157,
+        "rank_2": 316,
+        "hit_arm": 101,
+        "rank_0": 125,
+        "mark_set": 154,
+        "target_leg": 154,
+        "hit_leg": 103,
+        "mark_used": 130,
+        "rank_1": 220,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:diverse:adaptive": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 174,
+        "rank_3": 325,
+        "target_hp": 658,
+        "hit_hp": 485,
+        "combo": 157,
+        "rank_2": 316,
+        "hit_arm": 101,
+        "rank_0": 125,
+        "mark_set": 154,
+        "target_leg": 154,
+        "hit_leg": 103,
+        "mark_used": 130,
+        "rank_1": 220,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:maneuver:front": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 970,
+        "rank_3": 226,
+        "hit_hp": 749,
+        "rank_0": 328,
+        "move": 146,
+        "mark_set": 144,
+        "mark_used": 124,
+        "rank_1": 213,
+        "rank_2": 203,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:maneuver:protect": {
+      "outcomes": {
+        "-1": 13,
+        "1": 7
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 849,
+        "rank_3": 240,
+        "hit_hp": 658,
+        "move": 164,
+        "rank_1": 366,
+        "mark_set": 145,
+        "mark_used": 133,
+        "rank_2": 203,
+        "intercept": 7,
+        "objective_hold": 20,
+        "rank_0": 40
+      }
+    },
+    "B:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 14,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 628,
+        "rank_3": 400,
+        "hit_hp": 468,
+        "target_arm": 190,
+        "move": 189,
+        "target_leg": 186,
+        "rank_0": 120,
+        "hit_leg": 123,
+        "hit_arm": 113,
+        "mark_set": 139,
+        "rank_1": 158,
+        "rank_2": 326,
+        "mark_used": 129,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 918,
+        "rank_3": 910,
+        "hit_hp": 710,
+        "move": 358,
+        "mark_set": 151,
+        "mark_used": 149,
+        "objective_hold": 20,
+        "rank_2": 8
+      }
+    },
+    "B:hold:maneuver:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_hold": 20,
+        "rank_1": 12
+      }
+    },
+    "B:hold:maneuver:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_hold": 20,
+        "rank_1": 12
+      }
+    },
+    "B:hold:combo:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:combo:protect": {
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:combo:diverse": {
+      "outcomes": {
+        "-1": 17,
+        "0": 2,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 632,
+        "rank_3": 300,
+        "hit_hp": 461,
+        "target_arm": 183,
+        "combo": 159,
+        "target_leg": 160,
+        "hit_leg": 101,
+        "rank_0": 122,
+        "mark_set": 136,
+        "hit_arm": 111,
+        "rank_2": 322,
+        "mark_used": 117,
+        "rank_1": 231,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:combo:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:protect": {
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:diverse": {
+      "outcomes": {
+        "-1": 17,
+        "0": 2,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 632,
+        "rank_3": 300,
+        "hit_hp": 461,
+        "target_arm": 183,
+        "combo": 159,
+        "target_leg": 160,
+        "hit_leg": 101,
+        "rank_0": 122,
+        "mark_set": 136,
+        "hit_arm": 111,
+        "rank_2": 322,
+        "mark_used": 117,
+        "rank_1": 231,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "B:hold:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "B:escort:front:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 1095,
+        "rank_0": 580,
+        "hit_hp": 853,
+        "mark_set": 247,
+        "mark_used": 195,
+        "rank_1": 436,
+        "rank_2": 79,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:front:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1022,
+        "rank_0": 526,
+        "hit_hp": 798,
+        "rank_1": 436,
+        "mark_set": 251,
+        "mark_used": 201,
+        "rank_2": 60,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:front:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 826,
+        "rank_0": 431,
+        "hit_hp": 609,
+        "target_arm": 182,
+        "rank_3": 134,
+        "target_leg": 175,
+        "hit_leg": 110,
+        "rank_2": 184,
+        "hit_arm": 92,
+        "mark_set": 206,
+        "mark_used": 155,
+        "rank_1": 434,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 16,
+        "1": 4
+      },
+      "coverage": {
+        "target_hp": 972,
+        "rank_0": 316,
+        "hit_hp": 755,
+        "rank_3": 235,
+        "move": 146,
+        "mark_set": 142,
+        "mark_used": 127,
+        "rank_1": 231,
+        "rank_2": 190,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:front:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:front:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:protect:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1022,
+        "rank_0": 535,
+        "hit_hp": 793,
+        "rank_1": 435,
+        "mark_set": 253,
+        "mark_used": 203,
+        "rank_2": 52,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:protect:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 864,
+        "rank_1": 633,
+        "intercept": 224,
+        "hit_hp": 664,
+        "mark_set": 249,
+        "mark_used": 189,
+        "rank_0": 231,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 193,
+        "rank_3": 144,
+        "target_hp": 655,
+        "rank_1": 364,
+        "hit_hp": 501,
+        "rank_2": 132,
+        "hit_arm": 109,
+        "mark_set": 227,
+        "target_leg": 184,
+        "hit_leg": 115,
+        "mark_used": 186,
+        "rank_0": 392,
+        "intercept": 100,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 846,
+        "rank_3": 230,
+        "hit_hp": 650,
+        "rank_1": 399,
+        "move": 177,
+        "mark_set": 134,
+        "mark_used": 123,
+        "rank_2": 208,
+        "intercept": 12,
+        "objective_escort": 20,
+        "rank_0": 9
+      }
+    },
+    "B:escort:protect:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:protect:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 192,
+        "rank_3": 142,
+        "target_hp": 827,
+        "rank_0": 452,
+        "hit_hp": 613,
+        "rank_2": 183,
+        "hit_arm": 109,
+        "mark_set": 210,
+        "rank_1": 417,
+        "mark_used": 160,
+        "target_leg": 175,
+        "hit_leg": 102,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 189,
+        "rank_3": 138,
+        "target_leg": 175,
+        "rank_1": 383,
+        "intercept": 104,
+        "hit_leg": 110,
+        "target_hp": 675,
+        "hit_hp": 499,
+        "rank_0": 379,
+        "hit_arm": 103,
+        "mark_set": 210,
+        "rank_2": 139,
+        "mark_used": 173,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 324,
+        "target_leg": 424,
+        "rank_1": 334,
+        "hit_leg": 273,
+        "rank_0": 320,
+        "hit_arm": 221,
+        "target_hp": 437,
+        "hit_hp": 321,
+        "rank_2": 296,
+        "mark_set": 187,
+        "mark_used": 148,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "target_arm": 180,
+        "rank_3": 418,
+        "target_hp": 638,
+        "hit_hp": 471,
+        "move": 189,
+        "target_leg": 198,
+        "rank_0": 139,
+        "hit_leg": 127,
+        "hit_arm": 109,
+        "mark_set": 126,
+        "rank_2": 323,
+        "mark_used": 115,
+        "rank_1": 136,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 174,
+        "rank_3": 325,
+        "target_hp": 658,
+        "hit_hp": 485,
+        "combo": 157,
+        "rank_2": 316,
+        "hit_arm": 101,
+        "rank_0": 125,
+        "mark_set": 154,
+        "target_leg": 154,
+        "hit_leg": 103,
+        "mark_used": 130,
+        "rank_1": 220,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:diverse:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 174,
+        "rank_3": 325,
+        "target_hp": 658,
+        "hit_hp": 485,
+        "combo": 157,
+        "rank_2": 316,
+        "hit_arm": 101,
+        "rank_0": 125,
+        "mark_set": 154,
+        "target_leg": 154,
+        "hit_leg": 103,
+        "mark_used": 130,
+        "rank_1": 220,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:maneuver:front": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 970,
+        "rank_3": 226,
+        "hit_hp": 749,
+        "rank_0": 328,
+        "move": 146,
+        "mark_set": 144,
+        "mark_used": 124,
+        "rank_1": 213,
+        "rank_2": 203,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 17,
+        "-1": 3
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 849,
+        "rank_3": 240,
+        "hit_hp": 658,
+        "move": 164,
+        "rank_1": 366,
+        "mark_set": 145,
+        "mark_used": 133,
+        "rank_2": 203,
+        "intercept": 7,
+        "objective_escort": 20,
+        "rank_0": 40
+      }
+    },
+    "B:escort:maneuver:diverse": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 628,
+        "rank_3": 400,
+        "hit_hp": 468,
+        "target_arm": 190,
+        "move": 189,
+        "target_leg": 186,
+        "rank_0": 120,
+        "hit_leg": 123,
+        "hit_arm": 113,
+        "mark_set": 139,
+        "rank_1": 158,
+        "rank_2": 326,
+        "mark_used": 129,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 918,
+        "rank_3": 910,
+        "hit_hp": 710,
+        "move": 358,
+        "mark_set": 151,
+        "mark_used": 149,
+        "objective_escort": 20,
+        "rank_2": 8
+      }
+    },
+    "B:escort:maneuver:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_escort": 20,
+        "rank_1": 12
+      }
+    },
+    "B:escort:maneuver:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_escort": 20,
+        "rank_1": 12
+      }
+    },
+    "B:escort:combo:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:combo:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:combo:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 632,
+        "rank_3": 300,
+        "hit_hp": 461,
+        "target_arm": 183,
+        "combo": 159,
+        "target_leg": 160,
+        "hit_leg": 101,
+        "rank_0": 122,
+        "mark_set": 136,
+        "hit_arm": 111,
+        "rank_2": 322,
+        "mark_used": 117,
+        "rank_1": 231,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:combo:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 632,
+        "rank_3": 300,
+        "hit_hp": 461,
+        "target_arm": 183,
+        "combo": 159,
+        "target_leg": 160,
+        "hit_leg": 101,
+        "rank_0": 122,
+        "mark_set": 136,
+        "hit_arm": 111,
+        "rank_2": 322,
+        "mark_used": 117,
+        "rank_1": 231,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "B:escort:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "C:eliminate:front:front": {
+      "outcomes": {
+        "-1": 11,
+        "0": 8,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1768,
+        "rank_0": 579,
+        "hit_hp": 1355,
+        "mark_set": 581,
+        "mark_used": 489,
+        "rank_1": 462,
+        "rank_2": 432,
+        "rank_3": 295
+      }
+    },
+    "C:eliminate:front:protect": {
+      "outcomes": {
+        "-1": 6,
+        "0": 13,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1718,
+        "rank_0": 593,
+        "hit_hp": 1311,
+        "rank_1": 443,
+        "mark_set": 554,
+        "mark_used": 470,
+        "rank_2": 408,
+        "rank_3": 274
+      }
+    },
+    "C:eliminate:front:diverse": {
+      "outcomes": {
+        "0": 12,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1572,
+        "rank_0": 539,
+        "hit_hp": 1103,
+        "target_arm": 283,
+        "rank_3": 531,
+        "target_leg": 286,
+        "hit_leg": 186,
+        "rank_2": 533,
+        "hit_arm": 147,
+        "mark_set": 446,
+        "mark_used": 366,
+        "rank_1": 538
+      }
+    },
+    "C:eliminate:front:maneuver": {
+      "outcomes": {
+        "-1": 13,
+        "0": 5,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1784,
+        "rank_0": 516,
+        "hit_hp": 1363,
+        "rank_3": 265,
+        "move": 257,
+        "mark_set": 222,
+        "mark_used": 204,
+        "rank_1": 644,
+        "rank_2": 359
+      }
+    },
+    "C:eliminate:front:combo": {
+      "outcomes": {
+        "1": 17,
+        "-1": 3
+      },
+      "coverage": {
+        "target_hp": 1477,
+        "rank_0": 585,
+        "hit_hp": 1117,
+        "rank_3": 173,
+        "combo": 214,
+        "mark_set": 291,
+        "mark_used": 269,
+        "rank_2": 288,
+        "rank_1": 431
+      }
+    },
+    "C:eliminate:front:adaptive": {
+      "outcomes": {
+        "1": 15,
+        "-1": 5
+      },
+      "coverage": {
+        "target_hp": 1473,
+        "rank_0": 571,
+        "hit_hp": 1121,
+        "rank_3": 177,
+        "combo": 214,
+        "mark_set": 287,
+        "mark_used": 263,
+        "rank_2": 294,
+        "rank_1": 431,
+        "recover": 29
+      }
+    },
+    "C:eliminate:protect:front": {
+      "outcomes": {
+        "1": 12,
+        "-1": 7,
+        "0": 1
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1705,
+        "rank_0": 588,
+        "hit_hp": 1306,
+        "rank_1": 451,
+        "mark_set": 544,
+        "mark_used": 462,
+        "rank_2": 417,
+        "rank_3": 249
+      }
+    },
+    "C:eliminate:protect:protect": {
+      "outcomes": {
+        "-1": 19,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 472,
+        "target_hp": 1719,
+        "rank_1": 637,
+        "intercept": 226,
+        "hit_hp": 1310,
+        "mark_set": 621,
+        "mark_used": 520,
+        "rank_0": 499,
+        "rank_2": 402,
+        "rank_3": 181
+      }
+    },
+    "C:eliminate:protect:diverse": {
+      "outcomes": {
+        "1": 2,
+        "0": 3,
+        "-1": 15
+      },
+      "coverage": {
+        "reserve": 303,
+        "target_arm": 341,
+        "rank_3": 323,
+        "target_hp": 1332,
+        "rank_1": 573,
+        "hit_hp": 973,
+        "rank_2": 489,
+        "hit_arm": 197,
+        "mark_set": 468,
+        "target_leg": 356,
+        "hit_leg": 226,
+        "mark_used": 408,
+        "rank_0": 644,
+        "intercept": 189
+      }
+    },
+    "C:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 10
+      },
+      "coverage": {
+        "reserve": 390,
+        "target_hp": 1643,
+        "rank_3": 230,
+        "hit_hp": 1236,
+        "rank_1": 921,
+        "move": 364,
+        "mark_set": 254,
+        "mark_used": 239,
+        "rank_2": 235,
+        "intercept": 163,
+        "rank_0": 257
+      }
+    },
+    "C:eliminate:protect:combo": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "reserve": 341,
+        "target_hp": 1418,
+        "rank_3": 187,
+        "hit_hp": 1078,
+        "rank_1": 600,
+        "combo": 92,
+        "mark_set": 283,
+        "mark_used": 256,
+        "rank_2": 223,
+        "intercept": 142,
+        "rank_0": 408
+      }
+    },
+    "C:eliminate:protect:adaptive": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "reserve": 348,
+        "target_hp": 1407,
+        "rank_3": 187,
+        "hit_hp": 1071,
+        "rank_1": 592,
+        "combo": 92,
+        "mark_set": 282,
+        "mark_used": 254,
+        "rank_2": 222,
+        "intercept": 138,
+        "rank_0": 406,
+        "recover": 30
+      }
+    },
+    "C:eliminate:diverse:front": {
+      "outcomes": {
+        "1": 11,
+        "0": 3,
+        "-1": 6
+      },
+      "coverage": {
+        "target_arm": 304,
+        "rank_3": 446,
+        "target_hp": 1540,
+        "rank_0": 598,
+        "hit_hp": 1093,
+        "rank_2": 557,
+        "hit_arm": 165,
+        "mark_set": 415,
+        "rank_1": 537,
+        "mark_used": 344,
+        "target_leg": 294,
+        "hit_leg": 185
+      }
+    },
+    "C:eliminate:diverse:protect": {
+      "outcomes": {
+        "0": 4,
+        "-1": 14,
+        "1": 2
+      },
+      "coverage": {
+        "reserve": 331,
+        "target_arm": 351,
+        "rank_3": 343,
+        "target_leg": 359,
+        "rank_1": 576,
+        "intercept": 201,
+        "hit_leg": 227,
+        "target_hp": 1353,
+        "hit_hp": 960,
+        "rank_0": 647,
+        "hit_arm": 194,
+        "mark_set": 460,
+        "rank_2": 497,
+        "mark_used": 396
+      }
+    },
+    "C:eliminate:diverse:diverse": {
+      "outcomes": {
+        "1": 4,
+        "-1": 9,
+        "0": 7
+      },
+      "coverage": {
+        "target_arm": 866,
+        "rank_3": 617,
+        "target_leg": 858,
+        "rank_1": 609,
+        "hit_leg": 484,
+        "rank_0": 758,
+        "hit_arm": 448,
+        "target_hp": 865,
+        "hit_hp": 615,
+        "rank_2": 605,
+        "mark_set": 358,
+        "mark_used": 327
+      }
+    },
+    "C:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "-1": 14,
+        "0": 6
+      },
+      "coverage": {
+        "target_arm": 333,
+        "rank_3": 592,
+        "target_hp": 1276,
+        "hit_hp": 888,
+        "move": 336,
+        "target_leg": 385,
+        "rank_0": 318,
+        "hit_leg": 234,
+        "hit_arm": 198,
+        "mark_set": 201,
+        "rank_2": 588,
+        "mark_used": 188,
+        "rank_1": 496
+      }
+    },
+    "C:eliminate:diverse:combo": {
+      "outcomes": {
+        "1": 13,
+        "-1": 5,
+        "0": 2
+      },
+      "coverage": {
+        "target_arm": 270,
+        "rank_3": 405,
+        "target_hp": 1280,
+        "hit_hp": 896,
+        "combo": 281,
+        "rank_2": 420,
+        "hit_arm": 149,
+        "rank_0": 520,
+        "mark_set": 266,
+        "target_leg": 248,
+        "hit_leg": 161,
+        "mark_used": 248,
+        "rank_1": 453
+      }
+    },
+    "C:eliminate:diverse:adaptive": {
+      "outcomes": {
+        "1": 13,
+        "-1": 6,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 272,
+        "rank_3": 405,
+        "target_hp": 1255,
+        "hit_hp": 878,
+        "combo": 279,
+        "rank_2": 426,
+        "hit_arm": 150,
+        "rank_0": 500,
+        "mark_set": 261,
+        "target_leg": 257,
+        "hit_leg": 166,
+        "mark_used": 241,
+        "rank_1": 453,
+        "recover": 43
+      }
+    },
+    "C:eliminate:maneuver:front": {
+      "outcomes": {
+        "-1": 11,
+        "1": 6,
+        "0": 3
+      },
+      "coverage": {
+        "target_hp": 1815,
+        "rank_3": 275,
+        "hit_hp": 1379,
+        "rank_0": 515,
+        "move": 253,
+        "mark_set": 226,
+        "mark_used": 205,
+        "rank_1": 620,
+        "rank_2": 405
+      }
+    },
+    "C:eliminate:maneuver:protect": {
+      "outcomes": {
+        "0": 7,
+        "-1": 13
+      },
+      "coverage": {
+        "reserve": 393,
+        "target_hp": 1623,
+        "rank_3": 240,
+        "hit_hp": 1232,
+        "move": 312,
+        "rank_1": 873,
+        "mark_set": 264,
+        "mark_used": 244,
+        "rank_2": 281,
+        "intercept": 181,
+        "rank_0": 229
+      }
+    },
+    "C:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "-1": 14,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 1277,
+        "rank_3": 575,
+        "hit_hp": 895,
+        "target_arm": 336,
+        "move": 333,
+        "target_leg": 329,
+        "rank_0": 285,
+        "hit_leg": 213,
+        "hit_arm": 192,
+        "mark_set": 209,
+        "rank_1": 542,
+        "rank_2": 540,
+        "mark_used": 197
+      }
+    },
+    "C:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 6,
+        "0": 8,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 1973,
+        "rank_3": 1605,
+        "hit_hp": 1486,
+        "move": 668,
+        "mark_set": 374,
+        "mark_used": 329,
+        "rank_2": 243,
+        "rank_1": 71,
+        "rank_0": 54
+      }
+    },
+    "C:eliminate:maneuver:combo": {
+      "outcomes": {
+        "1": 6,
+        "0": 4,
+        "-1": 10
+      },
+      "coverage": {
+        "target_hp": 1674,
+        "rank_3": 666,
+        "hit_hp": 1263,
+        "move": 294,
+        "combo": 171,
+        "mark_set": 263,
+        "mark_used": 236,
+        "rank_2": 459,
+        "rank_1": 344,
+        "rank_0": 205
+      }
+    },
+    "C:eliminate:maneuver:adaptive": {
+      "outcomes": {
+        "1": 6,
+        "0": 5,
+        "-1": 9
+      },
+      "coverage": {
+        "target_hp": 1671,
+        "rank_3": 666,
+        "hit_hp": 1263,
+        "move": 296,
+        "combo": 171,
+        "mark_set": 263,
+        "mark_used": 238,
+        "rank_2": 456,
+        "rank_1": 333,
+        "rank_0": 216,
+        "recover": 24
+      }
+    },
+    "C:eliminate:combo:front": {
+      "outcomes": {
+        "0": 10,
+        "1": 3,
+        "-1": 7
+      },
+      "coverage": {
+        "target_hp": 1492,
+        "rank_3": 239,
+        "hit_hp": 1132,
+        "rank_0": 494,
+        "combo": 196,
+        "mark_set": 290,
+        "mark_used": 252,
+        "rank_2": 330,
+        "rank_1": 429
+      }
+    },
+    "C:eliminate:combo:protect": {
+      "outcomes": {
+        "0": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 343,
+        "target_hp": 1408,
+        "rank_3": 181,
+        "hit_hp": 1073,
+        "combo": 95,
+        "rank_1": 577,
+        "mark_set": 290,
+        "mark_used": 267,
+        "rank_2": 192,
+        "rank_0": 458,
+        "intercept": 127
+      }
+    },
+    "C:eliminate:combo:diverse": {
+      "outcomes": {
+        "0": 14,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 1302,
+        "rank_3": 373,
+        "hit_hp": 880,
+        "target_arm": 278,
+        "combo": 316,
+        "target_leg": 267,
+        "hit_leg": 165,
+        "rank_0": 573,
+        "mark_set": 253,
+        "hit_arm": 166,
+        "rank_2": 430,
+        "mark_used": 237,
+        "rank_1": 471
+      }
+    },
+    "C:eliminate:combo:maneuver": {
+      "outcomes": {
+        "-1": 9,
+        "1": 5,
+        "0": 6
+      },
+      "coverage": {
+        "target_hp": 1627,
+        "rank_3": 702,
+        "hit_hp": 1219,
+        "combo": 171,
+        "move": 298,
+        "mark_set": 238,
+        "mark_used": 218,
+        "rank_2": 392,
+        "rank_1": 278,
+        "rank_0": 255
+      }
+    },
+    "C:eliminate:combo:combo": {
+      "outcomes": {
+        "0": 3,
+        "-1": 14,
+        "1": 3
+      },
+      "coverage": {
+        "target_hp": 1453,
+        "rank_3": 347,
+        "hit_hp": 1100,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 339,
+        "rank_1": 464,
+        "rank_0": 303
+      }
+    },
+    "C:eliminate:combo:adaptive": {
+      "outcomes": {
+        "0": 4,
+        "-1": 12,
+        "1": 4
+      },
+      "coverage": {
+        "target_hp": 1427,
+        "rank_3": 347,
+        "hit_hp": 1089,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 339,
+        "rank_1": 459,
+        "rank_0": 282,
+        "recover": 27
+      }
+    },
+    "C:eliminate:adaptive:front": {
+      "outcomes": {
+        "0": 9,
+        "1": 3,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1480,
+        "rank_3": 239,
+        "hit_hp": 1127,
+        "rank_0": 481,
+        "combo": 196,
+        "mark_set": 283,
+        "mark_used": 246,
+        "rank_2": 333,
+        "rank_1": 427,
+        "recover": 21
+      }
+    },
+    "C:eliminate:adaptive:protect": {
+      "outcomes": {
+        "0": 18,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 352,
+        "target_hp": 1400,
+        "rank_3": 181,
+        "hit_hp": 1067,
+        "combo": 95,
+        "rank_1": 577,
+        "mark_set": 289,
+        "mark_used": 265,
+        "rank_2": 192,
+        "rank_0": 450,
+        "intercept": 127,
+        "recover": 37
+      }
+    },
+    "C:eliminate:adaptive:diverse": {
+      "outcomes": {
+        "0": 14,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 1276,
+        "rank_3": 373,
+        "hit_hp": 872,
+        "target_arm": 272,
+        "combo": 315,
+        "target_leg": 275,
+        "hit_leg": 169,
+        "rank_0": 545,
+        "mark_set": 253,
+        "hit_arm": 163,
+        "rank_2": 433,
+        "mark_used": 234,
+        "rank_1": 472,
+        "recover": 52
+      }
+    },
+    "C:eliminate:adaptive:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 6,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 1603,
+        "rank_3": 695,
+        "hit_hp": 1205,
+        "combo": 171,
+        "move": 292,
+        "mark_set": 237,
+        "mark_used": 219,
+        "rank_2": 386,
+        "rank_1": 277,
+        "rank_0": 245,
+        "recover": 19
+      }
+    },
+    "C:eliminate:adaptive:combo": {
+      "outcomes": {
+        "0": 3,
+        "-1": 14,
+        "1": 3
+      },
+      "coverage": {
+        "target_hp": 1436,
+        "rank_3": 347,
+        "hit_hp": 1089,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 339,
+        "rank_1": 461,
+        "rank_0": 289,
+        "recover": 27
+      }
+    },
+    "C:eliminate:adaptive:adaptive": {
+      "outcomes": {
+        "0": 3,
+        "-1": 15,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 1413,
+        "rank_3": 347,
+        "hit_hp": 1076,
+        "combo": 272,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 339,
+        "rank_1": 457,
+        "rank_0": 270,
+        "recover": 56
+      }
+    },
+    "C:hold:front:front": {
+      "outcomes": {
+        "0": 9,
+        "-1": 6,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1093,
+        "rank_0": 579,
+        "hit_hp": 851,
+        "mark_set": 246,
+        "mark_used": 194,
+        "rank_1": 433,
+        "rank_2": 81,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:front:protect": {
+      "outcomes": {
+        "-1": 4,
+        "0": 13,
+        "1": 3
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1022,
+        "rank_0": 526,
+        "hit_hp": 799,
+        "rank_1": 436,
+        "mark_set": 251,
+        "mark_used": 201,
+        "rank_2": 60,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:front:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 828,
+        "rank_0": 436,
+        "hit_hp": 607,
+        "target_arm": 182,
+        "rank_3": 135,
+        "target_leg": 179,
+        "hit_leg": 115,
+        "rank_2": 171,
+        "hit_arm": 93,
+        "mark_set": 207,
+        "mark_used": 157,
+        "rank_1": 447,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:front:maneuver": {
+      "outcomes": {
+        "0": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 972,
+        "rank_0": 316,
+        "hit_hp": 755,
+        "rank_3": 235,
+        "move": 146,
+        "mark_set": 142,
+        "mark_used": 127,
+        "rank_1": 231,
+        "rank_2": 190,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:front:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:front:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:protect:front": {
+      "outcomes": {
+        "1": 10,
+        "0": 7,
+        "-1": 3
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1022,
+        "rank_0": 535,
+        "hit_hp": 794,
+        "rank_1": 435,
+        "mark_set": 253,
+        "mark_used": 203,
+        "rank_2": 52,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:protect:protect": {
+      "outcomes": {
+        "0": 9,
+        "-1": 5,
+        "1": 6
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 864,
+        "rank_1": 633,
+        "intercept": 224,
+        "hit_hp": 665,
+        "mark_set": 249,
+        "mark_used": 189,
+        "rank_0": 231,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:protect:diverse": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 193,
+        "rank_3": 144,
+        "target_hp": 655,
+        "rank_1": 365,
+        "hit_hp": 498,
+        "rank_2": 132,
+        "hit_arm": 110,
+        "mark_set": 226,
+        "target_leg": 184,
+        "hit_leg": 115,
+        "mark_used": 186,
+        "rank_0": 391,
+        "intercept": 100,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 17,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 846,
+        "rank_3": 230,
+        "hit_hp": 651,
+        "rank_1": 399,
+        "move": 177,
+        "mark_set": 134,
+        "mark_used": 123,
+        "rank_2": 208,
+        "intercept": 12,
+        "objective_hold": 20,
+        "rank_0": 9
+      }
+    },
+    "C:hold:protect:combo": {
+      "outcomes": {
+        "0": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:protect:adaptive": {
+      "outcomes": {
+        "0": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_arm": 192,
+        "rank_3": 145,
+        "target_hp": 832,
+        "rank_0": 467,
+        "hit_hp": 616,
+        "rank_2": 168,
+        "hit_arm": 109,
+        "mark_set": 205,
+        "rank_1": 418,
+        "mark_used": 161,
+        "target_leg": 174,
+        "hit_leg": 104,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:protect": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 189,
+        "rank_3": 138,
+        "target_leg": 175,
+        "rank_1": 383,
+        "intercept": 104,
+        "hit_leg": 110,
+        "target_hp": 675,
+        "hit_hp": 496,
+        "rank_0": 379,
+        "hit_arm": 103,
+        "mark_set": 207,
+        "rank_2": 139,
+        "mark_used": 172,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 19,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 323,
+        "target_leg": 424,
+        "rank_1": 333,
+        "hit_leg": 270,
+        "rank_0": 322,
+        "hit_arm": 221,
+        "target_hp": 436,
+        "hit_hp": 317,
+        "rank_2": 295,
+        "mark_set": 187,
+        "mark_used": 148,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_arm": 183,
+        "rank_3": 427,
+        "target_hp": 639,
+        "hit_hp": 465,
+        "move": 189,
+        "target_leg": 198,
+        "rank_0": 140,
+        "hit_leg": 129,
+        "hit_arm": 110,
+        "mark_set": 127,
+        "rank_2": 316,
+        "mark_used": 115,
+        "rank_1": 137,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:combo": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 179,
+        "rank_3": 337,
+        "target_hp": 659,
+        "hit_hp": 485,
+        "combo": 158,
+        "rank_2": 319,
+        "hit_arm": 104,
+        "rank_0": 131,
+        "mark_set": 152,
+        "target_leg": 155,
+        "hit_leg": 101,
+        "mark_used": 130,
+        "rank_1": 206,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:diverse:adaptive": {
+      "outcomes": {
+        "-1": 18,
+        "0": 1,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 179,
+        "rank_3": 337,
+        "target_hp": 659,
+        "hit_hp": 485,
+        "combo": 158,
+        "rank_2": 319,
+        "hit_arm": 104,
+        "rank_0": 131,
+        "mark_set": 152,
+        "target_leg": 155,
+        "hit_leg": 101,
+        "mark_used": 130,
+        "rank_1": 206,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:maneuver:front": {
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 970,
+        "rank_3": 226,
+        "hit_hp": 749,
+        "rank_0": 328,
+        "move": 146,
+        "mark_set": 144,
+        "mark_used": 124,
+        "rank_1": 213,
+        "rank_2": 203,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:maneuver:protect": {
+      "outcomes": {
+        "-1": 13,
+        "1": 7
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 849,
+        "rank_3": 240,
+        "hit_hp": 658,
+        "move": 164,
+        "rank_1": 366,
+        "mark_set": 145,
+        "mark_used": 133,
+        "rank_2": 203,
+        "intercept": 7,
+        "objective_hold": 20,
+        "rank_0": 40
+      }
+    },
+    "C:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 14,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 628,
+        "rank_3": 408,
+        "hit_hp": 463,
+        "target_arm": 193,
+        "move": 189,
+        "target_leg": 187,
+        "rank_0": 121,
+        "hit_leg": 124,
+        "hit_arm": 114,
+        "mark_set": 140,
+        "rank_1": 157,
+        "rank_2": 322,
+        "mark_used": 126,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 918,
+        "rank_3": 910,
+        "hit_hp": 710,
+        "move": 358,
+        "mark_set": 151,
+        "mark_used": 149,
+        "objective_hold": 20,
+        "rank_2": 8
+      }
+    },
+    "C:hold:maneuver:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_hold": 20,
+        "rank_1": 12
+      }
+    },
+    "C:hold:maneuver:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_hold": 20,
+        "rank_1": 12
+      }
+    },
+    "C:hold:combo:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:combo:protect": {
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:combo:diverse": {
+      "outcomes": {
+        "-1": 18,
+        "1": 1,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 307,
+        "hit_hp": 460,
+        "target_arm": 192,
+        "combo": 159,
+        "target_leg": 158,
+        "hit_leg": 98,
+        "rank_0": 123,
+        "mark_set": 139,
+        "hit_arm": 115,
+        "rank_2": 342,
+        "mark_used": 119,
+        "rank_1": 214,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:combo:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:front": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:protect": {
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:diverse": {
+      "outcomes": {
+        "-1": 18,
+        "1": 1,
+        "0": 1
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 307,
+        "hit_hp": 460,
+        "target_arm": 192,
+        "combo": 159,
+        "target_leg": 158,
+        "hit_leg": 98,
+        "rank_0": 123,
+        "mark_set": 139,
+        "hit_arm": 115,
+        "rank_2": 342,
+        "mark_used": 119,
+        "rank_1": 214,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "C:hold:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_hold": 20
+      }
+    },
+    "C:escort:front:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 1093,
+        "rank_0": 579,
+        "hit_hp": 851,
+        "mark_set": 246,
+        "mark_used": 194,
+        "rank_1": 433,
+        "rank_2": 81,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:front:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 82,
+        "target_hp": 1022,
+        "rank_0": 526,
+        "hit_hp": 799,
+        "rank_1": 436,
+        "mark_set": 251,
+        "mark_used": 201,
+        "rank_2": 60,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:front:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 828,
+        "rank_0": 436,
+        "hit_hp": 607,
+        "target_arm": 182,
+        "rank_3": 135,
+        "target_leg": 179,
+        "hit_leg": 115,
+        "rank_2": 171,
+        "hit_arm": 93,
+        "mark_set": 207,
+        "mark_used": 157,
+        "rank_1": 447,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 16,
+        "1": 4
+      },
+      "coverage": {
+        "target_hp": 972,
+        "rank_0": 316,
+        "hit_hp": 755,
+        "rank_3": 235,
+        "move": 146,
+        "mark_set": 142,
+        "mark_used": 127,
+        "rank_1": 231,
+        "rank_2": 190,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:front:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:front:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 884,
+        "rank_0": 302,
+        "hit_hp": 684,
+        "rank_3": 169,
+        "combo": 160,
+        "mark_set": 158,
+        "mark_used": 136,
+        "rank_2": 149,
+        "rank_1": 264,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:protect:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 83,
+        "target_hp": 1022,
+        "rank_0": 535,
+        "hit_hp": 794,
+        "rank_1": 435,
+        "mark_set": 253,
+        "mark_used": 203,
+        "rank_2": 52,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:protect:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 864,
+        "rank_1": 633,
+        "intercept": 224,
+        "hit_hp": 665,
+        "mark_set": 249,
+        "mark_used": 189,
+        "rank_0": 231,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 193,
+        "rank_3": 144,
+        "target_hp": 655,
+        "rank_1": 365,
+        "hit_hp": 498,
+        "rank_2": 132,
+        "hit_arm": 110,
+        "mark_set": 226,
+        "target_leg": 184,
+        "hit_leg": 115,
+        "mark_used": 186,
+        "rank_0": 391,
+        "intercept": 100,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 846,
+        "rank_3": 230,
+        "hit_hp": 651,
+        "rank_1": 399,
+        "move": 177,
+        "mark_set": 134,
+        "mark_used": 123,
+        "rank_2": 208,
+        "intercept": 12,
+        "objective_escort": 20,
+        "rank_0": 9
+      }
+    },
+    "C:escort:protect:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:protect:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 814,
+        "rank_3": 187,
+        "hit_hp": 628,
+        "rank_1": 329,
+        "combo": 91,
+        "mark_set": 160,
+        "mark_used": 129,
+        "rank_2": 193,
+        "intercept": 40,
+        "rank_0": 105,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 192,
+        "rank_3": 145,
+        "target_hp": 832,
+        "rank_0": 467,
+        "hit_hp": 616,
+        "rank_2": 168,
+        "hit_arm": 109,
+        "mark_set": 205,
+        "rank_1": 418,
+        "mark_used": 161,
+        "target_leg": 174,
+        "hit_leg": 104,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_arm": 189,
+        "rank_3": 138,
+        "target_leg": 175,
+        "rank_1": 383,
+        "intercept": 104,
+        "hit_leg": 110,
+        "target_hp": 675,
+        "hit_hp": 496,
+        "rank_0": 379,
+        "hit_arm": 103,
+        "mark_set": 207,
+        "rank_2": 139,
+        "mark_used": 172,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 413,
+        "rank_3": 323,
+        "target_leg": 424,
+        "rank_1": 333,
+        "hit_leg": 270,
+        "rank_0": 322,
+        "hit_arm": 221,
+        "target_hp": 436,
+        "hit_hp": 317,
+        "rank_2": 295,
+        "mark_set": 187,
+        "mark_used": 148,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 15,
+        "1": 5
+      },
+      "coverage": {
+        "target_arm": 183,
+        "rank_3": 427,
+        "target_hp": 639,
+        "hit_hp": 465,
+        "move": 189,
+        "target_leg": 198,
+        "rank_0": 140,
+        "hit_leg": 129,
+        "hit_arm": 110,
+        "mark_set": 127,
+        "rank_2": 316,
+        "mark_used": 115,
+        "rank_1": 137,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 179,
+        "rank_3": 337,
+        "target_hp": 659,
+        "hit_hp": 485,
+        "combo": 158,
+        "rank_2": 319,
+        "hit_arm": 104,
+        "rank_0": 131,
+        "mark_set": 152,
+        "target_leg": 155,
+        "hit_leg": 101,
+        "mark_used": 130,
+        "rank_1": 206,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:diverse:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_arm": 179,
+        "rank_3": 337,
+        "target_hp": 659,
+        "hit_hp": 485,
+        "combo": 158,
+        "rank_2": 319,
+        "hit_arm": 104,
+        "rank_0": 131,
+        "mark_set": 152,
+        "target_leg": 155,
+        "hit_leg": 101,
+        "mark_used": 130,
+        "rank_1": 206,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:maneuver:front": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 970,
+        "rank_3": 226,
+        "hit_hp": 749,
+        "rank_0": 328,
+        "move": 146,
+        "mark_set": 144,
+        "mark_used": 124,
+        "rank_1": 213,
+        "rank_2": 203,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 17,
+        "-1": 3
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 849,
+        "rank_3": 240,
+        "hit_hp": 658,
+        "move": 164,
+        "rank_1": 366,
+        "mark_set": 145,
+        "mark_used": 133,
+        "rank_2": 203,
+        "intercept": 7,
+        "objective_escort": 20,
+        "rank_0": 40
+      }
+    },
+    "C:escort:maneuver:diverse": {
+      "outcomes": {
+        "-1": 16,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 628,
+        "rank_3": 408,
+        "hit_hp": 463,
+        "target_arm": 193,
+        "move": 189,
+        "target_leg": 187,
+        "rank_0": 121,
+        "hit_leg": 124,
+        "hit_arm": 114,
+        "mark_set": 140,
+        "rank_1": 157,
+        "rank_2": 322,
+        "mark_used": 126,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 918,
+        "rank_3": 910,
+        "hit_hp": 710,
+        "move": 358,
+        "mark_set": 151,
+        "mark_used": 149,
+        "objective_escort": 20,
+        "rank_2": 8
+      }
+    },
+    "C:escort:maneuver:combo": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_escort": 20,
+        "rank_1": 12
+      }
+    },
+    "C:escort:maneuver:adaptive": {
+      "outcomes": {
+        "0": 20
+      },
+      "coverage": {
+        "target_hp": 831,
+        "rank_3": 569,
+        "hit_hp": 640,
+        "move": 161,
+        "combo": 156,
+        "mark_set": 140,
+        "mark_used": 116,
+        "rank_2": 250,
+        "objective_escort": 20,
+        "rank_1": 12
+      }
+    },
+    "C:escort:combo:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:combo:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:combo:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 307,
+        "hit_hp": 460,
+        "target_arm": 192,
+        "combo": 159,
+        "target_leg": 158,
+        "hit_leg": 98,
+        "rank_0": 123,
+        "mark_set": 139,
+        "hit_arm": 115,
+        "rank_2": 342,
+        "mark_used": 119,
+        "rank_1": 214,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:combo:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:combo:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:combo:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:front": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 897,
+        "rank_3": 173,
+        "hit_hp": 690,
+        "rank_0": 295,
+        "combo": 152,
+        "mark_set": 156,
+        "mark_used": 130,
+        "rank_2": 184,
+        "rank_1": 245,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:protect": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "reserve": 160,
+        "target_hp": 810,
+        "rank_3": 181,
+        "hit_hp": 625,
+        "combo": 95,
+        "rank_1": 341,
+        "mark_set": 162,
+        "mark_used": 137,
+        "rank_2": 191,
+        "rank_0": 97,
+        "intercept": 44,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:diverse": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 636,
+        "rank_3": 307,
+        "hit_hp": 460,
+        "target_arm": 192,
+        "combo": 159,
+        "target_leg": 158,
+        "hit_leg": 98,
+        "rank_0": 123,
+        "mark_set": 139,
+        "hit_arm": 115,
+        "rank_2": 342,
+        "mark_used": 119,
+        "rank_1": 214,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:maneuver": {
+      "outcomes": {
+        "1": 20
+      },
+      "coverage": {
+        "target_hp": 835,
+        "rank_3": 573,
+        "hit_hp": 645,
+        "combo": 156,
+        "move": 162,
+        "mark_set": 137,
+        "mark_used": 122,
+        "rank_2": 241,
+        "rank_1": 21,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:combo": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    },
+    "C:escort:adaptive:adaptive": {
+      "outcomes": {
+        "-1": 20
+      },
+      "coverage": {
+        "target_hp": 736,
+        "rank_3": 347,
+        "hit_hp": 571,
+        "combo": 266,
+        "mark_set": 65,
+        "mark_used": 63,
+        "rank_2": 317,
+        "rank_1": 72,
+        "objective_escort": 20
+      }
+    }
+  },
+  "mirror_pairs": 6480,
+  "coverage": {
+    "target_hp": 341737,
+    "rank_0": 88885,
+    "hit_hp": 253163,
+    "mark_set": 66134,
+    "mark_used": 57253,
+    "rank_1": 110928,
+    "rank_2": 88550,
+    "rank_3": 104526,
+    "reserve": 21230,
+    "target_arm": 25798,
+    "target_leg": 25354,
+    "hit_leg": 15594,
+    "hit_arm": 14241,
+    "move": 23806,
+    "combo": 32906,
+    "recover": 1222,
+    "intercept": 8223,
+    "objective_hold": 2160,
+    "objective_escort": 2160
+  },
+  "seeds": 20,
+  "coverage_gaps": {
+    "A:eliminate:front:protect": [
+      "intercept"
+    ],
+    "A:eliminate:protect:front": [
+      "intercept"
+    ],
+    "A:hold:front:protect": [
+      "intercept"
+    ],
+    "A:hold:front:adaptive": [
+      "recover"
+    ],
+    "A:hold:protect:front": [
+      "intercept"
+    ],
+    "A:hold:protect:adaptive": [
+      "recover"
+    ],
+    "A:hold:diverse:adaptive": [
+      "recover"
+    ],
+    "A:hold:maneuver:adaptive": [
+      "recover"
+    ],
+    "A:hold:combo:adaptive": [
+      "recover"
+    ],
+    "A:hold:adaptive:front": [
+      "recover"
+    ],
+    "A:hold:adaptive:protect": [
+      "recover"
+    ],
+    "A:hold:adaptive:diverse": [
+      "recover"
+    ],
+    "A:hold:adaptive:maneuver": [
+      "recover"
+    ],
+    "A:hold:adaptive:combo": [
+      "recover"
+    ],
+    "A:hold:adaptive:adaptive": [
+      "recover"
+    ],
+    "A:escort:front:protect": [
+      "intercept"
+    ],
+    "A:escort:front:adaptive": [
+      "recover"
+    ],
+    "A:escort:protect:front": [
+      "intercept"
+    ],
+    "A:escort:protect:adaptive": [
+      "recover"
+    ],
+    "A:escort:diverse:adaptive": [
+      "recover"
+    ],
+    "A:escort:maneuver:adaptive": [
+      "recover"
+    ],
+    "A:escort:combo:adaptive": [
+      "recover"
+    ],
+    "A:escort:adaptive:front": [
+      "recover"
+    ],
+    "A:escort:adaptive:protect": [
+      "recover"
+    ],
+    "A:escort:adaptive:diverse": [
+      "recover"
+    ],
+    "A:escort:adaptive:maneuver": [
+      "recover"
+    ],
+    "A:escort:adaptive:combo": [
+      "recover"
+    ],
+    "A:escort:adaptive:adaptive": [
+      "recover"
+    ],
+    "B:eliminate:front:protect": [
+      "intercept"
+    ],
+    "B:eliminate:protect:front": [
+      "intercept"
+    ],
+    "B:hold:front:protect": [
+      "intercept"
+    ],
+    "B:hold:front:adaptive": [
+      "recover"
+    ],
+    "B:hold:protect:front": [
+      "intercept"
+    ],
+    "B:hold:protect:adaptive": [
+      "recover"
+    ],
+    "B:hold:diverse:adaptive": [
+      "recover"
+    ],
+    "B:hold:maneuver:adaptive": [
+      "recover"
+    ],
+    "B:hold:combo:adaptive": [
+      "recover"
+    ],
+    "B:hold:adaptive:front": [
+      "recover"
+    ],
+    "B:hold:adaptive:protect": [
+      "recover"
+    ],
+    "B:hold:adaptive:diverse": [
+      "recover"
+    ],
+    "B:hold:adaptive:maneuver": [
+      "recover"
+    ],
+    "B:hold:adaptive:combo": [
+      "recover"
+    ],
+    "B:hold:adaptive:adaptive": [
+      "recover"
+    ],
+    "B:escort:front:protect": [
+      "intercept"
+    ],
+    "B:escort:front:adaptive": [
+      "recover"
+    ],
+    "B:escort:protect:front": [
+      "intercept"
+    ],
+    "B:escort:protect:adaptive": [
+      "recover"
+    ],
+    "B:escort:diverse:adaptive": [
+      "recover"
+    ],
+    "B:escort:maneuver:adaptive": [
+      "recover"
+    ],
+    "B:escort:combo:adaptive": [
+      "recover"
+    ],
+    "B:escort:adaptive:front": [
+      "recover"
+    ],
+    "B:escort:adaptive:protect": [
+      "recover"
+    ],
+    "B:escort:adaptive:diverse": [
+      "recover"
+    ],
+    "B:escort:adaptive:maneuver": [
+      "recover"
+    ],
+    "B:escort:adaptive:combo": [
+      "recover"
+    ],
+    "B:escort:adaptive:adaptive": [
+      "recover"
+    ],
+    "C:eliminate:front:protect": [
+      "intercept"
+    ],
+    "C:eliminate:protect:front": [
+      "intercept"
+    ],
+    "C:hold:front:protect": [
+      "intercept"
+    ],
+    "C:hold:front:adaptive": [
+      "recover"
+    ],
+    "C:hold:protect:front": [
+      "intercept"
+    ],
+    "C:hold:protect:adaptive": [
+      "recover"
+    ],
+    "C:hold:diverse:adaptive": [
+      "recover"
+    ],
+    "C:hold:maneuver:adaptive": [
+      "recover"
+    ],
+    "C:hold:combo:adaptive": [
+      "recover"
+    ],
+    "C:hold:adaptive:front": [
+      "recover"
+    ],
+    "C:hold:adaptive:protect": [
+      "recover"
+    ],
+    "C:hold:adaptive:diverse": [
+      "recover"
+    ],
+    "C:hold:adaptive:maneuver": [
+      "recover"
+    ],
+    "C:hold:adaptive:combo": [
+      "recover"
+    ],
+    "C:hold:adaptive:adaptive": [
+      "recover"
+    ],
+    "C:escort:front:protect": [
+      "intercept"
+    ],
+    "C:escort:front:adaptive": [
+      "recover"
+    ],
+    "C:escort:protect:front": [
+      "intercept"
+    ],
+    "C:escort:protect:adaptive": [
+      "recover"
+    ],
+    "C:escort:diverse:adaptive": [
+      "recover"
+    ],
+    "C:escort:maneuver:adaptive": [
+      "recover"
+    ],
+    "C:escort:combo:adaptive": [
+      "recover"
+    ],
+    "C:escort:adaptive:front": [
+      "recover"
+    ],
+    "C:escort:adaptive:protect": [
+      "recover"
+    ],
+    "C:escort:adaptive:diverse": [
+      "recover"
+    ],
+    "C:escort:adaptive:maneuver": [
+      "recover"
+    ],
+    "C:escort:adaptive:combo": [
+      "recover"
+    ],
+    "C:escort:adaptive:adaptive": [
+      "recover"
+    ]
+  },
+  "coverage_pass": false,
+  "required_coverage": [
+    "combo",
+    "recover",
+    "mark_set",
+    "mark_used",
+    "intercept",
+    "move",
+    "hit_hp",
+    "hit_arm",
+    "hit_leg",
+    "objective_hold",
+    "objective_escort",
+    "rank_0",
+    "rank_1",
+    "rank_2",
+    "rank_3"
+  ],
+  "sha256": {
+    "combat01_v11.py": "82c699fc96ed06d55a5bded11ebe2ceeb194ad784540aef27557e116f90d3671",
+    "combat01_v7.py": "3cc42d756b53d32f72d7b14bd63553d516d8a877688315e7410140eb67ab1a49",
+    "combat01_v6.py": "54865087d6d02c15f783bc565bb0334fea8e3acd6a32c7a2c7ab010c24003b82"
+  }
+}
