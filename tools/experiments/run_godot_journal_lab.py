@@ -1,5 +1,80 @@
 """Run native journal independently of SQLite extension compilation."""
-import hashlib, os, pathlib, subprocess, sys, tempfile, urllib.request, zipfile, shutil
+import hashlib, json, os, pathlib, queue, subprocess, sys, tempfile, threading, time, urllib.request, zipfile, shutil
+
+
+def run_interrupt_case(exe, project, root, stage):
+    data = root / f"interrupt-{stage}"
+    data.mkdir()
+    command = [str(exe), "--headless", "--path", str(project), "--script", "res://journal.gd"]
+    base_env = dict(os.environ, XDG_DATA_HOME=str(root / "xdg"), LITD_JOURNAL_LAB_DIR=str(data))
+
+    seed_env = dict(base_env, LITD_JOURNAL_INTERRUPT="seed")
+    seeded = subprocess.run(command, env=seed_env, capture_output=True, text=True, timeout=30)
+    seed_log = seeded.stdout + "\n" + seeded.stderr
+    if seeded.returncode or "SCRIPT ERROR:" in seed_log:
+        raise RuntimeError(f"journal interruption seed failed: {seed_log}")
+
+    child_env = dict(base_env, LITD_JOURNAL_INTERRUPT=stage)
+    child = subprocess.Popen(command, env=child_env, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, bufsize=1)
+    output = queue.Queue()
+    def read_output():
+        for line in child.stdout:
+            output.put(line)
+        output.put(None)
+    reader = threading.Thread(target=read_output, daemon=True)
+    reader.start()
+    observed = []
+    ready = False
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        try:
+            line = output.get(timeout=0.25)
+        except queue.Empty:
+            if child.poll() is not None:
+                break
+            continue
+        if line is None:
+            break
+        observed.append(line)
+        if f"BENCH_INTERRUPT_READY {stage}" in line:
+            ready = True
+            child.terminate()
+            break
+    if not ready:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=10)
+        reader.join(timeout=2)
+        raise RuntimeError(f"journal did not reach kill checkpoint {stage}: {''.join(observed)}")
+    try:
+        child.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        child.wait(timeout=10)
+        raise RuntimeError(f"journal process did not terminate at {stage}")
+    reader.join(timeout=2)
+
+    recover_env = dict(base_env, LITD_JOURNAL_INTERRUPT="recover")
+    recovered = subprocess.run(command, env=recover_env, capture_output=True, text=True, timeout=30)
+    recover_log = recovered.stdout + "\n" + recovered.stderr
+    prefix = "BENCH_INTERRUPT_READBACK "
+    rows = [line[len(prefix):] for line in recover_log.splitlines() if line.startswith(prefix)]
+    expected = [
+        {"id":"a","base":0,"kind":"death","hero":"h1"}
+    ]
+    if stage == "after":
+        expected.extend([
+            {"id":"b","base":1,"kind":"reward","reward":"r1","gold":7},
+            {"id":"c","base":2,"kind":"reward","reward":"r2","gold":8},
+        ])
+    if recovered.returncode or "SCRIPT ERROR:" in recover_log or len(rows) != 1:
+        raise RuntimeError(f"journal interruption recovery failed: {recover_log}")
+    result = json.loads(rows[0])
+    if result != {"ok": True, "events": expected}:
+        raise AssertionError(f"journal interruption readback mismatch at {stage}: {result}")
+    print(f"BENCH_GODOT_JOURNAL_INTERRUPTION PASS {stage}", flush=True)
+
 with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
     root=pathlib.Path(tmp)
     win=sys.platform=="win32"
