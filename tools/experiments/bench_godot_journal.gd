@@ -54,6 +54,10 @@ func _initialize() -> void:
     if folder.is_empty() or not DirAccess.dir_exists_absolute(folder):
         quit(1)
         return
+    var request_path := OS.get_environment("LITD_JOURNAL_REQUEST")
+    if not request_path.is_empty():
+        common_entry(folder, request_path)
+        return
     var path := folder.path_join("journal.bin")
     if FileAccess.file_exists(path):
         quit(1)
@@ -73,4 +77,43 @@ func _initialize() -> void:
         quit(1)
         return
     print("BENCH_GODOT_JOURNAL_SMOKE PASS")
+    quit(0)
+
+# Batch interface for the common Python driver. Each invocation reopens storage.
+func common_batch(path: String, request: Dictionary) -> Dictionary:
+    var recovered := recover(path) if FileAccess.file_exists(path) else {"ok": true, "events": []}
+    if not recovered.get("ok", false):
+        return {"ok": false, "error": "integrity"}
+    var ledger: Array = recovered["events"]
+    if request.get("op") == "recover":
+        return {"ok": true, "events": ledger}
+    if request.get("op") != "commit" and request.get("op") != "abort":
+        return {"ok": false, "error": "operation"}
+    var pending: Array = []
+    for event in request.get("events", []):
+        var duplicate := false
+        for old in ledger:
+            if old["id"] == event["id"]:
+                if old != event:
+                    return {"ok": false, "error": "conflict"}
+                duplicate = true
+                break
+        if duplicate:
+            continue
+        if event["base"] != ledger.size():
+            return {"ok": false, "error": "revision"}
+        ledger.append(event)
+        pending.append(event)
+    if request["op"] == "commit" and not pending.is_empty():
+        if append_frame(path, pending) != OK:
+            return {"ok": false, "error": "write"}
+    return {"ok": true}
+
+func common_entry(folder: String, request_path: String) -> void:
+    var request = JSON.parse_string(FileAccess.get_file_as_string(request_path))
+    if not request is Dictionary:
+        quit(1)
+        return
+    var result := common_batch(folder.path_join("journal.bin"), request)
+    print("BENCH_COMMON_RESULT " + JSON.stringify(result))
     quit(0)
