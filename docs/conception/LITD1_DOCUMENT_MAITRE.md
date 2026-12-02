@@ -4115,3 +4115,12 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+### Registre des outils de développement — banc équipements 2D (#668)
+
+- Scène isolée : `scenes/tests/combatant_equipment_rig_preview.tscn` ; lancement `godot --path . res://scenes/tests/combatant_equipment_rig_preview.tscn`.
+- Script : `scripts/tests/combatant_equipment_rig_preview.gd` ; Skeleton2D/Bone2D et ancres tête/main.
+- Candidats non canoniques et empreintes : `art/candidates/litd1_equipment_rig/equipment_manifest.json` et quatre PNG associés.
+- Contrôle : `.github/workflows/equipment-rig-integrity.yml` (commit ce751639023cde19510209f093047b60999a2030), résultats à vérifier.
+- Révision du banc initial : c6e70620717030c83413516c0b7e77e77793055b. Mannequins géométriques, pas de clips animés, arme de Seth non définie ; aucun équipement canonique ni scène de production modifiés. Contrôle graphique historique rapporté dans #668, non reproduit ici. Ne pas assimiler ce banc à un rig générique par physionomie.
