@@ -46,17 +46,27 @@ jobs:
               ast.parse(p.read_bytes(), filename=str(p))
           print("LAB_INTEGRITY_OK")
           PY
-      - name: Run and count the 28 unit tests
+      - name: Verify baseline identities and run all unit tests
         working-directory: gameplay_lab
         run: |
           python - <<'PY'
-          import sys, unittest
+          import unittest
+          from collections import Counter
+          baseline = ["test_campaign.Tests.test_single","test_campaign.Tests.test_multi","test_campaign.Tests.test_resume","test_campaign.Tests.test_preserve","test_campaign.Tests.test_modified","test_campaign.Tests.test_missing","test_campaign.Tests.test_invalid","test_campaign.Tests.test_failure","test_campaign.Tests.test_original","test_campaign.Tests.test_timeout","test_campaign.Tests.test_report","test_campaign.Tests.test_corrupt_output","test_security.Security.test_env","test_security.Security.test_path","test_security.Security.test_runtime","test_security.Security.test_reports","test_security.Security.test_lock","test_security.Security.test_schema","test_security.Security.test_modified","test_registry_adapter.RegistryTests.test_valid","test_registry_adapter.RegistryTests.test_disabled","test_registry_adapter.RegistryTests.test_historical","test_registry_adapter.RegistryTests.test_experimental","test_registry_adapter.RegistryTests.test_duplicate","test_registry_adapter.RegistryTests.test_missing_source","test_registry_adapter.RegistryTests.test_timeout","test_registry_adapter.RegistryTests.test_path","test_registry_adapter.RegistryTests.test_empty_no_execution"]
           suite = unittest.defaultTestLoader.discover(".", pattern="test_*.py")
-          count = suite.countTestCases()
-          if count != 28:
-              raise SystemExit(f"Expected 28 unit tests, discovered {count}")
+          def cases(s):
+              for item in s:
+                  if isinstance(item, unittest.TestSuite):
+                      yield from cases(item)
+                  else:
+                      yield item.id()
+          counts = Counter(cases(suite))
+          missing = [i for i in baseline if counts[i] != 1]
+          if missing or any(n != 1 for n in counts.values()):
+              raise SystemExit(f"Missing or duplicate tests: {missing}")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful():
+          if not result.wasSuccessful() or result.skipped or result.expectedFailures:
               raise SystemExit(1)
-          print(f"LAB_UNITTESTS_OK {count}/28")
+          print("LAB_BASELINE_OK 28/28")
+          print(f"LAB_UNITTESTS_OK {result.testsRun}/{len(counts)}")
           PY
