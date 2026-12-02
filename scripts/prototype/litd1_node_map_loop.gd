@@ -92,9 +92,6 @@ func available_node_ids() -> Array[String]:
 		var node_id := String(value)
 		if not result.has(node_id):
 			result.append(node_id)
-	for node_id in visited_node_ids:
-		if not result.has(node_id):
-			result.append(node_id)
 	return result
 
 func select_node(node_id: String) -> bool:
