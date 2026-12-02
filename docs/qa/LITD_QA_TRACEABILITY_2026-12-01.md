@@ -61,3 +61,14 @@ Revue documentaire de 55 références modifiées entre #643 et #652, hors COM-15
 | INT-20 | 4; V8.1 Règles actives après Game Over, point 6 | V8.1 §4 et règles après Game Over §6 : monde et biens du hub ; compléter par conséquences de défaite et règles de possession. |
 
 Priorités : compléter SAV-19, REF-10, INT-20, EXP-01/12 et SAV-12 ; vérifier les sources des critères partiels et la préséance des PR non fusionnées. COM-15 : voir preuve ARCH-05 du 1 décembre. Aucun changement moteur.
+
+## Complément du 2 décembre 2026
+
+- SAV-19 : V8.3 phase P5 exige explicitement fermeture forcée, reprise et disque réel Windows. Critères détaillés et preuve physique restent ouverts.
+- SAV-12 : règle 16 de persistance des blessures et amputations, FIN-18 et CAP-B06/D14/G17 complètent les invariants V8.3. Tests non exécutés.
+- EXP-01 : décision validée de génération sous contraintes et validation indépendante, dix contrôles obligatoires. Le schéma seul ne suffit pas.
+- EXP-12 : SIM-11 interdit le recalcul des événements résolus ; sélection des nœuds conditionnée par accessibilité réelle (RET-NAV). Ne pas généraliser le prototype à toutes les cartes.
+- REF-10 : source économique historique à distinguer d'une décision canonique ; remboursement et progression unitaire restent à confirmer par décision originale.
+- INT-20 : V8.1 règles actives après Game Over §2/6/7 : persistance du monde, quêtes, biens déposés et relations ; équipement porté non transféré automatiquement. Règle EC03 à réconcilier avec #667 non fusionnée.
+
+Inventaire provisoire seulement : aucune promotion des 129 statuts NOT_RUN, aucune certification runtime. Les réserves ci-dessus ne sont pas déclarées résolues par la fusion documentaire.
