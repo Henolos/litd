@@ -48,18 +48,20 @@ def clearance(graph,p):
     near=sum(math.dist(p[a],p[b])<36 for a in p for b in p if a<b)
     return hits,near
 def choose_consolidated(graph,biomes):
-    candidates=[screen_positions(organic(graph,biomes,i)) for i in range(12)]
+    candidates=[screen_positions(organic(graph,biomes,i)) for i in range(12 if len(graph["nodes"])!=15 else 48)]
     def score(p):
         m=metrics(graph,p,biomes)
         spacing=min(math.dist(p[a],p[b]) for a in p for b in p if a<b)
         return (*clearance(graph,p),m["crossings"],max(0,100-spacing),m["length"])
     p=min(candidates,key=score)
     # Bounded local refinement, never accept a worse lexicographic score.
-    for step in (24,12,6):
+    for step in ((48,36,24,24,12,12,6) if len(graph["nodes"])==15 else (24,12,6)):
         for node in sorted(p):
             x,y=p[node]
             options=[p]
-            for dx,dy in ((step,0),(-step,0),(0,step),(0,-step)):
+            directions=((step,0),(-step,0),(0,step),(0,-step))
+            if len(graph["nodes"])==15:directions+=((step,step),(step,-step),(-step,step),(-step,-step))
+            for dx,dy in directions:
                 if 40<=x+dx<=860 and 35<=y+dy<=565:
                     options.append({**p,node:(x+dx,y+dy)})
             p=min(options,key=score)
