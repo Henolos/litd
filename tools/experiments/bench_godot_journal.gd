@@ -138,5 +138,11 @@ func common_entry(folder: String, request_path: String) -> void:
         return
     request["events"] = events
     var result := common_batch(folder.path_join("journal.bin"), request)
+    if result.get("ok", false) and result.has("events"):
+        var recovered_events = result["events"]
+        if not recovered_events is Array or not normalize_integer_fields(recovered_events):
+            quit(1)
+            return
+        result["events"] = recovered_events
     print("BENCH_COMMON_RESULT " + JSON.stringify(result))
     quit(0)
