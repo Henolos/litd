@@ -24,5 +24,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/qa/map_generator_01/export_godot.py
+      - run: python tools/qa/map_generator_01/world_native_reference.py
       - run: godot --headless --path . --import --quit
       - run: bash tools/ci/run_godot_checked.sh --log /tmp/map-playtest.log --expect MAP_PLAYTEST_OK -- godot --headless --path . --script res://tests/godot/test_map_playtest_headless.gd
+
+      - run: bash tools/ci/run_godot_checked.sh --log /tmp/world-native.log --expect WORLD_NATIVE_OK -- godot --headless --path . --script res://tests/godot/test_world_native_headless.gd
