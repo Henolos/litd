@@ -16,7 +16,7 @@ TRACEABILITY = ROOT / "docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md"
 def _table_rows(ids=EXPECTED_IDS, *, bad_label=None, duplicate=False):
     rows = ["| ID | Règles | Fixture | Oracle | État |", "|---|---|---|---|---|"]
     for index, scenario_id in enumerate(ids, start=1):
-        oracle = "O" if index <= 39 else "P"
+        oracle = VALIDATOR.EXPECTED_ORACLE_BY_ID[scenario_id]
         if scenario_id == bad_label:
             oracle = "X"
         rows.append(f"| {scenario_id} | règle | fixture | attendu | {oracle} — contrôle |")
@@ -77,3 +77,12 @@ def test_oracle_inventory_change_requires_explicit_update():
     result = validate_documents(rows, _trace_rows())
     assert result["status"] == "FAIL"
     assert any("répartition O/P/D modifiée" in issue for issue in result["issues"])
+
+
+def test_balanced_oracle_swap_fails_closed():
+    rows = _table_rows().replace("| S01 | règle | fixture | attendu | O — contrôle |", "| S01 | règle | fixture | attendu | P — contrôle |").replace("| S07 | règle | fixture | attendu | P — contrôle |", "| S07 | règle | fixture | attendu | O — contrôle |")
+    result = validate_documents(rows, _trace_rows())
+    assert result["oracle_counts"] == {"O": 39, "P": 31, "D": 0}
+    assert result["status"] == "FAIL"
+    assert any("S01: catégorie attendue O" in issue for issue in result["issues"])
+    assert any("S07: catégorie attendue P" in issue for issue in result["issues"])
