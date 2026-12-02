@@ -73,7 +73,7 @@ Vérifications locales sur Linux, code de travail dérivé de la tête précéde
 **Périmètre restant** : le pilote commun ne couvre actuellement qu’un cas sur les 40 prévus. La validation croisée des quatre résultats sur Ubuntu et Windows, puis l’extension aux cas communs suivants, restent nécessaires. Aucun candidat n’est sélectionné ; aucune fusion ni modification du SaveManager n’est faite.
 
 
-Implémentation pilote du contrôleur commun préparée dans le commit `ee0f6d6683ac044f23fea694a5611518a2bb78bd` ; déclenchement CI sur Windows et Linux attendu. Ce commit conserve aussi l’interface batch native du journal ajoutée en parallèle.
+Implémentation du contrôleur commun et raccordement des quatre candidats : commit `ee0f6d6683ac044f23fea694a5611518a2bb78bd`. Ce commit conserve aussi l’interface batch native du journal ajoutée en parallèle ; résultats CI vérifiés ci-dessous.
 
 
 ### Résultats CI du pilote commun — état au 2 décembre 2026
