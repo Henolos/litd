@@ -162,7 +162,7 @@ def validate_texts(trace: str, master: str) -> list[str]:
         fail(errors, f"Total attendu {expected_total}, trouvé {len(rows)}")
 
     scenarios = re.findall(r"^\|\s*(S\d{2})\s*\|", trace, re.M)
-    if len(scenarios) != 70 or len(set(scenarios)) != 70:
+    if len(scenarios) != 70 or set(scenarios) != {f'S{i:02d}' for i in range(1, 71)}:
         fail(errors, f"Scénarios candidats: attendu 70 identifiants distincts, trouvé {len(scenarios)} lignes/{len(set(scenarios))} uniques")
 
     if not errors:
