@@ -19,6 +19,11 @@ jobs:
       - run: python tools/qa/map_generator_01/preview.py
       - run: python tools/qa/map_generator_01/regional_preview.py
       - run: python tools/qa/map_generator_01/dungeon_preview.py
+      - run: python tools/qa/map_generator_01/export_godot.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-map-fixture
+          path: data/prototypes/generated_map_playtest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: dungeon-previews
