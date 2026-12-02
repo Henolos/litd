@@ -16,6 +16,10 @@ func _run() -> void:
     if not require(ClassDB.class_exists("SQLite"), "SQL-06 extension loaded"): return
     var folder := OS.get_environment("LITD_SQLITE_LAB_DIR")
     if not require(not folder.is_empty() and DirAccess.dir_exists_absolute(folder), "isolated path"): return
+    var stage := OS.get_environment("LITD_SQLITE_INTERRUPT")
+    if not stage.is_empty():
+        interruption(folder, stage)
+        return
     var db = ClassDB.instantiate("SQLite")
     db.path = folder.path_join("smoke.db")
     db.read_only = false
@@ -82,3 +86,28 @@ func _run() -> void:
     print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
     print("SQL_LAB_SMOKE_COMPLETE")
     quit(0)
+
+func interruption(folder: String, stage: String) -> void:
+    var db = ClassDB.instantiate("SQLite")
+    db.path = folder.path_join("interrupt.db")
+    if not require(db.open_db(), "interrupt open"): return
+    if not require(db.query("PRAGMA journal_mode=WAL") and str(db.query_result[0].journal_mode).to_lower() == "wal", "interrupt WAL"): return
+    if not require(db.query("PRAGMA synchronous=FULL") and db.query("PRAGMA synchronous") and int(db.query_result[0].synchronous) == 2, "interrupt FULL"): return
+    if stage == "seed":
+        if not require(db.query("CREATE TABLE events(id TEXT PRIMARY KEY, base INTEGER NOT NULL, kind TEXT NOT NULL, hero TEXT NOT NULL, amount INTEGER NOT NULL)") and db.query("INSERT INTO events VALUES('a',0,'death','h1',0)") and db.close_db(), "interrupt seed"): return
+        quit(0)
+        return
+    if stage == "recover":
+        if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check == "ok", "interrupt integrity"): return
+        if not require(db.query("SELECT id,base,kind,hero,amount FROM events ORDER BY base"), "interrupt readback"): return
+        print("BENCH_INTERRUPT_READBACK " + JSON.stringify(db.query_result))
+        db.close_db()
+        quit(0)
+        return
+    if not require(stage == "before" or stage == "after", "interrupt stage"): return
+    if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('b',1,'reward','r1',7)") and db.query("INSERT INTO events VALUES('c',2,'reward','r2',8)"), "interrupt batch"): return
+    if stage == "after":
+        if not require(db.query("COMMIT"), "interrupt commit"): return
+    print("BENCH_INTERRUPT_READY " + stage)
+    OS.delay_msec(30000)
+    quit(2)
