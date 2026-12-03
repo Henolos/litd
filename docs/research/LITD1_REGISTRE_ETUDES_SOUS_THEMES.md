@@ -1595,3 +1595,26 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 
 - `TEC-04-01` : Datation et niveau technologique par titre
 - `TEC-04-02` : distinction entre illustration d’un principe moderne et technologie disponible
+
+
+## Sujet transversal supplémentaire · Assets Godot (AGD)
+
+Ajout demandé par le responsable du projet le 3 décembre 2026. À traiter dans la PR #688, sans modifier les références gelées ni les compteurs historiques des 19 index. Objectif : identifier les solutions existantes avant tout développement propriétaire et comparer leur adaptation au code LITD actuel.
+
+- `AGD-01` : Combat au tour par tour et formations — à étudier
+- `AGD-02` : Frameworks RPG — à étudier
+- `AGD-03` : Compétences, afflictions et résistances — à étudier
+- `AGD-04` : Inventaires et équipements — à étudier
+- `AGD-05` : Animation squelettique 2D — à étudier
+- `AGD-06` : Personnages modulaires — à étudier
+- `AGD-07` : Génération procédurale — à étudier
+- `AGD-08` : Exploration et cartes à nœuds — à étudier
+- `AGD-09` : IA ennemie — à étudier
+- `AGD-10` : Interfaces et HUD — à étudier
+- `AGD-11` : Sauvegardes — à étudier
+- `AGD-12` : Décors, architectures et biomes — à étudier
+- `AGD-13` : Shaders, éclairages et effets visuels — à étudier
+- `AGD-14` : Audio et musique — à étudier
+- `AGD-15` : Extensions et outils de développement — à étudier
+
+Sources de départ : [Godot Asset Library](https://godotengine.org/asset-library/asset), documentation officielle, dépôts des auteurs et catalogues commerciaux. Pour chaque candidat : URL, version, compatibilité, licence et droits commerciaux, prix, maintenance, dépendances, sécurité, fonctionnalités, limites, coût d’adaptation et comparaison avec l’existant LITD. Distinguer documentation, essai et validation. Réutiliser les tests existants ; aucun nouveau laboratoire, achat ou intégration sans nécessité démontrée et autorisation applicable. Priorité au combat et aux blocages de production. Les 15 sous-thèmes supplémentaires ne sont pas comptés comme études réalisées.
