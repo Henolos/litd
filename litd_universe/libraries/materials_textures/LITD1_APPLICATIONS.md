@@ -42,3 +42,9 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - [MAT-02-03](ETUDE_RUGOSITE.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
 
 - `MAT-02-04` : [réflexion, étude documentaire](ETUDE_REFLEXION.md) ; application et essai proposés, non exécutés.
+
+## Paramètres et provenance : études de détail
+
+- [MAT-02 Paramètres PBR/conception](ETUDE_PARAMETRES_PBR_CONCEPTION.md) : synthèse et 19 études d’index, dont les deux études existantes sur la rugosité et la réflexion. Comparaison du peint seul et du relief local, causalité des altérations sur les décors.
+- [MAT-04 Méthode](ETUDE_METHODE_TEXTURES.md) : synthèse et trois études d’index sur le classement des sources, les textures originales ou licenciées et la traçabilité.
+- Couverture de la bibliothèque : 2/4 thèmes et 22/68 occurrences d’index en études rédigées. Familles et États de vie restent ouverts, ainsi que le recoupement des compléments hors index. Aucun essai effectué, aucune adoption de réglage, aucun actif tiers importé.

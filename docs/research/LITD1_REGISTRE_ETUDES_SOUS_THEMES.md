@@ -15,7 +15,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
 | PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 58 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
-| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
+| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 22 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **64** |
+| **Total** | **19** | **83** | **1 037** | **84** |
 
 ## Suivi séparé des thèmes principaux
 
-**4/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **64/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**6/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **84/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -595,25 +595,25 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 
 [Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L6).
 
-- `MAT-02-01` : Couleur sèche
-- `MAT-02-02` : couleur humide
+- `MAT-02-01` : Couleur sèche · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COULEUR_SECHE.md)
+- `MAT-02-02` : couleur humide · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COULEUR_HUMIDE.md)
 - `MAT-02-03` : rugosité · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_RUGOSITE.md)
 - `MAT-02-04` : réflexion · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_REFLEXION.md)
-- `MAT-02-05` : translucidité
-- `MAT-02-06` : porosité
-- `MAT-02-07` : grain
-- `MAT-02-08` : échelle du motif
-- `MAT-02-09` : salissure
-- `MAT-02-10` : arêtes
-- `MAT-02-11` : joints
-- `MAT-02-12` : fissures
-- `MAT-02-13` : usure de contact
-- `MAT-02-14` : dépôt
-- `MAT-02-15` : corrosion
-- `MAT-02-16` : brûlure
-- `MAT-02-17` : gel
-- `MAT-02-18` : moisissure
-- `MAT-02-19` : végétalisation
+- `MAT-02-05` : translucidité · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_TRANSLUCIDITE.md)
+- `MAT-02-06` : porosité · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_POROSITE.md)
+- `MAT-02-07` : grain · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_GRAIN.md)
+- `MAT-02-08` : échelle du motif · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_ECHELLE_MOTIF.md)
+- `MAT-02-09` : salissure · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_SALISSURE.md)
+- `MAT-02-10` : arêtes · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_ARETES.md)
+- `MAT-02-11` : joints · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_JOINTS.md)
+- `MAT-02-12` : fissures · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_FISSURES.md)
+- `MAT-02-13` : usure de contact · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_USURE_CONTACT.md)
+- `MAT-02-14` : dépôt · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_DEPOT.md)
+- `MAT-02-15` : corrosion · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_CORROSION.md)
+- `MAT-02-16` : brûlure · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_BRULURE.md)
+- `MAT-02-17` : gel · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_GEL.md)
+- `MAT-02-18` : moisissure · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_MOISISSURE.md)
+- `MAT-02-19` : végétalisation · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_VEGETALISATION.md)
 
 ### États de vie
 
@@ -640,9 +640,9 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 
 [Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `MAT-04-01` : Qualification des photographies et scans tiers
-- `MAT-04-02` : textures originales ou licenciées
-- `MAT-04-03` : traçabilité de provenance
+- `MAT-04-01` : Qualification des photographies et scans tiers · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_QUALIFICATION_SCAN_PHOTO.md)
+- `MAT-04-02` : textures originales ou licenciées · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_TEXTURES_ORIGINALES_LICENCIEES.md)
+- `MAT-04-03` : traçabilité de provenance · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_TRACABILITE_PROVENANCE.md)
 
 ## ENV · environments
 
