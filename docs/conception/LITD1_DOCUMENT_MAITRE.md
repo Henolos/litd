@@ -4222,3 +4222,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - [Bilan de couverture](../research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md) : 19 bibliothèques, 83 rubriques d’index enrichies par des applications et des conditions de vérification. Fiches et annexes expérimentales, aucun changement de canon ni essai de jeu ; sources externes en `REFERENCE_ONLY`. Index et catalogues gelés conservés. Configurations, implémentations et résultats de CI ne découlent pas de ce décompte.
 
 - [Registre des études par sous-thème](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : la couverture des 83 rubriques n’est pas une étude exhaustive des sous-thèmes. Première cartographie de 1 037 entrées non dédupliquées ; quatre premières études documentaires et épreuves proposées, non exécutées. Les index gelés et les décisions de production restent inchangés.
+
+### Bibliothèques LITD : études des thèmes et des sous-thèmes (2026-12-03)
+
+- [Registre de suivi](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : compteurs désormais séparés. Une synthèse du thème Surfaces picturales et huit études de sous-thèmes rédigées au total. Ce lot ajoute les articulations humaines, la réflexion, la gorge et la soie. L’inventaire de 1 037 occurrences reste provisoire ; aucun essai de jeu effectué, aucune décision de référence modifiée.

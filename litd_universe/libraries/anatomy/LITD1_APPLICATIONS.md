@@ -47,3 +47,5 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Étude approfondie liée
 
 - [ANA-01-11](ETUDE_PREHENSION.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
+
+- `ANA-01-02` : [articulations, étude documentaire](ETUDE_ARTICULATIONS_HUMAINES.md) ; application et essai proposés, non exécutés.

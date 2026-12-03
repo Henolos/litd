@@ -40,3 +40,5 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Étude approfondie liée
 
 - [MAT-02-03](ETUDE_RUGOSITE.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
+
+- `MAT-02-04` : [réflexion, étude documentaire](ETUDE_REFLEXION.md) ; application et essai proposés, non exécutés.

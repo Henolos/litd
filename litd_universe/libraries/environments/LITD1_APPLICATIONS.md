@@ -46,3 +46,5 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Étude approfondie liée
 
 - [ENV-02-09](ETUDE_KARST.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
+
+- `ENV-02-06` : [gorge, étude documentaire](ETUDE_GORGE.md) ; application et essai proposés, non exécutés.

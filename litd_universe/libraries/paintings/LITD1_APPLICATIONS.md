@@ -38,3 +38,6 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Étude approfondie liée
 
 - [PEI-03-04](ETUDE_PAPIER_SUPPORT.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
+
+- `PEI-03-05` : [soie, étude documentaire](ETUDE_SOIE_SUPPORT.md) ; application et essai proposés, non exécutés.
+- `PEI-03` : [synthèse Surfaces](ETUDE_SURFACES_PICTURALES.md) ; ne remplace pas les onze études de détail.

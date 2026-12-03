@@ -8,18 +8,18 @@ Premier inventaire reproductible : les intitulés des 19 index encyclopédiques 
 
 Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été ouverts. Il reste à comparer leurs mentions aux entrées ci-dessous **par bibliothèque** : consigner tout sujet supplémentaire, relier les doublons à la même étude uniquement si le périmètre couvre explicitement les deux occurrences, conserver les variantes qui changent l’application. Le registre n’abaisse pas le niveau de preuve en assimilant un nom repéré à une connaissance établie. Une entrée sans lien d'étude est **à traiter** ; la date et le lien d'étude sont ajoutés lors de son traitement, sans renuméroter les identifiants déjà utilisés.
 
-| Préfixe | Bibliothèque | Rubriques | Entrées repérées | Études initiales rédigées |
+| Préfixe | Bibliothèque | Rubriques | Entrées repérées | Études de sous-thèmes rédigées |
 |---|---|---:|---:|---:|
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 1 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 2 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
-| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 1 |
-| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 1 |
+| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
+| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
-| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 1 |
+| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 2 |
 | VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
 | OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
 | SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
@@ -29,7 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **4** |
+| **Total** | **19** | **83** | **1 037** | **8** |
+
+## Suivi séparé des thèmes principaux
+
+**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **8/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -377,13 +381,15 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Surfaces
 
+**PEI-03 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md).
+
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L9).
 
 - `PEI-03-01` : Mur
 - `PEI-03-02` : bois
 - `PEI-03-03` : toile
 - `PEI-03-04` : papier · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PAPIER_SUPPORT.md)
-- `PEI-03-05` : soie
+- `PEI-03-05` : soie · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SOIE_SUPPORT.md)
 - `PEI-03-06` : parchemin
 - `PEI-03-07` : panneau
 - `PEI-03-08` : paravent
@@ -525,7 +531,7 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 - `MAT-02-01` : Couleur sèche
 - `MAT-02-02` : couleur humide
 - `MAT-02-03` : rugosité · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_RUGOSITE.md)
-- `MAT-02-04` : réflexion
+- `MAT-02-04` : réflexion · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_REFLEXION.md)
 - `MAT-02-05` : translucidité
 - `MAT-02-06` : porosité
 - `MAT-02-07` : grain
@@ -596,7 +602,7 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 - `ENV-02-03` : colline
 - `ENV-02-04` : montagne
 - `ENV-02-05` : falaise
-- `ENV-02-06` : gorge
+- `ENV-02-06` : gorge · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_GORGE.md)
 - `ENV-02-07` : canyon
 - `ENV-02-08` : dune
 - `ENV-02-09` : karst · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_KARST.md)
@@ -806,7 +812,7 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 [Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L3).
 
 - `ANA-01-01` : Os
-- `ANA-01-02` : articulations
+- `ANA-01-02` : articulations · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_ARTICULATIONS_HUMAINES.md)
 - `ANA-01-03` : muscles
 - `ANA-01-04` : tendons
 - `ANA-01-05` : fascias
