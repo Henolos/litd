@@ -283,6 +283,22 @@ func _check_art_lab() -> void:
                 if katana.texture != null:
                     failures.append("katana removal " + facing)
                 katana.texture = expected
+            for clip_name in ["idle", "attack_light", "attack_heavy", "guard", "dodge", "hit", "death", "tactical_step"]:
+                if not player.has_animation(clip_name):
+                    failures.append("missing clip " + clip_name)
+                    continue
+                player.play(clip_name)
+                player.advance(0.5)
+                var anchor := hand.get_node("anchor_weapon_hand") as Marker2D
+                if character == "mathilde":
+                    var weapon := anchor.get_node("KatanaModule") as Sprite2D
+                    var saved := weapon.texture
+                    weapon.texture = null
+                    player.advance(0.1)
+                    weapon.texture = saved
+                    if saved == null or weapon.texture != saved or weapon.global_position.distance_to(anchor.global_position) > 0.01:
+                        failures.append("animated equipment " + clip_name + facing)
+                player.stop()
             var helmet := rig.get_node("pelvis/spine/neck/head/anchor_head_equipment/HeadEquipment") as Sprite2D
             var original := helmet.texture
             helmet.texture = null
@@ -304,7 +320,8 @@ func _add_lab_animations(actor: Node2D, front: Bone2D, rear: Bone2D) -> void:
     player.name = "LabAnimations"
     actor.add_child(player)
     var library := AnimationLibrary.new()
-    for clip_name in ["idle", "attack_light"]:
+    var poses := {"idle": Vector2(0.05, 0.05), "attack_light": Vector2(0.45, -0.15), "attack_heavy": Vector2(0.85, -0.3), "guard": Vector2(-0.4, 0.4), "dodge": Vector2(-0.25, -0.25), "hit": Vector2(0.2, 0.3), "death": Vector2(0.6, 0.6), "tactical_step": Vector2(0.2, -0.2)}
+    for clip_name in poses:
         var clip := Animation.new()
         clip.length = 1.0
         if clip_name == "idle":
@@ -313,7 +330,8 @@ func _add_lab_animations(actor: Node2D, front: Bone2D, rear: Bone2D) -> void:
             var track := clip.add_track(Animation.TYPE_VALUE)
             clip.track_set_path(track, NodePath(str(actor.get_path_to(bone)) + ":rotation"))
             clip.track_insert_key(track, 0.0, 0.0)
-            clip.track_insert_key(track, 0.5, 0.05 if clip_name == "idle" else (0.45 if bone == front else -0.15))
+            var pose: Vector2 = poses[clip_name]
+            clip.track_insert_key(track, 0.5, pose.x if bone == front else pose.y)
             clip.track_insert_key(track, 1.0, 0.0)
         library.add_animation(clip_name, clip)
     player.add_animation_library("", library)
