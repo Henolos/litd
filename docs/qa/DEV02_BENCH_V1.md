@@ -196,3 +196,16 @@ Référence : GitHub Actions run `47126512863` (run 121), PR #669, commit testé
 - **Interprétation** : les tailles 1 000 / 10 000 / 100 000 étaient déjà ratifiées comme volumes d'historique. Ce balayage complète la vérification d'échelle du scénario d'historique ; il n'ajoute pas trois scénarios distincts au décompte et ne donne aucun résultat de vitesse ou de débit.
 
 **Portée et réserves** : le pilote commun reste à 7 scénarios sur 40, soit 56/320 cellules candidat × OS (17,5 %). T05 registre corrompu, T06 double application persistante, T15 interruption réelle Windows et T16 canonicalisation restent à traiter selon le contrat ; la panne matérielle n'est pas simulée. La sélection des technologies n'est pas réouverte et aucun candidat n'est désigné par ce test. Aucun changement au SaveManager, aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : ajouter un rejeu identique après récupération/réouverture, puis reprendre les contrôles contractuels restants avant d'établir le jeu de mesures comparables de performance.
+
+
+
+## Run DEV02-SQLite isolated lab 33 — 3 décembre 2026
+
+Référence : run 128, GitHub Actions `47131502225`, PR #669, commit testé `f7426ae91974fa2a46c55df13fc281a4f0ec31e8`. Les 10 jobs ont terminé avec succès.
+
+- **T06 — double application après récupération** : les quatre candidats ont fermé puis rouvert leur stockage, rejoué le même identifiant et vérifié que la révision et l’état récupéré restent inchangés. Le marqueur `BENCH_COMMON_PERSISTED_REPLAY PASS` apparaît dans les huit couples candidat/OS. Pour le runner Godot-SQLite, les valeurs exactes de la ligne rechargée sont comparées après rejeu.
+- **Échelle d’historique** : les marqueurs 1 000, 10 000 et 100 000 événements restent présents dans les huit couples candidat/OS et les deux jobs SQLite Python.
+- **Correction CI** : le run 126 (`47129579872`, commit `5d35bd3c441b2705947987668c3c54b5c55c5189`) a échoué parce que le runner Godot-SQLite ne produisait pas le nouveau marqueur commun, bien qu’il effectuât déjà un rejeu après réouverture. Le script a été complété par une comparaison exacte des champs relus ; le run 128 valide ce chemin sur Windows et Linux.
+- **Couverture** : le T06 exécuté s’ajoute aux 7 scénarios déjà documentés : 8/40, soit 64/320 cellules candidat × OS (20 %). Ce décompte concerne les cas explicitement mappés, pas les répétitions d’interruption ni les trois tailles d’historique.
+
+**Portée et réserves** : T05 registre corrompu, T15 interruption réelle Windows et T16 canonicalisation restent ouverts ; les autres scénarios T01–04 et T07–14 ne sont pas intégralement exécutés. La panne physique n’est pas simulée. Aucune mesure de performance comparable n’a été produite et aucun candidat n’est sélectionné. Aucun changement au SaveManager, aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : qualifier le contrôle T05 sur un modèle commun de registre puis poursuivre les autres cas contractuels ; mesurer les performances seulement après cette couverture.
