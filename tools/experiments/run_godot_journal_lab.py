@@ -78,7 +78,9 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
             expected = [first] + (batch if stage == "after" else [])
             if len(rows) != 1 or rows[0] != {"ok":True,"events":expected}:
                 raise RuntimeError(f"journal interruption readback mismatch: {rows}")
-            print("BENCH_GODOT_INTERRUPTION PASS", stage, "repetitions=", repetitions, flush=True)
+            print("BENCH_GODOT_INTERRUPTION_ITERATION PASS", stage, repetition + 1, "/", repetitions, flush=True)
+        print("BENCH_GODOT_INTERRUPTION PASS", stage, "repetitions=", repetitions, flush=True)
+
     # Deterministic torn-tail fixtures: corruption injection, not a physical crash.
     import struct
     folder = root / "torn-tail"
