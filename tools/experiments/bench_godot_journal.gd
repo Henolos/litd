@@ -35,14 +35,17 @@ func recover(path: String) -> Dictionary:
         return {"ok": false}
     var events: Array = []
     while f.get_position() < f.get_length():
+        var frame_start := f.get_position()
         if f.get_length() - f.get_position() < 4:
-            return {"ok": false}
+            return {"ok": false, "error": "truncated_tail", "verified_prefix": events, "valid_bytes": frame_start}
         var n := f.get_32()
-        if n == 0 or n > MAX_FRAME or f.get_length() - f.get_position() < n + 32:
-            return {"ok": false}
+        if n == 0 or n > MAX_FRAME:
+            return {"ok": false, "error": "invalid_length"}
+        if f.get_length() - f.get_position() < n + 32:
+            return {"ok": false, "error": "truncated_tail", "verified_prefix": events, "valid_bytes": frame_start}
         var payload := f.get_buffer(n)
         if f.get_buffer(32) != digest(payload):
-            return {"ok": false}
+            return {"ok": false, "error": "checksum"}
         var parsed = JSON.parse_string(payload.get_string_from_utf8())
         if not parsed is Array:
             return {"ok": false}
