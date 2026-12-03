@@ -113,3 +113,28 @@ def check_control_fixture(opportunities, maximum_blocked):
         if streak > maximum_blocked:
             return ["CONTROL_STREAK_EXCEEDED"]
     return []
+
+def check_treatment_fixture(events, expected):
+    """External treatment expectations keyed by event id; no candidate imports."""
+    errors = check_physical_trace(events)
+    if errors:
+        return errors
+    treatments = {e["id"] for e in events if e["kind"] == "treatment"}
+    if not treatments or set(expected) != treatments:
+        return [(-1,"INCOMPLETE_TREATMENT_EXPECTATIONS")]
+    for i,e in enumerate(events):
+        if e["kind"] != "treatment":
+            continue
+        b,a=e["before"],e["after"]
+        target=expected[e["id"]]
+        fields=("control_memory","injuries","anatomical_limits","hp","afflictions")
+        if not isinstance(target,dict) or set(target)!=set(fields):
+            errors.append((i,"INVALID_TREATMENT_EXPECTATION"))
+            continue
+        if not isinstance(b.get("control_memory"),dict) or not isinstance(a.get("control_memory"),dict):
+            errors.append((i,"MISSING_CONTROL_MEMORY"))
+            continue
+        for field in fields:
+            if a[field]!=target[field]:
+                errors.append((i,"TREATMENT_MISMATCH_"+field.upper()))
+    return errors
