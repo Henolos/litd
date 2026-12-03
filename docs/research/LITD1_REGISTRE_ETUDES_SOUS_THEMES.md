@@ -1,0 +1,1532 @@
+# LITD 1 : registre des études par sous-thème
+
+**Statut :** chantier documentaire en cours ; PR unique #688, sans fusion. **Révision source :** `92610b7` ; première passe du 3 décembre 2026. **Ne pas confondre :** les 83 rubriques de l’enrichissement précédent étaient une couverture de premier niveau ; ce registre suit les études des sujets à l’intérieur de ces rubriques.
+
+## Étendue et mode d’emploi
+
+Premier inventaire reproductible : les intitulés des 19 index encyclopédiques et leurs 83 rubriques forment le point de départ. **1 037 entrées d’inventaire** ont été repérées en séparant les listes explicites et en relisant les paragraphes de méthode ; répétitions entre domaines et formulations composées sont conservées pour ne pas escamoter de sujet. Des expressions composées demandent encore une vérification sémantique : cet inventaire n’est **pas** le total définitif des sujets distincts. Les titres de rubriques et les numéros de ligne désignent les références gelées ; ils ne changent pas ici.
+
+Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été ouverts. Il reste à comparer leurs mentions aux entrées ci-dessous **par bibliothèque** : consigner tout sujet supplémentaire, relier les doublons à la même étude uniquement si le périmètre couvre explicitement les deux occurrences, conserver les variantes qui changent l’application. Le registre n’abaisse pas le niveau de preuve en assimilant un nom repéré à une connaissance établie. Une entrée sans lien d'étude est **à traiter** ; la date et le lien d'étude sont ajoutés lors de son traitement, sans renuméroter les identifiants déjà utilisés.
+
+| Préfixe | Bibliothèque | Rubriques | Entrées repérées | Études initiales rédigées |
+|---|---|---:|---:|---:|
+| ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
+| ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
+| SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 1 |
+| MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
+| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 1 |
+| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 1 |
+| VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
+| CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
+| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 1 |
+| VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
+| OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
+| SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
+| ANI | [animation_movement](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
+| VFX | [visual_effects](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 49 | 0 |
+| LOR | [shared_lore](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 37 | 0 |
+| SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
+| PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
+| TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
+| **Total** | **19** | **83** | **1 037** | **4** |
+
+## Critères d’une étude approfondie
+
+1. Délimiter et dater la question précise, le besoin et les frontières LITD. Noter le corpus, les requêtes/sources, les critères d’inclusion et la règle d’arrêt ; distinguer l’inventaire large d’une recherche de preuves. La démarche s’inspire de [PRISMA-ScR](https://www.prisma-statement.org/scoping) et des [principes de recherche et sélection Cochrane](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04), sans prétendre respecter leurs référentiels complets.
+2. Examiner les références primaires ou institutionnelles pertinentes, rechercher indépendamment contre-exemples, contradictions et variantes. Pour tout sujet culturel, conserver aire, période, provenance et contexte ; pour un sujet technique, conserver version et environnement. Si l’échantillon ne couvre pas une dimension nécessaire, garder la réserve visible.
+3. Relier preuves, hypothèse, comparaison, bénéfice, risque, coût et limites à une scène, une mécanique ou un outil de LITD. Une série peut partager ses sources et sa méthode, mais chaque sous-thème conserve sa question et sa conclusion distinctes.
+4. Une fiche reste expérimentale tant que l’application n’est pas validée. Distinguer « étude documentaire rédigée », « preuves incomplètes », « à revalider », « non applicable » et « essai exécuté ». Justifier les refus de transfert ; ne pas effacer leur historique. Les thèmes sensibles restent étudiés uniquement sous un angle documentaire, historique ou artistique sûr, sans instructions opérationnelles dangereuses.
+5. Conserver droits, limites, conditions de réexamen et sources. Arrêter lorsque le périmètre et les critères de preuve annoncés sont satisfaits, ou documenter la lacune au lieu d’inventer une exhaustivité mondiale. Toute proposition intégrée au jeu exige sa validation propre.
+
+Prioriser les besoins des bancs existants et les blocages de production, puis traiter les autres domaines sans déplacer l'objectif. L’approbation du principe n’est pas une validation des conclusions. Avant tout nouvel arbitrage, effectuer une recherche Internet pertinente et présenter les sources.
+
+## ART · artistic_references
+
+### Médiums
+
+[Rubrique d’origine](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `ART-01-01` : Peinture murale
+- `ART-01-02` : fresque
+- `ART-01-03` : tempera
+- `ART-01-04` : huile
+- `ART-01-05` : aquarelle
+- `ART-01-06` : gouache
+- `ART-01-07` : encre
+- `ART-01-08` : gravure
+- `ART-01-09` : estampe
+- `ART-01-10` : xylographie
+- `ART-01-11` : lithographie
+- `ART-01-12` : enluminure
+- `ART-01-13` : manuscrit illustré
+- `ART-01-14` : textile
+- `ART-01-15` : tapisserie
+- `ART-01-16` : broderie
+- `ART-01-17` : céramique peinte
+- `ART-01-18` : verre
+- `ART-01-19` : vitrail
+- `ART-01-20` : mosaïque
+- `ART-01-21` : sculpture
+- `ART-01-22` : relief
+- `ART-01-23` : installation historique
+- `ART-01-24` : art corporel documenté
+- `ART-01-25` : masque
+- `ART-01-26` : objet rituel
+- `ART-01-27` : arts décoratifs
+
+### Fonctions
+
+[Rubrique d’origine](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `ART-02-01` : Rituelle
+- `ART-02-02` : funéraire
+- `ART-02-03` : civique
+- `ART-02-04` : royale
+- `ART-02-05` : domestique
+- `ART-02-06` : narrative
+- `ART-02-07` : commémorative
+- `ART-02-08` : pédagogique
+- `ART-02-09` : politique
+- `ART-02-10` : décorative
+- `ART-02-11` : dévotionnelle
+- `ART-02-12` : satirique
+- `ART-02-13` : cartographique
+- `ART-02-14` : scientifique
+
+### Aires
+
+[Rubrique d’origine](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `ART-03-01` : Afrique du Nord
+- `ART-03-02` : Sahel
+- `ART-03-03` : Afrique de l’Ouest
+- `ART-03-04` : Afrique centrale
+- `ART-03-05` : Afrique orientale
+- `ART-03-06` : Afrique australe
+- `ART-03-07` : vallée du Nil
+- `ART-03-08` : Méditerranée
+- `ART-03-09` : Europe du Nord
+- `ART-03-10` : Europe du Sud
+- `ART-03-11` : Europe de l’Est
+- `ART-03-12` : Europe de l’Ouest
+- `ART-03-13` : Caucase
+- `ART-03-14` : Anatolie
+- `ART-03-15` : Levant
+- `ART-03-16` : péninsule Arabique
+- `ART-03-17` : Perse
+- `ART-03-18` : Asie centrale
+- `ART-03-19` : sous-continent indien
+- `ART-03-20` : Himalaya
+- `ART-03-21` : Chine
+- `ART-03-22` : Corée
+- `ART-03-23` : Japon
+- `ART-03-24` : Asie du Sud-Est continentale
+- `ART-03-25` : Asie du Sud-Est insulaire
+- `ART-03-26` : Sibérie
+- `ART-03-27` : Arctique
+- `ART-03-28` : Amérique du Nord
+- `ART-03-29` : Mésoamérique
+- `ART-03-30` : Caraïbes
+- `ART-03-31` : Andes
+- `ART-03-32` : Amazonie
+- `ART-03-33` : Cône Sud
+- `ART-03-34` : Mélanésie
+- `ART-03-35` : Micronésie
+- `ART-03-36` : Polynésie
+- `ART-03-37` : Australie
+
+### Lecture de conception
+
+[Rubrique d’origine](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `ART-04-01` : composition
+- `ART-04-02` : flux du regard
+- `ART-04-03` : masse
+- `ART-04-04` : vide
+- `ART-04-05` : hiérarchie
+- `ART-04-06` : geste
+- `ART-04-07` : matière
+- `ART-04-08` : lumière
+- `ART-04-09` : palette
+- `ART-04-10` : répétition
+- `ART-04-11` : narration
+- `ART-04-12` : rapport humain/monument
+- `ART-04-13` : émotion dominante
+
+## ARC · cultures_architecture
+
+### Habitat
+
+[Rubrique d’origine](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `ARC-01-01` : Nomade
+- `ARC-01-02` : semi-nomade
+- `ARC-01-03` : village
+- `ARC-01-04` : maison longue
+- `ARC-01-05` : maison à cour
+- `ARC-01-06` : maison-tour
+- `ARC-01-07` : habitat troglodyte
+- `ARC-01-08` : habitat sur pilotis
+- `ARC-01-09` : ferme
+- `ARC-01-10` : palais
+- `ARC-01-11` : monastère
+- `ARC-01-12` : fort
+- `ARC-01-13` : caravansérail
+- `ARC-01-14` : auberge
+- `ARC-01-15` : logement collectif
+- `ARC-01-16` : quartier marchand
+
+### Architecture publique
+
+[Rubrique d’origine](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `ARC-02-01` : Marché
+- `ARC-02-02` : tribunal
+- `ARC-02-03` : assemblée
+- `ARC-02-04` : école
+- `ARC-02-05` : bibliothèque
+- `ARC-02-06` : bain
+- `ARC-02-07` : hôpital historique
+- `ARC-02-08` : grenier
+- `ARC-02-09` : entrepôt
+- `ARC-02-10` : port
+- `ARC-02-11` : atelier
+- `ARC-02-12` : forge
+- `ARC-02-13` : moulin
+- `ARC-02-14` : mine
+- `ARC-02-15` : carrière
+- `ARC-02-16` : pont
+- `ARC-02-17` : barrage
+- `ARC-02-18` : aqueduc
+- `ARC-02-19` : canal
+- `ARC-02-20` : citerne
+- `ARC-02-21` : puits
+- `ARC-02-22` : fontaine
+
+### Architecture religieuse/funéraire
+
+[Rubrique d’origine](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `ARC-03-01` : Temple
+- `ARC-03-02` : sanctuaire
+- `ARC-03-03` : église
+- `ARC-03-04` : monastère
+- `ARC-03-05` : mosquée
+- `ARC-03-06` : madrasa
+- `ARC-03-07` : stupa
+- `ARC-03-08` : pagode
+- `ARC-03-09` : tombe
+- `ARC-03-10` : nécropole
+- `ARC-03-11` : tumulus
+- `ARC-03-12` : mausolée
+
+### Défense
+
+[Rubrique d’origine](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `ARC-04-01` : Mur
+- `ARC-04-02` : fossé
+- `ARC-04-03` : palissade
+- `ARC-04-04` : bastion historique
+- `ARC-04-05` : porte
+- `ARC-04-06` : tour
+- `ARC-04-07` : citadelle
+- `ARC-04-08` : château
+- `ARC-04-09` : fort de montagne
+- `ARC-04-10` : refuge
+
+### Lecture LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `ARC-05-01` : Climat
+- `ARC-05-02` : ressources
+- `ARC-05-03` : technique
+- `ARC-05-04` : société
+- `ARC-05-05` : circulation
+- `ARC-05-06` : lumière
+- `ARC-05-07` : défense (lecture des lieux fictifs)
+- `ARC-05-08` : vieillissement
+
+## SCU · sculptures
+
+### Formes
+
+[Rubrique d’origine](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `SCU-01-01` : Ronde-bosse
+- `SCU-01-02` : haut-relief
+- `SCU-01-03` : bas-relief
+- `SCU-01-04` : stèle
+- `SCU-01-05` : statue-colonne
+- `SCU-01-06` : buste
+- `SCU-01-07` : masque
+- `SCU-01-08` : figure funéraire
+- `SCU-01-09` : effigie
+- `SCU-01-10` : gargouille
+- `SCU-01-11` : chapiteau sculpté
+- `SCU-01-12` : frise
+- `SCU-01-13` : monument
+- `SCU-01-14` : figurine
+- `SCU-01-15` : objet votif
+- `SCU-01-16` : sculpture mobilière
+
+### Matériaux
+
+[Rubrique d’origine](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `SCU-02-01` : Granite
+- `SCU-02-02` : basalte
+- `SCU-02-03` : calcaire
+- `SCU-02-04` : marbre
+- `SCU-02-05` : grès
+- `SCU-02-06` : albâtre
+- `SCU-02-07` : terre cuite
+- `SCU-02-08` : faïence
+- `SCU-02-09` : bronze
+- `SCU-02-10` : cuivre
+- `SCU-02-11` : fer
+- `SCU-02-12` : bois
+- `SCU-02-13` : os
+- `SCU-02-14` : corne
+- `SCU-02-15` : ivoire historique
+- `SCU-02-16` : stuc
+- `SCU-02-17` : plâtre
+- `SCU-02-18` : cire
+- `SCU-02-19` : matières composites
+
+### Gestes techniques
+
+[Rubrique d’origine](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `SCU-03-01` : Taille directe
+- `SCU-03-02` : modelage
+- `SCU-03-03` : moulage
+- `SCU-03-04` : cire perdue
+- `SCU-03-05` : repoussé
+- `SCU-03-06` : assemblage
+- `SCU-03-07` : incrustation
+- `SCU-03-08` : polychromie
+- `SCU-03-09` : dorure
+- `SCU-03-10` : patine
+- `SCU-03-11` : abrasion
+
+### Analyse
+
+[Rubrique d’origine](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `SCU-04-01` : Silhouette de loin
+- `SCU-04-02` : volumes secondaires
+- `SCU-04-03` : tension/relâchement
+- `SCU-04-04` : traitement des mains/visages
+- `SCU-04-05` : rapport socle/figure
+- `SCU-04-06` : échelle
+- `SCU-04-07` : frontalité
+- `SCU-04-08` : asymétrie
+- `SCU-04-09` : rythme
+- `SCU-04-10` : polychromie perdue
+- `SCU-04-11` : traces d’outil
+- `SCU-04-12` : cassures et restaurations
+
+## PEI · paintings
+
+### Sujets
+
+[Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `PEI-01-01` : Portrait
+- `PEI-01-02` : groupe
+- `PEI-01-03` : bataille historique
+- `PEI-01-04` : paysage
+- `PEI-01-05` : ville
+- `PEI-01-06` : architecture
+- `PEI-01-07` : nature morte
+- `PEI-01-08` : récit religieux
+- `PEI-01-09` : mythe
+- `PEI-01-10` : allégorie
+- `PEI-01-11` : scène quotidienne
+- `PEI-01-12` : travail
+- `PEI-01-13` : voyage
+- `PEI-01-14` : marine
+- `PEI-01-15` : catastrophe
+- `PEI-01-16` : rêve
+- `PEI-01-17` : vanité
+- `PEI-01-18` : deuil
+- `PEI-01-19` : fête
+- `PEI-01-20` : justice
+- `PEI-01-21` : pouvoir
+
+### Grammaires
+
+[Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `PEI-02-01` : Perspective linéaire
+- `PEI-02-02` : perspective atmosphérique
+- `PEI-02-03` : perspective rabattue
+- `PEI-02-04` : aplats
+- `PEI-02-05` : hiérarchie d’échelle
+- `PEI-02-06` : narration continue
+- `PEI-02-07` : cadrage fragmentaire
+- `PEI-02-08` : clair-obscur
+- `PEI-02-09` : contre-jour
+- `PEI-02-10` : lumière diffuse
+- `PEI-02-11` : monochrome
+- `PEI-02-12` : palette restreinte
+- `PEI-02-13` : couleur symbolique
+
+### Surfaces
+
+[Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `PEI-03-01` : Mur
+- `PEI-03-02` : bois
+- `PEI-03-03` : toile
+- `PEI-03-04` : papier · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PAPIER_SUPPORT.md)
+- `PEI-03-05` : soie
+- `PEI-03-06` : parchemin
+- `PEI-03-07` : panneau
+- `PEI-03-08` : paravent
+- `PEI-03-09` : rouleau
+- `PEI-03-10` : plafond
+- `PEI-03-11` : manuscrit
+
+### Données utiles
+
+[Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `PEI-04-01` : Époque
+- `PEI-04-02` : lieu
+- `PEI-04-03` : commanditaire/contexte
+- `PEI-04-04` : pigments
+- `PEI-04-05` : support
+- `PEI-04-06` : restauration
+- `PEI-04-07` : format
+- `PEI-04-08` : composition
+- `PEI-04-09` : palette
+- `PEI-04-10` : densité
+- `PEI-04-11` : gestes
+- `PEI-04-12` : émotions
+- `PEI-04-13` : éléments culturellement sensibles
+
+## MOS · mosaics_drawings
+
+### Mosaïque
+
+[Rubrique d’origine](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `MOS-01-01` : Tesselles pierre/verre/céramique
+- `MOS-01-02` : galets
+- `MOS-01-03` : opus sectile
+- `MOS-01-04` : incrustation
+- `MOS-01-05` : zellige
+- `MOS-01-06` : carreaux
+- `MOS-01-07` : sols
+- `MOS-01-08` : murs
+- `MOS-01-09` : plafonds
+- `MOS-01-10` : coupoles
+- `MOS-01-11` : frises
+- `MOS-01-12` : bordures
+- `MOS-01-13` : champs géométriques
+- `MOS-01-14` : scènes figuratives
+
+### Dessin
+
+[Rubrique d’origine](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `MOS-02-01` : Contour
+- `MOS-02-02` : lavis
+- `MOS-02-03` : hachure
+- `MOS-02-04` : plume
+- `MOS-02-05` : pinceau
+- `MOS-02-06` : craie
+- `MOS-02-07` : fusain
+- `MOS-02-08` : pointe métallique
+- `MOS-02-09` : gravure
+- `MOS-02-10` : étude préparatoire
+- `MOS-02-11` : croquis de terrain
+- `MOS-02-12` : dessin technique
+- `MOS-02-13` : botanique
+- `MOS-02-14` : zoologie
+- `MOS-02-15` : anatomie
+- `MOS-02-16` : cartographie
+- `MOS-02-17` : diagramme
+
+### Manuscrit & signe
+
+[Rubrique d’origine](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `MOS-03-01` : Enluminure
+- `MOS-03-02` : marginalia
+- `MOS-03-03` : calligraphie
+- `MOS-03-04` : sceaux
+- `MOS-03-05` : cartes
+- `MOS-03-06` : notations astronomiques
+- `MOS-03-07` : généalogies
+- `MOS-03-08` : plans
+- `MOS-03-09` : calendriers
+- `MOS-03-10` : diagrammes cosmologiques
+
+### Extraction LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `MOS-04-01` : Règles de grille
+- `MOS-04-02` : modularité
+- `MOS-04-03` : répétition
+- `MOS-04-04` : rupture
+- `MOS-04-05` : densité
+- `MOS-04-06` : ligne
+- `MOS-04-07` : encadrement
+- `MOS-04-08` : rapport texte/image
+- `MOS-04-09` : vieillissement
+
+## MAT · materials_textures
+
+### Familles
+
+[Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `MAT-01-01` : Pierre
+- `MAT-01-02` : terre
+- `MAT-01-03` : sable
+- `MAT-01-04` : sel
+- `MAT-01-05` : glace
+- `MAT-01-06` : bois
+- `MAT-01-07` : écorce
+- `MAT-01-08` : bambou
+- `MAT-01-09` : roseau
+- `MAT-01-10` : fer
+- `MAT-01-11` : acier
+- `MAT-01-12` : cuivre
+- `MAT-01-13` : bronze
+- `MAT-01-14` : alliages
+- `MAT-01-15` : céramique
+- `MAT-01-16` : verre
+- `MAT-01-17` : textiles naturels
+- `MAT-01-18` : cuir
+- `MAT-01-19` : parchemin
+- `MAT-01-20` : os
+- `MAT-01-21` : corne
+- `MAT-01-22` : coquille
+- `MAT-01-23` : cire
+- `MAT-01-24` : résine
+- `MAT-01-25` : peintures
+- `MAT-01-26` : enduits
+- `MAT-01-27` : eau
+- `MAT-01-28` : boue
+- `MAT-01-29` : cendre
+- `MAT-01-30` : suie
+
+### Paramètres PBR/conception
+
+[Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `MAT-02-01` : Couleur sèche
+- `MAT-02-02` : couleur humide
+- `MAT-02-03` : rugosité · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_RUGOSITE.md)
+- `MAT-02-04` : réflexion
+- `MAT-02-05` : translucidité
+- `MAT-02-06` : porosité
+- `MAT-02-07` : grain
+- `MAT-02-08` : échelle du motif
+- `MAT-02-09` : salissure
+- `MAT-02-10` : arêtes
+- `MAT-02-11` : joints
+- `MAT-02-12` : fissures
+- `MAT-02-13` : usure de contact
+- `MAT-02-14` : dépôt
+- `MAT-02-15` : corrosion
+- `MAT-02-16` : brûlure
+- `MAT-02-17` : gel
+- `MAT-02-18` : moisissure
+- `MAT-02-19` : végétalisation
+
+### États de vie
+
+[Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `MAT-03-01` : Brut
+- `MAT-03-02` : taillé
+- `MAT-03-03` : poli
+- `MAT-03-04` : martelé
+- `MAT-03-05` : tissé
+- `MAT-03-06` : réparé
+- `MAT-03-07` : rapiécé
+- `MAT-03-08` : gravé
+- `MAT-03-09` : peint
+- `MAT-03-10` : verni
+- `MAT-03-11` : oxydé
+- `MAT-03-12` : érodé
+- `MAT-03-13` : cassé
+- `MAT-03-14` : carbonisé
+- `MAT-03-15` : enseveli
+- `MAT-03-16` : immergé
+
+### Méthode
+
+[Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `MAT-04-01` : Qualification des photographies et scans tiers
+- `MAT-04-02` : textures originales ou licenciées
+- `MAT-04-03` : traçabilité de provenance
+
+## ENV · environments
+
+### Climat
+
+[Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `ENV-01-01` : Polaire
+- `ENV-01-02` : subpolaire
+- `ENV-01-03` : tempéré océanique/continental
+- `ENV-01-04` : méditerranéen
+- `ENV-01-05` : aride
+- `ENV-01-06` : semi-aride
+- `ENV-01-07` : tropical saisonnier
+- `ENV-01-08` : équatorial
+- `ENV-01-09` : montagnard
+
+### Relief
+
+[Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `ENV-02-01` : Plaine
+- `ENV-02-02` : plateau
+- `ENV-02-03` : colline
+- `ENV-02-04` : montagne
+- `ENV-02-05` : falaise
+- `ENV-02-06` : gorge
+- `ENV-02-07` : canyon
+- `ENV-02-08` : dune
+- `ENV-02-09` : karst · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_KARST.md)
+- `ENV-02-10` : volcan
+- `ENV-02-11` : caldeira
+- `ENV-02-12` : glacier
+- `ENV-02-13` : delta
+- `ENV-02-14` : littoral
+- `ENV-02-15` : île
+- `ENV-02-16` : archipel
+
+### Eau
+
+[Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `ENV-03-01` : Source
+- `ENV-03-02` : ruisseau
+- `ENV-03-03` : rivière
+- `ENV-03-04` : fleuve
+- `ENV-03-05` : lac
+- `ENV-03-06` : marais
+- `ENV-03-07` : tourbière
+- `ENV-03-08` : mangrove
+- `ENV-03-09` : estuaire
+- `ENV-03-10` : lagune
+- `ENV-03-11` : récif
+- `ENV-03-12` : océan
+- `ENV-03-13` : zone abyssale
+
+### Sous-sol
+
+[Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `ENV-04-01` : Grotte
+- `ENV-04-02` : gouffre
+- `ENV-04-03` : tunnel naturel
+- `ENV-04-04` : tube de lave
+- `ENV-04-05` : mine
+- `ENV-04-06` : carrière souterraine
+- `ENV-04-07` : nappe
+- `ENV-04-08` : cavité de sel
+
+### Anthropisation
+
+[Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `ENV-05-01` : Ville
+- `ENV-05-02` : village
+- `ENV-05-03` : route
+- `ENV-05-04` : pont
+- `ENV-05-05` : ferme
+- `ENV-05-06` : terrasse
+- `ENV-05-07` : canal
+- `ENV-05-08` : digue
+- `ENV-05-09` : port
+- `ENV-05-10` : carrière
+- `ENV-05-11` : mine
+- `ENV-05-12` : friche
+- `ENV-05-13` : ruine
+- `ENV-05-14` : champ de bataille ancien
+
+## VEG · vegetation
+
+### Structures
+
+[Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `VEG-01-01` : Arbre émergent
+- `VEG-01-02` : canopée
+- `VEG-01-03` : sous-bois
+- `VEG-01-04` : arbuste
+- `VEG-01-05` : buisson
+- `VEG-01-06` : herbe
+- `VEG-01-07` : couvre-sol
+- `VEG-01-08` : rosette
+- `VEG-01-09` : liane
+- `VEG-01-10` : épiphyte
+- `VEG-01-11` : succulent
+- `VEG-01-12` : palmier
+- `VEG-01-13` : bambou
+- `VEG-01-14` : fougère
+- `VEG-01-15` : mousse
+- `VEG-01-16` : plante aquatique
+- `VEG-01-17` : mangrove
+
+### Adaptations
+
+[Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `VEG-02-01` : Sécheresse
+- `VEG-02-02` : feu
+- `VEG-02-03` : sel
+- `VEG-02-04` : froid
+- `VEG-02-05` : altitude
+- `VEG-02-06` : immersion
+- `VEG-02-07` : faible lumière
+- `VEG-02-08` : sols pauvres
+- `VEG-02-09` : carnivorie
+- `VEG-02-10` : parasitisme
+- `VEG-02-11` : symbiose
+- `VEG-02-12` : épines
+- `VEG-02-13` : toxines
+- `VEG-02-14` : latex
+- `VEG-02-15` : écorce
+- `VEG-02-16` : dormance
+
+### Cycle visuel
+
+[Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `VEG-03-01` : Germination
+- `VEG-03-02` : croissance
+- `VEG-03-03` : floraison
+- `VEG-03-04` : fructification
+- `VEG-03-05` : dispersion
+- `VEG-03-06` : sénescence
+- `VEG-03-07` : pourriture
+- `VEG-03-08` : repousse après perturbation
+
+### Champignons/lichens
+
+[Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `VEG-04-01` : Mycélium
+- `VEG-04-02` : fructifications
+- `VEG-04-03` : croûtes
+- `VEG-04-04` : lichens foliacés
+- `VEG-04-05` : lichens fruticuleux
+- `VEG-04-06` : moisissures
+
+### Production
+
+[Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `VEG-05-01` : Composition des communautés végétales en production
+
+## CRE · creatures
+
+### Vivant réel
+
+[Rubrique d’origine](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `CRE-01-01` : Taxonomie
+- `CRE-01-02` : anatomie
+- `CRE-01-03` : taille
+- `CRE-01-04` : masse
+- `CRE-01-05` : habitat
+- `CRE-01-06` : niche
+- `CRE-01-07` : alimentation
+- `CRE-01-08` : locomotion
+- `CRE-01-09` : perception
+- `CRE-01-10` : reproduction
+- `CRE-01-11` : défense
+- `CRE-01-12` : prédation
+- `CRE-01-13` : communication
+- `CRE-01-14` : socialité
+- `CRE-01-15` : cycle de vie
+- `CRE-01-16` : saisonnalité
+- `CRE-01-17` : symbiose
+- `CRE-01-18` : maladie/parasites
+- `CRE-01-19` : traces
+
+### Éteint
+
+[Rubrique d’origine](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md#L8).
+
+- `CRE-02-01` : Période géologique
+- `CRE-02-02` : reconstruction scientifique
+- `CRE-02-03` : incertitude
+- `CRE-02-04` : locomotion
+- `CRE-02-05` : écologie
+- `CRE-02-06` : analogues modernes
+
+### Mythique/mythologique
+
+[Rubrique d’origine](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md#L11).
+
+- `CRE-03-01` : Nom traditionnel
+- `CRE-03-02` : culture/peuple
+- `CRE-03-03` : aire
+- `CRE-03-04` : sources anciennes/ethnographiques
+- `CRE-03-05` : variantes
+- `CRE-03-06` : fonction
+- `CRE-03-07` : apparence décrite
+- `CRE-03-08` : comportement
+- `CRE-03-09` : symbolique
+- `CRE-03-10` : caractère sacré/vivant culturellement
+- `CRE-03-11` : sensibilité
+- `CRE-03-12` : transformations modernes à ignorer
+
+### Génération LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md#L14).
+
+- `CRE-04-01` : Traits biologiques de référence
+- `CRE-04-02` : contrainte de milieu
+- `CRE-04-03` : besoin ou comportement
+- `CRE-04-04` : thème narratif
+- `CRE-04-05` : silhouette
+- `CRE-04-06` : proportions
+- `CRE-04-07` : originalité et contexte
+
+## ANA · anatomy
+
+### Humain
+
+[Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `ANA-01-01` : Os
+- `ANA-01-02` : articulations
+- `ANA-01-03` : muscles
+- `ANA-01-04` : tendons
+- `ANA-01-05` : fascias
+- `ANA-01-06` : peau
+- `ANA-01-07` : graisse
+- `ANA-01-08` : proportions
+- `ANA-01-09` : respiration
+- `ANA-01-10` : locomotion
+- `ANA-01-11` : préhension · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_PREHENSION.md)
+- `ANA-01-12` : mastication
+- `ANA-01-13` : vision
+- `ANA-01-14` : audition
+- `ANA-01-15` : vieillissement
+- `ANA-01-16` : variations individuelles
+
+### Comparée
+
+[Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `ANA-02-01` : Endosquelette
+- `ANA-02-02` : exosquelette
+- `ANA-02-03` : hydrostat musculaire
+- `ANA-02-04` : coquille
+- `ANA-02-05` : carapace
+- `ANA-02-06` : segmentation
+- `ANA-02-07` : nageoires
+- `ANA-02-08` : ailes
+- `ANA-02-09` : membranes
+- `ANA-02-10` : pattes articulées
+- `ANA-02-11` : tentacules
+- `ANA-02-12` : corps serpentin
+
+### Locomotion
+
+[Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `ANA-03-01` : Plantigrade
+- `ANA-03-02` : digitigrade
+- `ANA-03-03` : onguligrade
+- `ANA-03-04` : bipède
+- `ANA-03-05` : quadrupède
+- `ANA-03-06` : rampant
+- `ANA-03-07` : ondulatoire
+- `ANA-03-08` : nage
+- `ANA-03-09` : vol battu/plané
+- `ANA-03-10` : fouissage
+- `ANA-03-11` : grimpe
+- `ANA-03-12` : saut
+
+### Créature fantastique
+
+[Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `ANA-04-01` : Soutien
+- `ANA-04-02` : articulations
+- `ANA-04-03` : muscles moteurs
+- `ANA-04-04` : apport énergétique
+- `ANA-04-05` : respiration
+- `ANA-04-06` : circulation
+- `ANA-04-07` : thermorégulation
+- `ANA-04-08` : sens
+- `ANA-04-09` : reproduction
+- `ANA-04-10` : contraintes de masse
+
+## VET · clothing_armor
+
+### Variables vêtement
+
+[Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `VET-01-01` : Climat
+- `VET-01-02` : activité
+- `VET-01-03` : statut
+- `VET-01-04` : genre historique selon contexte
+- `VET-01-05` : âge
+- `VET-01-06` : saison
+- `VET-01-07` : ressource
+- `VET-01-08` : métier
+- `VET-01-09` : mobilité
+- `VET-01-10` : pudeur
+- `VET-01-11` : cérémonie
+- `VET-01-12` : deuil
+- `VET-01-13` : voyage
+
+### Construction
+
+[Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `VET-02-01` : Drapé
+- `VET-02-02` : coupe
+- `VET-02-03` : couture
+- `VET-02-04` : laçage
+- `VET-02-05` : nouage
+- `VET-02-06` : boutons historiques
+- `VET-02-07` : broderie
+- `VET-02-08` : matelassage
+- `VET-02-09` : feutre
+- `VET-02-10` : tissage
+- `VET-02-11` : cuir
+- `VET-02-12` : fourrure historique
+- `VET-02-13` : couches
+
+### Protection
+
+[Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `VET-03-01` : Textile rembourré
+- `VET-03-02` : maille
+- `VET-03-03` : lamellaire
+- `VET-03-04` : écailles
+- `VET-03-05` : plaques
+- `VET-03-06` : brigandine
+- `VET-03-07` : cuir renforcé
+- `VET-03-08` : casque
+- `VET-03-09` : protège-bras/jambe
+- `VET-03-10` : bouclier
+- `VET-03-11` : protection animale historique
+
+### Usure
+
+[Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `VET-04-01` : Transpiration
+- `VET-04-02` : pluie
+- `VET-04-03` : boue
+- `VET-04-04` : graisse
+- `VET-04-05` : sang
+- `VET-04-06` : poussière
+- `VET-04-07` : reprise
+- `VET-04-08` : rapiéçage
+- `VET-04-09` : décoloration
+- `VET-04-10` : bords effilochés
+- `VET-04-11` : rouille de contact
+
+### Originalité
+
+[Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `VET-05-01` : Logique matérielle
+- `VET-05-02` : climat
+- `VET-05-03` : classe sociale
+- `VET-05-04` : silhouette LITD
+- `VET-05-05` : distinction avec les costumes tiers
+
+## OBJ · weapons_objects
+
+### Catégories d’armes comme références historiques
+
+[Rubrique d’origine](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `OBJ-01-01` : Lames
+- `OBJ-01-02` : armes d’hast
+- `OBJ-01-03` : contondants
+- `OBJ-01-04` : arcs historiques
+- `OBJ-01-05` : arbalètes historiques
+- `OBJ-01-06` : frondes
+- `OBJ-01-07` : boucliers
+- `OBJ-01-08` : protections
+- `OBJ-01-09` : époque et aire
+- `OBJ-01-10` : matériaux et silhouette
+- `OBJ-01-11` : port représenté et fonction sociale
+- `OBJ-01-12` : échelle et proportions de l’illustration
+
+### Travail
+
+[Rubrique d’origine](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `OBJ-02-01` : Agriculture
+- `OBJ-02-02` : forge
+- `OBJ-02-03` : taille de pierre
+- `OBJ-02-04` : charpente
+- `OBJ-02-05` : textile
+- `OBJ-02-06` : poterie
+- `OBJ-02-07` : pêche
+- `OBJ-02-08` : navigation
+- `OBJ-02-09` : commerce
+- `OBJ-02-10` : écriture
+- `OBJ-02-11` : médecine historique
+- `OBJ-02-12` : cuisine
+- `OBJ-02-13` : transport
+
+### Vie quotidienne
+
+[Rubrique d’origine](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `OBJ-03-01` : Éclairage
+- `OBJ-03-02` : eau
+- `OBJ-03-03` : stockage
+- `OBJ-03-04` : cuisine
+- `OBJ-03-05` : mobilier
+- `OBJ-03-06` : vêtement
+- `OBJ-03-07` : hygiène
+- `OBJ-03-08` : jeu
+- `OBJ-03-09` : musique
+- `OBJ-03-10` : serrure/clé
+- `OBJ-03-11` : contenant
+- `OBJ-03-12` : panier
+- `OBJ-03-13` : coffre
+- `OBJ-03-14` : corde
+- `OBJ-03-15` : poids/mesure
+- `OBJ-03-16` : monnaie
+
+### Récit environnemental
+
+[Rubrique d’origine](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `OBJ-04-01` : Propriétaire
+- `OBJ-04-02` : métier
+- `OBJ-04-03` : richesse
+- `OBJ-04-04` : entretien
+- `OBJ-04-05` : réparation
+- `OBJ-04-06` : voyage
+- `OBJ-04-07` : catastrophe
+- `OBJ-04-08` : contextualisation des objets de culte
+
+## SON · sound_music
+
+### Foley
+
+[Rubrique d’origine](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `SON-01-01` : Pas par matière/chaussure
+- `SON-01-02` : vêtements
+- `SON-01-03` : équipement
+- `SON-01-04` : prise/pose d’objet
+- `SON-01-05` : portes
+- `SON-01-06` : tiroirs
+- `SON-01-07` : serrures
+- `SON-01-08` : chaînes
+- `SON-01-09` : corde
+- `SON-01-10` : bois
+- `SON-01-11` : métal
+- `SON-01-12` : pierre
+- `SON-01-13` : verre
+- `SON-01-14` : céramique
+- `SON-01-15` : boue
+- `SON-01-16` : eau
+- `SON-01-17` : neige
+- `SON-01-18` : végétation
+
+### Monde
+
+[Rubrique d’origine](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `SON-02-01` : Vent par relief
+- `SON-02-02` : pluie par surface
+- `SON-02-03` : orage
+- `SON-02-04` : rivière
+- `SON-02-05` : mer
+- `SON-02-06` : grotte
+- `SON-02-07` : insectes
+- `SON-02-08` : oiseaux
+- `SON-02-09` : mammifères
+- `SON-02-10` : ville
+- `SON-02-11` : marché
+- `SON-02-12` : atelier
+- `SON-02-13` : foule
+- `SON-02-14` : feu
+- `SON-02-15` : ruine
+- `SON-02-16` : intérieur nocturne
+
+### Combat/impact
+
+[Rubrique d’origine](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `SON-03-01` : Whoosh original
+- `SON-03-02` : impact
+- `SON-03-03` : chute
+- `SON-03-04` : débris
+- `SON-03-05` : équipement
+- `SON-03-06` : corps stylisé
+- `SON-03-07` : arme/outils
+
+### Musique
+
+[Rubrique d’origine](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `SON-04-01` : Cordophones
+- `SON-04-02` : aérophones
+- `SON-04-03` : membranophones
+- `SON-04-04` : idiophones
+- `SON-04-05` : voix
+- `SON-04-06` : solo/ensemble
+- `SON-04-07` : pulsation
+- `SON-04-08` : rythme
+- `SON-04-09` : mode
+- `SON-04-10` : drone
+- `SON-04-11` : hétérophonie
+- `SON-04-12` : polyphonie
+- `SON-04-13` : appel-réponse
+- `SON-04-14` : silence et espace acoustique
+
+### Droits
+
+[Rubrique d’origine](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `SON-05-01` : Droits sur les enregistrements et captations
+- `SON-05-02` : distinction inspiration et réemploi
+- `SON-05-03` : mutualisation des SFX LITD originaux
+
+## ANI · animation_movement
+
+### États humains
+
+[Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `ANI-01-01` : Repos
+- `ANI-01-02` : vigilance
+- `ANI-01-03` : peur
+- `ANI-01-04` : douleur
+- `ANI-01-05` : épuisement
+- `ANI-01-06` : froid
+- `ANI-01-07` : chaleur
+- `ANI-01-08` : blessure
+- `ANI-01-09` : charge lourde
+- `ANI-01-10` : âge
+- `ANI-01-11` : confiance
+- `ANI-01-12` : panique
+
+### Actions
+
+[Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `ANI-02-01` : Marche
+- `ANI-02-02` : course
+- `ANI-02-03` : sprint
+- `ANI-02-04` : arrêt
+- `ANI-02-05` : virage
+- `ANI-02-06` : saut
+- `ANI-02-07` : réception
+- `ANI-02-08` : franchissement
+- `ANI-02-09` : escalade
+- `ANI-02-10` : nage
+- `ANI-02-11` : ramper
+- `ANI-02-12` : tomber
+- `ANI-02-13` : se relever
+- `ANI-02-14` : pousser
+- `ANI-02-15` : tirer
+- `ANI-02-16` : soulever
+- `ANI-02-17` : porter
+- `ANI-02-18` : lancer
+- `ANI-02-19` : travailler
+
+### Combat
+
+[Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `ANI-03-01` : Préparation
+- `ANI-03-02` : transfert de poids
+- `ANI-03-03` : attaque
+- `ANI-03-04` : récupération
+- `ANI-03-05` : défense
+- `ANI-03-06` : parade
+- `ANI-03-07` : esquive
+- `ANI-03-08` : réaction
+- `ANI-03-09` : perte d’équilibre
+- `ANI-03-10` : finish court
+
+### Non-humain
+
+[Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `ANI-04-01` : Quadrupède
+- `ANI-04-02` : oiseau
+- `ANI-04-03` : reptile
+- `ANI-04-04` : serpent
+- `ANI-04-05` : poisson
+- `ANI-04-06` : insecte
+- `ANI-04-07` : arachnide
+- `ANI-04-08` : céphalopode
+- `ANI-04-09` : hydrostat
+- `ANI-04-10` : créature segmentée
+
+### Animation LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `ANI-05-01` : Pose clé
+- `ANI-05-02` : centre de masse
+- `ANI-05-03` : rythme
+- `ANI-05-04` : inertie
+- `ANI-05-05` : intention
+- `ANI-05-06` : respiration
+- `ANI-05-07` : interaction au sol
+
+## VFX · visual_effects
+
+### Atmosphère
+
+[Rubrique d’origine](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `VFX-01-01` : Poussière
+- `VFX-01-02` : brouillard
+- `VFX-01-03` : cendre
+- `VFX-01-04` : pollen/spores fictives
+- `VFX-01-05` : vapeur
+- `VFX-01-06` : pluie
+- `VFX-01-07` : neige
+- `VFX-01-08` : sable
+- `VFX-01-09` : embruns
+- `VFX-01-10` : fumée
+- `VFX-01-11` : chaleur
+- `VFX-01-12` : givre
+
+### Fluides
+
+[Rubrique d’origine](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `VFX-02-01` : Eau
+- `VFX-02-02` : boue
+- `VFX-02-03` : huile fictive
+- `VFX-02-04` : sang stylisé
+- `VFX-02-05` : éclaboussures
+- `VFX-02-06` : ruissellement
+- `VFX-02-07` : gouttes
+- `VFX-02-08` : condensation
+- `VFX-02-09` : bulles
+- `VFX-02-10` : mousse
+
+### Énergie/nature
+
+[Rubrique d’origine](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `VFX-03-01` : Feu
+- `VFX-03-02` : braise
+- `VFX-03-03` : étincelle
+- `VFX-03-04` : foudre
+- `VFX-03-05` : bioluminescence
+- `VFX-03-06` : phosphorescence
+- `VFX-03-07` : onde
+- `VFX-03-08` : lumière volumétrique
+
+### Destruction
+
+[Rubrique d’origine](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `VFX-04-01` : Pierre
+- `VFX-04-02` : terre
+- `VFX-04-03` : bois
+- `VFX-04-04` : métal
+- `VFX-04-05` : verre
+- `VFX-04-06` : céramique
+- `VFX-04-07` : textile
+- `VFX-04-08` : fissure
+- `VFX-04-09` : éclat
+- `VFX-04-10` : poussière
+- `VFX-04-11` : débris
+- `VFX-04-12` : retombée
+
+### Fantastique LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `VFX-05-01` : Source
+- `VFX-05-02` : anticipation
+- `VFX-05-03` : émission
+- `VFX-05-04` : interaction
+- `VFX-05-05` : dissipation
+- `VFX-05-06` : résidu
+- `VFX-05-07` : signal de gameplay et originalité
+
+## LOR · shared_lore
+
+### Registres
+
+[Rubrique d’origine](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `LOR-01-01` : Chronologie
+- `LOR-01-02` : géographie
+- `LOR-01-03` : peuples
+- `LOR-01-04` : langues
+- `LOR-01-05` : institutions
+- `LOR-01-06` : économie
+- `LOR-01-07` : religion/croyance
+- `LOR-01-08` : arts
+- `LOR-01-09` : alimentation
+- `LOR-01-10` : technologie
+- `LOR-01-11` : environnement
+- `LOR-01-12` : catastrophe
+- `LOR-01-13` : factions
+- `LOR-01-14` : routes
+- `LOR-01-15` : villes
+- `LOR-01-16` : textes
+- `LOR-01-17` : personnages historiques
+- `LOR-01-18` : mythes internes
+- `LOR-01-19` : phénomènes surnaturels
+- `LOR-01-20` : règles métaphysiques
+
+### Canon
+
+[Rubrique d’origine](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `LOR-02-01` : CANON_CONFIRMED
+- `LOR-02-02` : CANON_PROVISIONAL
+- `LOR-02-03` : LEGEND_IN_WORLD
+- `LOR-02-04` : RUMOR_IN_WORLD
+- `LOR-02-05` : GAME_SPECIFIC
+
+### Cohérence
+
+[Rubrique d’origine](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `LOR-03-01` : Dates
+- `LOR-03-02` : causalité
+- `LOR-03-03` : distance
+- `LOR-03-04` : ressources
+- `LOR-03-05` : technologies disponibles
+- `LOR-03-06` : démographie
+- `LOR-03-07` : culture
+- `LOR-03-08` : conséquences sur les autres régions
+
+### Séparation
+
+[Rubrique d’origine](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `LOR-04-01` : Systèmes
+- `LOR-04-02` : contrôles
+- `LOR-04-03` : progression
+- `LOR-04-04` : implémentations propres à chaque titre
+
+## SYM · symbols
+
+### Fonctions
+
+[Rubrique d’origine](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `SYM-01-01` : Identité
+- `SYM-01-02` : propriété
+- `SYM-01-03` : pouvoir
+- `SYM-01-04` : justice
+- `SYM-01-05` : commerce
+- `SYM-01-06` : métier
+- `SYM-01-07` : famille
+- `SYM-01-08` : ville
+- `SYM-01-09` : armée
+- `SYM-01-10` : deuil
+- `SYM-01-11` : protection
+- `SYM-01-12` : pèlerinage
+- `SYM-01-13` : astronomie
+- `SYM-01-14` : calendrier
+- `SYM-01-15` : cartographie
+- `SYM-01-16` : avertissement
+
+### Grammaire
+
+[Rubrique d’origine](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `SYM-02-01` : Point
+- `SYM-02-02` : ligne
+- `SYM-02-03` : cercle
+- `SYM-02-04` : arc
+- `SYM-02-05` : spirale
+- `SYM-02-06` : triangle
+- `SYM-02-07` : quadrilatère
+- `SYM-02-08` : étoile géométrique
+- `SYM-02-09` : tresse
+- `SYM-02-10` : nœud
+- `SYM-02-11` : onde
+- `SYM-02-12` : rayon
+- `SYM-02-13` : axe
+- `SYM-02-14` : symétrie
+- `SYM-02-15` : rotation
+- `SYM-02-16` : répétition
+- `SYM-02-17` : bordure
+- `SYM-02-18` : sceau
+
+### Support
+
+[Rubrique d’origine](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `SYM-03-01` : Pierre
+- `SYM-03-02` : bois
+- `SYM-03-03` : métal
+- `SYM-03-04` : textile
+- `SYM-03-05` : papier
+- `SYM-03-06` : peau historique
+- `SYM-03-07` : céramique
+- `SYM-03-08` : architecture
+- `SYM-03-09` : monnaie
+- `SYM-03-10` : bannière
+- `SYM-03-11` : outil
+- `SYM-03-12` : corps dans des contextes documentés
+
+### Sensibilité
+
+[Rubrique d’origine](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `SYM-04-01` : Religieux
+- `SYM-04-02` : funéraire
+- `SYM-04-03` : autochtone
+- `SYM-04-04` : politique
+- `SYM-04-05` : extrémiste
+- `SYM-04-06` : communautaire actif
+- `SYM-04-07` : règles de contextualisation
+
+### LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md#L15).
+
+- `SYM-05-01` : Syntaxe
+- `SYM-05-02` : histoire
+- `SYM-05-03` : erreurs de copie internes au monde
+- `SYM-05-04` : variantes régionales
+
+## PHI · philosophies
+
+### Questions
+
+[Rubrique d’origine](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `PHI-01-01` : Être
+- `PHI-01-02` : connaissance
+- `PHI-01-03` : vérité
+- `PHI-01-04` : langage
+- `PHI-01-05` : esprit
+- `PHI-01-06` : corps
+- `PHI-01-07` : identité
+- `PHI-01-08` : mort
+- `PHI-01-09` : souffrance
+- `PHI-01-10` : bonheur
+- `PHI-01-11` : vertu
+- `PHI-01-12` : devoir
+- `PHI-01-13` : liberté
+- `PHI-01-14` : justice
+- `PHI-01-15` : pouvoir
+- `PHI-01-16` : communauté
+- `PHI-01-17` : propriété
+- `PHI-01-18` : nature
+- `PHI-01-19` : technique
+- `PHI-01-20` : art
+- `PHI-01-21` : histoire
+
+### Traditions à étudier comparativement
+
+[Rubrique d’origine](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `PHI-02-01` : Philosophies grecques et hellénistiques
+- `PHI-02-02` : traditions indiennes
+- `PHI-02-03` : bouddhismes
+- `PHI-02-04` : jaïnisme
+- `PHI-02-05` : traditions chinoises
+- `PHI-02-06` : pensées coréennes
+- `PHI-02-07` : pensées japonaises
+- `PHI-02-08` : philosophie islamique
+- `PHI-02-09` : pensée juive
+- `PHI-02-10` : pensée chrétienne historique
+- `PHI-02-11` : philosophies africaines plurielles
+- `PHI-02-12` : pensées autochtones des Amériques
+- `PHI-02-13` : pensées autochtones d’Océanie
+- `PHI-02-14` : humanisme
+- `PHI-02-15` : rationalisme
+- `PHI-02-16` : empirisme
+- `PHI-02-17` : philosophie politique moderne
+
+### Usage LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `PHI-03-01` : Institutions
+- `PHI-03-02` : dialogues
+- `PHI-03-03` : textes internes
+- `PHI-03-04` : conflits
+- `PHI-03-05` : choix
+
+## TEC · technologies
+
+### Chaînes de production
+
+[Rubrique d’origine](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md#L3).
+
+- `TEC-01-01` : Extraire
+- `TEC-01-02` : transporter
+- `TEC-01-03` : transformer
+- `TEC-01-04` : assembler
+- `TEC-01-05` : entretenir
+- `TEC-01-06` : réparer
+- `TEC-01-07` : recycler
+
+### Domaines
+
+[Rubrique d’origine](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md#L6).
+
+- `TEC-02-01` : Agriculture
+- `TEC-02-02` : élevage
+- `TEC-02-03` : pêche
+- `TEC-02-04` : conservation
+- `TEC-02-05` : eau/irrigation
+- `TEC-02-06` : construction
+- `TEC-02-07` : pierre
+- `TEC-02-08` : terre
+- `TEC-02-09` : bois
+- `TEC-02-10` : textile
+- `TEC-02-11` : cuir
+- `TEC-02-12` : céramique
+- `TEC-02-13` : verre
+- `TEC-02-14` : métallurgie
+- `TEC-02-15` : énergie hydraulique/éolienne
+- `TEC-02-16` : mécanique
+- `TEC-02-17` : transport terrestre
+- `TEC-02-18` : navigation
+- `TEC-02-19` : cartographie
+- `TEC-02-20` : écriture
+- `TEC-02-21` : comptabilité
+- `TEC-02-22` : mesure
+- `TEC-02-23` : astronomie
+- `TEC-02-24` : imprimerie historique
+- `TEC-02-25` : médecine/hygiène historiques
+- `TEC-02-26` : stockage
+- `TEC-02-27` : logistique
+- `TEC-02-28` : fortification
+
+### Comparaison mondiale
+
+[Rubrique d’origine](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md#L9).
+
+- `TEC-03-01` : Comparaison de solutions régionales pour une fonction donnée
+
+### Canon LITD
+
+[Rubrique d’origine](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md#L12).
+
+- `TEC-04-01` : Datation et niveau technologique par titre
+- `TEC-04-02` : distinction entre illustration d’un principe moderne et technologie disponible

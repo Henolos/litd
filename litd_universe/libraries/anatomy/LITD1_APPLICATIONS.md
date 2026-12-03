@@ -43,3 +43,7 @@ Comparer topologie, longueurs de segments et points d’articulation avant de pa
 - [LITD — document maître](../../../docs/conception/LITD1_DOCUMENT_MAITRE.md) : cadrage et état des décisions LITD 1.
 
 Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_ONLY` dans ce lot ; aucun fichier tiers n’est importé et aucun droit de production n’est déduit. Les sources éclairent les principes ; les applications ci-dessus sont des propositions LITD, non des résultats démontrés. Revalider sur changement du canon pertinent, de la version de l’outil, de la référence ou des résultats d’un premier essai. Pour les pratiques vivantes et les objets sensibles, vérifier aussi les conditions propres à la communauté et ne pas assimiler visibilité publique et permission de réemploi.
+
+## Étude approfondie liée
+
+- [ANA-01-11](ETUDE_PREHENSION.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
