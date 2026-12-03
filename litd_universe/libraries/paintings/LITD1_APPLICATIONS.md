@@ -1,0 +1,36 @@
+# Peintures : applications LITD 1
+
+- **Date et révision de référence :** 3 décembre 2026 ; état de la PR #688 à `c96080c` avant cet enrichissement.
+- **Statut :** `experimental` pour les applications et épreuves proposées ; aucun changement de canon. **Utilité :** pertinente.
+- **Confiance :** élevée sur la couverture de l’index vérifié ; moyenne sur le transfert des références à LITD. Les contrôles proposés ne sont pas exécutés.
+- **Systèmes LITD :** Biomes, lisibilité de l’exploration et mise en scène.
+- **Cadre :** complément de l'[index encyclopédique](ENCYCLOPEDIC_INDEX_V2.md) et du [catalogue](CATALOG_V1.md), laissés intacts. [Bilan transversal](../../../docs/research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md).
+
+## Sujets
+
+- **Application LITD :** Pour un lieu explorable, opposer paysage de passage et image de mémoire d’un événement ; le premier guide, le second donne une interprétation située.
+- **Limite ou vérification :** Faire distinguer ce que le lieu montre de ce qu’un personnage y projette.
+
+## Grammaires
+
+- **Application LITD :** Comparer masses, profondeur atmosphérique et aplats lisibles au lieu de choisir une perspective unique. La brume guide l’œil seulement si les plans restent distincts.
+- **Limite ou vérification :** Tester trois valeurs en miniature sur un fond clair et sur un fond sombre.
+
+## Surfaces
+
+- **Application LITD :** Noter le support documenté : un rouleau, une peinture murale et un panneau n’impliquent pas le même cadrage ni le même usage du lieu.
+- **Limite ou vérification :** La texture de support ne doit pas masquer les signes d’interaction.
+
+## Données utiles
+
+- **Application LITD :** Conserver date, région, support, fonction et état de restauration. Séparer notamment patine visible et intention colorée présumée.
+- **Limite ou vérification :** Si une image de catalogue est trop traitée ou si le support est incertain, classer l’interprétation à vérifier.
+
+## Sources et conditions de réemploi
+
+- [Met — paysage chinois](https://www.metmuseum.org/essays/landscape-painting-in-chinese-art) : synthèse du musée sur les langages du paysage.
+- [Getty Conservation Institute — peintures murales](https://www.getty.edu/projects/valley-of-queens/conservation-of-wall-paintings-and-site-elements/) : retour de conservation sur support, surfaces et état visible.
+- [Library of Congress — conservation des œuvres sur papier](https://www.loc.gov/preservation/care/paper.html) : effets de la manipulation et de l’environnement sur le support.
+- [LITD — document maître](../../../docs/conception/LITD1_DOCUMENT_MAITRE.md) : cadrage et état des décisions LITD 1.
+
+Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_ONLY` dans ce lot ; aucun fichier tiers n’est importé et aucun droit de production n’est déduit. Les sources éclairent les principes ; les applications ci-dessus sont des propositions LITD, non des résultats démontrés. Revalider sur changement du canon pertinent, de la version de l’outil, de la référence ou des résultats d’un premier essai. Pour les pratiques vivantes et les objets sensibles, vérifier aussi les conditions propres à la communauté et ne pas assimiler visibilité publique et permission de réemploi.

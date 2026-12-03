@@ -1,0 +1,38 @@
+# Matériaux et textures : applications LITD 1
+
+- **Date et révision de référence :** 3 décembre 2026 ; état de la PR #688 à `c96080c` avant cet enrichissement.
+- **Statut :** `experimental` pour les applications et épreuves proposées ; aucun changement de canon. **Utilité :** prioritaire.
+- **Confiance :** élevée sur la couverture de l’index vérifié ; moyenne sur le transfert des références à LITD. Les contrôles proposés ne sont pas exécutés.
+- **Systèmes LITD :** Relief pictural des combattants, décors et suivi des droits.
+- **Cadre :** complément de l'[index encyclopédique](ENCYCLOPEDIC_INDEX_V2.md) et du [catalogue](CATALOG_V1.md), laissés intacts. [Bilan transversal](../../../docs/research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md).
+
+## Familles
+
+- **Application LITD :** Échantillonner pierre, terre, bois, textile et métal sur des zones qui ont une fonction dans un lieu LITD ; réserver les accumulations à des causes visibles.
+- **Limite ou vérification :** Un même dépôt ne se comporte pas comme une matière structurelle ; noter substrat et échelle.
+
+## Paramètres PBR/conception
+
+- **Application LITD :** Dans la 2D illustrée, séparer valeur peinte, reflet et relief facultatif. La carte normale Godot est un outil de lumière, pas l’équivalent intégral d’un matériau PBR 3D.
+- **Limite ou vérification :** Comparer à la version sans relief sous la lumière du jeu ; écarter celles qui masquent la silhouette.
+
+## États de vie
+
+- **Application LITD :** L’usure suit contact et entretien : une poignée fréquemment touchée et une tranche exposée racontent des histoires différentes.
+- **Limite ou vérification :** Éviter une patine uniforme ; chaque trace importante doit avoir une cause plausible.
+
+## Méthode
+
+- **Application LITD :** Créer des planches originales et consigner source, provenance, méthode et droits de tout matériau tiers.
+- **Limite ou vérification :** Ne rien importer d’un scan ou d’une photo si son droit reste ambigu ; revue de lisibilité et d’échelle avant réemploi.
+
+## Sources et conditions de réemploi
+
+- [Godot — CanvasTexture](https://docs.godotengine.org/en/stable/classes/class_canvastexture.html) : référence moteur : textures diffuse, normale et spéculaire.
+- [Godot — lumières et ombres 2D](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) : capacités et limites des éclairages 2D.
+- [Getty Conservation Institute — peintures murales](https://www.getty.edu/projects/valley-of-queens/conservation-of-wall-paintings-and-site-elements/) : retour de conservation sur support, surfaces et état visible.
+- [Getty — The Color of Life](https://www.getty.edu/art/exhibitions/color_of_life/index.html) : exposition sur la polychromie, distinction entre traces et restitution.
+- [Creative Commons — licences](https://creativecommons.org/share-your-work/cclicenses/) : identifier les conditions ; ne détermine pas les droits d’un fichier précis.
+- [LITD — projet Godot](../../../project.godot) : configuration du moteur et cibles déclarées.
+
+Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_ONLY` dans ce lot ; aucun fichier tiers n’est importé et aucun droit de production n’est déduit. Les sources éclairent les principes ; les applications ci-dessus sont des propositions LITD, non des résultats démontrés. Revalider sur changement du canon pertinent, de la version de l’outil, de la référence ou des résultats d’un premier essai. Pour les pratiques vivantes et les objets sensibles, vérifier aussi les conditions propres à la communauté et ne pas assimiler visibilité publique et permission de réemploi.

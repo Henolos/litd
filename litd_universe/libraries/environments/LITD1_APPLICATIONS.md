@@ -1,0 +1,44 @@
+# Environnements : applications LITD 1
+
+- **Date et révision de référence :** 3 décembre 2026 ; état de la PR #688 à `c96080c` avant cet enrichissement.
+- **Statut :** `experimental` pour les applications et épreuves proposées ; aucun changement de canon. **Utilité :** prioritaire.
+- **Confiance :** élevée sur la couverture de l’index vérifié ; moyenne sur le transfert des références à LITD. Les contrôles proposés ne sont pas exécutés.
+- **Systèmes LITD :** Biomes, régions, donjons et disposition des nœuds.
+- **Cadre :** complément de l'[index encyclopédique](ENCYCLOPEDIC_INDEX_V2.md) et du [catalogue](CATALOG_V1.md), laissés intacts. [Bilan transversal](../../../docs/research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md).
+
+## Climat
+
+- **Application LITD :** Faire différer deux variantes par visibilité, vent et comportement du sol plutôt que par une simple palette. Lier chaque différence à une information utile à la carte.
+- **Limite ou vérification :** Pas de modificateur de déplacement ou règle météo nouvelle : la proposition concerne la lecture du biome.
+
+## Relief
+
+- **Application LITD :** Le relief organise la circulation, les vues lointaines et les ruptures entre nœuds. Comparer gorge, plateau et falaise pour séparer axe de passage et repère visuel.
+- **Limite ou vérification :** Documenter pourquoi le raccourci existe et pourquoi une pente n’est pas franchissable.
+
+## Eau
+
+- **Application LITD :** Distinguer ruissellement, stagnation et arrivée souterraine : ce sont des causes différentes pour une zone humide ou un passage saisonnier.
+- **Limite ou vérification :** Le sens de circulation et le niveau amont/aval doivent rester cohérents à l’échelle de la carte.
+
+## Sous-sol
+
+- **Application LITD :** Séparer cavité karstique, tunnel d’origine volcanique et galerie creusée : texture, section et traces d’activité ne racontent pas la même origine.
+- **Limite ou vérification :** Identifier roche/eau ou outil responsable ; ne pas faire d’une explication géologique un simulateur de jeu.
+
+## Anthropisation
+
+- **Application LITD :** Un chemin abandonné, une digue entretenue et une carrière épuisée donnent trois temporalités d’occupation humaine. Lier cet état aux nœuds autour du lieu.
+- **Limite ou vérification :** Distinguer constat observable, cause supposée et événement canonique confirmé.
+
+## Sources et conditions de réemploi
+
+- [National Park Service — climat du réseau Sonoran Desert](https://home.nps.gov/im/sodn/climate.htm) : exemple régional de variables observées, non un modèle universel.
+- [USGS — eaux souterraines et cycle de l’eau](https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle) : relation entre nappe, zones humides et cours d’eau.
+- [USGS — ruissellement](https://www.usgs.gov/water-science-school/science/runoff-surface-and-overland-water-runoff) : trajet et conditions d’écoulement en surface.
+- [National Park Service — érosion](https://www.nps.gov/subjects/erosion/about.htm) : agents de l’érosion et distinction de processus.
+- [National Park Service — grottes de dissolution](https://www.nps.gov/subjects/caves/solution-caves.htm) : mécanisme géologique naturel de référence.
+- [UNESCO — Grand Canal de Chine](https://whc.unesco.org/en/list/1443/) : cas d’infrastructure de circulation et d’échanges.
+- [LITD — document maître](../../../docs/conception/LITD1_DOCUMENT_MAITRE.md) : cadrage et état des décisions LITD 1.
+
+Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_ONLY` dans ce lot ; aucun fichier tiers n’est importé et aucun droit de production n’est déduit. Les sources éclairent les principes ; les applications ci-dessus sont des propositions LITD, non des résultats démontrés. Revalider sur changement du canon pertinent, de la version de l’outil, de la référence ou des résultats d’un premier essai. Pour les pratiques vivantes et les objets sensibles, vérifier aussi les conditions propres à la communauté et ne pas assimiler visibilité publique et permission de réemploi.

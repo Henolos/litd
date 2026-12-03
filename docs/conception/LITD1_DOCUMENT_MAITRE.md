@@ -4216,3 +4216,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Après correction du lien de preuve dans le README, LAB-CHECK run 47065545388, job 144111491159, a réussi sur la tête PR #682 `8f13992656d61e07fe9d566b662a8ef4eff74810`. Journal : https://github.com/Henolos/litd/actions/runs/47065545388.
 - Le journal confirme : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (2,107 s). Il couvre l’état du laboratoire après correction de ses notices README et COM-BENCH.
 - Les PR #682 et #683 sont toujours ouvertes, en brouillon, fusionnables et non fusionnées; aucune revue n’a été soumise. La preuve valide l’intégrité et les tests automatisés du banc, pas l’ensemble des scénarios historiques ni l’intégration Godot/Windows.
+
+### Bibliothèques LITD : couverture des rubriques de référence (2026-12-03)
+
+- [Bilan de couverture](../research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md) : 19 bibliothèques, 83 rubriques d’index enrichies par des applications et des conditions de vérification. Fiches et annexes expérimentales, aucun changement de canon ni essai de jeu ; sources externes en `REFERENCE_ONLY`. Index et catalogues gelés conservés. Configurations, implémentations et résultats de CI ne découlent pas de ce décompte.
