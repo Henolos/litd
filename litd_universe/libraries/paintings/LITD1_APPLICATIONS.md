@@ -86,3 +86,13 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-04-11` : [gestes](ETUDE_ANALYSE_GESTES.md)
 - `PEI-04-12` : [émotions](ETUDE_ANALYSE_EMOTIONS.md)
 - `PEI-04-13` : [éléments culturellement sensibles](ETUDE_SENSIBILITES_PICTURALES.md)
+
+## Sujets picturaux, études en cours
+
+- `PEI-01-01` : [Portrait](ETUDE_SUJET_PORTRAIT.md), étude applicable à LITD, non essayée.
+- `PEI-01-02` : [groupe](ETUDE_SUJET_GROUPE.md), étude applicable à LITD, non essayée.
+- `PEI-01-03` : [bataille historique](ETUDE_SUJET_BATAILLE_HISTORIQUE.md), étude applicable à LITD, non essayée.
+- `PEI-01-04` : [paysage](ETUDE_SUJET_PAYSAGE.md), étude applicable à LITD, non essayée.
+- `PEI-01-05` : [ville](ETUDE_SUJET_VILLE.md), étude applicable à LITD, non essayée.
+- `PEI-01-06` : [architecture](ETUDE_SUJET_ARCHITECTURE.md), étude applicable à LITD, non essayée.
+- `PEI-01-07` : [nature morte](ETUDE_SUJET_NATURE_MORTE.md), étude applicable à LITD, non essayée.
