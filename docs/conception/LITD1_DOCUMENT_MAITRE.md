@@ -316,6 +316,8 @@ Ce document rassemble les décisions explicitement retenues dans la discussion r
 - Menaces ennemies perceptibles lorsqu'elles sont télégraphiées, sans révéler automatiquement toutes les intentions futures.
 - Les données ennemies révélées doivent respecter les connaissances du groupe et du bestiaire.
 
+- Référence de recette : [lisibilité du HUD de combat](../research/BIBLIOTHEQUE_CREATION_JEU_VIDEO.md#lisibilité-du-hud-de-combat). Grille expérimentale non exécutée ; aucun changement des règles ci-dessus.
+
 ## 5. Compétences, combos et protection — DÉCISIONS ANTÉRIEURES CONSOLIDÉES
 - Les compétences de héros respectent les familles d'armes compatibles. Les attaques spéciales conférées par armes épiques/légendaires prennent une place parmi les attaques équipées.
 - Le héros peut connaître davantage de compétences qu'il n'en équipe ; cible de **4 à 6 attaques équipées**, plafond exact à déterminer. Changements hors combat, pas pendant.

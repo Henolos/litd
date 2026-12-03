@@ -14,3 +14,7 @@ Religieux, funéraire, autochtone, politique, extrémiste ou communautaire actif
 
 ## LITD
 Créer des systèmes symboliques originaux avec syntaxe, histoire, erreurs de copie internes au monde et variantes régionales.
+
+## Application LITD 1 : lisibilité du combat
+
+Pour un indicateur d'état ou de ciblage, distinguer la forme ou le libellé de la couleur. Vérifier le sens sans teinte, sans imposer un nouveau pictogramme canonique. [Fiche de recherche et recette](../../../docs/research/BIBLIOTHEQUE_CREATION_JEU_VIDEO.md#lisibilité-du-hud-de-combat).
