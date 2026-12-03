@@ -60,3 +60,5 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Compléments de la notice, du catalogue et des références
 
 - [Recoupement des compléments](BILAN_RECONCILIATION_MATERIAUX.md) : 73 candidats séparés de l’index, 18 études rédigées. Premier lot : roches, terre, maçonneries et laques. 55 compléments ouverts ; couverture de l’index inchangée, sans essai en jeu.
+
+- Deuxième passe hors index : 12 compléments de métaux et 9 de textiles/assemblages. [Bilan de recoupement](BILAN_RECONCILIATION_MATERIAUX.md) : 39/73 compléments étudiés, 34 ouverts. Aucun changement de décision ni import d’actif.

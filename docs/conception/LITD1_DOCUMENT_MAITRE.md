@@ -4270,3 +4270,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : compléments de matériaux et textures (2026-12-03)
 
 - [Recoupement](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) de la notice, du catalogue et des références initiales : 73 candidats hors index recensés, 18 étudiés. Les comparaisons distinguent structure du matériau, revêtement, organisation des joints et indices d’entretien ; la laque est traitée avec provenance culturelle située, sans import d’actif ni reprise de motifs. 55 compléments restent à examiner. Compteurs d’index inchangés : 4/4 thèmes et 68/68 entrées pour Matériaux et textures, 8/83 thèmes et 130/1 037 entrées tous domaines. Aucun essai exécuté, aucune décision ni règle du jeu modifiée.
+
+### Bibliothèques LITD : compléments de métaux et de fibres (2026-12-03)
+
+- [Matériaux et textures, deuxième passe hors index](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) : 21 études complémentaires (12 métaux, 9 textiles/assemblages), soit 39/73 compléments recensés. Les comparaisons distinguent substrat, finition et produits d’altération pour les métaux ; fibre, tissage et forme portée pour les textiles. Pas d’identification historique d’après une seule teinte, ni transfert de motif. Compteurs d’index conservés : 4/4 thèmes et 68/68 entrées pour la bibliothèque, 8/83 et 130/1 037 au total. Restent 34 compléments ; aucun essai exécuté, aucun actif importé, aucune décision de production.
