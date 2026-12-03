@@ -172,7 +172,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("candidate", choices=["sqlite","lmdb","godot","redb"])
     p.add_argument("--interrupt-child", nargs=2)
-    p.add_argument("--interrupt-repetitions", type=int, default=10)
+    p.add_argument("--interrupt-repetitions", type=int, default=None)
     p.add_argument("--command", nargs=argparse.REMAINDER)
     args = p.parse_args()
     name = args.candidate
@@ -190,7 +190,8 @@ if __name__ == "__main__":
         interruption_child(factory, Path(args.interrupt_child[0]), args.interrupt_child[1])
     run(factory)
     if name in ("sqlite","lmdb"):
-        if not 1 <= args.interrupt_repetitions <= 100:
+        repetitions = args.interrupt_repetitions if args.interrupt_repetitions is not None else int(__import__("os").environ.get("LITD_BENCH_INTERRUPT_REPETITIONS", "10"))
+        if not 1 <= repetitions <= 100:
             p.error("repetitions must be 1..100")
-        run_interruptions(factory, name, args.interrupt_repetitions)
+        run_interruptions(factory, name, repetitions)
     print("BENCH_COMMON_INITIAL PASS", name)

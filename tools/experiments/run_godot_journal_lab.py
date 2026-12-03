@@ -36,47 +36,49 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
         return dict(env, LITD_JOURNAL_LAB_DIR=str(folder), LITD_JOURNAL_INTERRUPT=stage, LITD_JOURNAL_REQUEST="")
     first = {"id":"a","base":0,"kind":"death","hero":"h1"}
     batch = [{"id":"b","base":1,"kind":"reward","reward":"r1","gold":7}, {"id":"c","base":2,"kind":"reward","reward":"r2","gold":8}]
+    repetitions = int(os.environ.get("LITD_GODOT_INTERRUPT_REPETITIONS", "1"))
+    if not 1 <= repetitions <= 100: raise ValueError("LITD_GODOT_INTERRUPT_REPETITIONS must be 1..100")
     for stage in ("before", "after"):
-        folder = root / ("interrupt-" + stage)
-        folder.mkdir()
-        subprocess.run(command, env=stage_env(folder,"seed"), check=True, timeout=30)
-        child = subprocess.Popen(command, env=stage_env(folder,stage), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        lines = queue.Queue()
-        def drain():
-            for line in child.stdout:
-                lines.put(line.strip())
-            lines.put(None)
-        reader = threading.Thread(target=drain, daemon=True)
-        reader.start()
-        import time
-        deadline = time.monotonic() + 20
-        try:
-            while True:
-                line = lines.get(timeout=max(0.01, deadline-time.monotonic()))
-                if line is None or time.monotonic() >= deadline:
-                    raise RuntimeError("interruption checkpoint not reached")
-                if "SCRIPT ERROR:" in line:
-                    raise RuntimeError(line)
-                if line == "BENCH_INTERRUPT_READY " + stage:
-                    break
-            if child.poll() is not None:
-                raise RuntimeError("child exited before kill")
-            child.kill()
-            child.wait(timeout=10)
-        finally:
-            if child.poll() is None:
+        for repetition in range(repetitions):
+            folder = root / f"interrupt-{stage}-{repetition:03d}"
+            folder.mkdir()
+            subprocess.run(command, env=stage_env(folder,"seed"), check=True, timeout=30)
+            child = subprocess.Popen(command, env=stage_env(folder,stage), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            lines = queue.Queue()
+            def drain():
+                for line in child.stdout:
+                    lines.put(line.strip())
+                lines.put(None)
+            reader = threading.Thread(target=drain, daemon=True)
+            reader.start()
+            import time
+            deadline = time.monotonic() + 20
+            try:
+                while True:
+                    line = lines.get(timeout=max(0.01, deadline-time.monotonic()))
+                    if line is None or time.monotonic() >= deadline:
+                        raise RuntimeError("interruption checkpoint not reached")
+                    if "SCRIPT ERROR:" in line:
+                        raise RuntimeError(line)
+                    if line == "BENCH_INTERRUPT_READY " + stage:
+                        break
+                if child.poll() is not None:
+                    raise RuntimeError("child exited before kill")
                 child.kill()
                 child.wait(timeout=10)
-            reader.join(timeout=5)
-        recovered = subprocess.run(command, env=stage_env(folder,"recover"), capture_output=True, text=True, check=True, timeout=30)
-        if "SCRIPT ERROR:" in recovered.stdout + recovered.stderr:
-            raise RuntimeError(recovered.stdout + recovered.stderr)
-        rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in recovered.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
-        expected = [first] + (batch if stage == "after" else [])
-        if len(rows) != 1 or rows[0] != {"ok":True,"events":expected}:
-            raise RuntimeError(f"journal interruption readback mismatch: {rows}")
-        print("BENCH_GODOT_INTERRUPTION PASS", stage, flush=True)
-
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait(timeout=10)
+                reader.join(timeout=5)
+            recovered = subprocess.run(command, env=stage_env(folder,"recover"), capture_output=True, text=True, check=True, timeout=30)
+            if "SCRIPT ERROR:" in recovered.stdout + recovered.stderr:
+                raise RuntimeError(recovered.stdout + recovered.stderr)
+            rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in recovered.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
+            expected = [first] + (batch if stage == "after" else [])
+            if len(rows) != 1 or rows[0] != {"ok":True,"events":expected}:
+                raise RuntimeError(f"journal interruption readback mismatch: {rows}")
+            print("BENCH_GODOT_INTERRUPTION PASS", stage, "repetitions=", repetitions, flush=True)
     # Deterministic torn-tail fixtures: corruption injection, not a physical crash.
     import struct
     folder = root / "torn-tail"

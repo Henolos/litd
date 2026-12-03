@@ -182,8 +182,19 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("batch readback mismatch".into());
     }
     println!("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS");
+    let repetitions = std::env::var("LITD_REDB_INTERRUPT_REPETITIONS")
+        .unwrap_or_else(|_| "1".to_string())
+        .parse::<u32>()?;
+    if !(1..=100).contains(&repetitions) {
+        return Err("LITD_REDB_INTERRUPT_REPETITIONS must be 1..=100".into());
+    }
     for stage in ["before", "after"] {
-        interruption_test(&std::path::Path::new(&path).with_extension(format!("{stage}.redb")), stage)?;
+        for repetition in 0..repetitions {
+            let interrupt_path = std::path::Path::new(&path)
+                .with_extension(format!("{stage}-{repetition:03}.redb"));
+            interruption_test(&interrupt_path, stage)?;
+        }
+        println!("BENCH_REDB_INTERRUPTION_STAGE PASS {stage} repetitions={repetitions}");
     }
     println!("BENCH_REDB_SMOKE PASS");
     Ok(())
