@@ -2,7 +2,7 @@
 
 ## Current status — 2026-12-03
 
-The laboratory runner and its integrity checks are on branch `dev/gameplay-lab-01`, PR #682 (open, draft, not merged). The latest remote `LAB-CHECK` run on that PR passed: [run 47064965371](https://github.com/Henolos/litd/actions/runs/47064965371).
+The laboratory runner and its integrity checks are on branch `dev/gameplay-lab-01`, PR #682 (open, draft, not merged). A recorded passing remote `LAB-CHECK` run on that PR is [run 47065209113](https://github.com/Henolos/litd/actions/runs/47065209113).
 
 Verified in that run:
 
