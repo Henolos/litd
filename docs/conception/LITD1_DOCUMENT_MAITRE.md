@@ -4274,3 +4274,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : compléments de métaux et de fibres (2026-12-03)
 
 - [Matériaux et textures, deuxième passe hors index](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) : 21 études complémentaires (12 métaux, 9 textiles/assemblages), soit 39/73 compléments recensés. Les comparaisons distinguent substrat, finition et produits d’altération pour les métaux ; fibre, tissage et forme portée pour les textiles. Pas d’identification historique d’après une seule teinte, ni transfert de motif. Compteurs d’index conservés : 4/4 thèmes et 68/68 entrées pour la bibliothèque, 8/83 et 130/1 037 au total. Restent 34 compléments ; aucun essai exécuté, aucun actif importé, aucune décision de production.
+
+### Bibliothèques LITD : couverture du corpus Matériaux et textures (2026-12-04)
+
+- [Bilan de réconciliation Matériaux et textures](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) : 34 nouvelles études sur bois, céramiques, verre, surfaces et création originale, portant le corpus inspecté à 4/4 thèmes, 68/68 entrées d’index et 73/73 compléments hors index. Les études restent documentaires ; aucune mise à l’épreuve en jeu, aucun actif importé, aucune décision de production. Les compteurs généraux d’index restent 8/83 thèmes et 130/1 037 sous-thèmes. La priorité documentaire suivante est Environnements : poursuivre depuis les études karst et gorge déjà au registre, sans les recompter.

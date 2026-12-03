@@ -646,7 +646,7 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 
 ### Réconciliation des autres documents Matériaux et textures
 
-Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_universe/libraries/materials_textures/README.md), [catalogue](../../litd_universe/libraries/materials_textures/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/materials_textures/SEED_REFERENCES.md) rapprochés des 68 occurrences de l’index. **73 candidats hors index**, dont **39 études rédigées**. Ce sont des questions documentaires distinctes ou composées, non un total définitif de sujets uniques. Un rapprochement ne vaut ni équivalence ni qualification. [Périmètre et équivalences déjà justifiées](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md). Aucun essai exécuté.
+Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_universe/libraries/materials_textures/README.md), [catalogue](../../litd_universe/libraries/materials_textures/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/materials_textures/SEED_REFERENCES.md) rapprochés des 68 occurrences de l’index. **73 candidats hors index**, tous reliés à une étude de détail rédigée. Ce sont des questions documentaires distinctes ou composées, non un total définitif de sujets uniques. Un rapprochement ne vaut ni équivalence ni qualification. [Périmètre et équivalences déjà justifiées](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md). Aucun essai exécuté.
 
 - `MAT-C01` : Granite · catalogue, références initiales · rapprochement MAT-01-01 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_GRANITE.md).
 - `MAT-C02` : Basalte · catalogue, références initiales · rapprochement MAT-01-01 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BASALTE.md).
@@ -676,16 +676,16 @@ Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_unive
 - `MAT-C26` : Indices visuels de revenu de l’acier ancien · références initiales · rapprochement MAT-01-11 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_REVENU_INDICES.md).
 - `MAT-C27` : Wootz et aciers historiques à motifs · références initiales · rapprochement MAT-01-11 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_WOOTZ_MOTIFS.md).
 - `MAT-C28` : Patine et vert-de-gris · notice, catalogue, références initiales · rapprochement MAT-01-13, MAT-03-11 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_PATINE_VERT_DE_GRIS.md).
-- `MAT-C29` : Chêne · catalogue · rapprochement MAT-01-06 · à étudier.
-- `MAT-C30` : Pin · catalogue · rapprochement MAT-01-06 · à étudier.
-- `MAT-C31` : Cèdre · catalogue · rapprochement MAT-01-06 · à étudier.
-- `MAT-C32` : Rotin · catalogue · rapprochement MAT-01-08, MAT-01-09 · à étudier.
-- `MAT-C33` : Liège · catalogue · rapprochement MAT-01-07 · à étudier.
-- `MAT-C34` : Bois scié · catalogue · rapprochement MAT-01-06, MAT-03-02 · à étudier.
-- `MAT-C35` : Bois fendu · catalogue · rapprochement MAT-01-06, MAT-03-13 · à étudier.
-- `MAT-C36` : Bois huilé · références initiales · rapprochement MAT-01-06, MAT-03-10 · à étudier.
+- `MAT-C29` : Chêne · catalogue · rapprochement MAT-01-06 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_CHENE.md).
+- `MAT-C30` : Pin · catalogue · rapprochement MAT-01-06 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_PIN.md).
+- `MAT-C31` : Cèdre · catalogue · rapprochement MAT-01-06 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_CEDRE.md).
+- `MAT-C32` : Rotin · catalogue · rapprochement MAT-01-08, MAT-01-09 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_ROTIN.md).
+- `MAT-C33` : Liège · catalogue · rapprochement MAT-01-07 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_LIEGE.md).
+- `MAT-C34` : Bois scié · catalogue · rapprochement MAT-01-06, MAT-03-02 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_SCIE.md).
+- `MAT-C35` : Bois fendu · catalogue · rapprochement MAT-01-06, MAT-03-13 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_FENDU.md).
+- `MAT-C36` : Bois huilé · références initiales · rapprochement MAT-01-06, MAT-03-10 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_HUILE.md).
 - `MAT-C37` : Bois laqué · références initiales · rapprochement MAT-01-06, MAT-03-10 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_LAQUE.md).
-- `MAT-C38` : Vieillissement climatique et bois exposé · notice, catalogue, références initiales · rapprochement MAT-02-02, MAT-03-12, MAT-03-14 · à étudier.
+- `MAT-C38` : Vieillissement climatique et bois exposé · notice, catalogue, références initiales · rapprochement MAT-02-02, MAT-03-12, MAT-03-14 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_EXPOSE.md).
 - `MAT-C39` : Laque asiatique et urushi (comparaison située) · notice, références initiales · rapprochement MAT-01-24, MAT-03-10 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_LAQUE_ASIE_URUSHI.md).
 - `MAT-C40` : Laine · catalogue, références initiales · rapprochement MAT-01-17 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_LAINE.md).
 - `MAT-C41` : Lin · catalogue, références initiales · rapprochement MAT-01-17 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_LIN.md).
@@ -696,31 +696,31 @@ Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_unive
 - `MAT-C46` : Raphia · références initiales · rapprochement MAT-01-17 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_RAPHIA.md).
 - `MAT-C47` : Feutre · catalogue, références initiales · rapprochement MAT-01-17 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_FEUTRE.md).
 - `MAT-C48` : Cordage · catalogue · rapprochement MAT-01-17, MAT-03-05 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_CORDAGE.md).
-- `MAT-C49` : Terre cuite · catalogue, références initiales · rapprochement MAT-01-15 · à étudier.
-- `MAT-C50` : Faïence · catalogue · rapprochement MAT-01-15 · à étudier.
-- `MAT-C51` : Grès céramique · catalogue, références initiales · rapprochement MAT-01-15 · à étudier.
-- `MAT-C52` : Porcelaine · catalogue · rapprochement MAT-01-15 · à étudier.
-- `MAT-C53` : Glaçure et craquelures (états séparés) · catalogue, références initiales · rapprochement MAT-01-15, MAT-02-12 · à étudier.
-- `MAT-C54` : Céladon · références initiales · rapprochement MAT-01-15 · à étudier.
-- `MAT-C55` : Verre soufflé · catalogue · rapprochement MAT-01-16 · à étudier.
-- `MAT-C56` : Verre coloré · catalogue · rapprochement MAT-01-16 · à étudier.
-- `MAT-C57` : Vitrail · catalogue · rapprochement MAT-01-16, MAT-02-11 · à étudier.
-- `MAT-C58` : Nacre · catalogue · rapprochement MAT-01-22 · à étudier.
-- `MAT-C59` : Ivoire historique (référence visuelle seulement) · références initiales · rapprochement MAT-01-20, MAT-01-21 · à étudier.
-- `MAT-C60` : Végétaux séchés · catalogue, notice (organiques) · rapprochement MAT-01-17, MAT-02-19 · à étudier.
-- `MAT-C61` : Papier · notice · rapprochement MAT-01-19, MAT-01-25 · à étudier.
-- `MAT-C62` : Pigments · notice · rapprochement MAT-01-25 · à étudier.
-- `MAT-C63` : Poussière · notice, catalogue · rapprochement MAT-02-09, MAT-02-14 · à étudier.
-- `MAT-C64` : Mousse · catalogue · rapprochement MAT-02-19 · à étudier.
-- `MAT-C65` : Lichens · catalogue · rapprochement MAT-02-19 · à étudier.
-- `MAT-C66` : Humidité des matériaux (transfert et état, pas seulement couleur) · notice, catalogue, références initiales · rapprochement MAT-02-02, MAT-02-06 · à étudier.
-- `MAT-C67` : Sang et aspect séché (représentation fictive) · notice, catalogue · rapprochement MAT-02-09, MAT-02-14 · à étudier.
-- `MAT-C68` : Graisse · catalogue · rapprochement MAT-02-09, MAT-02-13 · à étudier.
-- `MAT-C69` : Transparence (distincte de translucidité) · notice · rapprochement MAT-01-16, MAT-02-05 · à étudier.
-- `MAT-C70` : Fibres (structure comparée) · notice · rapprochement MAT-01-17, MAT-02-07 · à étudier.
-- `MAT-C71` : Fabrication comme indice visuel comparé · notice · rapprochement MAT-03-01 à MAT-03-10 · à étudier.
-- `MAT-C72` : Bois brûlé : finition volontaire ou trace d’événement · catalogue, références initiales · rapprochement MAT-01-06, MAT-02-16, MAT-03-14 · à étudier.
-- `MAT-C73` : Création procédurale ou photographique des textures originales · références initiales, notice · rapprochement MAT-04-01 à MAT-04-03 · à étudier.
+- `MAT-C49` : Terre cuite · catalogue, références initiales · rapprochement MAT-01-15 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_TERRE_CUITE.md).
+- `MAT-C50` : Faïence · catalogue · rapprochement MAT-01-15 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_FAIENCE.md).
+- `MAT-C51` : Grès céramique · catalogue, références initiales · rapprochement MAT-01-15 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_GRES_CERAMIQUE.md).
+- `MAT-C52` : Porcelaine · catalogue · rapprochement MAT-01-15 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_PORCELAINE.md).
+- `MAT-C53` : Glaçure et craquelures (états séparés) · catalogue, références initiales · rapprochement MAT-01-15, MAT-02-12 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_GLACURE_CRAQUELURES.md).
+- `MAT-C54` : Céladon · références initiales · rapprochement MAT-01-15 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_CELADON.md).
+- `MAT-C55` : Verre soufflé · catalogue · rapprochement MAT-01-16 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_VERRE_SOUFFLE.md).
+- `MAT-C56` : Verre coloré · catalogue · rapprochement MAT-01-16 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_VERRE_COLORE.md).
+- `MAT-C57` : Vitrail · catalogue · rapprochement MAT-01-16, MAT-02-11 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_VITRAIL.md).
+- `MAT-C58` : Nacre · catalogue · rapprochement MAT-01-22 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_NACRE.md).
+- `MAT-C59` : Ivoire historique (référence visuelle seulement) · références initiales · rapprochement MAT-01-20, MAT-01-21 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_IVOIRE_HISTORIQUE.md).
+- `MAT-C60` : Végétaux séchés · catalogue, notice (organiques) · rapprochement MAT-01-17, MAT-02-19 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_VEGETAUX_SECHES.md).
+- `MAT-C61` : Papier · notice · rapprochement MAT-01-19, MAT-01-25 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_PAPIER.md).
+- `MAT-C62` : Pigments · notice · rapprochement MAT-01-25 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_PIGMENTS.md).
+- `MAT-C63` : Poussière · notice, catalogue · rapprochement MAT-02-09, MAT-02-14 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_POUSSIERE.md).
+- `MAT-C64` : Mousse · catalogue · rapprochement MAT-02-19 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_MOUSSE.md).
+- `MAT-C65` : Lichens · catalogue · rapprochement MAT-02-19 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_LICHENS.md).
+- `MAT-C66` : Humidité des matériaux (transfert et état, pas seulement couleur) · notice, catalogue, références initiales · rapprochement MAT-02-02, MAT-02-06 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_HUMIDITE_MATERIAUX.md).
+- `MAT-C67` : Sang et aspect séché (représentation fictive) · notice, catalogue · rapprochement MAT-02-09, MAT-02-14 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_TRACE_SECHE_FICTIVE.md).
+- `MAT-C68` : Graisse · catalogue · rapprochement MAT-02-09, MAT-02-13 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_GRAISSE_TRACE.md).
+- `MAT-C69` : Transparence (distincte de translucidité) · notice · rapprochement MAT-01-16, MAT-02-05 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_TRANSPARENCE.md).
+- `MAT-C70` : Fibres (structure comparée) · notice · rapprochement MAT-01-17, MAT-02-07 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_STRUCTURE_FIBRES.md).
+- `MAT-C71` : Fabrication comme indice visuel comparé · notice · rapprochement MAT-03-01 à MAT-03-10 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_FABRICATION_INDICES.md).
+- `MAT-C72` : Bois brûlé : finition volontaire ou trace d’événement · catalogue, références initiales · rapprochement MAT-01-06, MAT-02-16, MAT-03-14 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_BOIS_BRULE.md).
+- `MAT-C73` : Création procédurale ou photographique des textures originales · références initiales, notice · rapprochement MAT-04-01 à MAT-04-03 · [étude complémentaire rédigée](../../litd_universe/libraries/materials_textures/ETUDE_COMPLEMENT_TEXTURES_ORIGINALES_METHODES.md).
 
 ## ENV · environments
 
