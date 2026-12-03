@@ -315,6 +315,7 @@ Ce document rassemble les décisions explicitement retenues dans la discussion r
 - Échap annule le ciblage. Des confirmations exceptionnelles pour actes irréversibles restent à définir.
 - Menaces ennemies perceptibles lorsqu'elles sont télégraphiées, sans révéler automatiquement toutes les intentions futures.
 - Les données ennemies révélées doivent respecter les connaissances du groupe et du bestiaire.
+- Référence de recette : [lisibilité du HUD de combat](../research/LITD1_LISIBILITE_HUD_COMBAT.md), grille expérimentale non exécutée ; aucune règle ci-dessus modifiée.
 
 ## 5. Compétences, combos et protection — DÉCISIONS ANTÉRIEURES CONSOLIDÉES
 - Les compétences de héros respectent les familles d'armes compatibles. Les attaques spéciales conférées par armes épiques/légendaires prennent une place parmi les attaques équipées.
@@ -4153,7 +4154,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Contrôle : `.github/workflows/equipment-rig-integrity.yml` (commit ce751639023cde19510209f093047b60999a2030), résultats à vérifier.
 - Révision du banc initial : c6e70620717030c83413516c0b7e77e77793055b. Mannequins géométriques, pas de clips animés, arme de Seth non définie ; aucun équipement canonique ni scène de production modifiés. Contrôle graphique historique rapporté dans #668, non reproduit ici. Ne pas assimiler ce banc à un rig générique par physionomie.
 
-- Recherche appliquée : [rig 2D modulaire](../research/BIBLIOTHEQUE_CREATION_JEU_VIDEO.md#rig-2d-modulaire), statut expérimental. Comparaison documentaire et protocole de contrôle visuel proposés ; aucune animation de production ni règle de gameplay validée.
+- Recherche appliquée : [rig 2D modulaire](../research/LITD1_RIG_2D_MODULAIRE.md), expérimental ; essai visuel proposé, non exécuté.
 
 ## Registre des outils de développement — GAMEPLAY-LAB-01
 
