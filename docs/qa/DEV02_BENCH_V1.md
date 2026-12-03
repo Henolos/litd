@@ -173,3 +173,14 @@ Référence : GitHub Actions run `47097699239` (run 114), PR #669, tête de PR `
 - **SQLite GDExtension** : les smokes éditeur/runtime et SQL-01/02/03/04/06 passent sur Windows et Linux. L’import à froid échoue toujours (Linux code `-6`, Windows `3221225477`) ; l’import préenregistré réussit. La cause du crash reste inconnue.
 
 **Portée et réserves** : le nouveau cas est un instantané cohérent d’un stockage fermé. Il ne teste pas une sauvegarde à chaud, une panne électrique, un redémarrage système, ni la durée de vie sur matériel réel. Le pilote commun documenté passe de 5 à 6 scénarios sur les 40 prévus : 48/320 cellules candidat × OS (15 %), sans prétendre couvrir les scénarios métier, migration et performance encore ouverts. Les interruptions de processus restent une mesure distincte de ces 40 scénarios. Aucun candidat n’est définitivement sélectionné par ces seuls résultats ; aucun changement au SaveManager et aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : poursuivre l’extension du contrôleur commun aux scénarios contractuels manquants, avec mesure de performance comparable séparée.
+
+
+## Run DEV02-SQLite isolated lab 31 — 3 décembre 2026
+
+Référence : GitHub Actions run `47113460557` (run 117), PR #669, commit testé `f3cf074ae081bb0bffe3c724eabdd669c0167d39`. Les 10 jobs ont réussi sur Ubuntu 24.04 et Windows Server 2022.
+
+- **Historique de 10 000 événements** : pour chacun des quatre candidats, le test écrit dix lots de 1 000 événements synthétiques, ferme puis rouvre le stockage et compare les 10 000 événements exacts dans leur ordre attendu. Le marqueur `BENCH_COMMON_HISTORY_10000 PASS count=10000` et le contrôleur commun réussissent sur les huit couples candidat/OS.
+- **Autres contrôles** : les jobs candidat conservent les six invariants communs, l’instantané/restauration à stockage fermé et les interruptions répétées. SQLite GDExtension passe aussi 100 interruptions avant et 100 après confirmation sur les deux OS.
+- **Portée** : ce scénario vérifie la croissance et la récupération exacte à 10 000 événements dans le modèle synthétique. Il ne constitue pas une mesure de performance, une campagne prolongée, une migration réelle ni une simulation de panne physique. Les mesures comparatives de vitesse et les scénarios contractuels restants sont toujours à exécuter.
+
+Selon le décompte du pilote commun déjà consigné, l’ajout porte la couverture à 7 scénarios sur 40, soit 56/320 cellules candidat × OS (17,5 %). Aucun changement du SaveManager et aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : poursuivre les scénarios communs manquants, puis établir les mesures de performance sous paramètres de durabilité comparables.
