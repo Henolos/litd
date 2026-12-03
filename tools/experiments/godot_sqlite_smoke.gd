@@ -53,6 +53,10 @@ func _run() -> void:
     if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT OR IGNORE INTO events VALUES('a',0,'death','h1',0)") and db.query("COMMIT"), "idempotent replay"): return
     if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n)==1, "idempotency preserved"): return
     print("BENCH_COMMON_IDEMPOTENT_REPLAY PASS")
+    if not require(db.query("SELECT id,base,kind,hero,amount FROM events WHERE id='a'") and db.query_result.size()==1, "persisted replay row"): return
+    var replay_row = db.query_result[0]
+    if not require(replay_row.id=="a" and int(replay_row.base)==0 and replay_row.kind=="death" and replay_row.hero=="h1" and int(replay_row.amount)==0, "persisted replay exact state"): return
+    print("BENCH_COMMON_PERSISTED_REPLAY PASS")
     if not require(db.query("BEGIN IMMEDIATE"), "conflict begin"): return
     var conflict_inserted: bool = db.query("INSERT INTO events VALUES('a',0,'death','h2',0)")
     if conflict_inserted:
