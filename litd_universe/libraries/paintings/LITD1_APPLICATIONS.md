@@ -46,3 +46,7 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-03-03` : [toile, étude documentaire](ETUDE_TOILE_SUPPORT.md) ; application proposée, non exécutée.
 - `PEI-03-07` : [panneau, étude documentaire](ETUDE_PANNEAU_SUPPORT.md) ; application proposée, non exécutée.
 - `PEI-03-09` : [rouleau, étude documentaire](ETUDE_ROULEAU_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-06` : [parchemin, étude documentaire](ETUDE_PARCHEMIN_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-08` : [paravent, étude documentaire](ETUDE_PARAVENT_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-10` : [plafond, étude documentaire](ETUDE_PLAFOND_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-11` : [manuscrit, étude documentaire](ETUDE_MANUSCRIT_SUPPORT.md) ; application proposée, non exécutée.

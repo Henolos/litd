@@ -1,0 +1,13 @@
+# PEI-03-11 : manuscrit et lecture picturale
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire ; aucune application décidée ni essayée. **Utilité :** pertinente pour décors et objets narratifs LITD. **Confiance :** élevée sur les cas documentés ; moyenne sur le transfert. **Droits :** REFERENCE_ONLY, aucune image ni donnée externe copiée.
+
+**Question et méthode.** Comment utiliser un manuscrit illustré comme source de récit sans confondre page, matière, autorité d’un texte et statut d’une image ? Confronter fac-similés documentés, notices des objets et indications des éditeurs. Ici le manuscrit signifie l'objet et l'organisation des folios ; le papier et le parchemin gardent leurs propres dossiers.
+
+- Les [Métamorphoses de la Library of Congress](https://www.loc.gov/item/2021667680/) distinguent manuscrit sur parchemin, reliure et folios enluminés ; la présence d’images sur des pages nommées n’implique pas que tout le texte soit illustré.
+- Le [Codex de Florence présenté par l'équipe Getty](https://florentinecodex.getty.edu/en/resources/1_Richter_Houtrouw) est réalisé sur papier et assemble textes en nahuatl et en espagnol et images. Les trois registres ne sont pas de simples doublons ; document préparé en contexte colonial par des contributeurs identifiables, il ne faut ni effacer leurs voix, ni le traiter comme un manuscrit précolonial générique.
+- Contre-épreuve : une notice de [fabrication du livre](https://www.getty.edu/art/exhibitions/making/) distingue écriture, décoration et reliure ; inversement une page d’image peut survivre sans son contexte de reliure. Indexer le folio, la provenance et le statut du témoignage. La [page de droits du Codex](https://florentinecodex.getty.edu/about/3_Citations_and_Permissions) identifie les fac-similés sous licence non commerciale, sans dérivés ; ils ne sont pas des assets LITD.
+
+**Application et essai non exécuté.** Sur deux folios fictifs, séparer explicitement miniatures, récit principal et annotation d’une autre main. Comparer à un témoin où texte et image répètent la même information. Relever attributions erronées, ordre de lecture, retrouvabilité de l’indice, et vérifier que l’on n’exige pas l’interprétation d’un code graphique historique. Tout indice obligatoire doit rester disponible dans un texte lisible sans paléographie.
+
+**Conclusion.** Le manuscrit articule des unités de lecture et des voix ; le format n’impose ni matériau ni vérité de l’annotation. Le périmètre couvre deux constructions documentées et leurs limites ; rouvrir après changement d’accès aux indices ou pour une tradition manuscrite distincte.

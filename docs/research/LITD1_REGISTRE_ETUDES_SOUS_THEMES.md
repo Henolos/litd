@@ -13,7 +13,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 7 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 11 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **13** |
+| **Total** | **19** | **83** | **1 037** | **17** |
 
 ## Suivi séparé des thèmes principaux
 
-**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **13/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **17/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -381,7 +381,7 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Surfaces
 
-**PEI-03 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md).
+**PEI-03 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les onze entrées de l’index de cette rubrique ont désormais une étude de détail rédigée ; les candidats complémentaires gardent leur suivi indépendant.
 
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L9).
 
@@ -390,12 +390,12 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 - `PEI-03-03` : toile · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_TOILE_SUPPORT.md)
 - `PEI-03-04` : papier · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PAPIER_SUPPORT.md)
 - `PEI-03-05` : soie · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SOIE_SUPPORT.md)
-- `PEI-03-06` : parchemin
+- `PEI-03-06` : parchemin · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PARCHEMIN_SUPPORT.md)
 - `PEI-03-07` : panneau · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PANNEAU_SUPPORT.md)
-- `PEI-03-08` : paravent
+- `PEI-03-08` : paravent · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PARAVENT_SUPPORT.md)
 - `PEI-03-09` : rouleau · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ROULEAU_SUPPORT.md)
-- `PEI-03-10` : plafond
-- `PEI-03-11` : manuscrit
+- `PEI-03-10` : plafond · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PLAFOND_SUPPORT.md)
+- `PEI-03-11` : manuscrit · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_MANUSCRIT_SUPPORT.md)
 
 ### Données utiles
 

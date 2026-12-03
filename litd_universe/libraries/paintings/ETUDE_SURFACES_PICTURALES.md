@@ -23,4 +23,4 @@ Utiliser quatre champs dans la documentation de production : **support peint / a
 ### Renvois vers les études de détail
 
 - [Mur](ETUDE_MUR_SUPPORT.md), [bois](ETUDE_BOIS_SUPPORT.md), [toile](ETUDE_TOILE_SUPPORT.md), [papier](ETUDE_PAPIER_SUPPORT.md), [soie](ETUDE_SOIE_SUPPORT.md), [panneau](ETUDE_PANNEAU_SUPPORT.md) et [rouleau](ETUDE_ROULEAU_SUPPORT.md) : recherches documentaires, épreuves proposées non exécutées.
-- Restent ouverts dans cette rubrique : parchemin, paravent, plafond et manuscrit. Les candidats culturels ont leur propre suivi.
+- [parchemin](ETUDE_PARCHEMIN_SUPPORT.md), [paravent](ETUDE_PARAVENT_SUPPORT.md), [plafond](ETUDE_PLAFOND_SUPPORT.md), [manuscrit](ETUDE_MANUSCRIT_SUPPORT.md) complètent les onze entrées de l’index de cette rubrique. Les candidats culturels ont leur propre suivi. Aucun essai de jeu n’a été exécuté.
