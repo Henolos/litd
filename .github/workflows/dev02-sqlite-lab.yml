@@ -39,7 +39,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install SCons==4.9.1
-      - run: python tools/experiments/bench_common_controller.py sqlite-gdextension
+      - name: SQLite GDExtension with 100 interruptions per boundary
+        run: python tools/experiments/bench_common_controller.py sqlite-gdextension
+        env:
+          LITD_SQLITE_INTERRUPT_REPETITIONS: '100'
   native-journal:
     strategy:
       fail-fast: false
