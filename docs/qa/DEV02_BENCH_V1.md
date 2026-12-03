@@ -184,3 +184,15 @@ Référence : GitHub Actions run `47113460557` (run 117), PR #669, commit testé
 - **Portée** : ce scénario vérifie la croissance et la récupération exacte à 10 000 événements dans le modèle synthétique. Il ne constitue pas une mesure de performance, une campagne prolongée, une migration réelle ni une simulation de panne physique. Les mesures comparatives de vitesse et les scénarios contractuels restants sont toujours à exécuter.
 
 Selon le décompte du pilote commun déjà consigné, l’ajout porte la couverture à 7 scénarios sur 40, soit 56/320 cellules candidat × OS (17,5 %). Aucun changement du SaveManager et aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : poursuivre les scénarios communs manquants, puis établir les mesures de performance sous paramètres de durabilité comparables.
+
+
+
+## Run DEV02-SQLite isolated lab 32 — 3 décembre 2026
+
+Référence : GitHub Actions run `47126512863` (run 121), PR #669, commit testé `4352cff937caf900978c5b377528bad5b9721d24`. Les 10 jobs ont terminé avec succès sur Ubuntu 24.04 et Windows Server 2022.
+
+- **Balayage d'historique** : aux seuils 1 000, 10 000 et 100 000 événements, chacun des quatre candidats a écrit des lots de 1 000, fermé puis rouvert son stockage et comparé exactement tout le préfixe persistant. Les trois marqueurs passent dans les huit couples candidat/OS. Le contrôleur commun a validé chaque sortie.
+- **Pilotes** : SQLite GDExtension, LMDB 3.0.0, redb 4.3.0 et journal Godot natif passent ce balayage sous Windows et Linux. Les contrôles existants et les étapes d'interruption déjà présents dans le workflow sont restés verts. Les jobs SQLite Python séparés passent aussi les trois seuils, avec des versions SQLite différentes de l'extension embarquée.
+- **Interprétation** : les tailles 1 000 / 10 000 / 100 000 étaient déjà ratifiées comme volumes d'historique. Ce balayage complète la vérification d'échelle du scénario d'historique ; il n'ajoute pas trois scénarios distincts au décompte et ne donne aucun résultat de vitesse ou de débit.
+
+**Portée et réserves** : le pilote commun reste à 7 scénarios sur 40, soit 56/320 cellules candidat × OS (17,5 %). T05 registre corrompu, T06 double application persistante, T15 interruption réelle Windows et T16 canonicalisation restent à traiter selon le contrat ; la panne matérielle n'est pas simulée. La sélection des technologies n'est pas réouverte et aucun candidat n'est désigné par ce test. Aucun changement au SaveManager, aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : ajouter un rejeu identique après récupération/réouverture, puis reprendre les contrôles contractuels restants avant d'établir le jeu de mesures comparables de performance.
