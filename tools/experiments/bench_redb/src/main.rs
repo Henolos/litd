@@ -184,6 +184,15 @@ fn history_scale_test(candidate_path: &std::path::Path) -> Result<(), Box<dyn Er
             }
         }
         println!("BENCH_COMMON_HISTORY_{target} PASS count={target}");
+        if target == 100000 {
+            let replay = b"history-000000|0|history|h1|0";
+            apply_batch(&db, &[("history-000000", 0, replay)], true)
+                .map_err(|error| format!("persisted replay failed: {error}"))?;
+            if revision(&db)? != target {
+                return Err("persisted duplicate changed redb revision".into());
+            }
+            println!("BENCH_COMMON_PERSISTED_REPLAY PASS");
+        }
         previous = target;
     }
     Ok(())

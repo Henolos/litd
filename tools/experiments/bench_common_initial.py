@@ -207,6 +207,21 @@ def run_history(factory):
 
 
 
+        # Reopen the confirmed ledger, replay an identical transaction ID, and
+        # require the recovered state to remain unchanged.
+        a = factory(path)
+        try:
+            if isinstance(a, BatchAdapter):
+                a.call("commit", [events[0]])
+            else:
+                a.begin()
+                a.apply(events[0])
+                a.commit()
+            require(a.recover() == events, "persisted duplicate changed recovered history")
+        finally:
+            a.close()
+        print("BENCH_COMMON_PERSISTED_REPLAY PASS", flush=True)
+
 def interruption_events():
     return [
         {"id":"a","base":0,"kind":"death","hero":"h1"},
