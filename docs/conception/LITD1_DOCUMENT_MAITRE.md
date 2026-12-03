@@ -4246,3 +4246,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : premiers compléments Peintures (2026-12-03)
 
 - Le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) relie 18 études complémentaires PEI-C14 à C31 aux applications de Peintures. Elles approfondissent les cas chinois, coréens et japonais et apportent des contrepoints persans, ottomans, sud-asiatiques, éthiopiens, centre-asiatiques et mésoaméricains. La diversité des supports ne prouve ni équivalence culturelle ni droit de réemploi. Les points communs réutilisables sont des relations de composition, de lisibilité et d’attribution, pas des motifs. 36 compléments restent à examiner ; les compteurs d’index restent 4/83 thèmes et 64/1 037 sous-thèmes. Aucun essai ni nouveau choix de production.
+
+### Bibliothèques LITD : lisibilité picturale et conditions de transfert (2026-12-03)
+
+- Le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) relie 18 nouveaux compléments PEI-C34, C35 et C39 à C54. Ils distinguent les fonctions de la ligne, du contraste, du regard, de la météo et des vues composites, et explicitent les limites de réemploi des références océaniennes et territoriales. La lumière symbolique et les polyptyques sont traités séparément dans C52. Les épreuves proposées visent silhouettes, repères jouables et lecture du récit ; rien ne change dans le gameplay et aucun essai n’a été exécuté. Peintures atteint 36 compléments sur 54 ; le décompte d’index global reste 4/83 thèmes et 64/1 037 sous-thèmes.

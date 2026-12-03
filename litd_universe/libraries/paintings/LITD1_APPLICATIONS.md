@@ -135,3 +135,24 @@ Ces entrées complètent les 58 études d’index. Elles ne s’ajoutent pas au 
 - `PEI-C29` : [Peintures et icônes éthiopiennes](ETUDE_COMPLEMENT_PEINTURES_ETHIOPIENNES.md), étude documentaire ; aucun essai exécuté.
 - `PEI-C30` : [Peintures murales d’Asie centrale](ETUDE_COMPLEMENT_PEINTURES_MURALES_ASIE_CENTRALE.md), étude documentaire ; aucun essai exécuté.
 - `PEI-C31` : [Peintures et codex mésoaméricains](ETUDE_COMPLEMENT_CODEX_MESOAMERICAINS.md), étude documentaire ; aucun essai exécuté.
+
+### Compléments de lisibilité, composition et contexte océanien
+
+- `PEI-C34` : [Peintures océaniennes et autochtones, selon provenance et droits](ETUDE_COMPLEMENT_OCEANIE_CONTEXTES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C35` : [Peinture sur écorce d’Australie, selon provenance et droits](ETUDE_COMPLEMENT_ECORCE_AUSTRALIE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C39` : [Rapport miniature/monumental](ETUDE_COMPLEMENT_MINIATURE_MONUMENTAL.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C40` : [Relation figure/fond](ETUDE_COMPLEMENT_FIGURE_FOND.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C41` : [Texture picturale (signe visuel, et non matériau seul)](ETUDE_COMPLEMENT_TEXTURE_PICTURALE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C42` : [Mouvement du regard et focales](ETUDE_COMPLEMENT_REGARD_FOCALES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C43` : [Mise en scène picturale](ETUDE_COMPLEMENT_MISE_EN_SCENE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C44` : [Météo picturale](ETUDE_COMPLEMENT_METEO_PICTURALE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C45` : [Contraste et valeurs](ETUDE_COMPLEMENT_CONTRASTE_VALEURS.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C46` : [Perspective non précisée, au-delà des variantes nommées à l’index](ETUDE_COMPLEMENT_PERSPECTIVES_COMBINEES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C47` : [Ligne picturale](ETUDE_COMPLEMENT_LIGNE_PICTURALE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C48` : [Mouvement de foule dans la narration murale](ETUDE_COMPLEMENT_FOULE_NARRATION_MURALE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C49` : [Architecture en coupe et simultanéité dans la miniature](ETUDE_COMPLEMENT_COUPE_SIMULTANEITE_MINIATURE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C50` : [Couleurs non naturalistes](ETUDE_COMPLEMENT_COULEURS_NON_NATURALISTES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C51` : [Vide, brume et changement d’échelle en peinture de paysage](ETUDE_COMPLEMENT_VIDE_BRUME_ECHELLE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C52` : [Lumière symbolique et polyptyques (questions distinctes à l’étude)](ETUDE_COMPLEMENT_LUMIERE_POLYPTYQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C53` : [Frontalité et direction du regard](ETUDE_COMPLEMENT_FRONTALITE_DIRECTION_REGARD.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C54` : [Rapport entre cartographie culturelle et surface (contexte restreint)](ETUDE_COMPLEMENT_CARTOGRAPHIE_CULTURELLE_SURFACE.md), étude documentaire ; aucun essai exécuté.

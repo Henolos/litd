@@ -1,0 +1,9 @@
+# PEI-C35 : Peinture sur écorce d’Australie, selon provenance et droits
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec épreuve proposée, non exécutée. **Utilité :** pertinente pour la DA et la lisibilité de LITD ; scènes, cartes ou combat selon l’usage indiqué. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur transferabilité. **Droits :** REFERENCE_ONLY, aucun média ou motif importé.
+
+**Question.** Que peut documenter LITD sans isoler un dessin d’écorce de sa provenance ou de ses détenteurs ? Le [National Museum of Australia sur les pétitions de Yirrkala](https://www.nma.gov.au/defining-moments/resources/yirrkala-bark-petitions) situe des objets yolŋu dans une démarche politique et territoriale. La [National Gallery of Australia sur Nyapanyapa Yunupiŋgu](https://nga.gov.au/knowmyname/artists/nyapanyapa-yunupi%C5%8Bgu/) offre le contrepoint d’une pratique d’artiste singulière et contemporaine, non réductible à la pétition. Les [règles de sensibilité d’AIATSIS](https://aiatsis.gov.au/cultural-sensitivity) prévalent comme limite de consultation à vérifier pour chaque source pertinente, pas comme autorisation générale.
+
+**Application et preuve envisagée.** Ne reprendre aucun dessin ni vocabulaire propriétaire. Qualifier une fiche fictive avec support, fonction narrative et éventuelles conditions d’affichage sans image ; la relecture doit distinguer le support d’une autorisation de réemploi. Aucun motif d’artiste, de clan ou de territoire à indexer comme texture de production.
+
+**Périmètre et réexamen.** Conclusions limitées au corpus comparé. Revisiter si le cadrage cible, le contexte culturel, la documentation ou les conditions d’usage changent, ou après une première comparaison en jeu. Premier essai réversible, sans nouveau système, modification des règles ou dépense.
