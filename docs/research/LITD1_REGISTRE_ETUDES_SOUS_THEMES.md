@@ -15,7 +15,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
 | PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 58 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
-| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 52 |
+| MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 68 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **114** |
+| **Total** | **19** | **83** | **1 037** | **130** |
 
 ## Suivi séparé des thèmes principaux
 
-**7/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **114/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**8/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **130/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -619,22 +619,22 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 
 [Rubrique d’origine](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md#L9).
 
-- `MAT-03-01` : Brut
-- `MAT-03-02` : taillé
-- `MAT-03-03` : poli
-- `MAT-03-04` : martelé
-- `MAT-03-05` : tissé
-- `MAT-03-06` : réparé
-- `MAT-03-07` : rapiécé
-- `MAT-03-08` : gravé
-- `MAT-03-09` : peint
-- `MAT-03-10` : verni
-- `MAT-03-11` : oxydé
-- `MAT-03-12` : érodé
-- `MAT-03-13` : cassé
-- `MAT-03-14` : carbonisé
-- `MAT-03-15` : enseveli
-- `MAT-03-16` : immergé
+- `MAT-03-01` : Brut · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_BRUT.md)
+- `MAT-03-02` : taillé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_TAILLE.md)
+- `MAT-03-03` : poli · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_POLI.md)
+- `MAT-03-04` : martelé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_MARTELE.md)
+- `MAT-03-05` : tissé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_TISSE.md)
+- `MAT-03-06` : réparé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_REPARE.md)
+- `MAT-03-07` : rapiécé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_RAPIECE.md)
+- `MAT-03-08` : gravé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_GRAVE.md)
+- `MAT-03-09` : peint · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_PEINT_ETAT.md)
+- `MAT-03-10` : verni · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_VERNI.md)
+- `MAT-03-11` : oxydé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_OXYDE.md)
+- `MAT-03-12` : érodé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_ERODE.md)
+- `MAT-03-13` : cassé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_CASSE.md)
+- `MAT-03-14` : carbonisé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_CARBONISE.md)
+- `MAT-03-15` : enseveli · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_ENSEVELI.md)
+- `MAT-03-16` : immergé · [étude rédigée](../../litd_universe/libraries/materials_textures/ETUDE_IMMERGE.md)
 
 ### Méthode
 

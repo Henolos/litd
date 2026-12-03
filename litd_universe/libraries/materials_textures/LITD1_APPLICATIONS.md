@@ -52,3 +52,7 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Familles : comparaison des signatures de matière
 
 - [MAT-01 Familles](ETUDE_FAMILLES_MATERIAUX.md) : synthèse et 30 études d’index. Distingue structure, revêtement, dépôt et contexte d’usage dans des épreuves proposées sur accessoires et décors. Couverture cumulée : 3/4 thèmes et 52/68 occurrences d’index, sans essai en jeu. Les 16 États de vie et le recoupement des compléments restent ouverts.
+
+## États de vie : comparer état initial et traces successives
+
+- [MAT-03 États de vie](ETUDE_ETATS_DE_VIE.md) : synthèse et 16 études d’index. Couverture cumulée des quatre rubriques : 4/4 thèmes et 68/68 occurrences d’index. Les compléments de la notice, des références initiales et du catalogue restent à recouper et à qualifier. Aucun essai ni changement de décision.

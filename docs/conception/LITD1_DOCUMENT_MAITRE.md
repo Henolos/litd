@@ -4262,3 +4262,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : familles de matériaux (2026-12-03)
 
 - [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md) : synthèse et études distinctes des 30 entrées d’index. Les comparaisons séparent la structure, les couches de finition et les dépôts, et visent la lecture des équipements et des passages. [Registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : Matériaux et textures atteint 3/4 thèmes et 52/68 entrées ; ensemble des bibliothèques, 7/83 thèmes et 114/1 037 sous-thèmes d’index. Aucun essai exécuté, aucun actif externe importé et aucune décision ou scène modifiée. Les 16 États de vie et le recoupement hors index restent à traiter.
+
+### Bibliothèques LITD : états de vie des matériaux (2026-12-03)
+
+- [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) : synthèse et 16 études de détail ; comparaison d’un état initial et de traces de façonnage, de reprise ou d’altération. La bibliothèque Matériaux et textures atteint 4/4 thèmes et 68/68 entrées **de son index**, sans clôture du recoupement des compléments de la notice, du catalogue et des références initiales. [Registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 8/83 thèmes et 130/1 037 sous-thèmes d’index à l’échelle des 19 bibliothèques. Aucun essai exécuté, aucun actif tiers repris, aucune règle modifiée.
