@@ -19,3 +19,8 @@ Le [rapport de conservation du mural de Puvis de Chavannes](https://www.getty.ed
 ### Conclusion et application LITD
 
 Utiliser quatre champs dans la documentation de production : **support peint / assemblage / mode d’exposition / mode de lecture**. Distinguer une information que le joueur doit comprendre au premier regard d’une annotation consultable facultativement. Pour un essai à réaliser, faire trois versions d’une même composition inédite : mur fixe repéré depuis un nœud, rouleau narratif examiné en séquence, et paravent où les plis structurent les masses sans couper les indices. Maintenir valeur, durée de consultation et détail proches ; vérifier identification du rôle de l’objet et repérage de l’indice, puis supprimer tout habillage qui gêne l’accès. Aucun prototype ni test exécuté, aucun nouveau système d’interface adopté. Arrêt documentaire pour la synthèse : les trois niveaux ont des exemples et contre-exemples ; les sous-thèmes nécessitent leurs propres corpus. Réexaminer si le cas d’usage ou l’échelle réelle d’affichage change, ou avant tout transfert d’asset.
+
+### Renvois vers les études de détail
+
+- [Mur](ETUDE_MUR_SUPPORT.md), [bois](ETUDE_BOIS_SUPPORT.md), [toile](ETUDE_TOILE_SUPPORT.md), [papier](ETUDE_PAPIER_SUPPORT.md), [soie](ETUDE_SOIE_SUPPORT.md), [panneau](ETUDE_PANNEAU_SUPPORT.md) et [rouleau](ETUDE_ROULEAU_SUPPORT.md) : recherches documentaires, épreuves proposées non exécutées.
+- Restent ouverts dans cette rubrique : parchemin, paravent, plafond et manuscrit. Les candidats culturels ont leur propre suivi.

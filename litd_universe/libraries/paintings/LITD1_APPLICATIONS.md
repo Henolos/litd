@@ -42,3 +42,7 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-03-05` : [soie, étude documentaire](ETUDE_SOIE_SUPPORT.md) ; application et essai proposés, non exécutés.
 - `PEI-03` : [synthèse Surfaces](ETUDE_SURFACES_PICTURALES.md) ; ne remplace pas les onze études de détail.
 - `PEI-03-01` : [mur, étude documentaire](ETUDE_MUR_SUPPORT.md) ; l’implantation murale ne suffit pas à identifier le support peint.
+- `PEI-03-02` : [bois, étude documentaire](ETUDE_BOIS_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-03` : [toile, étude documentaire](ETUDE_TOILE_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-07` : [panneau, étude documentaire](ETUDE_PANNEAU_SUPPORT.md) ; application proposée, non exécutée.
+- `PEI-03-09` : [rouleau, étude documentaire](ETUDE_ROULEAU_SUPPORT.md) ; application proposée, non exécutée.
