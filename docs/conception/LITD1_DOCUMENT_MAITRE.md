@@ -4208,3 +4208,9 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Après actualisation du README et du contrat COM-BENCH, LAB-CHECK run 47065209113, job 144110332002, a réussi sur la tête PR #682 `1ace6661d31167c40c72c8383dcc1923295e1f1a`. Journal : https://github.com/Henolos/litd/actions/runs/47065209113.
 - Confirmation du journal : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (1,399 s). Ce run valide également les mises à jour documentaires sous le workflow actuel.
 - PR #682 reste ouverte, en brouillon, fusionnable et non fusionnée; PR #683 reste ouverte, en brouillon, fusionnable et non fusionnée. Aucune revue n’a été soumise. Les deux descriptifs de PR et le README pointent maintenant vers les preuves à jour.
+
+### GAMEPLAY-LAB-01 — Validation après correction du README (2026-12-03)
+
+- Après correction du lien de preuve dans le README, LAB-CHECK run 47065545388, job 144111491159, a réussi sur la tête PR #682 `8f13992656d61e07fe9d566b662a8ef4eff74810`. Journal : https://github.com/Henolos/litd/actions/runs/47065545388.
+- Le journal confirme : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (2,107 s). Il couvre l’état du laboratoire après correction de ses notices README et COM-BENCH.
+- Les PR #682 et #683 sont toujours ouvertes, en brouillon, fusionnables et non fusionnées; aucune revue n’a été soumise. La preuve valide l’intégrité et les tests automatisés du banc, pas l’ensemble des scénarios historiques ni l’intégration Godot/Windows.
