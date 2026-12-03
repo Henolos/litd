@@ -4201,3 +4201,10 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - État GitHub observé après ce run : PR #682 ouverte, brouillon, fusionnable et non fusionnée ; PR #683 ouverte, brouillon, fusionnable et non fusionnée. Le fichier `.github/workflows/lab-check.yml` reste absent de `main` (404 confirmé) : ne pas confondre le run `pull_request` réussi avec la disponibilité d’un lancement manuel `workflow_dispatch` depuis la branche par défaut.
 - Périmètre effectivement validé : intégrité des sources historiques, audit des dépendances épinglées et suite automatisée sous Linux/Python 3.13. Restent hors preuve : exécution de l’ensemble du corpus historique, confinement système dédié, validation Windows, raccordement ou recette dans Godot et validation d’un changement de règle gameplay. Aucun changement de règle ou d’implémentation gameplay n’est inclus dans cette mise à jour.
 - Suite de clôture : conserver les deux PR sans fusion automatique ; terminer la revue humaine des PR avant toute fusion. Le lab peut servir de banc d’essai isolé pendant le chantier suivant, à condition de conserver les réserves ci-dessus.
+
+
+### GAMEPLAY-LAB-01 — Relance après actualisation documentaire (2026-12-03)
+
+- Après actualisation du README et du contrat COM-BENCH, LAB-CHECK run 47065209113, job 144110332002, a réussi sur la tête PR #682 `1ace6661d31167c40c72c8383dcc1923295e1f1a`. Journal : https://github.com/Henolos/litd/actions/runs/47065209113.
+- Confirmation du journal : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (1,399 s). Ce run valide également les mises à jour documentaires sous le workflow actuel.
+- PR #682 reste ouverte, en brouillon, fusionnable et non fusionnée; PR #683 reste ouverte, en brouillon, fusionnable et non fusionnée. Aucune revue n’a été soumise. Les deux descriptifs de PR et le README pointent maintenant vers les preuves à jour.
