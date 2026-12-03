@@ -18,3 +18,31 @@ A preliminary, synthetic prototype now exists in `gameplay_lab/experimental/com_
 The checker is explicitly preliminary, not a complete gameplay oracle. The engine is not registered as an enabled scenario: `manifest_experimental.json` is empty and COM-BENCH remains disabled in `registry/modules.json`. The prototype’s candidate parameters are hypotheses and have not been adopted as rules. The required T01–T12 set has not been executed or scored, and there is no selected candidate.
 
 Status: prototype implemented; experiment and gameplay validation pending. No new simulation result, candidate selection, Godot integration, SaveManager change, or gameplay rule adoption is claimed here. Preserve historical failures and the Linux-only/no-OS-sandbox limitations of the runner.
+
+
+## T01–T12 execution readiness — 2026-12-03
+
+This matrix separates existing unit fixtures from an executed COM-BENCH scenario. No T01–T12 scenario is currently declared executed or scored. The prototype is synthetic and is not connected to Godot.
+
+| ID | Contracted scenario | Existing fixture coverage | Missing before scenario execution |
+|---|---|---|---|
+| T01 | Repeated affliction | Deterministic schedules and a short repeated-control fixture exist. | A scenario dataset, duration/metric definitions, and acceptance oracle are not specified. |
+| T02 | Two alternating afflictions | Affliction identity and shared draws have unit tests. | A full alternating schedule and evaluation metrics are not specified. |
+| T03 | Three alternating afflictions | The engine accepts ordered schedules; no T03 fixture is registered. | A three-affliction dataset and evaluation metrics are not specified. |
+| T04 | Multiple opponents | Camp relabeling is tested on a small checker fixture. | The candidate engine has no multi-actor/opponent combat model or scenario dataset. |
+| T05 | Damage preservation | The independent checker has synthetic expected-damage fixtures. | Candidate simulation does not model damage; no end-to-end scenario is registered. |
+| T06 | Anatomical impairment | The checker tests synthetic capacity ceilings and injury persistence. | Candidate simulation does not model anatomical state; no scenario dataset or oracle is registered. |
+| T07 | Natural immunity | The checker rejects an immunity bypass in a synthetic trace. | The candidate engine does not model natural-immunity inputs; no scenario run exists. |
+| T08 | Hero/enemy symmetry | Actor relabeling is tested by a synthetic checker fixture. | Candidate simulation has not been run as matched hero/enemy traces. |
+| T09 | Recovery after attacks stop | A short one-turn recovery unit test exists. | No scenario-level recovery window, outcome metrics, or repeated schedule is specified. |
+| T10 | Treatment reset exploit | The checker has a synthetic treatment expectation fixture. | Candidate simulation has no treatment operation/state; no exploit sequence is registered. |
+| T11 | Prolonged boss | No boss scenario is registered. | Target state, run length, metrics, and acceptance oracle are unspecified. |
+| T12 | Adversarial loops | The runner has a per-scenario timeout; the engine iterates over a finite supplied schedule. | No adversarial scenario or model-level termination test is defined; the runner timeout alone does not prove model termination. |
+
+### Execution rule
+
+Before recording a T01–T12 result, define and version its input schedule, seed(s), initial state, expected invariants, measured metrics, and failure criteria. Keep candidate parameters labeled as hypotheses. Do not infer missing gameplay rules or thresholds from these fixtures, and do not select a candidate from unit-test success.
+
+The method is consistent with the cited NIST/IEEE work on metamorphic testing for simulation verification and validation: relations can test consistency when a complete output oracle is unavailable, but they do not establish that the simulation represents the intended gameplay. Source: Raunak and Olsen, *Metamorphic Testing on the Continuum of Verification and Validation of Simulation Models* (2021), https://doi.org/10.1109/MET52542.2021.00015; [NIST publication page](https://csrc.nist.gov/pubs/conference/2021/06/02/metamorphic-testing-on-the-continuum-of-verificati/final).
+
+**Status:** T01–T12 execution and scoring remain pending. No candidate selected; no gameplay rule adopted.
