@@ -4214,3 +4214,16 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Après correction du lien de preuve dans le README, LAB-CHECK run 47065545388, job 144111491159, a réussi sur la tête PR #682 `8f13992656d61e07fe9d566b662a8ef4eff74810`. Journal : https://github.com/Henolos/litd/actions/runs/47065545388.
 - Le journal confirme : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (2,107 s). Il couvre l’état du laboratoire après correction de ses notices README et COM-BENCH.
 - Les PR #682 et #683 sont toujours ouvertes, en brouillon, fusionnables et non fusionnées; aucune revue n’a été soumise. La preuve valide l’intégrité et les tests automatisés du banc, pas l’ensemble des scénarios historiques ni l’intégration Godot/Windows.
+
+
+---
+
+## GAMEPLAY-LAB-01 — État après fusion (2026-12-03)
+
+- **Fusion vérifiée :** PR #682 fusionnée dans `main` le 3 décembre 2026 ; commit de fusion `c257be2b865aff4a01dc02538a7d90f46be3112a`. Les entrées historiques antérieures qui indiquent « PR ouverte/non fusionnée » décrivent leur état au moment de leur rédaction ; cette présente entrée est l'état courant.
+- **Preuve CI distante :** run `LAB-CHECK` 47065545388, job 144111491159, sur la référence de test de fusion de la PR avant la fusion. Le journal confirme `LAB_INTEGRITY_OK`, 17/17 empreintes historiques, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77`, installation avec hashes réussie et aucun avis de vulnérabilité connu signalé par pip-audit. Aucun run `LAB-CHECK` distinct sur le commit de fusion n'est enregistré ici.
+- **Portée :** intégrité du laboratoire, dépendances épinglées et tests unitaires/fixtures sous Linux et Python 3.13. Cela ne valide pas l'ensemble du corpus historique, la recette dans Godot, Windows, le confinement système, ni les scénarios COM-BENCH T01–T12.
+- **Prochaine étape :** rendre T01–T12 exécutables et comparables avec les entrées, graines, états initiaux, métriques, invariants et critères de défaillance définis et versionnés. Les manques par scénario sont listés dans `gameplay_lab/registry/com-bench-contract.md`. Les paramètres de candidats restent des hypothèses; aucun candidat ni changement de règle gameplay n'est adopté.
+- **Méthode :** les tests métamorphiques peuvent vérifier des relations de cohérence d'un modèle de simulation, mais ne prouvent pas à eux seuls sa fidélité au gameplay attendu. Référence primaire : Raunak et Olsen (NIST/IEEE, 2021), https://doi.org/10.1109/MET52542.2021.00015.
+
+**Statut du chantier GAMEPLAY-LAB-01 : 🟡 À CONSOLIDER.** L'infrastructure est intégrée ; l'expérimentation T01–T12 et les validations multiplateformes restent ouvertes. Aucun pourcentage chiffré n'est établi, faute de critères de pondération validés.
