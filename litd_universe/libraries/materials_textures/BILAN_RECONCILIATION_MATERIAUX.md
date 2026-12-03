@@ -1,0 +1,23 @@
+# Matériaux et textures : recoupement des compléments hors index
+
+**Date :** 3 décembre 2026. **Point de départ :** `d22f152`. **Statut :** recoupement documentaire effectué ; études de détail en cours. **Confiance :** élevée sur les mentions directement relevées dans ces trois versions ; moyenne sur le regroupement sémantique, révisable. **Utilité :** compléter la cohérence des surfaces de décor et du kit d’équipement sans faire une encyclopédie générale.
+
+## Démarche
+
+Lire ensemble [notice](README.md), [catalogue](CATALOG_V1.md), [références initiales](SEED_REFERENCES.md) et [index](ENCYCLOPEDIC_INDEX_V2.md). Une mention répétée n’est comptée qu’une fois dans sa question documentaire ; la source de chaque mention figure au [registre](../../../docs/research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md#réconciliation-des-autres-documents-matériaux-et-textures). Distinguer une même étiquette pour des objets différents (grès roche / grès céramique), un cas d’usage (contact plutôt que vieillissement climatique) et un matériau spécialisé (nacre plutôt que coquille générique). Laisser les études d’une famille comme rattachements, sans déclarer leurs variantes qualifiées par simple mention.
+
+| Cas reconnu dans l’index | Raison de l’équivalence limitée |
+|---|---|
+| Terre crue, bois, bambou, roseau, pierre ; fer, acier, cuivre, bronze, céramique et verre | Les familles existent comme telles ; espèces, alliages, cas de fabrication ou états qui changent l’application sont gardés séparément. |
+| Sel, boue, suie, cendre, os, corne, cuir, parchemin, coquille, cire et résine | Substrat ou dépôt déjà nommé et étudié au niveau de la famille ; distinguer par exemple sel comme matériau et croûte comme processus, coquille et nacre, résine et laque. |
+| Rugosité, réflectance/réflexion, porosité, grain, fissures, érosion, corrosion, brûlure, fracture/cassé, martelage/martelé et polissage d’usage | Rapprochements limités aux questions déjà couvertes : réponse lumineuse, structure, usure et états. Les causes ou cas nommés dans le catalogue qui requièrent un test distinct restent des compléments. La transparence, contrairement à la réflectance, ne se confond pas avec la translucidité. |
+| Textiles, matériaux organiques et métaux précieux | Intitulés enveloppes, pas des études de composition. Les fibres, supports et métaux explicitement nommés sont conservés comme compléments si le périmètre diffère. |
+| Règle de droits des photos, scans et textures externes | La synthèse MAT-04 traite qualification et provenance. La comparaison de production procédurale ou photographique originale, explicitement suggérée par les références initiales, reste ouverte. |
+
+## Première passe : comparaisons qui servent au jeu
+
+Les seize entrées minérales et de terre vérifient ce qui doit rester perceptible au zoom d’exploration : structure, bord, mode d’assemblage, orientation et indices de surface. Une veine et un lit se distinguent à l’échelle de la paroi, tandis que granite, basalte et grès se confondraient souvent au seul nuancier. Les variants en terre demandent des indices de modules ou de levées qui préservent les repères de circulation ; Djenné n’est utilisé que comme comparaison située sur l’entretien, jamais comme source de motifs. Les deux entrées de laque séparent la relation couche/support de l’attribution d’une tradition : c’est cette distinction qui est testable sur une garniture originale de LITD.
+
+**Décompte :** 18/73 compléments recensés étudiés ; 55 restent à traiter. Les **4 thèmes et 68 entrées d’index** de Matériaux et textures sont déjà documentés. Les compteurs généraux d’index ne changent pas : **8/83 synthèses et 130/1 037 sous-thèmes**. Tout le périmètre supplémentaire reste `REFERENCE_ONLY`, sans essai en jeu ni décision de production.
+
+Prochaine passe : cas métalliques non couverts, fibres, puis revêtements et altérations. Les applications seront revalidées à réception d’une preuve expérimentale, à changement de scène ou si les sources de départ sont révisées.

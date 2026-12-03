@@ -4266,3 +4266,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : états de vie des matériaux (2026-12-03)
 
 - [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) : synthèse et 16 études de détail ; comparaison d’un état initial et de traces de façonnage, de reprise ou d’altération. La bibliothèque Matériaux et textures atteint 4/4 thèmes et 68/68 entrées **de son index**, sans clôture du recoupement des compléments de la notice, du catalogue et des références initiales. [Registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 8/83 thèmes et 130/1 037 sous-thèmes d’index à l’échelle des 19 bibliothèques. Aucun essai exécuté, aucun actif tiers repris, aucune règle modifiée.
+
+### Bibliothèques LITD : compléments de matériaux et textures (2026-12-03)
+
+- [Recoupement](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) de la notice, du catalogue et des références initiales : 73 candidats hors index recensés, 18 étudiés. Les comparaisons distinguent structure du matériau, revêtement, organisation des joints et indices d’entretien ; la laque est traitée avec provenance culturelle située, sans import d’actif ni reprise de motifs. 55 compléments restent à examiner. Compteurs d’index inchangés : 4/4 thèmes et 68/68 entrées pour Matériaux et textures, 8/83 thèmes et 130/1 037 entrées tous domaines. Aucun essai exécuté, aucune décision ni règle du jeu modifiée.

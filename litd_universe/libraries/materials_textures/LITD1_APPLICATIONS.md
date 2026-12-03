@@ -56,3 +56,7 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## États de vie : comparer état initial et traces successives
 
 - [MAT-03 États de vie](ETUDE_ETATS_DE_VIE.md) : synthèse et 16 études d’index. Couverture cumulée des quatre rubriques : 4/4 thèmes et 68/68 occurrences d’index. Les compléments de la notice, des références initiales et du catalogue restent à recouper et à qualifier. Aucun essai ni changement de décision.
+
+## Compléments de la notice, du catalogue et des références
+
+- [Recoupement des compléments](BILAN_RECONCILIATION_MATERIAUX.md) : 73 candidats séparés de l’index, 18 études rédigées. Premier lot : roches, terre, maçonneries et laques. 55 compléments ouverts ; couverture de l’index inchangée, sans essai en jeu.
