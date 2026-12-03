@@ -3,7 +3,7 @@
 Existing registry entry: COM-BENCH / LAB-01, disabled. No gameplay rule adopted.
 Reference: NIST, Raunak and Olsen (2021), https://doi.org/10.1109/MET52542.2021.00015 — metamorphic verification of simulation models.
 
-Keep manifest04.json and its 17 historical sources unchanged. The current runner only reads legacy/ and the historical manifest; introduce an explicitly separate experimental source manifest and source root through the existing runner, with backward-compatible defaults, before enabling COM-BENCH. Do not copy the runner or silently change the historical integrity check.
+Keep manifest04.json and its 17 historical sources unchanged. The runner now supports separate legacy and experimental source roots and manifests through its existing `source_kind` parameter, with legacy as the default. Keep the historical manifest and sources unchanged; do not copy the runner or silently change the historical integrity check. Keep COM-BENCH disabled until its experimental manifest, scenarios, and validations are complete.
 
 Candidates: REF (no extra protection), A (progressive resistance), B (diminishing duration/intensity), C (temporary protection). Earlier numerical settings are provisional hypotheses, not rules. Use identical input event schedules and preassigned random draws across candidates; distinguish affliction identity, duration and affected functions. Protection must not erase injuries or act as treatment. Separate damage and affliction immunity.
 
