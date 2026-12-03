@@ -105,19 +105,19 @@ func common_batch(path: String, request: Dictionary) -> Dictionary:
     if request.get("op") != "commit" and request.get("op") != "abort":
         return {"ok": false, "error": "operation"}
     var pending: Array = []
+    var known_ids := {}
+    for old in ledger:
+        known_ids[old["id"]] = old
     for event in request.get("events", []):
-        var duplicate := false
-        for old in ledger:
-            if old["id"] == event["id"]:
-                if old != event:
-                    return {"ok": false, "error": "conflict"}
-                duplicate = true
-                break
-        if duplicate:
+        var event_id = event["id"]
+        if known_ids.has(event_id):
+            if known_ids[event_id] != event:
+                return {"ok": false, "error": "conflict"}
             continue
         if int(event["base"]) != ledger.size():
             return {"ok": false, "error": "revision"}
         ledger.append(event)
+        known_ids[event_id] = event
         pending.append(event)
     if request["op"] == "commit" and not pending.is_empty():
         if append_frame(path, pending) != OK:

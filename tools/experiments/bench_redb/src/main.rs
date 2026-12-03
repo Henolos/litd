@@ -138,6 +138,53 @@ fn backup_restore_test(base: &std::path::Path) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn history_10000_test(candidate_path: &std::path::Path) -> Result<(), Box<dyn Error>> {
+    let path = candidate_path.with_file_name("history.redb");
+    if path.exists() {
+        return Err("history fixture path already exists".into());
+    }
+    {
+        let db = Database::create(&path)?;
+        for start in (0u64..10000).step_by(1000) {
+            let owned: Vec<(String, u64, Vec<u8>)> = (start..start + 1000)
+                .map(|index| {
+                    let id = format!("history-{index:05}");
+                    let value = format!("{id}|{index}|history|h1|{index}").into_bytes();
+                    (id, index, value)
+                })
+                .collect();
+            let batch: Vec<(&str, u64, &[u8])> = owned
+                .iter()
+                .map(|(id, base, value)| (id.as_str(), *base, value.as_slice()))
+                .collect();
+            apply_batch(&db, &batch, true)
+                .map_err(|error| format!("10,000-event history batch at {start}: {error}"))?;
+        }
+    }
+    let db = Database::open(&path)?;
+    if revision(&db)? != 10000 {
+        return Err("10,000-event history revision mismatch".into());
+    }
+    let tx = db.begin_read()?;
+    let ledger = tx.open_table(LEDGER)?;
+    let transactions = tx.open_table(TRANSACTIONS)?;
+    if ledger.len()? != 10000 || transactions.len()? != 10000 {
+        return Err("10,000-event history cardinality mismatch".into());
+    }
+    for index in 0u64..10000 {
+        let id = format!("history-{index:05}");
+        let expected = format!("{id}|{index}|history|h1|{index}");
+        if ledger.get(index + 1)?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
+            || transactions.get(id.as_str())?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
+        {
+            return Err(format!("10,000-event history mismatch at {index}").into());
+        }
+    }
+    println!("BENCH_COMMON_HISTORY_10000 PASS count=10000");
+    Ok(())
+}
+
+
 fn main() -> Result<(), Box<dyn Error>> {
     let path = std::env::args_os().nth(1).ok_or("explicit isolated path required")?;
     if let Some(stage) = std::env::args().nth(2) { return interruption_child(std::path::Path::new(&path), &stage); }
@@ -229,6 +276,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     println!("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS");
     backup_restore_test(std::path::Path::new(&path))?;
+    history_10000_test(std::path::Path::new(&path))?;
     let repetitions = std::env::var("LITD_REDB_INTERRUPT_REPETITIONS")
         .unwrap_or_else(|_| "1".to_string())
         .parse::<u32>()?;

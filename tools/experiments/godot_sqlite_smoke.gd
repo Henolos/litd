@@ -85,11 +85,43 @@ func _run() -> void:
     if not require(db.query_result[1].id=="b" and int(db.query_result[1].base)==1 and db.query_result[2].id=="c" and int(db.query_result[2].base)==2, "batch readback exact"): return
     print("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS")
 
+    if not run_history(db): return
     if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check=="ok", "integrity"): return
     db.close_db()
     print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
     print("SQL_LAB_SMOKE_COMPLETE")
     quit(0)
+
+
+func run_history(db) -> bool:
+    if not require(db.query("CREATE TABLE history(id TEXT PRIMARY KEY, base INTEGER NOT NULL, kind TEXT NOT NULL, hero TEXT NOT NULL, amount INTEGER NOT NULL)"), "history schema"):
+        return false
+    for chunk in range(10):
+        if not require(db.query("BEGIN IMMEDIATE"), "history begin"):
+            return false
+        for offset in range(1000):
+            var index := chunk * 1000 + offset
+            var event_id := "history-%05d" % index
+            var insert_sql := "INSERT INTO history VALUES('%s',%d,'history','h1',%d)" % [event_id, index, index]
+            if not db.query(insert_sql):
+                db.query("ROLLBACK")
+                require(false, "history insert")
+                return false
+        if not require(db.query("COMMIT"), "history commit"):
+            return false
+    if not require(db.close_db() and db.open_db(), "history close and reopen"):
+        return false
+    if not require(db.query("SELECT id,base,kind,hero,amount FROM history ORDER BY base") and db.query_result.size() == 10000, "history row count"):
+        return false
+    var rows = db.query_result
+    for index in range(10000):
+        var expected_id := "history-%05d" % index
+        var row = rows[index]
+        if row.id != expected_id or int(row.base) != index or row.kind != "history" or row.hero != "h1" or int(row.amount) != index:
+            require(false, "history exact readback at " + str(index))
+            return false
+    print("BENCH_COMMON_HISTORY_10000 PASS count=10000")
+    return true
 
 
 func backup_probe(folder: String, mode: String) -> void:

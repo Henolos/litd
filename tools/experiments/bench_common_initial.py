@@ -169,6 +169,36 @@ def run_backup_restore(factory, name):
             b.close()
     print("BENCH_COMMON_BACKUP_RESTORE PASS", flush=True)
 
+def run_history(factory):
+    """Persist and reopen a deterministic 10,000-event history in bounded batches."""
+    events = [
+        {"id": f"history-{i:05d}", "base": i, "kind": "history", "hero": "h1", "amount": i}
+        for i in range(10000)
+    ]
+    with tempfile.TemporaryDirectory(prefix="litd-history-") as tmp:
+        path = Path(tmp) / "candidate"
+        a = factory(path)
+        try:
+            for offset in range(0, len(events), 1000):
+                batch = events[offset:offset + 1000]
+                if isinstance(a, BatchAdapter):
+                    # External native runners accept one normalized batch per process.
+                    a.call("commit", batch)
+                else:
+                    a.begin()
+                    for event in batch:
+                        a.apply(event)
+                    a.commit()
+        finally:
+            a.close()
+        a = factory(path)
+        try:
+            require(a.recover() == events, "10,000-event history changed after reopen")
+        finally:
+            a.close()
+    print("BENCH_COMMON_HISTORY_10000 PASS count=10000", flush=True)
+
+
 def interruption_events():
     return [
         {"id":"a","base":0,"kind":"death","hero":"h1"},
@@ -235,6 +265,7 @@ if __name__ == "__main__":
             p.error("invalid interruption child")
         interruption_child(factory, Path(args.interrupt_child[0]), args.interrupt_child[1])
     run(factory)
+    run_history(factory)
     run_backup_restore(factory, name)
     if name in ("sqlite","lmdb"):
         repetitions = args.interrupt_repetitions if args.interrupt_repetitions is not None else int(__import__("os").environ.get("LITD_BENCH_INTERRUPT_REPETITIONS", "10"))
