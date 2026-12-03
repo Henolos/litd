@@ -87,7 +87,9 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-04-12` : [émotions](ETUDE_ANALYSE_EMOTIONS.md)
 - `PEI-04-13` : [éléments culturellement sensibles](ETUDE_SENSIBILITES_PICTURALES.md)
 
-## Sujets picturaux, études en cours
+## Sujets picturaux
+
+- [Synthèse PEI-01 et ses vingt et une études](ETUDE_SUJETS_PICTURAUX.md).
 
 - `PEI-01-01` : [Portrait](ETUDE_SUJET_PORTRAIT.md), étude applicable à LITD, non essayée.
 - `PEI-01-02` : [groupe](ETUDE_SUJET_GROUPE.md), étude applicable à LITD, non essayée.
@@ -96,3 +98,17 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-01-05` : [ville](ETUDE_SUJET_VILLE.md), étude applicable à LITD, non essayée.
 - `PEI-01-06` : [architecture](ETUDE_SUJET_ARCHITECTURE.md), étude applicable à LITD, non essayée.
 - `PEI-01-07` : [nature morte](ETUDE_SUJET_NATURE_MORTE.md), étude applicable à LITD, non essayée.
+- `PEI-01-08` : [récit religieux](ETUDE_SUJET_RECIT_RELIGIEUX.md), étude applicable à LITD, non essayée.
+- `PEI-01-09` : [mythe](ETUDE_SUJET_MYTHE.md), étude applicable à LITD, non essayée.
+- `PEI-01-10` : [allégorie](ETUDE_SUJET_ALLEGORIE.md), étude applicable à LITD, non essayée.
+- `PEI-01-11` : [scène quotidienne](ETUDE_SUJET_SCENE_QUOTIDIENNE.md), étude applicable à LITD, non essayée.
+- `PEI-01-12` : [travail](ETUDE_SUJET_TRAVAIL.md), étude applicable à LITD, non essayée.
+- `PEI-01-13` : [voyage](ETUDE_SUJET_VOYAGE.md), étude applicable à LITD, non essayée.
+- `PEI-01-14` : [marine](ETUDE_SUJET_MARINE.md), étude applicable à LITD, non essayée.
+- `PEI-01-15` : [catastrophe](ETUDE_SUJET_CATASTROPHE.md), étude applicable à LITD, non essayée.
+- `PEI-01-16` : [rêve](ETUDE_SUJET_REVE.md), étude applicable à LITD, non essayée.
+- `PEI-01-17` : [vanité](ETUDE_SUJET_VANITE.md), étude applicable à LITD, non essayée.
+- `PEI-01-18` : [deuil](ETUDE_SUJET_DEUIL.md), étude applicable à LITD, non essayée.
+- `PEI-01-19` : [fête](ETUDE_SUJET_FETE.md), étude applicable à LITD, non essayée.
+- `PEI-01-20` : [justice](ETUDE_SUJET_JUSTICE.md), étude applicable à LITD, non essayée.
+- `PEI-01-21` : [pouvoir](ETUDE_SUJET_POUVOIR.md), étude applicable à LITD, non essayée.

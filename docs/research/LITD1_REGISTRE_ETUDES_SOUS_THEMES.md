@@ -13,7 +13,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 44 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 58 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **50** |
+| **Total** | **19** | **83** | **1 037** | **64** |
 
 ## Suivi séparé des thèmes principaux
 
-**3/83 synthèses de thème rédigées** : [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **50/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**4/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **64/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -337,6 +337,8 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Sujets
 
+**PEI-01 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md). Les vingt et une entrées de l’index de cette rubrique ont chacune une étude de détail rédigée.
+
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L3).
 
 - `PEI-01-01` : Portrait · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_PORTRAIT.md)
@@ -346,20 +348,20 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 - `PEI-01-05` : ville · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_VILLE.md)
 - `PEI-01-06` : architecture · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_ARCHITECTURE.md)
 - `PEI-01-07` : nature morte · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_NATURE_MORTE.md)
-- `PEI-01-08` : récit religieux
-- `PEI-01-09` : mythe
-- `PEI-01-10` : allégorie
-- `PEI-01-11` : scène quotidienne
-- `PEI-01-12` : travail
-- `PEI-01-13` : voyage
-- `PEI-01-14` : marine
-- `PEI-01-15` : catastrophe
-- `PEI-01-16` : rêve
-- `PEI-01-17` : vanité
-- `PEI-01-18` : deuil
-- `PEI-01-19` : fête
-- `PEI-01-20` : justice
-- `PEI-01-21` : pouvoir
+- `PEI-01-08` : récit religieux · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_RECIT_RELIGIEUX.md)
+- `PEI-01-09` : mythe · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_MYTHE.md)
+- `PEI-01-10` : allégorie · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_ALLEGORIE.md)
+- `PEI-01-11` : scène quotidienne · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_SCENE_QUOTIDIENNE.md)
+- `PEI-01-12` : travail · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_TRAVAIL.md)
+- `PEI-01-13` : voyage · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_VOYAGE.md)
+- `PEI-01-14` : marine · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_MARINE.md)
+- `PEI-01-15` : catastrophe · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_CATASTROPHE.md)
+- `PEI-01-16` : rêve · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_REVE.md)
+- `PEI-01-17` : vanité · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_VANITE.md)
+- `PEI-01-18` : deuil · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_DEUIL.md)
+- `PEI-01-19` : fête · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_FETE.md)
+- `PEI-01-20` : justice · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_JUSTICE.md)
+- `PEI-01-21` : pouvoir · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SUJET_POUVOIR.md)
 
 ### Grammaires
 

@@ -1,0 +1,9 @@
+# PEI-01-08 : sujet pictural, récit religieux
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire, essai non exécuté. **Utilité :** pertinente pour la DA, la narration ou la lisibilité de LITD selon le cas. **Confiance :** élevée sur les références institutionnelles, moyenne sur l’interprétation et le transfert. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment rendre lisible un récit figuré situé sans reprendre ses figures consacrées ? Le [relevé Getty–Dunhuang Academy de la grotte 85](https://www.getty.edu/conservation/our_projects/field_projects/mogao/panel_cave_85.pdf#page=1) situe des scènes issues de sutras sur les parois, séparées des motifs du plafond. La [National Gallery sur le Souper à Emmaüs](https://www.nationalgallery.org.uk/paintings/michelangelo-merisi-da-caravaggio-the-supper-at-emmaus) documente la concentration d’un autre récit religieux sur un instant de reconnaissance. Ni le support ni le nombre de scènes ne suffisent à identifier la fonction : une image narrative peut instruire, commémorer ou accompagner une pratique, selon sa provenance. Ne pas rapprocher les traditions par simple ressemblance entre figures sacrées.
+
+**Application et contre-test.** Créer des images originales d’un récit fictif attesté dans le lore : comparez parcours de trois scènes et scène unique, sans réemployer le texte, la pose ni les symboles de ces références. Vérifier l’ordre compris et le rôle du lieu avec et sans légende ; séparer information facultative et règle de jeu. **Conclusion :** réutiliser seulement les relations entre espace, séquence et regard ; le contexte religieux reste une donnée d’origine.
+
+**Périmètre et réexamen.** Cas documentaires situés, non inventaire mondial. Réexaminer si de nouvelles preuves rectifient la notice, si un usage culturel distinct est envisagé ou après le premier essai LITD.

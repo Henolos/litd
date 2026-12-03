@@ -4238,3 +4238,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 
 - [PEI-04 : synthèse et treize études](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), indépendantes des surfaces et grammaires. Champs distincts pour preuve matérielle, composition, contexte, perception et conditions d’usage. [Registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : trois synthèses et quarante-trois études de détail, dont trente-sept sous-thèmes d’index de la bibliothèque Peintures. Aucun essai de jeu ni nouveau choix de production.
 - Sept études de la rubrique Sujets (portrait, groupe, bataille historique, paysage, ville, architecture et nature morte) sont ajoutées. Le registre atteint cinquante études de détail, dont quarante-quatre pour Peintures. La synthèse de Sujets et ses quatorze autres études restent ouvertes.
+
+### Bibliothèques LITD : couverture de l’index Peintures (2026-12-03)
+
+- [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md) : synthèse et vingt et une études, dont quatorze rédigées dans le dernier lot. Peintures atteint quatre synthèses de thème et 58 études pour ses 58 entrées d’index. Les 54 candidats issus du recoupement de la notice, du catalogue et des références restent à qualifier. Pour toutes les bibliothèques, le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) passe à 4 synthèses et 64 études. Aucun essai ni nouveau choix de production.
