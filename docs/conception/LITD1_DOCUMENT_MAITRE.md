@@ -4242,3 +4242,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : couverture de l’index Peintures (2026-12-03)
 
 - [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md) : synthèse et vingt et une études, dont quatorze rédigées dans le dernier lot. Peintures atteint quatre synthèses de thème et 58 études pour ses 58 entrées d’index. Les 54 candidats issus du recoupement de la notice, du catalogue et des références restent à qualifier. Pour toutes les bibliothèques, le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) passe à 4 synthèses et 64 études. Aucun essai ni nouveau choix de production.
+
+### Bibliothèques LITD : premiers compléments Peintures (2026-12-03)
+
+- Le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) relie 18 études complémentaires PEI-C14 à C31 aux applications de Peintures. Elles approfondissent les cas chinois, coréens et japonais et apportent des contrepoints persans, ottomans, sud-asiatiques, éthiopiens, centre-asiatiques et mésoaméricains. La diversité des supports ne prouve ni équivalence culturelle ni droit de réemploi. Les points communs réutilisables sont des relations de composition, de lisibilité et d’attribution, pas des motifs. 36 compléments restent à examiner ; les compteurs d’index restent 4/83 thèmes et 64/1 037 sous-thèmes. Aucun essai ni nouveau choix de production.

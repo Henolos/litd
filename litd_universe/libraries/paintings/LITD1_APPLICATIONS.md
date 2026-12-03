@@ -112,3 +112,26 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-01-19` : [fête](ETUDE_SUJET_FETE.md), étude applicable à LITD, non essayée.
 - `PEI-01-20` : [justice](ETUDE_SUJET_JUSTICE.md), étude applicable à LITD, non essayée.
 - `PEI-01-21` : [pouvoir](ETUDE_SUJET_POUVOIR.md), étude applicable à LITD, non essayée.
+
+## Études complémentaires, hors index
+
+Ces entrées complètent les 58 études d’index. Elles ne s’ajoutent pas au compteur des 1 037 sous-thèmes d’index.
+
+- `PEI-C14` : [Miniatures persanes](ETUDE_COMPLEMENT_MINIATURES_PERSANES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C15` : [Miniatures ottomanes](ETUDE_COMPLEMENT_MINIATURES_OTTOMANES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C16` : [Manuscrits islamiques (ensemble transversal, hors cas déjà traités séparément)](ETUDE_COMPLEMENT_MANUSCRITS_ISLAMIQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C17` : [Miniatures mogholes](ETUDE_COMPLEMENT_MINIATURES_MOGHOLES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C18` : [Miniatures rajput](ETUDE_COMPLEMENT_MINIATURES_RAJPUT.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C19` : [Ajanta, Inde](ETUDE_COMPLEMENT_AJANTA.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C20` : [Mogao/Dunhuang, Chine](ETUDE_COMPLEMENT_MOGAO_DUNHUANG.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C21` : [Shanshui chinois](ETUDE_COMPLEMENT_SHANSHUI_CHINOIS.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C22` : [Peinture lettrée chinoise à l’encre](ETUDE_COMPLEMENT_PEINTURE_LETTREE_ENCRE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C23` : [Minhwa coréen](ETUDE_COMPLEMENT_MINHWA.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C24` : [Yamato-e](ETUDE_COMPLEMENT_YAMATO_E.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C25` : [Sumi-e](ETUDE_COMPLEMENT_SUMI_E.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C26` : [Ukiyo-e, selon la frontière peinture/estampe](ETUDE_COMPLEMENT_UKIYO_E_PEINTURE_ESTAMPES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C27` : [Paravents peints japonais (cas culturel du format)](ETUDE_COMPLEMENT_PARAVENTS_JAPONAIS.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C28` : [Emaki japonais](ETUDE_COMPLEMENT_EMAKI.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C29` : [Peintures et icônes éthiopiennes](ETUDE_COMPLEMENT_PEINTURES_ETHIOPIENNES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C30` : [Peintures murales d’Asie centrale](ETUDE_COMPLEMENT_PEINTURES_MURALES_ASIE_CENTRALE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C31` : [Peintures et codex mésoaméricains](ETUDE_COMPLEMENT_CODEX_MESOAMERICAINS.md), étude documentaire ; aucun essai exécuté.

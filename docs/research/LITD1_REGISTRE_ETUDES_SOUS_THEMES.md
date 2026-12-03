@@ -423,6 +423,8 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Réconciliation des autres documents Peintures
 
+**Suivi distinct de l’index : 18/54 entrées complémentaires étudiées**, sur les cas et questions délimités dans chaque fiche. Les 36 autres candidatures restent à qualifier. Les renvois vers une fiche d’index signalent des recouvrements et ne dispensent pas de traiter le contexte propre du candidat.
+
 Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/README.md), [catalogue](../../litd_universe/libraries/paintings/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/paintings/SEED_REFERENCES.md) comparés aux 58 occurrences de l'index. **54 candidats supplémentaires enregistrés**, sans les assimiler à des sujets distincts définitifs, ni les mélanger aux 1 037 occurrences de l’index. Un candidat formulé avec plusieurs notions peut être scindé à l'étude sans perdre son identifiant ; un intitulé culturel large n'est pas clos par l’étude d’une seule technique. Des mentions génériques de décor ou de peinture chinoise et japonaise servent d’enveloppes aux cas nommés ; les étudier comme comparaisons si les cas ne suffisent pas. Éléments déjà couverts comme intitulés, pas comme études : palette (PEI-04-09), lumière diffuse (PEI-02-10), profondeur atmosphérique (PEI-02-02), aplats (PEI-02-04), couleur symbolique (PEI-02-13), composition (PEI-04-08), gestes et émotions (PEI-04-11/12) ; portrait et récit restent dans Sujets. Consigner, avant de regrouper un candidat avec un sujet déjà numéroté, la preuve que les deux questions sont couvertes.
 
 - `PEI-C01` : Art pariétal · Catalogue · à traiter.
@@ -438,24 +440,24 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 - `PEI-C11` : Réalisme européen · Catalogue · à traiter.
 - `PEI-C12` : Impressionnisme · Catalogue · à traiter.
 - `PEI-C13` : Symbolisme · Catalogue · à traiter.
-- `PEI-C14` : Miniatures persanes · Notice, catalogue, références initiales · à traiter.
-- `PEI-C15` : Miniatures ottomanes · Notice · à traiter.
-- `PEI-C16` : Manuscrits islamiques (ensemble transversal, hors cas déjà traités séparément) · Catalogue · à traiter.
-- `PEI-C17` : Miniatures mogholes · Notice, catalogue, références initiales · à traiter.
-- `PEI-C18` : Miniatures rajput · Catalogue · à traiter.
-- `PEI-C19` : Ajanta, Inde · Catalogue, références initiales · à traiter.
-- `PEI-C20` : Mogao/Dunhuang, Chine · Références initiales · à traiter.
-- `PEI-C21` : Shanshui chinois · Catalogue, références initiales · à traiter.
-- `PEI-C22` : Peinture lettrée chinoise à l’encre · Catalogue · à traiter.
-- `PEI-C23` : Minhwa coréen · Catalogue · à traiter.
-- `PEI-C24` : Yamato-e · Catalogue · à traiter.
-- `PEI-C25` : Sumi-e · Catalogue · à traiter.
-- `PEI-C26` : Ukiyo-e, selon la frontière peinture/estampe · Catalogue · à traiter.
-- `PEI-C27` : Paravents peints japonais (cas culturel du format) · Catalogue · à traiter.
-- `PEI-C28` : Emaki japonais · Références initiales · à traiter.
-- `PEI-C29` : Peintures et icônes éthiopiennes · Catalogue, références initiales · à traiter.
-- `PEI-C30` : Peintures murales d’Asie centrale · Catalogue · à traiter.
-- `PEI-C31` : Peintures et codex mésoaméricains · Catalogue, références initiales · à traiter.
+- `PEI-C14` : Miniatures persanes · Notice, catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_PERSANES.md).
+- `PEI-C15` : Miniatures ottomanes · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_OTTOMANES.md).
+- `PEI-C16` : Manuscrits islamiques (ensemble transversal, hors cas déjà traités séparément) · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MANUSCRITS_ISLAMIQUES.md).
+- `PEI-C17` : Miniatures mogholes · Notice, catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_MOGHOLES.md).
+- `PEI-C18` : Miniatures rajput · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_RAJPUT.md).
+- `PEI-C19` : Ajanta, Inde · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_AJANTA.md).
+- `PEI-C20` : Mogao/Dunhuang, Chine · Références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MOGAO_DUNHUANG.md).
+- `PEI-C21` : Shanshui chinois · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_SHANSHUI_CHINOIS.md).
+- `PEI-C22` : Peinture lettrée chinoise à l’encre · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURE_LETTREE_ENCRE.md).
+- `PEI-C23` : Minhwa coréen · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINHWA.md).
+- `PEI-C24` : Yamato-e · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_YAMATO_E.md).
+- `PEI-C25` : Sumi-e · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_SUMI_E.md).
+- `PEI-C26` : Ukiyo-e, selon la frontière peinture/estampe · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_UKIYO_E_PEINTURE_ESTAMPES.md).
+- `PEI-C27` : Paravents peints japonais (cas culturel du format) · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PARAVENTS_JAPONAIS.md).
+- `PEI-C28` : Emaki japonais · Références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_EMAKI.md).
+- `PEI-C29` : Peintures et icônes éthiopiennes · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_ETHIOPIENNES.md).
+- `PEI-C30` : Peintures murales d’Asie centrale · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_MURALES_ASIE_CENTRALE.md).
+- `PEI-C31` : Peintures et codex mésoaméricains · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_CODEX_MESOAMERICAINS.md).
 - `PEI-C32` : Traditions picturales andines · Catalogue · à traiter.
 - `PEI-C33` : Peintures coloniales des Amériques (ensemble comparatif) · Notice, catalogue · à traiter.
 - `PEI-C34` : Peintures océaniennes et autochtones, selon provenance et droits · Catalogue · à traiter.
