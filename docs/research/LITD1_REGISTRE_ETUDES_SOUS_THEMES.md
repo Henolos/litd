@@ -13,7 +13,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 2 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 3 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **8** |
+| **Total** | **19** | **83** | **1 037** | **9** |
 
 ## Suivi séparé des thèmes principaux
 
-**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **8/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **9/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -385,7 +385,7 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L9).
 
-- `PEI-03-01` : Mur
+- `PEI-03-01` : Mur · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_MUR_SUPPORT.md)
 - `PEI-03-02` : bois
 - `PEI-03-03` : toile
 - `PEI-03-04` : papier · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PAPIER_SUPPORT.md)
@@ -414,6 +414,65 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 - `PEI-04-11` : gestes
 - `PEI-04-12` : émotions
 - `PEI-04-13` : éléments culturellement sensibles
+
+### Réconciliation des autres documents Peintures
+
+Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/README.md), [catalogue](../../litd_universe/libraries/paintings/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/paintings/SEED_REFERENCES.md) comparés aux 58 occurrences de l'index. **54 candidats supplémentaires enregistrés**, sans les assimiler à des sujets distincts définitifs, ni les mélanger aux 1 037 occurrences de l’index. Un candidat formulé avec plusieurs notions peut être scindé à l'étude sans perdre son identifiant ; un intitulé culturel large n'est pas clos par l’étude d’une seule technique. Des mentions génériques de décor ou de peinture chinoise et japonaise servent d’enveloppes aux cas nommés ; les étudier comme comparaisons si les cas ne suffisent pas. Éléments déjà couverts comme intitulés, pas comme études : palette (PEI-04-09), lumière diffuse (PEI-02-10), profondeur atmosphérique (PEI-02-02), aplats (PEI-02-04), couleur symbolique (PEI-02-13), composition (PEI-04-08), gestes et émotions (PEI-04-11/12) ; portrait et récit restent dans Sujets. Consigner, avant de regrouper un candidat avec un sujet déjà numéroté, la preuve que les deux questions sont couvertes.
+
+- `PEI-C01` : Art pariétal · Catalogue · à traiter.
+- `PEI-C02` : Peintures funéraires égyptiennes · Catalogue · à traiter.
+- `PEI-C03` : Fresques antiques · Catalogue · à traiter.
+- `PEI-C04` : Portraits du Fayoum · Catalogue · à traiter.
+- `PEI-C05` : Icônes et traditions chrétiennes orientales, dont les icônes byzantines · Notice, catalogue · à traiter.
+- `PEI-C06` : Fresques romanes · Catalogue · à traiter.
+- `PEI-C07` : Fresques gothiques · Catalogue · à traiter.
+- `PEI-C08` : Renaissance européenne, avec cas proto-Renaissance · Notice, catalogue, références initiales · à traiter.
+- `PEI-C09` : Baroque européen · Notice, catalogue · à traiter.
+- `PEI-C10` : Romantisme européen · Catalogue · à traiter.
+- `PEI-C11` : Réalisme européen · Catalogue · à traiter.
+- `PEI-C12` : Impressionnisme · Catalogue · à traiter.
+- `PEI-C13` : Symbolisme · Catalogue · à traiter.
+- `PEI-C14` : Miniatures persanes · Notice, catalogue, références initiales · à traiter.
+- `PEI-C15` : Miniatures ottomanes · Notice · à traiter.
+- `PEI-C16` : Manuscrits islamiques (ensemble transversal, hors cas déjà traités séparément) · Catalogue · à traiter.
+- `PEI-C17` : Miniatures mogholes · Notice, catalogue, références initiales · à traiter.
+- `PEI-C18` : Miniatures rajput · Catalogue · à traiter.
+- `PEI-C19` : Ajanta, Inde · Catalogue, références initiales · à traiter.
+- `PEI-C20` : Mogao/Dunhuang, Chine · Références initiales · à traiter.
+- `PEI-C21` : Shanshui chinois · Catalogue, références initiales · à traiter.
+- `PEI-C22` : Peinture lettrée chinoise à l’encre · Catalogue · à traiter.
+- `PEI-C23` : Minhwa coréen · Catalogue · à traiter.
+- `PEI-C24` : Yamato-e · Catalogue · à traiter.
+- `PEI-C25` : Sumi-e · Catalogue · à traiter.
+- `PEI-C26` : Ukiyo-e, selon la frontière peinture/estampe · Catalogue · à traiter.
+- `PEI-C27` : Paravents peints japonais (cas culturel du format) · Catalogue · à traiter.
+- `PEI-C28` : Emaki japonais · Références initiales · à traiter.
+- `PEI-C29` : Peintures et icônes éthiopiennes · Catalogue, références initiales · à traiter.
+- `PEI-C30` : Peintures murales d’Asie centrale · Catalogue · à traiter.
+- `PEI-C31` : Peintures et codex mésoaméricains · Catalogue, références initiales · à traiter.
+- `PEI-C32` : Traditions picturales andines · Catalogue · à traiter.
+- `PEI-C33` : Peintures coloniales des Amériques (ensemble comparatif) · Notice, catalogue · à traiter.
+- `PEI-C34` : Peintures océaniennes et autochtones, selon provenance et droits · Catalogue · à traiter.
+- `PEI-C35` : Peinture sur écorce d’Australie, selon provenance et droits · Références initiales · à traiter.
+- `PEI-C36` : Peintures africaines historiques (hors cas déjà identifiés) · Notice · à traiter.
+- `PEI-C37` : Peintures africaines contemporaines · Notice · à traiter.
+- `PEI-C38` : Modernismes mondiaux · Notice · à traiter.
+- `PEI-C39` : Rapport miniature/monumental · Catalogue · à traiter.
+- `PEI-C40` : Relation figure/fond · Notice · à traiter.
+- `PEI-C41` : Texture picturale (signe visuel, et non matériau seul) · Notice · à traiter.
+- `PEI-C42` : Mouvement du regard et focales · Notice · à traiter.
+- `PEI-C43` : Mise en scène picturale · Notice · à traiter.
+- `PEI-C44` : Météo picturale · Notice · à traiter.
+- `PEI-C45` : Contraste et valeurs · Notice · à traiter.
+- `PEI-C46` : Perspective non précisée, au-delà des variantes nommées à l’index · Catalogue · à traiter.
+- `PEI-C47` : Ligne picturale · Catalogue · à traiter.
+- `PEI-C48` : Mouvement de foule dans la narration murale · Références initiales · à traiter.
+- `PEI-C49` : Architecture en coupe et simultanéité dans la miniature · Références initiales · à traiter.
+- `PEI-C50` : Couleurs non naturalistes · Références initiales · à traiter.
+- `PEI-C51` : Vide, brume et changement d’échelle en peinture de paysage · Références initiales · à traiter.
+- `PEI-C52` : Lumière symbolique et polyptyques (questions distinctes à l’étude) · Références initiales · à traiter.
+- `PEI-C53` : Frontalité et direction du regard · Références initiales · à traiter.
+- `PEI-C54` : Rapport entre cartographie culturelle et surface (contexte restreint) · Références initiales · à traiter.
 
 ## MOS · mosaics_drawings
 

@@ -4226,3 +4226,4 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : études des thèmes et des sous-thèmes (2026-12-03)
 
 - [Registre de suivi](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : compteurs désormais séparés. Une synthèse du thème Surfaces picturales et huit études de sous-thèmes rédigées au total. Ce lot ajoute les articulations humaines, la réflexion, la gorge et la soie. L’inventaire de 1 037 occurrences reste provisoire ; aucun essai de jeu effectué, aucune décision de référence modifiée.
+- Passe suivante, bibliothèque Peintures : étude du mur (9 études de détail au total) et comparaison de la notice, du catalogue et des références initiales avec l’index. Le registre conserve 54 candidats complémentaires à qualifier, séparément des 1 037 occurrences de l’index. Aucun essai exécuté.
