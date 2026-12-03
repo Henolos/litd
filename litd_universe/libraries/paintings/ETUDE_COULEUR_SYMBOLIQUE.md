@@ -1,0 +1,9 @@
+# PEI-02-13 : couleur symbolique
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment installer une signification de faction sans transformer une couleur historique en signe universel ? Dans le [panneau Qing aux cinq fenghuang](https://www.metmuseum.org/art/collection/search/50498), la notice relie jaune et commande impériale à cet objet et précise que le fenghuang n’est pas le phénix d’autres traditions. Le [dossier Smithsonian sur les portraits de Shi Wenying et Lady Guan](https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-object/portraits-of-shi-wenying-and-lady-guan/) replace les objets dans la commémoration familiale. À l’inverse, le rouge de [Matisse](https://www.moma.org/collection/works/78389) fonctionne dans ce corpus comme unification visuelle sans équivalence rituelle. Ainsi une teinte n’a pas à elle seule une signification stable.
+
+**Transfert et épreuve.** Attribuer une couleur fictive dans deux contextes documentés par le lore et une variante à teintes permutées. Demander comment le sens a été inféré, vérifier distinction par forme, texte ou iconographie originale si couleurs masquées. Ne pas reprendre insignes, animaux ou codes impériaux consacrés. Conclusion : établir le sens par répétition et contexte internes à LITD, non par emprunt de palette.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.

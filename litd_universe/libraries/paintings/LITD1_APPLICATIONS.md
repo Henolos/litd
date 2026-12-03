@@ -50,3 +50,21 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-03-08` : [paravent, étude documentaire](ETUDE_PARAVENT_SUPPORT.md) ; application proposée, non exécutée.
 - `PEI-03-10` : [plafond, étude documentaire](ETUDE_PLAFOND_SUPPORT.md) ; application proposée, non exécutée.
 - `PEI-03-11` : [manuscrit, étude documentaire](ETUDE_MANUSCRIT_SUPPORT.md) ; application proposée, non exécutée.
+
+## Grammaires picturales
+
+- [Synthèse comparative PEI-02](ETUDE_GRAMMAIRES_PICTURALES.md) : treize études de détail, usages pour carte, décors, combat et récit ; essais proposés seulement.
+
+- `PEI-02-01` : [Perspective linéaire](ETUDE_PERSPECTIVE_LINEAIRE.md)
+- `PEI-02-02` : [perspective atmosphérique](ETUDE_PERSPECTIVE_ATMOSPHERIQUE.md)
+- `PEI-02-03` : [perspective rabattue](ETUDE_PERSPECTIVE_RABATTUE.md)
+- `PEI-02-04` : [aplats](ETUDE_APLATS.md)
+- `PEI-02-05` : [hiérarchie d’échelle](ETUDE_HIERARCHIE_ECHELLE.md)
+- `PEI-02-06` : [narration continue](ETUDE_NARRATION_CONTINUE.md)
+- `PEI-02-07` : [cadrage fragmentaire](ETUDE_CADRAGE_FRAGMENTAIRE.md)
+- `PEI-02-08` : [clair-obscur](ETUDE_CLAIR_OBSCUR.md)
+- `PEI-02-09` : [contre-jour](ETUDE_CONTRE_JOUR.md)
+- `PEI-02-10` : [lumière diffuse](ETUDE_LUMIERE_DIFFUSE.md)
+- `PEI-02-11` : [monochrome](ETUDE_MONOCHROME.md)
+- `PEI-02-12` : [palette restreinte](ETUDE_PALETTE_RESTREINTE.md)
+- `PEI-02-13` : [couleur symbolique](ETUDE_COULEUR_SYMBOLIQUE.md)

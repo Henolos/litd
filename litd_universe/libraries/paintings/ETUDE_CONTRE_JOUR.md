@@ -1,0 +1,9 @@
+# PEI-02-09 : contre-jour
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Quand un fond lumineux laisse-t-il un contour exploitable ? Dans [Femme à la fenêtre de Friedrich](https://search.smb.museum/en/object/obj-961043?involved=David&objectType=Bild), l’ouverture lumineuse cadre la figure tournée vers l’extérieur : le tableau sert de cas de composition, pas de mesure d’exposition. Les [textes d’exposition Vermeer du Rijksmuseum](https://www.rijksmuseum.nl/fr/visitez/vermeer/vermeer-exhibition-text) fournissent le contrepoint des fenêtres qui éclairent et modèlent latéralement ; une fenêtre visible ne suffit pas à conclure au contre-jour. Et le clair-obscur peut être obtenu sans fond lumineux derrière la figure.
+
+**Transfert et épreuve.** Éclairer deux silhouettes originales depuis l’arrière puis le côté ; conserver contraste du HUD et taille des sprites. Tester orientation, contour arme-main et séparation entre deux combattants ; ajouter un témoin où les deux silhouettes se fondent. Conclusion : garder le contre-jour pour l’ambiance lorsque la silhouette suffit, avec un éclairage d’appoint éventuel à éprouver, plutôt qu’en faire un éclairage de combat par défaut.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.

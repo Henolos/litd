@@ -1,0 +1,9 @@
+# PEI-02-02 : perspective atmosphérique
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment séparer les plans sans effacer le chemin ? Le [glossaire de la National Gallery](https://www.nationalgallery.org.uk/paintings/glossary/aerial-perspective) décrit les changements de ton et de couleur avec la distance. [Mountain Market, Clearing Mist](https://www.metmuseum.org/art/collection/search/36005), Xia Gui, associe lavis, traits et signes espacés : un effet de profondeur ne suppose ni huile ni gradient uniforme. Les [analyses du cycle londonien de Monet](https://publications.artic.edu/node/137801) donnent le contrepoint d’une brume qui peut masquer un repère de premier ordre, et d’un cadrage retravaillé pour retenir cet effet ; aucune loi de contraste n’en découle.
+
+**Transfert et épreuve.** Deux fonds originaux, trois plans équivalents, aplat témoin contre perte graduée de contraste hors aire jouable. Montrer les deux à taille de jeu, demander l’ordre des plans puis le repérage de la route. Si la profondeur augmente mais qu’une destination jouable disparaît, borner la brume au lointain. Conclusion : piloter le contraste par rôle du plan, jamais en appliquant une brume globale au jeu.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.

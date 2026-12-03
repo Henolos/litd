@@ -13,7 +13,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 11 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 24 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **17** |
+| **Total** | **19** | **83** | **1 037** | **30** |
 
 ## Suivi séparé des thèmes principaux
 
-**1/83 synthèse de thème rédigée** : [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **17/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**2/83 synthèses de thème rédigées** : [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **30/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -363,21 +363,23 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Grammaires
 
+**PEI-02 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md). Les treize entrées de l’index de cette rubrique ont chacune une étude de détail rédigée.
+
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L6).
 
-- `PEI-02-01` : Perspective linéaire
-- `PEI-02-02` : perspective atmosphérique
-- `PEI-02-03` : perspective rabattue
-- `PEI-02-04` : aplats
-- `PEI-02-05` : hiérarchie d’échelle
-- `PEI-02-06` : narration continue
-- `PEI-02-07` : cadrage fragmentaire
-- `PEI-02-08` : clair-obscur
-- `PEI-02-09` : contre-jour
-- `PEI-02-10` : lumière diffuse
-- `PEI-02-11` : monochrome
-- `PEI-02-12` : palette restreinte
-- `PEI-02-13` : couleur symbolique
+- `PEI-02-01` : Perspective linéaire · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PERSPECTIVE_LINEAIRE.md)
+- `PEI-02-02` : perspective atmosphérique · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PERSPECTIVE_ATMOSPHERIQUE.md)
+- `PEI-02-03` : perspective rabattue · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PERSPECTIVE_RABATTUE.md)
+- `PEI-02-04` : aplats · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_APLATS.md)
+- `PEI-02-05` : hiérarchie d’échelle · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_HIERARCHIE_ECHELLE.md)
+- `PEI-02-06` : narration continue · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_NARRATION_CONTINUE.md)
+- `PEI-02-07` : cadrage fragmentaire · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_CADRAGE_FRAGMENTAIRE.md)
+- `PEI-02-08` : clair-obscur · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_CLAIR_OBSCUR.md)
+- `PEI-02-09` : contre-jour · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_CONTRE_JOUR.md)
+- `PEI-02-10` : lumière diffuse · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_LUMIERE_DIFFUSE.md)
+- `PEI-02-11` : monochrome · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_MONOCHROME.md)
+- `PEI-02-12` : palette restreinte · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PALETTE_RESTREINTE.md)
+- `PEI-02-13` : couleur symbolique · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_COULEUR_SYMBOLIQUE.md)
 
 ### Surfaces
 
