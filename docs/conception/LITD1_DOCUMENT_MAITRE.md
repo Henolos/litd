@@ -4233,3 +4233,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : grammaires picturales (2026-12-03)
 
 - [PEI-02 : synthèse et treize études](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md). Les procédés sont documentés comme hypothèses artistiques et de lisibilité, sans décision ni essai sur le jeu. Le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) porte le total à deux synthèses de thème et trente études de détail. Les candidatures hors index restent suivies à part.
+
+### Bibliothèques LITD : qualification des références picturales (2026-12-03)
+
+- [PEI-04 : synthèse et treize études](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), indépendantes des surfaces et grammaires. Champs distincts pour preuve matérielle, composition, contexte, perception et conditions d’usage. [Registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : trois synthèses et quarante-trois études de détail, dont trente-sept sous-thèmes d’index de la bibliothèque Peintures. Aucun essai de jeu ni nouveau choix de production.

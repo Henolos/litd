@@ -1,0 +1,9 @@
+# PEI-04-03 : commanditaire/contexte, données d’une référence picturale
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire ; contre-test proposé, non exécuté dans le jeu. **Utilité :** pertinente pour qualifier les sources de la direction artistique LITD. **Confiance :** élevée sur les constats sourcés, transfert à comparer. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Qui a payé, produit, autorisé et regardé l’image ? Le [plafond de Rubens, Historic Royal Palaces](https://www.hrp.org.uk/banqueting-house/whats-on/rubens-ceiling/) fournit un cas de commande royale et d’installation publique située. Les [portraits de Shi Wenying et Lady Guan, Smithsonian](https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-object/portraits-of-shi-wenying-and-lady-guan/) sont contextualisés dans des pratiques familiales de commémoration ; une récurrence n’identifie pas le commanditaire d’un exemplaire non documenté. Le [Codex de Florence](https://florentinecodex.getty.edu/en/resources/1_Richter_Houtrouw) constitue un contrepoint : commande et cadre colonial n’effacent ni l’identité ni les contributions des auteurs et artistes nahuas.
+
+**Application et contre-test.** Sur un objet de faction fictif, distinguer demandeur attesté, exécutant, destinataire, public et fonction. Relire le cartel sans images ; il ne doit pas ériger une hypothèse sociale en fait. **Conclusion :** transférer une relation entre image et public, non le statut social, le rite ou les symboles d’un objet. Réexaminer si une meilleure provenance distingue commande et ajout.
+
+**Périmètre.** Comparaison de cas documentés et de leur utilité pour LITD, non inventaire historique mondial. Revalider après apparition d’une preuve contradictoire, changement d’usage ou premier essai appliqué.

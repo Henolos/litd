@@ -13,7 +13,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ART | [artistic_references](../../litd_universe/libraries/artistic_references/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 91 | 0 |
 | ARC | [cultures_architecture](../../litd_universe/libraries/cultures_architecture/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 68 | 0 |
 | SCU | [sculptures](../../litd_universe/libraries/sculptures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 0 |
-| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 24 |
+| PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 37 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 2 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **30** |
+| **Total** | **19** | **83** | **1 037** | **43** |
 
 ## Suivi séparé des thèmes principaux
 
-**2/83 synthèses de thème rédigées** : [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **30/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**3/83 synthèses de thème rédigées** : [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md). Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **43/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -401,21 +401,23 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Données utiles
 
+**PEI-04 :** [étude de synthèse rédigée](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md). Les treize entrées de l’index de cette rubrique ont chacune une étude de détail rédigée.
+
 [Rubrique d’origine](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `PEI-04-01` : Époque
-- `PEI-04-02` : lieu
-- `PEI-04-03` : commanditaire/contexte
-- `PEI-04-04` : pigments
-- `PEI-04-05` : support
-- `PEI-04-06` : restauration
-- `PEI-04-07` : format
-- `PEI-04-08` : composition
-- `PEI-04-09` : palette
-- `PEI-04-10` : densité
-- `PEI-04-11` : gestes
-- `PEI-04-12` : émotions
-- `PEI-04-13` : éléments culturellement sensibles
+- `PEI-04-01` : Époque · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_EPOQUE_PICTURALE.md)
+- `PEI-04-02` : lieu · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_LIEU_PICTURAL.md)
+- `PEI-04-03` : commanditaire/contexte · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_COMMANDE_CONTEXTE.md)
+- `PEI-04-04` : pigments · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_PIGMENTS_PICTURAUX.md)
+- `PEI-04-05` : support · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_QUALIFIER_SUPPORT.md)
+- `PEI-04-06` : restauration · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ETAT_RESTAURATION.md)
+- `PEI-04-07` : format · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_QUALIFIER_FORMAT.md)
+- `PEI-04-08` : composition · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ANALYSE_COMPOSITION.md)
+- `PEI-04-09` : palette · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ANALYSE_PALETTE.md)
+- `PEI-04-10` : densité · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_DENSITE_PICTURALE.md)
+- `PEI-04-11` : gestes · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ANALYSE_GESTES.md)
+- `PEI-04-12` : émotions · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_ANALYSE_EMOTIONS.md)
+- `PEI-04-13` : éléments culturellement sensibles · [étude rédigée](../../litd_universe/libraries/paintings/ETUDE_SENSIBILITES_PICTURALES.md)
 
 ### Réconciliation des autres documents Peintures
 

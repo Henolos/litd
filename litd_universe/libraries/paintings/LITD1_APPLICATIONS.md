@@ -68,3 +68,21 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - `PEI-02-11` : [monochrome](ETUDE_MONOCHROME.md)
 - `PEI-02-12` : [palette restreinte](ETUDE_PALETTE_RESTREINTE.md)
 - `PEI-02-13` : [couleur symbolique](ETUDE_COULEUR_SYMBOLIQUE.md)
+
+## Données utiles
+
+- [Synthèse PEI-04](ETUDE_DONNEES_UTILES.md) : treize fiches pour qualifier une référence sans confondre preuve, lecture et permission.
+
+- `PEI-04-01` : [Époque](ETUDE_EPOQUE_PICTURALE.md)
+- `PEI-04-02` : [lieu](ETUDE_LIEU_PICTURAL.md)
+- `PEI-04-03` : [commanditaire/contexte](ETUDE_COMMANDE_CONTEXTE.md)
+- `PEI-04-04` : [pigments](ETUDE_PIGMENTS_PICTURAUX.md)
+- `PEI-04-05` : [support](ETUDE_QUALIFIER_SUPPORT.md)
+- `PEI-04-06` : [restauration](ETUDE_ETAT_RESTAURATION.md)
+- `PEI-04-07` : [format](ETUDE_QUALIFIER_FORMAT.md)
+- `PEI-04-08` : [composition](ETUDE_ANALYSE_COMPOSITION.md)
+- `PEI-04-09` : [palette](ETUDE_ANALYSE_PALETTE.md)
+- `PEI-04-10` : [densité](ETUDE_DENSITE_PICTURALE.md)
+- `PEI-04-11` : [gestes](ETUDE_ANALYSE_GESTES.md)
+- `PEI-04-12` : [émotions](ETUDE_ANALYSE_EMOTIONS.md)
+- `PEI-04-13` : [éléments culturellement sensibles](ETUDE_SENSIBILITES_PICTURALES.md)
