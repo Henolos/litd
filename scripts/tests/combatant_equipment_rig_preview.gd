@@ -34,6 +34,9 @@ func _ready() -> void:
     for item: Dictionary in panels:
         _make_panel(String(item["character"]), String(item["facing"]), float(item["x"]))
 
+    if "--art-lab-check" in OS.get_cmdline_user_args():
+        call_deferred("_check_art_lab")
+
     _add_label("Ancres dorées : tête / main   •   Katana derrière le torse, bras et main devant • contrôle alpha visuel", Vector2(30, 680), Vector2(1220, 24), 13, Color("c2b8a6"))
 
 func _make_background() -> void:
@@ -84,6 +87,17 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         Vector2(60, -9), Vector2(40, -2), Vector2(18, -25)
     ]), Color("383a42"), 1)
 
+    for side in ["front", "rear"]:
+        var sign_x := 1.0 if side == "front" else -1.0
+        var thigh := _bone(side + "_thigh", Vector2(sign_x * 18, -112))
+        pelvis.add_child(thigh)
+        var shin := _bone(side + "_shin", Vector2(0, 52))
+        thigh.add_child(shin)
+        var foot := _bone(side + "_foot", Vector2(0, 52))
+        shin.add_child(foot)
+        for limb in [thigh, shin, foot]:
+            limb.set_rest(limb.transform)
+
     var spine := _bone("spine", Vector2(0, -178))
     pelvis.add_child(spine)
     var neck := _bone("neck", Vector2(0, -70))
@@ -105,6 +119,15 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
     headgear.flip_h = is_left
     headgear.z_index = Z_HEAD_EQUIPMENT
     head_anchor.add_child(headgear)
+
+    var rear_shoulder := _bone("rear_shoulder", Vector2(-direction * 35, -15))
+    spine.add_child(rear_shoulder)
+    var rear_forearm := _bone("rear_forearm", Vector2(-direction * 39, 18))
+    rear_shoulder.add_child(rear_forearm)
+    var rear_hand := _bone("rear_hand", Vector2(-direction * 25, 12))
+    rear_forearm.add_child(rear_hand)
+    for limb in [rear_shoulder, rear_forearm, rear_hand]:
+        limb.set_rest(limb.transform)
 
     var weapon_shoulder := _bone("weapon_shoulder", Vector2(direction * 35, -15))
     spine.add_child(weapon_shoulder)
@@ -214,3 +237,37 @@ func _add_label(text_value: String, at: Vector2, dimensions: Vector2, font_size:
     label.add_theme_color_override("font_color", tint)
     add_child(label)
     return label
+
+func _check_art_lab() -> void:
+    var failures: Array[String] = []
+    for character in ["mathilde", "seth"]:
+        for facing in ["gauche", "droite"]:
+            var rig := get_node_or_null(character + "_" + facing + "/Skeleton2D") as Skeleton2D
+            if rig == null:
+                failures.append("missing rig " + character + facing)
+                continue
+            if rig.get_bone_count() != 16:
+                failures.append("bone count " + character + facing)
+            var hand := rig.get_node("pelvis/spine/weapon_shoulder/weapon_forearm/weapon_hand") as Bone2D
+            var shoulder := hand.get_parent().get_parent() as Bone2D
+            var before := hand.global_position
+            var old_rotation := shoulder.rotation
+            shoulder.rotation += 0.3
+            if before.distance_to(hand.global_position) < 1.0:
+                failures.append("articulation " + character + facing)
+            shoulder.rotation = old_rotation
+            var helmet := rig.get_node("pelvis/spine/neck/head/anchor_head_equipment/HeadEquipment") as Sprite2D
+            var original := helmet.texture
+            helmet.texture = null
+            if helmet.texture != null:
+                failures.append("unequip " + character + facing)
+            helmet.texture = original
+            if helmet.texture == null:
+                failures.append("reequip " + character + facing)
+    if failures.is_empty():
+        print("ART_LAB_STRUCTURE_OK")
+        get_tree().quit(0)
+    else:
+        for failure in failures:
+            push_error(failure)
+        get_tree().quit(1)
