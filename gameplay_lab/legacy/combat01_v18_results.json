@@ -1,0 +1,2723 @@
+{
+  "rows": [
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 7,
+        "1": 4
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "1": 4,
+        "0": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "1": 16
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 9,
+        "-1": 8,
+        "0": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 7,
+        "1": 13
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 12,
+        "0": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 12,
+        "1": 8
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 2,
+        "1": 15,
+        "0": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 17,
+        "-1": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 6,
+        "-1": 10,
+        "0": 4
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "0": 4,
+        "1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "1": 15,
+        "0": 1
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 6,
+        "0": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 15,
+        "-1": 5
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 13,
+        "0": 7
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "0": 13,
+        "1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 12,
+        "0": 6,
+        "1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 11,
+        "1": 5
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 11,
+        "1": 8,
+        "-1": 1
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 17,
+        "0": 2,
+        "-1": 1
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 16,
+        "-1": 4
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 7,
+        "0": 6,
+        "-1": 7
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 10,
+        "0": 7,
+        "-1": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 3,
+        "1": 14,
+        "-1": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 2,
+        "0": 6,
+        "1": 12
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "1": 16
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 6,
+        "1": 4,
+        "0": 10
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 6,
+        "1": 12,
+        "-1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 15,
+        "0": 3,
+        "-1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 12,
+        "-1": 5,
+        "0": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 10,
+        "1": 8,
+        "-1": 2
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 5,
+        "1": 10,
+        "0": 5
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 12,
+        "-1": 5,
+        "1": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 3,
+        "-1": 4,
+        "0": 13
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 7,
+        "-1": 2,
+        "0": 11
+      }
+    },
+    {
+      "model": "0",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 8,
+        "0": 9,
+        "-1": 3
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "-1": 16
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 5,
+        "-1": 15
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "0",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 7,
+        "1": 4
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "1": 4,
+        "0": 2
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 17,
+        "-1": 2,
+        "0": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 9,
+        "-1": 8,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 13,
+        "0": 4,
+        "-1": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 14,
+        "-1": 6
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 12,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 12,
+        "1": 8
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 3,
+        "1": 17
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 10,
+        "-1": 10
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 6,
+        "-1": 10,
+        "0": 4
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "0": 4,
+        "1": 2
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 8,
+        "0": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 15,
+        "-1": 5
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 13,
+        "0": 7
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 8,
+        "-1": 11,
+        "1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 16,
+        "1": 1,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 11,
+        "1": 5
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 11,
+        "1": 8,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 17,
+        "0": 2,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 14,
+        "-1": 3,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 7,
+        "0": 6,
+        "-1": 7
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 10,
+        "0": 7,
+        "-1": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 13,
+        "0": 5,
+        "-1": 2
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 14,
+        "-1": 1,
+        "0": 5
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "1": 16
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 6,
+        "1": 4,
+        "0": 10
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 17,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 9,
+        "0": 9,
+        "-1": 2
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 12,
+        "-1": 5,
+        "0": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 10,
+        "1": 8,
+        "-1": 2
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 19,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 15,
+        "0": 4,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 12,
+        "-1": 5,
+        "1": 3
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 3,
+        "-1": 4,
+        "0": 13
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 12,
+        "1": 7,
+        "-1": 1
+      }
+    },
+    {
+      "model": "4",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "0": 7,
+        "-1": 5,
+        "1": 8
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "-1": 16
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "4",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 7,
+        "1": 4
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "1": 4,
+        "0": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 11,
+        "0": 4
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 8,
+        "0": 1
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 9,
+        "-1": 8,
+        "0": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 7,
+        "1": 10,
+        "0": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 8,
+        "1": 12
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 12,
+        "0": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 12,
+        "1": 8
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 2,
+        "1": 12,
+        "0": 6
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 12,
+        "-1": 8
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 6,
+        "-1": 10,
+        "0": 4
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "0": 4,
+        "1": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 7,
+        "1": 11,
+        "0": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 15,
+        "1": 4,
+        "0": 1
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 15,
+        "-1": 5
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 13,
+        "0": 7
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 11
+      }
+    },
+    {
+      "model": "5",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 18,
+        "0": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 11,
+        "1": 5
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 11,
+        "1": 8,
+        "-1": 1
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 14,
+        "0": 2,
+        "-1": 4
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 1,
+        "0": 5,
+        "1": 14
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 7,
+        "0": 6,
+        "-1": 7
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 10,
+        "0": 7,
+        "-1": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 6,
+        "1": 10,
+        "-1": 4
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "0": 6,
+        "-1": 6,
+        "1": 8
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "1": 16
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 6,
+        "1": 4,
+        "0": 10
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 7,
+        "1": 13
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 4,
+        "0": 5,
+        "1": 11
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 12,
+        "-1": 5,
+        "0": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 10,
+        "1": 8,
+        "-1": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "1": 14,
+        "0": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 11,
+        "0": 4,
+        "-1": 5
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 12,
+        "-1": 5,
+        "1": 3
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 3,
+        "-1": 4,
+        "0": 13
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 10,
+        "1": 6
+      }
+    },
+    {
+      "model": "5",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 6,
+        "0": 12,
+        "-1": 2
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "-1": 16
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 6,
+        "-1": 14
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "5",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 7,
+        "1": 4
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "1": 4,
+        "0": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 11,
+        "0": 4
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 8,
+        "0": 1
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 9,
+        "-1": 8,
+        "0": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 11,
+        "1": 9
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 7,
+        "1": 10,
+        "0": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 8,
+        "1": 12
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 5,
+        "1": 12,
+        "0": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 12,
+        "1": 8
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 2,
+        "1": 12,
+        "0": 6
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 12,
+        "-1": 8
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 6,
+        "-1": 10,
+        "0": 4
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 14,
+        "0": 4,
+        "1": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 7,
+        "1": 11,
+        "0": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 15,
+        "1": 4,
+        "0": 1
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 15,
+        "-1": 5
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 13,
+        "0": 7
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 9,
+        "0": 11
+      }
+    },
+    {
+      "model": "7",
+      "objective": "kill",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 18,
+        "0": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 11,
+        "1": 5
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 11,
+        "1": 8,
+        "-1": 1
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "1": 14,
+        "0": 2,
+        "-1": 4
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 1,
+        "0": 5,
+        "1": 14
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 7,
+        "0": 6,
+        "-1": 7
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 10,
+        "0": 7,
+        "-1": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 6,
+        "1": 10,
+        "-1": 4
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "0": 6,
+        "-1": 6,
+        "1": 8
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "1": 16
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 6,
+        "1": 4,
+        "0": 10
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 7,
+        "1": 13
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 4,
+        "0": 5,
+        "1": 11
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "1": 12,
+        "-1": 5,
+        "0": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "0": 10,
+        "1": 8,
+        "-1": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "1": 14,
+        "0": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 11,
+        "0": 4,
+        "-1": 5
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 12,
+        "-1": 5,
+        "1": 3
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "1": 3,
+        "-1": 4,
+        "0": 13
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 4,
+        "0": 10,
+        "1": 6
+      }
+    },
+    {
+      "model": "7",
+      "objective": "hold",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "1": 6,
+        "0": 12,
+        "-1": 2
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "focus",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "protect",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "0": 4,
+        "-1": 16
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "0": 6,
+        "-1": 14
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "maneuver",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "combo",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "mixed",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": false,
+      "outcomes": {
+        "-1": 20
+      }
+    },
+    {
+      "model": "7",
+      "objective": "escort",
+      "policy": "injure",
+      "composition": "specialized",
+      "injury": true,
+      "outcomes": {
+        "-1": 20
+      }
+    }
+  ],
+  "coverage": {
+    "intercept": 0,
+    "hit_hp": 169410,
+    "recover": 17853,
+    "move": 9449,
+    "combo": 7706,
+    "hit_arm": 10573,
+    "injury": 21353,
+    "hit_leg": 10780
+  },
+  "summary": {
+    "0": {
+      "win": 212,
+      "draw": 617
+    },
+    "4": {
+      "win": 203,
+      "draw": 625
+    },
+    "5": {
+      "win": 231,
+      "draw": 652
+    },
+    "7": {
+      "win": 231,
+      "draw": 652
+    }
+  },
+  "mirror_pairs": 4800,
+  "sha256": {
+    "combat01_v18.py": "614d48e0c1ef805012c7e656d1050309befa9e7bc3ba6febefcaa885bb5cedfd",
+    "combat01_v16.py": "bb4e131e1151d5e5b69edecea299ae06ef5308ba0cdbe223ac1e026ad9349df6",
+    "combat01_v11.py": "82c699fc96ed06d55a5bded11ebe2ceeb194ad784540aef27557e116f90d3671",
+    "combat01_v7.py": "3cc42d756b53d32f72d7b14bd63553d516d8a877688315e7410140eb67ab1a49",
+    "combat01_v6.py": "54865087d6d02c15f783bc565bb0334fea8e3acd6a32c7a2c7ab010c24003b82"
+  }
+}
