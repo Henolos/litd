@@ -100,7 +100,7 @@ Les comportements possibles incluent :
 - adaptation contrôlée des élites ;
 - adaptation de phase des boss.
 
-Une créature ordinaire très affaiblie et ayant perdu plusieurs parties peut tenter de fuir. Les mini-boss et boss ne fuient jamais.
+Selon ARCH-05, seuls les Némésis non devenus boss établis peuvent volontairement fuir un combat, et cette fuite n'est pas systématique. La fuite ordinaire est annoncée et interruptible ; une capacité spécifique explicitement définie et cohérente avec la nature du Némésis peut permettre une fuite immédiate. Les modalités de transformation en boss restent ouvertes. Les déplacements tactiques et ruptures de contention ne sont pas assimilés à une fuite volontaire.
 
 Certaines créatures protègent également une partie encore fonctionnelle. Une partie marquée **PROTÉGÉE** impose actuellement une pénalité de 15 points à la précision anatomique du joueur.
 

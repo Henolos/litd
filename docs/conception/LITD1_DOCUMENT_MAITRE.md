@@ -2168,6 +2168,22 @@ Ne pas présenter l’une de ces interprétations comme validée avant clarifica
 
 ---
 
+### Complément narratif — La Cueillette (réconciliation du 30 novembre 2026)
+
+Source : [référence narrative consolidée V0.4 du 18 novembre](../research/litd1_personnages/PROLOGUE_LA_CUEILLETTE_REFERENCE_NARRATIVE_CONSOLIDEE_V0_4.md), PR #622 ; confirmation utilisateur du 30 novembre sur la compagnie (PR #671, fusionnée le 30 novembre 2026). Décisions rapportées par ces sources, non validation runtime. V7.8 et les arbitrages explicites ultérieurs prévalent sur les formulations historiques incompatibles.
+
+- PRO-01 à 03 : Wei veut que son nom ne soit pas oublié (ambition et sortie de la pauvreté dans V0.4) ; Mara veut ouvrir une auberge et devenir cheffe reconnue ; Sami veut partager les savoirs dans une bibliothèque ouverte à tous. Noms provisoires, origines et roster technique non assignés.
+- PRO-04 : aucun passé, personnalité, réaction émotionnelle ou vengeance imposés au protagoniste.
+- PRO-05 à 06 : tutoriel organique (carte à nœuds, exploration, récolte, équipement, combats ordinaires) ; XP invisible, aucune notification de niveau ni Journal de quêtes pendant le prologue.
+- PRO-07 à 08 : Mara cuisine au premier feu de camp ; soins, repas et discussions ; aucune action Dormir, aucune cuisine autonome avant héritage.
+- PRO-09 à 11 : récolte achevée avant l'embuscade sur le retour ; perte partielle des champignons pendant le combat ; mort définitive des trois compagnons.
+- PRO-12 à 13 : récupérer les trois carnets après le combat, sans récompense joyeuse ; après la conclusion à la Guilde seulement, Wei débloque Techniques/progression, Mara cuisine autonome, Sami Archives/Bestiaire/Journal de quêtes.
+- PRO-14 à 15 : demi-prime pour livraison partielle ; révélation du rang S (Stagiaire, rang le plus bas) et de l'omelette personnelle du maître uniquement au retour ; erreur administrative, excuses sincères puis retour à sa préoccupation dérisoire. Guilde non intrinsèquement corrompue.
+
+**Combat final — contraintes rapportées par V0.4 :** combat 2D continu au tour par tour, sans cinématique intermédiaire (cinématique d'ouverture V7.8 conservée) ; majorité des attaques visant les compagnons, protagoniste pouvant être blessé mais devant survivre à cette seule rencontre ; élite trop puissante pour être vaincue par la compagnie, dégâts et amputations possibles selon les règles anatomiques, aucune immunité cachée. Issue narrative : trois décès définitifs, acquisition du statut Némésis, évolution en mini-boss et fuite.
+
+**Préséance et réserves :** ARCH-06 et ARCH-12 gouvernent attribution des décès et acquisition du statut dès le premier décès définitif attribuable ; promotions selon les règles existantes. ARCH-05/V7.41 gouvernent la fuite, ARCH-07 la capture et le recrutement. La fuite narrative obligatoire et la fuite normalement interruptible restent à réconcilier explicitement ; aucune exception supplémentaire autorisée ici. Protection du protagoniste contre afflictions et dégâts différés, conséquences physiques, cause de fuite, ciblage, équilibre extrême, dialogues, casting et conversion XP restent à spécifier/tester. La déstabilisation physiologique et la quête pilote restent des propositions. Aucun code ni test runtime réalisé par cette consolidation.
+
 ## V7.9 — Niveau des héros débloqués par la maîtresse d’armes (23 novembre 2026)
 
 **Décision validée :** tout héros débloqué grâce à la relation avec la maîtresse d’armes rejoint le groupe **au même niveau que le héros principal au moment de son recrutement**. Aucun rattrapage de niveau n’est requis pour cette catégorie de héros.
@@ -2910,7 +2926,7 @@ Un ennemi déjà Némésis conserve son statut. Toute nouvelle mort définitive 
 
 Les Archives conservent le héros décédé, la cause de sa mort, son responsable et les circonstances pertinentes.
 
-La décision précédemment validée reste applicable : le Némésis conserve définitivement son nom rouge et sa tête de mort rouge dans les Archives, même après sa propre mort.
+L'index conversationnel accessible rapporte le 16 novembre 2026 qu'un Némésis est affiché avec son nom rouge dans les Archives après sa mort; un autre extrait rapporte la demande d'une tête de mort rouge à côté du nom. Cet index est un résumé, pas le verbatim complet de la conversation. La règle 19 d'ARCH-12 formalise explicitement la conservation du nom rouge et de la tête de mort rouge dans les Archives après la mort du Némésis. La validation de cet ensemble est rapportée dans les sources versionnées du dépôt; faute du transcript brut de validation, sa conformité mot pour mot à la conversation ne peut pas être certifiée.
 
 **Règle 20 — Résolution déterministe**
 
@@ -3022,7 +3038,7 @@ Le système doit identifier le véritable responsable d'une mort définitive lor
 - ARCH-04/07/09/10/11 : mort définitive, restrictions NG+, possession des équipements, dépouilles et simulation événementielle inchangées.
 - V8.3 et Archives : conserver identité, provenance, justification et résolution durable sans duplication ni nouveau tirage au chargement.
 - Cas de contrôle à préparer : poison antérieur au recrutement, recrue décédée, deux poisons conjointement mortels, Némésis existants à égalité, intervention indépendante, piège à installateur distinct du déclencheur, environnement sans responsable, sauvegarde/reprise. Aucun test runtime effectué.
-- Réserve historique conservée : « La méthode technique de comparaison des contributions causales, le changement de maître d'une invocation et la provenance historique du marquage rouge restent à préciser ou vérifier. » ARCH-12.5 résout en conception la question du transfert de responsabilité selon le maître au moment de l'action. Restent ouverts les paramètres techniques de prise de contrôle, durée, coût, résistance et autonomie, ainsi que la méthode de comparaison causale et la provenance antérieure du marquage rouge. Le verbatim des vingt règles initiales ARCH-12 reste à certifier. Ces réserves ne sont pas de nouvelles décisions.
+- Réserve historique conservée à titre de trace : « La méthode technique de comparaison des contributions causales, le changement de maître d'une invocation et la provenance historique du marquage rouge restent à préciser ou vérifier. » Résolutions de conception : ARCH-12.4 règle le traitement des égalités (contributeurs multiples possibles, zéro ou un responsable principal, sans départage arbitraire) ; ARCH-12.5 fixe l'attribution d'une action au maître qui contrôlait effectivement l'invocation à cet instant. Restent ouverts la méthode technique de comparaison des contributions, les paramètres techniques de prise de contrôle (conditions, durée, coût, résistance et autonomie) et la provenance antérieure indépendante du marquage rouge. Le texte brut des validations conversationnelles n'est pas accessible dans les sources consultées : la conformité mot pour mot aux messages de validation reste donc non certifiée. En revanche, la comparaison des 80 règles versionnées dans les propositions des PR #649–#651 avec les 80 règles de ce document est consignée dans la matrice de traçabilité. Ces réserves ne constituent pas de nouvelles décisions.
 
 
 ### Vérification de provenance — règle 19 ARCH-12
@@ -4115,6 +4131,27 @@ Déductions documentaires des validations existantes ; aucune modification des 1
 Les 160 règles restent inchangées. Ces articulations documentaires ne constituent pas une validation de nouveaux mécanismes. BOU-A doit partir de cette architecture ; aucun développement moteur autorisé par cette correction.
 
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
+
+
+### Registre des outils de développement — ARCH-12 (2026-12-02)
+
+Inventaire technique non normatif, sans validation de gameplay :
+
+- `docs/qa/validate_arch12_traceability.py` — contrôle structurel des 80 règles ; tests `tests/test_arch12_traceability.py`.
+- `tools/qa/arch12_spec_validator.py` — inventaire et catégories des 70 scénarios ; tests `tests/python/test_arch12_spec_validator.py`.
+- `tools/qa/arch12_reference_model.py` — modèle abstrait des branches causales résolues ; tests `tests/python/test_arch12_reference_model.py`.
+- `docs/qa/v110_evidence_assurance.py` — assurance historique V1.10, distincte du runtime ARCH-12.
+- Référentiel : `docs/qa/ARCH12_TRACEABILITY_AND_SCENARIOS_2026-11-26.md` et `docs/qa/ARCH12_FUNCTIONAL_TEST_SPEC_2026-11-26.md`.
+
+MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exécuté. Les outils ne constituent pas une implémentation du jeu.
+
+### Registre des outils de développement — banc équipements 2D (#668)
+
+- Scène isolée : `scenes/tests/combatant_equipment_rig_preview.tscn` ; lancement `godot --path . res://scenes/tests/combatant_equipment_rig_preview.tscn`.
+- Script : `scripts/tests/combatant_equipment_rig_preview.gd` ; Skeleton2D/Bone2D et ancres tête/main.
+- Candidats non canoniques et empreintes : `art/candidates/litd1_equipment_rig/equipment_manifest.json` et quatre PNG associés.
+- Contrôle : `.github/workflows/equipment-rig-integrity.yml` (commit ce751639023cde19510209f093047b60999a2030), résultats à vérifier.
+- Révision du banc initial : c6e70620717030c83413516c0b7e77e77793055b. Mannequins géométriques, pas de clips animés, arme de Seth non définie ; aucun équipement canonique ni scène de production modifiés. Contrôle graphique historique rapporté dans #668, non reproduit ici. Ne pas assimiler ce banc à un rig générique par physionomie.
 
 
 ### DEV-03-SQLITE — Décision architecturale du 3 décembre 2026
