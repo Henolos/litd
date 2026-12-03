@@ -423,23 +423,23 @@ Prioriser les besoins des bancs existants et les blocages de production, puis tr
 
 ### Réconciliation des autres documents Peintures
 
-**Suivi distinct de l’index : 36/54 entrées complémentaires étudiées**, sur les cas et questions délimités dans chaque fiche. Les 18 autres candidatures restent à qualifier. Les renvois vers une fiche d’index signalent des recouvrements et ne dispensent pas de traiter le contexte propre du candidat.
+**Suivi distinct de l’index : [54/54 entrées complémentaires étudiées](../../litd_universe/libraries/paintings/BILAN_ETUDES_PEINTURES.md)**, sur les cas et questions délimités dans chaque fiche. Toutes les candidatures actuellement enregistrées ont une étude bornée ; cela ne valide ni une couverture mondiale, ni l’intégration des résultats dans le jeu. Les renvois vers une fiche d’index signalent des recouvrements et ne dispensent pas de traiter le contexte propre du candidat.
 
 Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/README.md), [catalogue](../../litd_universe/libraries/paintings/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/paintings/SEED_REFERENCES.md) comparés aux 58 occurrences de l'index. **54 candidats supplémentaires enregistrés**, sans les assimiler à des sujets distincts définitifs, ni les mélanger aux 1 037 occurrences de l’index. Un candidat formulé avec plusieurs notions peut être scindé à l'étude sans perdre son identifiant ; un intitulé culturel large n'est pas clos par l’étude d’une seule technique. Des mentions génériques de décor ou de peinture chinoise et japonaise servent d’enveloppes aux cas nommés ; les étudier comme comparaisons si les cas ne suffisent pas. Éléments déjà couverts comme intitulés, pas comme études : palette (PEI-04-09), lumière diffuse (PEI-02-10), profondeur atmosphérique (PEI-02-02), aplats (PEI-02-04), couleur symbolique (PEI-02-13), composition (PEI-04-08), gestes et émotions (PEI-04-11/12) ; portrait et récit restent dans Sujets. Consigner, avant de regrouper un candidat avec un sujet déjà numéroté, la preuve que les deux questions sont couvertes.
 
-- `PEI-C01` : Art pariétal · Catalogue · à traiter.
-- `PEI-C02` : Peintures funéraires égyptiennes · Catalogue · à traiter.
-- `PEI-C03` : Fresques antiques · Catalogue · à traiter.
-- `PEI-C04` : Portraits du Fayoum · Catalogue · à traiter.
-- `PEI-C05` : Icônes et traditions chrétiennes orientales, dont les icônes byzantines · Notice, catalogue · à traiter.
-- `PEI-C06` : Fresques romanes · Catalogue · à traiter.
-- `PEI-C07` : Fresques gothiques · Catalogue · à traiter.
-- `PEI-C08` : Renaissance européenne, avec cas proto-Renaissance · Notice, catalogue, références initiales · à traiter.
-- `PEI-C09` : Baroque européen · Notice, catalogue · à traiter.
-- `PEI-C10` : Romantisme européen · Catalogue · à traiter.
-- `PEI-C11` : Réalisme européen · Catalogue · à traiter.
-- `PEI-C12` : Impressionnisme · Catalogue · à traiter.
-- `PEI-C13` : Symbolisme · Catalogue · à traiter.
+- `PEI-C01` : Art pariétal · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_ART_PARIETAL.md).
+- `PEI-C02` : Peintures funéraires égyptiennes · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_FUNERAIRES_EGYPTIENNES.md).
+- `PEI-C03` : Fresques antiques · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_FRESQUES_ANTIQUES.md).
+- `PEI-C04` : Portraits du Fayoum · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PORTRAITS_FAYOUM.md).
+- `PEI-C05` : Icônes et traditions chrétiennes orientales, dont les icônes byzantines · Notice, catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_ICONES_ORIENTALES.md).
+- `PEI-C06` : Fresques romanes · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_FRESQUES_ROMANES.md).
+- `PEI-C07` : Fresques gothiques · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_FRESQUES_GOTHIQUES.md).
+- `PEI-C08` : Renaissance européenne, avec cas proto-Renaissance · Notice, catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_RENAISSANCE_PROTO_RENAISSANCE.md).
+- `PEI-C09` : Baroque européen · Notice, catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_BAROQUE_EUROPEEN.md).
+- `PEI-C10` : Romantisme européen · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_ROMANTISME_EUROPEEN.md).
+- `PEI-C11` : Réalisme européen · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_REALISME_EUROPEEN.md).
+- `PEI-C12` : Impressionnisme · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_IMPRESSIONNISME.md).
+- `PEI-C13` : Symbolisme · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_SYMBOLISME.md).
 - `PEI-C14` : Miniatures persanes · Notice, catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_PERSANES.md).
 - `PEI-C15` : Miniatures ottomanes · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURES_OTTOMANES.md).
 - `PEI-C16` : Manuscrits islamiques (ensemble transversal, hors cas déjà traités séparément) · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MANUSCRITS_ISLAMIQUES.md).
@@ -458,13 +458,13 @@ Passe du 3 décembre 2026 : [notice](../../litd_universe/libraries/paintings/REA
 - `PEI-C29` : Peintures et icônes éthiopiennes · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_ETHIOPIENNES.md).
 - `PEI-C30` : Peintures murales d’Asie centrale · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_MURALES_ASIE_CENTRALE.md).
 - `PEI-C31` : Peintures et codex mésoaméricains · Catalogue, références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_CODEX_MESOAMERICAINS.md).
-- `PEI-C32` : Traditions picturales andines · Catalogue · à traiter.
-- `PEI-C33` : Peintures coloniales des Amériques (ensemble comparatif) · Notice, catalogue · à traiter.
+- `PEI-C32` : Traditions picturales andines · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_TRADITIONS_ANDINES.md).
+- `PEI-C33` : Peintures coloniales des Amériques (ensemble comparatif) · Notice, catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_COLONIALES_AMERIQUES.md).
 - `PEI-C34` : Peintures océaniennes et autochtones, selon provenance et droits · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_OCEANIE_CONTEXTES.md).
 - `PEI-C35` : Peinture sur écorce d’Australie, selon provenance et droits · Références initiales · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_ECORCE_AUSTRALIE.md).
-- `PEI-C36` : Peintures africaines historiques (hors cas déjà identifiés) · Notice · à traiter.
-- `PEI-C37` : Peintures africaines contemporaines · Notice · à traiter.
-- `PEI-C38` : Modernismes mondiaux · Notice · à traiter.
+- `PEI-C36` : Peintures africaines historiques (hors cas déjà identifiés) · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_AFRICAINES_HISTORIQUES.md).
+- `PEI-C37` : Peintures africaines contemporaines · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_PEINTURES_AFRICAINES_CONTEMPORAINES.md).
+- `PEI-C38` : Modernismes mondiaux · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MODERNISMES_MONDIAUX.md).
 - `PEI-C39` : Rapport miniature/monumental · Catalogue · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_MINIATURE_MONUMENTAL.md).
 - `PEI-C40` : Relation figure/fond · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_FIGURE_FOND.md).
 - `PEI-C41` : Texture picturale (signe visuel, et non matériau seul) · Notice · [étude complémentaire rédigée](../../litd_universe/libraries/paintings/ETUDE_COMPLEMENT_TEXTURE_PICTURALE.md).

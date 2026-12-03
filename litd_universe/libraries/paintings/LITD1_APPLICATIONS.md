@@ -156,3 +156,26 @@ Ces entrées complètent les 58 études d’index. Elles ne s’ajoutent pas au 
 - `PEI-C52` : [Lumière symbolique et polyptyques (questions distinctes à l’étude)](ETUDE_COMPLEMENT_LUMIERE_POLYPTYQUES.md), étude documentaire ; aucun essai exécuté.
 - `PEI-C53` : [Frontalité et direction du regard](ETUDE_COMPLEMENT_FRONTALITE_DIRECTION_REGARD.md), étude documentaire ; aucun essai exécuté.
 - `PEI-C54` : [Rapport entre cartographie culturelle et surface (contexte restreint)](ETUDE_COMPLEMENT_CARTOGRAPHIE_CULTURELLE_SURFACE.md), étude documentaire ; aucun essai exécuté.
+
+### Compléments historiques, mouvements et cas des Amériques et d’Afrique
+
+- `PEI-C01` : [Art pariétal](ETUDE_COMPLEMENT_ART_PARIETAL.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C02` : [Peintures funéraires égyptiennes](ETUDE_COMPLEMENT_PEINTURES_FUNERAIRES_EGYPTIENNES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C03` : [Fresques antiques](ETUDE_COMPLEMENT_FRESQUES_ANTIQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C04` : [Portraits du Fayoum](ETUDE_COMPLEMENT_PORTRAITS_FAYOUM.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C05` : [Icônes et traditions chrétiennes orientales, dont les icônes byzantines](ETUDE_COMPLEMENT_ICONES_ORIENTALES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C06` : [Fresques romanes](ETUDE_COMPLEMENT_FRESQUES_ROMANES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C07` : [Fresques gothiques](ETUDE_COMPLEMENT_FRESQUES_GOTHIQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C08` : [Renaissance européenne, avec cas proto-Renaissance](ETUDE_COMPLEMENT_RENAISSANCE_PROTO_RENAISSANCE.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C09` : [Baroque européen](ETUDE_COMPLEMENT_BAROQUE_EUROPEEN.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C10` : [Romantisme européen](ETUDE_COMPLEMENT_ROMANTISME_EUROPEEN.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C11` : [Réalisme européen](ETUDE_COMPLEMENT_REALISME_EUROPEEN.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C12` : [Impressionnisme](ETUDE_COMPLEMENT_IMPRESSIONNISME.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C13` : [Symbolisme](ETUDE_COMPLEMENT_SYMBOLISME.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C32` : [Traditions picturales andines](ETUDE_COMPLEMENT_TRADITIONS_ANDINES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C33` : [Peintures coloniales des Amériques (ensemble comparatif)](ETUDE_COMPLEMENT_PEINTURES_COLONIALES_AMERIQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C36` : [Peintures africaines historiques (hors cas déjà identifiés)](ETUDE_COMPLEMENT_PEINTURES_AFRICAINES_HISTORIQUES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C37` : [Peintures africaines contemporaines](ETUDE_COMPLEMENT_PEINTURES_AFRICAINES_CONTEMPORAINES.md), étude documentaire ; aucun essai exécuté.
+- `PEI-C38` : [Modernismes mondiaux](ETUDE_COMPLEMENT_MODERNISMES_MONDIAUX.md), étude documentaire ; aucun essai exécuté.
+
+- [Bilan documentaire Peintures, index et compléments](BILAN_ETUDES_PEINTURES.md).

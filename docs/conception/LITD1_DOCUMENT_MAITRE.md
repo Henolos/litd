@@ -4250,3 +4250,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : lisibilité picturale et conditions de transfert (2026-12-03)
 
 - Le [registre](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) relie 18 nouveaux compléments PEI-C34, C35 et C39 à C54. Ils distinguent les fonctions de la ligne, du contraste, du regard, de la météo et des vues composites, et explicitent les limites de réemploi des références océaniennes et territoriales. La lumière symbolique et les polyptyques sont traités séparément dans C52. Les épreuves proposées visent silhouettes, repères jouables et lecture du récit ; rien ne change dans le gameplay et aucun essai n’a été exécuté. Peintures atteint 36 compléments sur 54 ; le décompte d’index global reste 4/83 thèmes et 64/1 037 sous-thèmes.
+
+### Bibliothèques LITD : clôture documentaire bornée de Peintures (2026-12-03)
+
+- [Bilan Peintures](../../litd_universe/libraries/paintings/BILAN_ETUDES_PEINTURES.md) : étude des quatre thèmes, des 58 entrées d’index et des 54 compléments recensés, dont 18 nouveaux dans ce lot. Cas bornés et références uniquement. Le [registre général](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) reste à 4/83 thèmes et 64/1 037 sous-thèmes d’index. Aucun essai exécuté ni arbitrage de production ; autres bibliothèques ouvertes. Prochaine priorité suggérée : exploiter les besoins des bancs existants pour traiter les entrées Matériaux et textures, puis Environnements.
