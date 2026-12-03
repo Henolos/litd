@@ -37,3 +37,35 @@ class CheckerTests(unittest.TestCase):
         a,b=event(),event(); self.assertEqual(compare_replays([a],[b]),[]); b["actor"]="b"; self.assertEqual(compare_replays([a],[b]),["REPLAY_DIVERGENCE"])
     def test_invalid_replay(self):
         self.assertEqual(compare_replays([],[]),["INVALID_REPLAY"])
+
+from experimental.com_bench_checker import check_physical_trace, compare_camps
+
+class PhysicalTests(unittest.TestCase):
+    def fixture(self):
+        e=event()
+        e["kind"]="protection"
+        for s in (e["before"],e["after"]):
+            s.update(hp=60,anatomical_limits={"movement":40})
+        return e
+    def rejects(self,e,code):
+        self.assertIn(code,[c for _,c in check_physical_trace([e])])
+    def test_valid(self):
+        self.assertEqual(check_physical_trace([self.fixture()]),[])
+    def test_missing_profile(self):
+        self.rejects(event(),"MISSING_PHYSICAL_PROFILE")
+    def test_hp(self):
+        e=self.fixture(); e["after"]["hp"]=100; self.rejects(e,"PROTECTION_CHANGED_HP")
+    def test_anatomy(self):
+        e=self.fixture(); e["after"]["anatomical_limits"]["movement"]=100; self.rejects(e,"PROTECTION_CHANGED_ANATOMY")
+    def test_capacity_ceiling(self):
+        e=self.fixture(); e["after"]["capacities"]["movement"]=80; self.rejects(e,"ANATOMICAL_LIMIT_EXCEEDED")
+    def test_missing_function(self):
+        e=self.fixture(); e["after"]["anatomical_limits"]["vision"]=100; self.rejects(e,"FUNCTION_SET_MISMATCH")
+    def test_treatment_ceiling(self):
+        e=self.fixture(); e["kind"]="treatment"; e["after"]["capacities"]["movement"]=80; self.rejects(e,"ANATOMICAL_LIMIT_EXCEEDED")
+    def test_camp_equal(self):
+        a,b=event(),event(); b["actor"]="b"; self.assertEqual(compare_camps([a],[b],{"a":"b"}),[])
+    def test_camp_divergence(self):
+        a,b=event(),event(); b["actor"]="b"; b["after"]["capacities"]["movement"]=20; self.assertEqual(compare_camps([a],[b],{"a":"b"}),["CAMP_DIVERGENCE"])
+    def test_camp_mapping(self):
+        self.assertEqual(compare_camps([event()],[event()],{}),["INVALID_ACTOR_MAP"])
