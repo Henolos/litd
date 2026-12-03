@@ -69,3 +69,29 @@ class PhysicalTests(unittest.TestCase):
         a,b=event(),event(); b["actor"]="b"; b["after"]["capacities"]["movement"]=20; self.assertEqual(compare_camps([a],[b],{"a":"b"}),["CAMP_DIVERGENCE"])
     def test_camp_mapping(self):
         self.assertEqual(compare_camps([event()],[event()],{}),["INVALID_ACTOR_MAP"])
+
+from experimental.com_bench_checker import check_damage_fixture, check_control_fixture
+
+class DamageControlTests(unittest.TestCase):
+    def damage(self):
+        e=event(); e["kind"]="damage"
+        for s in (e["before"],e["after"]):
+            s.update(hp=60,anatomical_limits={"movement":40})
+        e["after"]["hp"]=45
+        return e
+    def test_damage_preserved(self):
+        self.assertEqual(check_damage_fixture([self.damage()],{1:15}),[])
+    def test_damage_erased(self):
+        e=self.damage(); e["after"]["hp"]=60
+        self.assertIn((0,"DAMAGE_MISMATCH"),check_damage_fixture([e],{1:15}))
+    def test_damage_floor(self):
+        e=self.damage(); e["after"]["hp"]=0
+        self.assertEqual(check_damage_fixture([e],{1:100}),[])
+    def test_missing_expectation(self):
+        self.assertEqual(check_damage_fixture([self.damage()],{2:15}),[(-1,"INVALID_DAMAGE_EXPECTATIONS")])
+    def test_control_recovery(self):
+        self.assertEqual(check_control_fixture([True,True,False,True],2),[])
+    def test_control_streak(self):
+        self.assertEqual(check_control_fixture([True,True,True],2),["CONTROL_STREAK_EXCEEDED"])
+    def test_control_empty(self):
+        self.assertEqual(check_control_fixture([],2),["INVALID_CONTROL_FIXTURE"])
