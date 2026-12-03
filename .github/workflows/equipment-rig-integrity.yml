@@ -42,3 +42,8 @@ jobs:
         run: |
           godot --headless --editor --path . --import --quit
           godot --headless --path . res://scenes/tests/combatant_equipment_rig_preview.tscn --quit-after 10
+      - name: Assert articulated rig and equipment lifecycle
+        run: |
+          set -o pipefail
+          timeout 60s godot --headless --path . res://scenes/tests/combatant_equipment_rig_preview.tscn -- --art-lab-check | tee art-lab-check.log
+          grep -Fx ART_LAB_STRUCTURE_OK art-lab-check.log
