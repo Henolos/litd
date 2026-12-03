@@ -92,8 +92,8 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
         if "SCRIPT ERROR:" in result.stdout + result.stderr:
             raise RuntimeError(result.stdout + result.stderr)
         rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in result.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
-        if len(rows) != 1 or rows[0].get("ok") is not False:
-            raise RuntimeError(f"torn frame not rejected at {cut}: {rows}")
+        if rows != [{"ok":False,"error":"truncated_tail","verified_prefix":[first],"valid_bytes":len(baseline)}]:
+            raise RuntimeError(f"verified prefix mismatch at {cut}: {rows}")
         if journal.read_bytes() != baseline + frame[:cut]:
             raise RuntimeError("recovery unexpectedly modified fixture")
         print("BENCH_GODOT_TORN_TAIL_REJECTED", cut, flush=True)
@@ -103,3 +103,14 @@ with tempfile.TemporaryDirectory(prefix="litd-journal-") as tmp:
     if "SCRIPT ERROR:" in result.stdout + result.stderr or rows != [{"ok":True,"events":[first]+batch}]:
         raise RuntimeError("complete frame positive control failed")
     print("BENCH_GODOT_TORN_TAIL_POSITIVE_CONTROL PASS", flush=True)
+
+    damaged = bytearray(baseline + frame)
+    damaged[4] ^= 1
+    journal.write_bytes(damaged)
+    result = subprocess.run(command, env=stage_env(folder,"recover"), capture_output=True, text=True, check=True, timeout=30)
+    rows = [json.loads(line.removeprefix("BENCH_INTERRUPT_READBACK ")) for line in result.stdout.splitlines() if line.startswith("BENCH_INTERRUPT_READBACK ")]
+    if "SCRIPT ERROR:" in result.stdout + result.stderr or rows != [{"ok":False,"error":"checksum"}]:
+        raise RuntimeError("confirmed frame corruption was not rejected")
+    if journal.read_bytes() != damaged:
+        raise RuntimeError("corruption fixture modified")
+    print("BENCH_GODOT_CONFIRMED_CORRUPTION_REJECTED PASS", flush=True)
