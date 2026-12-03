@@ -18,3 +18,14 @@ A preliminary, synthetic prototype now exists in `gameplay_lab/experimental/com_
 The checker is explicitly preliminary, not a complete gameplay oracle. The engine is not registered as an enabled scenario: `manifest_experimental.json` is empty and COM-BENCH remains disabled in `registry/modules.json`. The prototype’s candidate parameters are hypotheses and have not been adopted as rules. The required T01–T12 set has not been executed or scored, and there is no selected candidate.
 
 Status: prototype implemented; experiment and gameplay validation pending. No new simulation result, candidate selection, Godot integration, SaveManager change, or gameplay rule adoption is claimed here. Preserve historical failures and the Linux-only/no-OS-sandbox limitations of the runner.
+
+
+## AFF core — synthetic parameterized probe (2026-12-03)
+
+- Isolated code: `gameplay_lab/experimental/com_bench_affliction_model.py`; fixtures: `gameplay_lab/test_com_bench_affliction_model.py`.
+- Purpose: exercise selected T01–T03 invariants with caller-supplied values, without modifying Godot, the SaveManager, historical sources, the candidate engine, or the experimental manifest.
+- T01 covers active-control reapplication without extending its expiry, a synthetic instance cap, and a negative fixture for refresh. The stack mode and numeric fixture values are test inputs, not adopted gameplay values.
+- T02 covers the sufficient-fire branch, a caller-supplied sub-threshold reduction, separate optional burn state, and injury persistence. The fire threshold and reduction curve remain unresolved parameters; the helper does not choose them.
+- T03 checks independent expiry/intensity tracking for synthetic gel, poison, and control effects. It asserts no general three-effect interaction.
+- Local verification: five new unittest fixtures passed under Python 3.12.16; syntax compilation passed. The repository LAB-CHECK/CI result is pending and must be tied to the PR head before being reported.
+- Scope limit: these are unit-level transition fixtures, not a COM-BENCH campaign, gameplay balance, Godot integration, or candidate score. `manifest_experimental.json` remains empty and COM-BENCH remains disabled.
