@@ -58,3 +58,30 @@ def compare_camps(left, right, actor_map):
         return ["INVALID_ACTOR_MAP"]
     normalized = [dict(e, actor=actor_map[e["actor"]]) for e in left]
     return [] if normalized == right else ["CAMP_DIVERGENCE"]
+
+# Optional strict physical profile for new experimental fixtures.
+# Values are test representations, not adopted gameplay coefficients.
+PHYSICAL = {"type":"object","required":["hp","anatomical_limits"],"properties":{
+    "hp":{"type":"number","minimum":0},
+    "anatomical_limits":{"type":"object","minProperties":1,"additionalProperties":{"type":"number","minimum":0,"maximum":100}}
+}}
+def check_physical_trace(events):
+    errors = check_trace(events)
+    if errors:
+        return errors
+    for i,e in enumerate(events):
+        b,a=e["before"],e["after"]
+        if any(not Draft202012Validator(PHYSICAL).is_valid(s) for s in (b,a)):
+            errors.append((i,"MISSING_PHYSICAL_PROFILE"))
+            continue
+        for s in (b,a):
+            if set(s["capacities"]) != set(s["anatomical_limits"]):
+                errors.append((i,"FUNCTION_SET_MISMATCH"))
+            elif any(v > s["anatomical_limits"][k] for k,v in s["capacities"].items()):
+                errors.append((i,"ANATOMICAL_LIMIT_EXCEEDED"))
+        if e["kind"] == "protection":
+            if b["hp"] != a["hp"]:
+                errors.append((i,"PROTECTION_CHANGED_HP"))
+            if b["anatomical_limits"] != a["anatomical_limits"]:
+                errors.append((i,"PROTECTION_CHANGED_ANATOMY"))
+    return errors
