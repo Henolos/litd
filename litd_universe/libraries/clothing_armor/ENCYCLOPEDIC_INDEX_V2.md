@@ -14,3 +14,7 @@ Transpiration, pluie, boue, graisse, sang, poussière, reprise, rapiéçage, dé
 
 ## Originalité
 Ne jamais reprendre un costume signature de fiction. Mélanger logique matérielle, climat, classe sociale et silhouette LITD.
+
+## Application LITD 1 : combattants 2D
+
+Pour un équipement de combat 2D, vérifier le point d'attache et les recouvrements dans les deux orientations ; ne pas retourner automatiquement les inscriptions et asymétries. [Étude et protocole expérimental](../../../docs/research/BIBLIOTHEQUE_CREATION_JEU_VIDEO.md#rig-2d-modulaire).
