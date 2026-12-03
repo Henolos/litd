@@ -4214,3 +4214,12 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Après correction du lien de preuve dans le README, LAB-CHECK run 47065545388, job 144111491159, a réussi sur la tête PR #682 `8f13992656d61e07fe9d566b662a8ef4eff74810`. Journal : https://github.com/Henolos/litd/actions/runs/47065545388.
 - Le journal confirme : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (2,107 s). Il couvre l’état du laboratoire après correction de ses notices README et COM-BENCH.
 - Les PR #682 et #683 sont toujours ouvertes, en brouillon, fusionnables et non fusionnées; aucune revue n’a été soumise. La preuve valide l’intégrité et les tests automatisés du banc, pas l’ensemble des scénarios historiques ni l’intégration Godot/Windows.
+
+### ART-2D — Laboratoire modulaire natif Godot (2026-12-03)
+
+- Décision utilisateur : privilégier la 2D articulée modulaire, équipements interchangeables, orientations gauche/droite; Blender facultatif. Conserver les acquis v51 et les contrats de gameplay; aucune suppression des travaux Blender.
+- PR #690, branche `dev/art-2d-lab-01`, base `c257be2b865aff4a01dc02538a7d90f46be3112a`.
+- Laboratoire existant étendu : `scenes/tests/combatant_equipment_rig_preview.tscn`, `scripts/tests/combatant_equipment_rig_preview.gd`, `.github/workflows/equipment-rig-integrity.yml`. Ressources candidates : `art/candidates/litd1_equipment_rig/equipment_manifest.json`. Contrat à préserver : `data/body_state_animation_contract.json`.
+- Run 47124370052 : intégrité PNG réussie, étape de test structurel non exécutée (shell sh incompatible avec pipefail); correctif `ad55914fc9eb3a031e4fab485702faf601fcda59`. Dix autres workflows réussis sur la tête précédente. Preuve : https://github.com/Henolos/litd/actions/runs/47124370052.
+- Commit `687849efc7e513c4ca6fdb4b046463a6b13f7add` : 16 os, proxies articulés, ancres de main, clips expérimentaux idle/attack_light et assertions de mouvement et d'équipement. Commande : `godot --headless --path . res://scenes/tests/combatant_equipment_rig_preview.tscn -- --art-lab-check`. Marqueur attendu ART_LAB_STRUCTURE_OK. Résultats nouveaux non encore vérifiés.
+- Réserves : mannequins et clips techniques non canoniques; aucun contrôle visuel ni benchmark GPU; pas de validation des marqueurs gameplay, des équipements complets ni de l'intégration production. Recherches documentaires avant les prochains choix techniques. PR brouillon, aucune fusion autorisée.
