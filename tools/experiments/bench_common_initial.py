@@ -170,33 +170,41 @@ def run_backup_restore(factory, name):
     print("BENCH_COMMON_BACKUP_RESTORE PASS", flush=True)
 
 def run_history(factory):
-    """Persist and reopen a deterministic 10,000-event history in bounded batches."""
+    """Persist deterministic history prefixes at the contract's approved scale thresholds."""
     events = [
-        {"id": f"history-{i:05d}", "base": i, "kind": "history", "hero": "h1", "amount": i}
-        for i in range(10000)
+        {"id": f"history-{i:06d}", "base": i, "kind": "history", "hero": "h1", "amount": i}
+        for i in range(100000)
     ]
+    milestones = (1000, 10000, 100000)
     with tempfile.TemporaryDirectory(prefix="litd-history-") as tmp:
         path = Path(tmp) / "candidate"
         a = factory(path)
-        try:
-            for offset in range(0, len(events), 1000):
-                batch = events[offset:offset + 1000]
-                if isinstance(a, BatchAdapter):
-                    # External native runners accept one normalized batch per process.
-                    a.call("commit", batch)
-                else:
-                    a.begin()
-                    for event in batch:
-                        a.apply(event)
-                    a.commit()
-        finally:
-            a.close()
-        a = factory(path)
-        try:
-            require(a.recover() == events, "10,000-event history changed after reopen")
-        finally:
-            a.close()
-    print("BENCH_COMMON_HISTORY_10000 PASS count=10000", flush=True)
+        previous = 0
+        for target in milestones:
+            try:
+                for offset in range(previous, target, 1000):
+                    batch = events[offset:offset + 1000]
+                    if isinstance(a, BatchAdapter):
+                        # External native runners accept one normalized batch per process.
+                        a.call("commit", batch)
+                    else:
+                        a.begin()
+                        for event in batch:
+                            a.apply(event)
+                        a.commit()
+            finally:
+                a.close()
+            a = factory(path)
+            try:
+                actual = a.recover()
+                require(actual == events[:target], f"{target}-event history changed after reopen")
+            finally:
+                a.close()
+            print(f"BENCH_COMMON_HISTORY_{target} PASS count={target}", flush=True)
+            previous = target
+            if target != milestones[-1]:
+                a = factory(path)
+
 
 
 def interruption_events():

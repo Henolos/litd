@@ -96,33 +96,34 @@ func _run() -> void:
 func run_history(db) -> bool:
     if not require(db.query("CREATE TABLE history(id TEXT PRIMARY KEY, base INTEGER NOT NULL, kind TEXT NOT NULL, hero TEXT NOT NULL, amount INTEGER NOT NULL)"), "history schema"):
         return false
-    for chunk in range(10):
-        if not require(db.query("BEGIN IMMEDIATE"), "history begin"):
-            return false
-        for offset in range(1000):
-            var index := chunk * 1000 + offset
-            var event_id := "history-%05d" % index
-            var insert_sql := "INSERT INTO history VALUES('%s',%d,'history','h1',%d)" % [event_id, index, index]
-            if not db.query(insert_sql):
-                db.query("ROLLBACK")
-                require(false, "history insert")
+    var previous := 0
+    for target in [1000, 10000, 100000]:
+        for start in range(previous, target, 1000):
+            if not require(db.query("BEGIN IMMEDIATE"), "history begin"):
                 return false
-        if not require(db.query("COMMIT"), "history commit"):
+            for index in range(start, start + 1000):
+                var event_id := "history-%06d" % index
+                var insert_sql := "INSERT INTO history VALUES('%s',%d,'history','h1',%d)" % [event_id, index, index]
+                if not db.query(insert_sql):
+                    db.query("ROLLBACK")
+                    require(false, "history insert")
+                    return false
+            if not require(db.query("COMMIT"), "history commit"):
+                return false
+        if not require(db.close_db() and db.open_db(), "history close and reopen"):
             return false
-    if not require(db.close_db() and db.open_db(), "history close and reopen"):
-        return false
-    if not require(db.query("SELECT id,base,kind,hero,amount FROM history ORDER BY base") and db.query_result.size() == 10000, "history row count"):
-        return false
-    var rows = db.query_result
-    for index in range(10000):
-        var expected_id := "history-%05d" % index
-        var row = rows[index]
-        if row.id != expected_id or int(row.base) != index or row.kind != "history" or row.hero != "h1" or int(row.amount) != index:
-            require(false, "history exact readback at " + str(index))
+        if not require(db.query("SELECT id,base,kind,hero,amount FROM history ORDER BY base") and db.query_result.size() == target, "history row count"):
             return false
-    print("BENCH_COMMON_HISTORY_10000 PASS count=10000")
+        var rows = db.query_result
+        for index in range(target):
+            var expected_id := "history-%06d" % index
+            var row = rows[index]
+            if row.id != expected_id or int(row.base) != index or row.kind != "history" or row.hero != "h1" or int(row.amount) != index:
+                require(false, "history exact readback at " + str(index))
+                return false
+        print("BENCH_COMMON_HISTORY_%d PASS count=%d" % [target, target])
+        previous = target
     return true
-
 
 func backup_probe(folder: String, mode: String) -> void:
     var db = ClassDB.instantiate("SQLite")

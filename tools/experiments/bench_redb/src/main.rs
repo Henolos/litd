@@ -138,17 +138,18 @@ fn backup_restore_test(base: &std::path::Path) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
-fn history_10000_test(candidate_path: &std::path::Path) -> Result<(), Box<dyn Error>> {
+fn history_scale_test(candidate_path: &std::path::Path) -> Result<(), Box<dyn Error>> {
     let path = candidate_path.with_file_name("history.redb");
     if path.exists() {
         return Err("history fixture path already exists".into());
     }
-    {
-        let db = Database::create(&path)?;
-        for start in (0u64..10000).step_by(1000) {
+    let mut db = Database::create(&path)?;
+    let mut previous = 0u64;
+    for target in [1000u64, 10000, 100000] {
+        for start in (previous..target).step_by(1000) {
             let owned: Vec<(String, u64, Vec<u8>)> = (start..start + 1000)
                 .map(|index| {
-                    let id = format!("history-{index:05}");
+                    let id = format!("history-{index:06}");
                     let value = format!("{id}|{index}|history|h1|{index}").into_bytes();
                     (id, index, value)
                 })
@@ -158,32 +159,35 @@ fn history_10000_test(candidate_path: &std::path::Path) -> Result<(), Box<dyn Er
                 .map(|(id, base, value)| (id.as_str(), *base, value.as_slice()))
                 .collect();
             apply_batch(&db, &batch, true)
-                .map_err(|error| format!("10,000-event history batch at {start}: {error}"))?;
+                .map_err(|error| format!("{target}-event history batch at {start}: {error}"))?;
         }
-    }
-    let db = Database::open(&path)?;
-    if revision(&db)? != 10000 {
-        return Err("10,000-event history revision mismatch".into());
-    }
-    let tx = db.begin_read()?;
-    let ledger = tx.open_table(LEDGER)?;
-    let transactions = tx.open_table(TRANSACTIONS)?;
-    if ledger.len()? != 10000 || transactions.len()? != 10000 {
-        return Err("10,000-event history cardinality mismatch".into());
-    }
-    for index in 0u64..10000 {
-        let id = format!("history-{index:05}");
-        let expected = format!("{id}|{index}|history|h1|{index}");
-        if ledger.get(index + 1)?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
-            || transactions.get(id.as_str())?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
+        drop(db);
+        db = Database::open(&path)?;
+        if revision(&db)? != target {
+            return Err(format!("{target}-event history revision mismatch").into());
+        }
         {
-            return Err(format!("10,000-event history mismatch at {index}").into());
+            let tx = db.begin_read()?;
+            let ledger = tx.open_table(LEDGER)?;
+            let transactions = tx.open_table(TRANSACTIONS)?;
+            if ledger.len()? != target || transactions.len()? != target {
+                return Err(format!("{target}-event history cardinality mismatch").into());
+            }
+            for index in 0u64..target {
+                let id = format!("history-{index:06}");
+                let expected = format!("{id}|{index}|history|h1|{index}");
+                if ledger.get(index + 1)?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
+                    || transactions.get(id.as_str())?.as_ref().map(|value| value.value()) != Some(expected.as_bytes())
+                {
+                    return Err(format!("{target}-event history mismatch at {index}").into());
+                }
+            }
         }
+        println!("BENCH_COMMON_HISTORY_{target} PASS count={target}");
+        previous = target;
     }
-    println!("BENCH_COMMON_HISTORY_10000 PASS count=10000");
     Ok(())
 }
-
 
 fn main() -> Result<(), Box<dyn Error>> {
     let path = std::env::args_os().nth(1).ok_or("explicit isolated path required")?;
@@ -276,7 +280,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     println!("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS");
     backup_restore_test(std::path::Path::new(&path))?;
-    history_10000_test(std::path::Path::new(&path))?;
+    history_scale_test(std::path::Path::new(&path))?;
     let repetitions = std::env::var("LITD_REDB_INTERRUPT_REPETITIONS")
         .unwrap_or_else(|_| "1".to_string())
         .parse::<u32>()?;
