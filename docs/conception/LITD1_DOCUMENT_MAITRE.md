@@ -4214,3 +4214,15 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - Après correction du lien de preuve dans le README, LAB-CHECK run 47065545388, job 144111491159, a réussi sur la tête PR #682 `8f13992656d61e07fe9d566b662a8ef4eff74810`. Journal : https://github.com/Henolos/litd/actions/runs/47065545388.
 - Le journal confirme : audit sans vulnérabilité connue signalée, `LAB_INTEGRITY_OK`, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77` (2,107 s). Il couvre l’état du laboratoire après correction de ses notices README et COM-BENCH.
 - Les PR #682 et #683 sont toujours ouvertes, en brouillon, fusionnables et non fusionnées; aucune revue n’a été soumise. La preuve valide l’intégrité et les tests automatisés du banc, pas l’ensemble des scénarios historiques ni l’intégration Godot/Windows.
+
+
+---
+
+## GAMEPLAY-LAB-01 — synthetic AFF test kernel (2026-12-03)
+
+- **Scope:** isolated unit-level harness for selected AFF invariants T01–T03; no gameplay balance values adopted, no Godot or SaveManager changes, no candidate scoring, and no experimental scenario enabled.
+- **Tool:** `gameplay_lab/experimental/com_bench_affliction_model.py`; fixtures: `gameplay_lab/test_com_bench_affliction_model.py`. Contract: `gameplay_lab/registry/com-bench-contract.md`.
+- **Revision:** code commit `d61ac5803854543f39c0c3efed70f4de3ff109db`; unit-fixture commit `fe8ba5cf17b0f1529f21c97f1b73c7999f7479d7`; working branch `test/gameplay-lab-affliction-core-20261203`. PR and remote CI references will be added when available.
+- **Local verification:** 5/5 new unittest fixtures passed on Python 3.12.16; `py_compile` passed. These checks cover synthetic values only. Remote LAB-CHECK and repository CI are pending.
+- **Test-value boundary:** fixture durations, intensities, stack cap, and sub-threshold reduction are synthetic harness inputs, not canonical game parameters. The potency threshold and reduction curve remain unresolved.
+- **Remaining:** inspect the resulting PR diff and remote checks; then continue parameterized scenario work only within the validated rule set. Keep COM-BENCH disabled and retain all historical sources and evidence.
