@@ -160,3 +160,16 @@ Référence : GitHub Actions run 47091141265 (run #110), PR #669, commit testé 
 - Les jobs SQLite Python séparés ont passé leurs fixtures d'ancrage et de migration de modèle, ainsi que 10 répétitions par frontière. Ils utilisent SQLite 3.45.1 sous Ubuntu et 3.49.1 sous Windows, donc ne sont pas assimilés au moteur 3.51.3 de la GDExtension.
 
 **Portée et réserves** : cette campagne valide les six invariants du pilote commun et les interruptions de processus répétées ; elle ne qualifie pas encore les 40 scénarios du contrat, la panne électrique réelle, le redémarrage du système, les performances comparables ou la migration réelle d'une sauvegarde. Les résultats ne modifient pas la sélection architecturale déjà approuvée. Aucun changement au SaveManager, aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : étendre les tests communs aux scénarios encore non exécutés du contrat, avec résultats normalisés par candidat, OS, version et commit.
+
+
+## Run DEV02-SQLite isolated lab 30 — 3 décembre 2026
+
+Référence : GitHub Actions run `47097699239` (run 114), PR #669, tête de PR `c80dbba81526d08aa3797e61e71098436ed75387`. Les 10 jobs ont terminé avec succès sur Ubuntu 24.04 et Windows Server 2022.
+
+- **Scénarios communs** : les six invariants communs précédemment définis réussissent encore pour SQLite GDExtension, LMDB, redb et journal natif Godot sur les deux OS. Le nouveau marqueur `BENCH_COMMON_BACKUP_RESTORE PASS` est présent dans chacun des huit jobs candidats.
+- **Instantané/restauration** : chaque stockage a été fermé avant copie. Le scénario modifie ensuite la source et restaure l’instantané dans un emplacement distinct ; la relecture retrouve l’état exact antérieur à la mutation. Pour SQLite GDExtension, le contrôle vérifie aussi l’intégrité et l’absence des fichiers WAL/SHM après fermeture.
+- **Interruptions de processus** : les quatre candidats ont passé 100 répétitions avant confirmation et 100 après confirmation sur chacun des deux OS, avec récupération vérifiée à chaque répétition : 1 600 interruptions au total pour cette exécution.
+- **Journal natif Godot** : les sept fixtures de troncature, le contrôle positif avec trame complète et le refus d’une trame confirmée altérée par checksum réussissent sur les deux OS.
+- **SQLite GDExtension** : les smokes éditeur/runtime et SQL-01/02/03/04/06 passent sur Windows et Linux. L’import à froid échoue toujours (Linux code `-6`, Windows `3221225477`) ; l’import préenregistré réussit. La cause du crash reste inconnue.
+
+**Portée et réserves** : le nouveau cas est un instantané cohérent d’un stockage fermé. Il ne teste pas une sauvegarde à chaud, une panne électrique, un redémarrage système, ni la durée de vie sur matériel réel. Le pilote commun documenté passe de 5 à 6 scénarios sur les 40 prévus : 48/320 cellules candidat × OS (15 %), sans prétendre couvrir les scénarios métier, migration et performance encore ouverts. Les interruptions de processus restent une mesure distincte de ces 40 scénarios. Aucun candidat n’est définitivement sélectionné par ces seuls résultats ; aucun changement au SaveManager et aucune fusion. La PR #669 reste ouverte et en brouillon. Prochaine priorité : poursuivre l’extension du contrôleur commun aux scénarios contractuels manquants, avec mesure de performance comparable séparée.
