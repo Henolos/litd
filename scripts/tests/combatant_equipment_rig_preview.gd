@@ -78,14 +78,6 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         Vector2(-28, -233), Vector2(28, -233), Vector2(18, -140),
         Vector2(0, -118), Vector2(-18, -140)
     ]), Color("704b3d") if is_mathilde else Color("4a5149"), Z_COAT)
-    _shape(pelvis, "RearLeg", PackedVector2Array([
-        Vector2(-31, -121), Vector2(-4, -121), Vector2(-13, -34),
-        Vector2(-35, -7), Vector2(-52, -15), Vector2(-41, -55)
-    ]), Color("272b35"), 0)
-    _shape(pelvis, "FrontLeg", PackedVector2Array([
-        Vector2(5, -121), Vector2(32, -121), Vector2(43, -30),
-        Vector2(60, -9), Vector2(40, -2), Vector2(18, -25)
-    ]), Color("383a42"), 1)
 
     for side in ["front", "rear"]:
         var sign_x := 1.0 if side == "front" else -1.0
@@ -95,6 +87,10 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         thigh.add_child(shin)
         var foot := _bone(side + "_foot", Vector2(0, 52))
         shin.add_child(foot)
+        var tint := Color("383a42") if side == "front" else Color("272b35")
+        _shape(thigh, "ThighProxy", PackedVector2Array([Vector2(-13, 0), Vector2(13, 0), Vector2(10, 52), Vector2(-10, 52)]), tint, 1)
+        _shape(shin, "ShinProxy", PackedVector2Array([Vector2(-10, 0), Vector2(10, 0), Vector2(8, 52), Vector2(-8, 52)]), tint, 1)
+        _shape(foot, "FootProxy", PackedVector2Array([Vector2(-9, -5), Vector2(9, -5), Vector2(direction * 23, 8), Vector2(-9, 8)]), tint, 1)
         for limb in [thigh, shin, foot]:
             limb.set_rest(limb.transform)
 
@@ -126,6 +122,12 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
     rear_shoulder.add_child(rear_forearm)
     var rear_hand := _bone("rear_hand", Vector2(-direction * 25, 12))
     rear_forearm.add_child(rear_hand)
+    _shape(rear_shoulder, "RearUpperArmProxy", PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(-direction * 39, 18), Vector2(-direction * 32, 27)]), Color("34343b"), 0)
+    _shape(rear_forearm, "RearForearmProxy", PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(-direction * 25, 12), Vector2(-direction * 20, 20)]), Color("484a3e"), 0)
+    _shape(rear_hand, "RearHandProxy", PackedVector2Array([Vector2(-7, -7), Vector2(7, -7), Vector2(7, 7), Vector2(-7, 7)]), Color("9c947a"), 0)
+    var rear_anchor := Marker2D.new()
+    rear_anchor.name = "anchor_weapon_hand"
+    rear_hand.add_child(rear_anchor)
     for limb in [rear_shoulder, rear_forearm, rear_hand]:
         limb.set_rest(limb.transform)
 
@@ -164,12 +166,13 @@ func _make_panel(character_id: String, facing: String, center_x: float) -> void:
         # the far edge, so move the source canvas until the grip meets the hand.
         katana.offset.x = -990.0 if is_left else 990.0
         katana.offset.y = 0.0
-        hand.add_child(katana)
+        hand_mark.add_child(katana)
     else:
         _add_label("arme de Seth : à définir", Vector2(center_x - 110, 625), Vector2(220, 20), 10, Color("b6a98e"))
 
     for bone in [pelvis, spine, neck, head, weapon_shoulder, forearm, hand]:
         bone.set_rest(bone.transform)
+    _add_lab_animations(actor, weapon_shoulder, rear_shoulder)
 
 func _make_face(head: Bone2D, character_id: String, direction: float) -> void:
     var skin := Color("c79b7d") if character_id == "MATHILDE" else Color("927b5d")
@@ -256,6 +259,30 @@ func _check_art_lab() -> void:
             if before.distance_to(hand.global_position) < 1.0:
                 failures.append("articulation " + character + facing)
             shoulder.rotation = old_rotation
+            for pair in [["pelvis/front_thigh", "front_shin/front_foot"], ["pelvis/rear_thigh", "rear_shin/rear_foot"], ["pelvis/spine/rear_shoulder", "rear_forearm/rear_hand"]]:
+                var parent_bone := rig.get_node(pair[0]) as Bone2D
+                var endpoint := parent_bone.get_node(pair[1]) as Bone2D
+                var initial := endpoint.global_position
+                parent_bone.rotation += 0.3
+                if initial.distance_to(endpoint.global_position) < 1.0:
+                    failures.append("limb articulation " + character + facing + pair[0])
+                parent_bone.rotation -= 0.3
+            var player := rig.get_parent().get_node("LabAnimations") as AnimationPlayer
+            player.play("attack_light")
+            player.advance(0.5)
+            if absf(shoulder.rotation) < 0.1:
+                failures.append("animation " + character + facing)
+            player.stop()
+            shoulder.rotation = old_rotation
+            if character == "mathilde":
+                var katana := hand.get_node("anchor_weapon_hand/KatanaModule") as Sprite2D
+                var expected := KATANA_LEFT if facing == "gauche" else KATANA_RIGHT
+                if katana.texture != expected:
+                    failures.append("katana orientation " + facing)
+                katana.texture = null
+                if katana.texture != null:
+                    failures.append("katana removal " + facing)
+                katana.texture = expected
             var helmet := rig.get_node("pelvis/spine/neck/head/anchor_head_equipment/HeadEquipment") as Sprite2D
             var original := helmet.texture
             helmet.texture = null
@@ -271,3 +298,22 @@ func _check_art_lab() -> void:
         for failure in failures:
             push_error(failure)
         get_tree().quit(1)
+
+func _add_lab_animations(actor: Node2D, front: Bone2D, rear: Bone2D) -> void:
+    var player := AnimationPlayer.new()
+    player.name = "LabAnimations"
+    actor.add_child(player)
+    var library := AnimationLibrary.new()
+    for clip_name in ["idle", "attack_light"]:
+        var clip := Animation.new()
+        clip.length = 1.0
+        if clip_name == "idle":
+            clip.loop_mode = Animation.LOOP_LINEAR
+        for bone in [front, rear]:
+            var track := clip.add_track(Animation.TYPE_VALUE)
+            clip.track_set_path(track, NodePath(str(actor.get_path_to(bone)) + ":rotation"))
+            clip.track_insert_key(track, 0.0, 0.0)
+            clip.track_insert_key(track, 0.5, 0.05 if clip_name == "idle" else (0.45 if bone == front else -0.15))
+            clip.track_insert_key(track, 1.0, 0.0)
+        library.add_animation(clip_name, clip)
+    player.add_animation_library("", library)
