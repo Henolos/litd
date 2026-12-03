@@ -90,6 +90,30 @@ with tempfile.TemporaryDirectory(prefix="litd-extension-") as tmp:
         assert result.returncode==0 and "SCRIPT ERROR:" not in log, f"Godot stage failed: {args}, exit={result.returncode}"
         if "--script" in args: assert "SQL_LAB_SMOKE_COMPLETE" in log
 
+    # Quiescent backup snapshot: close_db() has completed and WAL sidecars must be gone.
+    live_db = project / "smoke.db"
+    if not live_db.is_file():
+        raise RuntimeError("SQLite source database missing after smoke")
+    if pathlib.Path(str(live_db) + "-wal").exists() or pathlib.Path(str(live_db) + "-shm").exists():
+        raise RuntimeError("SQLite sidecars remain after close; refusing a main-file-only snapshot")
+    snapshot_dir = pathlib.Path(tmp) / "backup-snapshot"
+    snapshot_dir.mkdir()
+    snapshot_db = snapshot_dir / "smoke.db"
+    shutil.copy2(live_db, snapshot_db)
+    append_env = dict(env, LITD_SQLITE_LAB_DIR=str(project), LITD_SQLITE_BACKUP_MODE="append")
+    append_result = subprocess.run([str(exe), "--headless", "--path", str(project), "--script", "res://smoke.gd"], env=append_env, capture_output=True, text=True, timeout=120)
+    append_log = append_result.stdout + "\n" + append_result.stderr
+    print(append_log, flush=True)
+    assert append_result.returncode == 0 and "BENCH_SQLITE_BACKUP_SOURCE_MUTATION PASS" in append_log
+    restored_dir = pathlib.Path(tmp) / "backup-restored"
+    restored_dir.mkdir()
+    shutil.copy2(snapshot_db, restored_dir / "smoke.db")
+    restore_env = dict(env, LITD_SQLITE_LAB_DIR=str(restored_dir), LITD_SQLITE_BACKUP_MODE="verify")
+    restore_result = subprocess.run([str(exe), "--headless", "--path", str(project), "--script", "res://smoke.gd"], env=restore_env, capture_output=True, text=True, timeout=120)
+    restore_log = restore_result.stdout + "\n" + restore_result.stderr
+    print(restore_log, flush=True)
+    assert restore_result.returncode == 0 and "BENCH_COMMON_BACKUP_RESTORE PASS" in restore_log
+
     # Kill the actual engine process at a synchronized checkpoint.
     import json, queue, threading
     command = [str(exe), "--headless", "--path", str(project), "--script", "res://smoke.gd"]

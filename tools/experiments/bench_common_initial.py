@@ -123,6 +123,52 @@ class BatchAdapter:
         self.abort()
 
 
+
+def run_backup_restore(factory, name):
+    """Quiescent snapshot/restore; not a live backup or power-loss test."""
+    import shutil
+    first = {"id":"a","base":0,"kind":"death","hero":"h1"}
+    second = {"id":"b","base":1,"kind":"reward","reward":"r1","gold":7}
+    third = {"id":"c","base":2,"kind":"reward","reward":"r2","gold":8}
+    directory_store = name in ("lmdb", "godot")
+    with tempfile.TemporaryDirectory(prefix=f"litd-backup-{name}-") as tmp:
+        root = Path(tmp)
+        source = root / ("source" if directory_store else "source.db")
+        snapshot = root / ("snapshot" if directory_store else "snapshot.db")
+        restored = root / ("restored" if directory_store else "restored.db")
+        a = factory(source)
+        try:
+            a.begin(); a.apply(first); a.apply(second); a.commit()
+            if name == "sqlite":
+                checkpoint = a.db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+                require(checkpoint is not None and checkpoint[0] == 0, "SQLite snapshot checkpoint")
+        finally:
+            a.close()
+        if name == "sqlite":
+            require(not Path(str(source) + "-wal").exists() and not Path(str(source) + "-shm").exists(), "SQLite snapshot has no live sidecars")
+        if source.is_dir():
+            shutil.copytree(source, snapshot)
+        else:
+            shutil.copy2(source, snapshot)
+        a = factory(source)
+        try:
+            a.begin(); a.apply(third); a.commit()
+            require(a.recover() == [first, second, third], "source mutation after snapshot")
+        finally:
+            a.close()
+        if snapshot.is_dir():
+            shutil.copytree(snapshot, restored)
+        else:
+            shutil.copy2(snapshot, restored)
+        b = factory(restored)
+        try:
+            actual = b.recover()
+            require(actual == [first, second], "restored snapshot differs")
+            verify(actual, {"revision":2,"dead":["h1"],"rewards":["r1"],"gold":7})
+        finally:
+            b.close()
+    print("BENCH_COMMON_BACKUP_RESTORE PASS", flush=True)
+
 def interruption_events():
     return [
         {"id":"a","base":0,"kind":"death","hero":"h1"},
@@ -189,6 +235,7 @@ if __name__ == "__main__":
             p.error("invalid interruption child")
         interruption_child(factory, Path(args.interrupt_child[0]), args.interrupt_child[1])
     run(factory)
+    run_backup_restore(factory, name)
     if name in ("sqlite","lmdb"):
         repetitions = args.interrupt_repetitions if args.interrupt_repetitions is not None else int(__import__("os").environ.get("LITD_BENCH_INTERRUPT_REPETITIONS", "10"))
         if not 1 <= repetitions <= 100:

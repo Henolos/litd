@@ -16,6 +16,10 @@ func _run() -> void:
     if not require(ClassDB.class_exists("SQLite"), "SQL-06 extension loaded"): return
     var folder := OS.get_environment("LITD_SQLITE_LAB_DIR")
     if not require(not folder.is_empty() and DirAccess.dir_exists_absolute(folder), "isolated path"): return
+    var backup_mode := OS.get_environment("LITD_SQLITE_BACKUP_MODE")
+    if not backup_mode.is_empty():
+        backup_probe(folder, backup_mode)
+        return
     var stage := OS.get_environment("LITD_SQLITE_INTERRUPT")
     if not stage.is_empty():
         interruption(folder, stage)
@@ -86,6 +90,36 @@ func _run() -> void:
     print("BENCH_COMMON_PERSISTENCE_READBACK PASS a|0|death|h1|0")
     print("SQL_LAB_SMOKE_COMPLETE")
     quit(0)
+
+
+func backup_probe(folder: String, mode: String) -> void:
+    var db = ClassDB.instantiate("SQLite")
+    db.path = folder.path_join("smoke.db")
+    db.read_only = false
+    if mode == "append":
+        if not require(db.open_db(), "backup source open"): return
+        if not require(db.query("PRAGMA synchronous=FULL"), "backup source FULL"): return
+        if not require(db.query("BEGIN IMMEDIATE") and db.query("INSERT INTO events VALUES('d',3,'reward','h1',8)") and db.query("COMMIT"), "backup source mutation"): return
+        if not require(db.query("SELECT COUNT(*) AS n FROM events") and int(db.query_result[0].n) == 4, "backup mutated source count"): return
+        if not require(db.query("SELECT base FROM events WHERE id='d'") and db.query_result.size() == 1 and int(db.query_result[0].base) == 3, "backup mutated source row"): return
+        if not require(db.close_db(), "backup source close"): return
+        print("BENCH_SQLITE_BACKUP_SOURCE_MUTATION PASS")
+        quit(0)
+        return
+    if mode == "verify":
+        if not require(db.open_db(), "backup restore open"): return
+        if not require(db.query("PRAGMA integrity_check") and db.query_result[0].integrity_check == "ok", "backup restore integrity"): return
+        if not require(db.query("SELECT id,base,kind,hero,amount FROM events ORDER BY base") and db.query_result.size() == 3, "backup restore rows"): return
+        var rows = db.query_result
+        if not require(rows[0].id == "a" and int(rows[0].base) == 0 and rows[0].kind == "death" and rows[0].hero == "h1" and int(rows[0].amount) == 0, "backup restore row a"): return
+        if not require(rows[1].id == "b" and int(rows[1].base) == 1 and rows[1].kind == "batch" and rows[1].hero == "h1" and int(rows[1].amount) == 1, "backup restore row b"): return
+        if not require(rows[2].id == "c" and int(rows[2].base) == 2 and rows[2].kind == "batch" and rows[2].hero == "h1" and int(rows[2].amount) == 1, "backup restore row c"): return
+        if not require(db.close_db(), "backup restore close"): return
+        print("BENCH_COMMON_BACKUP_RESTORE PASS")
+        quit(0)
+        return
+    quit(1)
+
 
 func interruption(folder: String, stage: String) -> void:
     var db = ClassDB.instantiate("SQLite")

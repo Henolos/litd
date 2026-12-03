@@ -92,6 +92,52 @@ fn interruption_test(path: &std::path::Path, stage: &str) -> Result<(), Box<dyn 
     Ok(())
 }
 
+
+fn backup_restore_test(base: &std::path::Path) -> Result<(), Box<dyn Error>> {
+    let parent = base.parent().ok_or("redb test path has no parent")?;
+    let source = parent.join("backup-source.redb");
+    let snapshot = parent.join("backup-snapshot.redb");
+    let restored = parent.join("backup-restored.redb");
+    if source.exists() || snapshot.exists() || restored.exists() {
+        return Err("backup fixture path already exists".into());
+    }
+    let first = &b"a|0|death|h1|0"[..];
+    let second = &b"b|1|reward|r1|7"[..];
+    let third = &b"c|2|reward|r2|8"[..];
+    {
+        let db = Database::create(&source)?;
+        apply(&db, "a", 0, first).map_err(|e| format!("backup seed a: {e}"))?;
+        apply(&db, "b", 1, second).map_err(|e| format!("backup seed b: {e}"))?;
+    }
+    std::fs::copy(&source, &snapshot)?;
+    {
+        let db = Database::open(&source)?;
+        apply(&db, "c", 2, third).map_err(|e| format!("backup source mutation: {e}"))?;
+        if revision(&db)? != 3 {
+            return Err("mutated source revision mismatch".into());
+        }
+    }
+    std::fs::copy(&snapshot, &restored)?;
+    {
+        let db = Database::open(&restored)?;
+        if revision(&db)? != 2 {
+            return Err("restored snapshot revision mismatch".into());
+        }
+        let tx = db.begin_read()?;
+        let ledger = tx.open_table(LEDGER)?;
+        let ids = tx.open_table(TRANSACTIONS)?;
+        if ledger.len()? != 2 || ids.len()? != 2
+            || ledger.get(1)?.as_ref().map(|v| v.value()) != Some(first)
+            || ledger.get(2)?.as_ref().map(|v| v.value()) != Some(second)
+            || ledger.get(3)?.is_some()
+        {
+            return Err("restored snapshot content mismatch".into());
+        }
+    }
+    println!("BENCH_COMMON_BACKUP_RESTORE PASS");
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let path = std::env::args_os().nth(1).ok_or("explicit isolated path required")?;
     if let Some(stage) = std::env::args().nth(2) { return interruption_child(std::path::Path::new(&path), &stage); }
@@ -182,6 +228,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("batch readback mismatch".into());
     }
     println!("BENCH_COMMON_MULTI_EVENT_ATOMICITY PASS");
+    backup_restore_test(std::path::Path::new(&path))?;
     let repetitions = std::env::var("LITD_REDB_INTERRUPT_REPETITIONS")
         .unwrap_or_else(|_| "1".to_string())
         .parse::<u32>()?;
