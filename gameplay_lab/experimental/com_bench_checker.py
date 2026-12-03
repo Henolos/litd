@@ -85,3 +85,31 @@ def check_physical_trace(events):
             if b["anatomical_limits"] != a["anatomical_limits"]:
                 errors.append((i,"PROTECTION_CHANGED_ANATOMY"))
     return errors
+
+def check_damage_fixture(events, expected_damage):
+    """Check externally supplied damage expectations, not candidate-reported totals."""
+    errors = check_physical_trace(events)
+    if errors:
+        return errors
+    ids = {e["id"] for e in events}
+    if not expected_damage or not set(expected_damage).issubset(ids):
+        return [(-1,"INVALID_DAMAGE_EXPECTATIONS")]
+    for i,e in enumerate(events):
+        if e["id"] in expected_damage:
+            amount = expected_damage[e["id"]]
+            if type(amount) not in (int,float) or not 0 <= amount < float("inf"):
+                errors.append((i,"INVALID_DAMAGE_EXPECTATION"))
+            elif e["after"]["hp"] != max(0,e["before"]["hp"]-amount):
+                errors.append((i,"DAMAGE_MISMATCH"))
+    return errors
+
+def check_control_fixture(opportunities, maximum_blocked):
+    """Experimental threshold supplied by the test, not a gameplay rule."""
+    if type(maximum_blocked) is not int or maximum_blocked < 0 or not isinstance(opportunities,list) or not opportunities or any(type(x) is not bool for x in opportunities):
+        return ["INVALID_CONTROL_FIXTURE"]
+    streak = 0
+    for blocked in opportunities:
+        streak = streak+1 if blocked else 0
+        if streak > maximum_blocked:
+            return ["CONTROL_STREAK_EXCEEDED"]
+    return []
