@@ -39,9 +39,25 @@
 | Import froid éditeur/headless | Code retour 0 ; aucune erreur ou alerte d’import relevée | Pas d’ouverture graphique ni de contrôle visuel des scènes importées. |
 | Tests annoncés | **88 réussis, 0 échoué**, 31,321 s ; code retour 0 | Ces tests sont ceux du projet Hollowbrook, pas une recette des besoins LITD. |
 | Démarrage de la scène principale | Smoke test headless arrêté après cinq secondes, code retour 0 | N’atteste pas une session jouable complète ni le rendu à l’écran. |
-| Fermeture headless | Fuites RID/ObjectDB signalées au test et aussi au smoke test court | Cause non déterminée ; elles ne sont pas spécifiques au runner de tests. Résultat positif des assertions conservé, réserve de qualité runtime ouverte. |
+| Fermeture headless | La scène minimale de pêche avec la source d’origine reproduit 3 objets ObjectDB (1 Node3D, 2 MeshInstance3D) et 2 RIDs de rendu ; la scène vide n’en reproduit aucun. Après correction dans une copie de travail, ces objets n’apparaissent plus sur la scène isolée. | La suite complète passe encore 88/88 après correction, mais sa fermeture signale d’autres ressources ObjectDB/RID, notamment Image, ImageTexture, FontFile, StyleBox et Label. Elles restent à attribuer ; ne pas assimiler cette réserve aux trois objets de pêche identifiés. |
 
 Les journaux et manifeste locaux issus de cette exécution sont conservés dans le dossier de qualification de travail ; ils ne sont pas inclus dans le dépôt GitHub.
+
+## Diagnostic des fuites headless
+
+### Fuite précise de la scène de pêche — cause identifiée et correction vérifiée
+
+- Reproduction avant correction : Godot 4.7.2 stable (ed1daf0bf), scène vide chargée seule puis arrêtée après 2 s : aucun avertissement de fuite repéré. La scène minimale ne contenant que RpgFishingSpot, avec la source originale, reproduit à la fermeture exactement 3 objets ObjectDB : un Node3D et deux MeshInstance3D, ainsi que 2 RIDs RendererSceneCull Instance. Le journal signale aussi des chemins de nœud indisponibles pour ces objets orphelins. Cette forme correspond au lot de trois avertissements observé dans l’étude de la scène de village.
+- Cause dans l’archive originale : game/world/fishing_spot.gd, déclarations originales des champs _float, _rod et _line (vers les lignes 36–38) appellent Node3D.new()/MeshInstance3D.new() au chargement du script. _build() appelle ensuite _build_tackle(), qui remplace chacun de ces champs par un deuxième nœud neuf avant de ne rattacher que les nouveaux nœuds à _built. Les trois premières instances, jamais ajoutées à l’arbre et dont la référence est perdue, restent allouées jusqu’à l’arrêt. Les deux instances mesh portent aussi les RIDs de rendu relevés.
+- Correction expérimentale : sur l’extraction de travail uniquement, remplacer ces initialisateurs par des champs typés déclarés sans appel à .new() (var _float: Node3D, var _rod: MeshInstance3D, var _line: MeshInstance3D). _build_tackle() devient leur unique lieu de création ; les trois objets construits sont ajoutés comme enfants de _built et libérés avec lui. La nouvelle exécution de la scène minimale, toujours avec fermeture après 2 s, ne reproduit plus les trois objets ni les deux RIDs. L’archive ZIP originale n’a pas été modifiée.
+- Non-régression : après cette correction dans la copie, les 88 tests sont réussis, 0 échoué en 29,993 s. Le test filtré pêche passe 9/9. Le démarrage de la scène principale pendant 300 itérations ne liste plus les trois objets Node3D/MeshInstance3D de la canne.
+- Réserve distincte : la fermeture du runner des 88 tests affiche encore 139 ObjectDB, 29 RIDs CanvasItem, 18 RIDs DummyTexture, 5 RIDs ShapedTextDataAdvanced et 3 RIDs FontAdvanced. Le test filtré pêche affiche aussi des ressources différentes (45 ObjectDB, dont Image, ImageTexture, FontFile, StyleBox, Label, et des RIDs dummy de rendu). La scène principale headless arrêtée après 300 itérations affiche 24 ObjectDB et des RIDs de rendu. La récurrence de ressources d’interface/image et la différence des types montrent qu’il s’agit d’un lot d’avertissements distinct des trois nœuds de pêche, mais leur origine n’est pas encore prouvée. Aucune conclusion que l’ensemble du projet est exempt de fuites n’est autorisée.
+
+### Statut des preuves et références
+
+- Journaux locaux : /tmp/hollowbrook-empty.log, /tmp/hollowbrook-fishing.log (avant correction), /tmp/hollowbrook-fishing-fixed.log, /tmp/hollowbrook-tests-fixed.log, /tmp/hollowbrook-fishing-tests.log, /tmp/hollowbrook-main-fixed.log. Ces journaux restent dans l’environnement de travail et ne sont pas ajoutés au dépôt.
+- Extraction de travail : hollowbrook-diagnostic/game/world/fishing_spot.gd; la copie de diagnostic corrigée se trouve au même chemin. Fichier ZIP original SHA-256 inchangé : dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8.
+- Référence primaire Godot : [Nodes and scene instances — Godot 4.7](https://docs.godotengine.org/en/4.7/tutorials/scripting/nodes_and_scene_instances.html) — les nœuds dynamiques sont libérés via free()/queue_free(), et libérer un parent libère ses enfants ; [Node class — Godot stable](https://docs.godotengine.org/en/stable/classes/class_node.html) — queue_free() ne détruit pas immédiatement le nœud et ses enfants sont libérés à sa destruction. Ces règles concordent avec la correction consistant à ne créer les trois nœuds qu’une seule fois puis à les garder sous _built.
 
 ## Licences et dépendances
 
@@ -87,14 +103,14 @@ Références officielles consultées : [ORK 4.0.0](https://orkframework.com/rele
 
 **Décision provisoire de cette étude :** conserver Hollowbrook comme référence source et candidat de prototypage ciblé ; ne pas intégrer de composant, ne pas remplacer SaveManager/SQLite, ne pas migrer de moteur sur la seule base de la présence de sept systèmes. Cette conclusion est limitée à la preuve obtenue ; elle n’est ni une validation d’intégration ni un arbitrage humain final d’architecture.
 
-**Prochaine priorité pour quantifier le gain :** un prototype jetable, hors code de production, comparant un seul module métier pertinent (inventaire/équipement en premier) avec le modèle LITD : mêmes règles, mêmes scénarios contractuels, temps d’adaptation mesuré, code et tests nécessaires, puis contrôle de réversibilité. En parallèle, isoler la source des fuites headless et effectuer une recette visuelle et Windows si l’évaluation pratique le justifie. Aucun de ces travaux n’est réalisé dans cette phase.
+**Prochaine priorité pour quantifier le gain :** un prototype jetable, hors code de production, comparant un seul module métier pertinent (inventaire/équipement en premier) avec le modèle LITD : mêmes règles, mêmes scénarios contractuels, temps d’adaptation mesuré, code et tests nécessaires, puis contrôle de réversibilité. La source du lot de trois nœuds de pêche est maintenant isolée et corrigée dans une copie de travail ; il reste à attribuer les avertissements ObjectDB/RID distincts du runner. Une recette visuelle et Windows reste à effectuer si l’évaluation pratique le justifie.
 
 **Aucune modification de gameplay, intégration dans le projet, mise à jour de `main`, PR, fusion ou migration n’a été effectuée.**
 
 ## État et suivi
 
 - **Chantier actuel — qualification Hollowbrook : 🟡 À CONSOLIDER.**
-- **Avancement du chantier actuel : 80 % (estimation)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à quantifier le gain par prototype LITD, analyser les fuites, vérifier visuellement et tester Windows.
+- **Avancement du chantier actuel : 80 % (estimation)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à quantifier le gain par prototype LITD, attribuer les avertissements de fermeture résiduels, vérifier visuellement et tester Windows.
 - **Avancement du projet LITD global : À évaluer** — cette étude isolée ne mesure pas l’avancement total du jeu.
 - **Blocages :** aucun pour la phase d’étude documentaire/exécution. Les preuves de Windows, rendu, performance, session jouable humaine, intégration et gain en temps restent absentes.
 - **Risques résiduels :** avertissements de fermeture Godot non diagnostiqués ; absence de test Windows/graphique ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
