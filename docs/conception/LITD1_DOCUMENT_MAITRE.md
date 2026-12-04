@@ -4218,6 +4218,19 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 
 ---
 
+## GAMEPLAY-LAB-01 — État après fusion (2026-12-03)
+
+- **Fusion vérifiée :** PR #682 fusionnée dans `main` le 3 décembre 2026 ; commit de fusion `c257be2b865aff4a01dc02538a7d90f46be3112a`. Les entrées historiques antérieures qui indiquent « PR ouverte/non fusionnée » décrivent leur état au moment de leur rédaction ; cette présente entrée est l'état courant.
+- **Preuve CI distante :** run `LAB-CHECK` 47065545388, job 144111491159, sur la référence de test de fusion de la PR avant la fusion. Le journal confirme `LAB_INTEGRITY_OK`, 17/17 empreintes historiques, `LAB_BASELINE_OK 28/28`, `LAB_UNITTESTS_OK 77/77`, installation avec hashes réussie et aucun avis de vulnérabilité connu signalé par pip-audit. Aucun run `LAB-CHECK` distinct sur le commit de fusion n'est enregistré ici.
+- **Portée :** intégrité du laboratoire, dépendances épinglées et tests unitaires/fixtures sous Linux et Python 3.13. Cela ne valide pas l'ensemble du corpus historique, la recette dans Godot, Windows, le confinement système, ni les scénarios COM-BENCH T01–T12.
+- **Prochaine étape :** rendre T01–T12 exécutables et comparables avec les entrées, graines, états initiaux, métriques, invariants et critères de défaillance définis et versionnés. Les manques par scénario sont listés dans `gameplay_lab/registry/com-bench-contract.md`. Les paramètres de candidats restent des hypothèses; aucun candidat ni changement de règle gameplay n'est adopté.
+- **Méthode :** les tests métamorphiques peuvent vérifier des relations de cohérence d'un modèle de simulation, mais ne prouvent pas à eux seuls sa fidélité au gameplay attendu. Référence primaire : Raunak et Olsen (NIST/IEEE, 2021), https://doi.org/10.1109/MET52542.2021.00015.
+
+**Statut du chantier GAMEPLAY-LAB-01 : 🟡 À CONSOLIDER.** L'infrastructure est intégrée ; l'expérimentation T01–T12 et les validations multiplateformes restent ouvertes. Aucun pourcentage chiffré n'est établi, faute de critères de pondération validés.
+
+
+---
+
 ## GAMEPLAY-LAB-01 — synthetic AFF test kernel (2026-12-03)
 
 - **Scope:** isolated unit-level harness for selected AFF invariants T01–T03; no gameplay balance values adopted, no Godot or SaveManager changes, no candidate scoring, and no experimental scenario enabled.
@@ -4228,3 +4241,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 - **Local verification:** 5/5 new unittest fixtures passed on Python 3.12.16; `py_compile` passed.
 - **Test-value boundary:** fixture durations, intensities, stack cap, and sub-threshold reduction are synthetic harness inputs, not canonical game parameters. The potency threshold and reduction curve remain unresolved.
 - **Remaining:** review the meaning and coverage of the invariants before any balance values or gameplay campaign are introduced. Keep COM-BENCH disabled, preserve historical sources, and do not merge without the required human review.
+
+
+### LAB-CHECK — clôture vérifiée (2026-12-04)
+Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01dc02538a7d90f46be3112a`. Run manuel https://github.com/Henolos/litd/actions/runs/47175971666, job 144501787734 : succès, 17/17 empreintes, 28/28 baseline, 77/77 tests (1,616 s), audit et installation réussis. PR #683 fermée sans fusion. Les entrées antérieures décrivent leur état historique. Consolidation documentaire #686/#687 sans changement de règles ni activation COM-BENCH. Avant de proposer les prochains choix, effectuer une recherche Internet pertinente et présenter les sources consultées.
