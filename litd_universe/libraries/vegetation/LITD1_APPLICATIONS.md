@@ -40,3 +40,10 @@
 - [LITD — document maître](../../../docs/conception/LITD1_DOCUMENT_MAITRE.md) : cadrage et état des décisions LITD 1.
 
 Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_ONLY` dans ce lot ; aucun fichier tiers n’est importé et aucun droit de production n’est déduit. Les sources éclairent les principes ; les applications ci-dessus sont des propositions LITD, non des résultats démontrés. Revalider sur changement du canon pertinent, de la version de l’outil, de la référence ou des résultats d’un premier essai. Pour les pratiques vivantes et les objets sensibles, vérifier aussi les conditions propres à la communauté et ne pas assimiler visibilité publique et permission de réemploi.
+
+## Structures, Cycle visuel et Production : études de détail
+
+- [VEG-01 Structures](ETUDE_STRUCTURES_VEGETALES.md) : synthèse et 17 études. Différence entre strates, port, support et ancrage.
+- [VEG-03 Cycle visuel](ETUDE_CYCLE_VISUEL.md) : synthèse et 8 études. Distingue les indices de scène des processus et permissions de jeu.
+- [VEG-05 Production](ETUDE_PRODUCTION_COMMUNAUTES.md) : synthèse et étude de composition par rôles et communauté en décor.
+- Couverture : 3/5 thèmes et 26/48 entrées d’index. Adaptations, Champignons/lichens et compléments restent à couvrir. Aucun essai en jeu.
