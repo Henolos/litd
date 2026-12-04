@@ -1773,3 +1773,6 @@ Ajout demandé par le responsable du projet le 3 décembre 2026. À traiter dans
 - `AGD-15` : Extensions et outils de développement — à étudier
 
 Sources de départ : [Godot Asset Library](https://godotengine.org/asset-library/asset), documentation officielle, dépôts des auteurs et catalogues commerciaux. Pour chaque candidat : URL, version, compatibilité, licence et droits commerciaux, prix, maintenance, dépendances, sécurité, fonctionnalités, limites, coût d’adaptation et comparaison avec l’existant LITD. Distinguer documentation, essai et validation. Réutiliser les tests existants ; aucun nouveau laboratoire, achat ou intégration sans nécessité démontrée et autorisation applicable. Priorité au combat et aux blocages de production. Les 15 sous-thèmes supplémentaires ne sont pas comptés comme études réalisées.
+
+## Renvoi technique — frameworks (2026-12-04)
+Les études transversales AGD disposent d'un index complémentaire [FRW-01 à FRW-20](frameworks/README.md), PR #688. Inventaire documentaire, sans qualification ni modification du périmètre des 19 bibliothèques. Les licences, versions et dépendances restent à consolider.
