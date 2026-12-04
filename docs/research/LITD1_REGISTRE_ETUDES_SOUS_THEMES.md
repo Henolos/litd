@@ -19,7 +19,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 60 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 48 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
-| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 40 |
+| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 50 |
 | VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
 | OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
 | SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **274** |
+| **Total** | **19** | **83** | **1 037** | **284** |
 
 ## Suivi séparé des thèmes principaux
 
-**21/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **274/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**22/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-04 Créature fantastique](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_CREATURES_FANTASTIQUES.md) couvre ses 10 sous-thèmes d’index. L’index Anatomie est couvert ; les compléments des autres documents restent à traiter. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **284/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -1070,16 +1070,27 @@ Le [bilan de recoupement](../../litd_universe/libraries/vegetation/BILAN_RECONCI
 
 [Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `ANA-04-01` : Soutien
-- `ANA-04-02` : articulations
-- `ANA-04-03` : muscles moteurs
-- `ANA-04-04` : apport énergétique
-- `ANA-04-05` : respiration
-- `ANA-04-06` : circulation
-- `ANA-04-07` : thermorégulation
-- `ANA-04-08` : sens
-- `ANA-04-09` : reproduction
-- `ANA-04-10` : contraintes de masse
+- `ANA-04-01` : Soutien · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_SOUTIEN_CREATURE.md)
+- `ANA-04-02` : articulations · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_ARTICULATIONS_CREATURE.md)
+- `ANA-04-03` : muscles moteurs · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_MUSCLES_MOTEURS_CREATURE.md)
+- `ANA-04-04` : apport énergétique · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_APPORT_ENERGETIQUE_CREATURE.md)
+- `ANA-04-05` : respiration · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_RESPIRATION_CREATURE.md)
+- `ANA-04-06` : circulation · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_CIRCULATION_CREATURE.md)
+- `ANA-04-07` : thermorégulation · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_THERMOREGULATION_CREATURE.md)
+- `ANA-04-08` : sens · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_SENS_CREATURE.md)
+- `ANA-04-09` : reproduction · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_REPRODUCTION_CREATURE.md)
+- `ANA-04-10` : contraintes de masse · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_CONTRAINTES_MASSE_CREATURE.md)
+
+### Réconciliation des autres documents : Anatomie (repérage initial)
+
+La [notice](../../litd_universe/libraries/anatomy/README.md), le [catalogue](../../litd_universe/libraries/anatomy/CATALOG_V1.md) et les [références initiales](../../litd_universe/libraries/anatomy/SEED_REFERENCES.md) ont été relus. Ce repérage ne compte aucune étude supplémentaire comme terminée :
+
+- Notice et catalogue : distinguer repères du centre de masse, équilibre et amplitude, pieds et visage, répartition axial/appendiculaire, étapes de vie, cicatrices et déformations de forme. Conserver les règles de diversité et de droits, qui ne sont pas des sujets d’index.
+- Locomotion et fonctions : recouper marche, course, réception/chute, port de charge, leviers et variations de mouvement. Rattacher les équivalences déjà traitées et isoler le transfert visuel autorisé sans technique de frappe opérationnelle ni changement de gameplay.
+- Catalogue et références initiales : comparer les cas situés des félins, canidés, ongulés, oiseaux, chauves-souris, serpents, crocodiliens, poissons, céphalopodes, arthropodes et échinodermes ainsi que les amphibiens du catalogue. Renvoyer l’entrée Humain aux études existantes en l’absence de question nouvelle. Ne pas compter deux fois une structure déjà étudiée faute de nouveau problème LITD.
+
+Le chiffrage des compléments sera arrêté à partir des questions distinctes et du recoupement des équivalences, indépendamment des 50 entrées d’index.
+
 
 ## VET · clothing_armor
 
