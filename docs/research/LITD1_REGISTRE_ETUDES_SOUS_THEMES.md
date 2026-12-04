@@ -811,7 +811,7 @@ Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_unive
 
 ### Réconciliation des autres documents Environnements
 
-Passe du 4 décembre 2026 sur la révision `9a7711e` : [notice](../../litd_universe/libraries/environments/README.md), [catalogue](../../litd_universe/libraries/environments/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/environments/SEED_REFERENCES.md) rapprochés des 60 occurrences de l’index. **50 candidats hors index**, dont **21 études rédigées**. Ce sont des questions documentaires distinctes ou composées, non un total définitif de sujets uniques. Un rapprochement ne vaut ni équivalence ni qualification. [Périmètre et équivalences déjà justifiées](../../litd_universe/libraries/environments/BILAN_RECONCILIATION_ENVIRONNEMENTS.md). Aucun essai exécuté.
+Passe du 4 décembre 2026 sur la révision `9a7711e` : [notice](../../litd_universe/libraries/environments/README.md), [catalogue](../../litd_universe/libraries/environments/CATALOG_V1.md) et [références initiales](../../litd_universe/libraries/environments/SEED_REFERENCES.md) rapprochés des 60 occurrences de l’index. **50 candidats hors index**, tous reliés à une étude de détail rédigée. Ce sont des questions documentaires distinctes ou composées, non un total définitif de sujets uniques. Un rapprochement ne vaut ni équivalence ni qualification. [Périmètre et équivalences déjà justifiées](../../litd_universe/libraries/environments/BILAN_RECONCILIATION_ENVIRONNEMENTS.md). Aucun essai exécuté.
 
 - `ENV-C01` : Toundra et pergélisol · catalogue, références initiales · rapprochement ENV-01-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_TOUNDRA_PERGELISOL.md).
 - `ENV-C02` : Taïga circumboréale · catalogue, références initiales · rapprochement ENV-01-02 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_TAIGA.md).
@@ -834,35 +834,35 @@ Passe du 4 décembre 2026 sur la révision `9a7711e` : [notice](../../litd_unive
 - `ENV-C19` : Cascade · catalogue · rapprochement ENV-03-02, ENV-03-03 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_CASCADE.md).
 - `ENV-C20` : Littoral rocheux · catalogue · rapprochement ENV-02-05, ENV-02-14 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_LITTORAL_ROCHEUX.md).
 - `ENV-C21` : Plage · catalogue · rapprochement ENV-02-14 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_PLAGE.md).
-- `ENV-C22` : Haute mer (milieu au large) · catalogue · rapprochement ENV-03-12 · à étudier.
-- `ENV-C23` : Abysses : pression et bioluminescence comme indices de milieu · références initiales · rapprochement ENV-03-13 · à étudier.
-- `ENV-C24` : Grottes calcaires : concrétions, ruissellement et faune · catalogue, références initiales · rapprochement ENV-02-09, ENV-04-01 · à étudier.
-- `ENV-C25` : Cavernes noyées · catalogue · rapprochement ENV-04-01, ENV-04-07 · à étudier.
-- `ENV-C26` : Réseaux karstiques (continuité et limites) · catalogue · rapprochement ENV-02-09, ENV-04-01 · à étudier.
-- `ENV-C27` : Zones et poches géothermales · catalogue, références initiales · rapprochement ENV-02-10, ENV-04-01 · à étudier.
-- `ENV-C28` : Ville dense (morphologie et lisibilité) · catalogue · rapprochement ENV-05-01 · à étudier.
-- `ENV-C29` : Cimetière · catalogue · rapprochement ENV-05-12, ENV-05-13 · à étudier.
-- `ENV-C30` : Sanctuaire · catalogue · rapprochement ENV-05-01, ENV-05-13 · à étudier.
-- `ENV-C31` : Champ abandonné et paysage agricole délaissé · notice, catalogue · rapprochement ENV-05-05, ENV-05-12 · à étudier.
-- `ENV-C32` : Friche urbaine (reprise et discontinuités) · notice, catalogue · rapprochement ENV-05-01, ENV-05-12 · à étudier.
-- `ENV-C33` : Brouillard · catalogue, références initiales · rapprochement ENV-01-08, ENV-03-12 · à étudier.
-- `ENV-C34` : Pluie · catalogue · rapprochement ENV-01-03, ENV-01-07 · à étudier.
-- `ENV-C35` : Neige · catalogue, références initiales · rapprochement ENV-01-01, ENV-01-09 · à étudier.
-- `ENV-C36` : Gel · catalogue, références initiales · rapprochement ENV-01-01, ENV-02-12 · à étudier.
-- `ENV-C37` : Sécheresse · catalogue · rapprochement ENV-01-04, ENV-01-05 · à étudier.
-- `ENV-C38` : Poussière et poussière en suspension · catalogue · rapprochement ENV-01-05, ENV-02-08 · à étudier.
-- `ENV-C39` : Tempête · catalogue · rapprochement ENV-01-03, ENV-02-14 · à étudier.
-- `ENV-C40` : Incendie et terres brûlées · notice, catalogue, références initiales · rapprochement ENV-01-02, ENV-01-04 · à étudier.
-- `ENV-C41` : Inondation · catalogue · rapprochement ENV-03-03, ENV-03-06 · à étudier.
-- `ENV-C42` : Éboulement · catalogue · rapprochement ENV-02-05, ENV-04-02 · à étudier.
-- `ENV-C43` : Marée · catalogue, références initiales · rapprochement ENV-02-14, ENV-03-08 · à étudier.
-- `ENV-C44` : Éruption, cendres et panache · catalogue, références initiales · rapprochement ENV-02-10, ENV-02-11 · à étudier.
-- `ENV-C45` : Lisibilité de navigation : visibilité, points de repère et verticalité · notice, catalogue · rapprochement ENV-02-01 à ENV-02-16 · à étudier.
-- `ENV-C46` : Grille sensorielle de biome : sol, lumière, acoustique et ambiance · notice, catalogue · rapprochement ENV-01-01 à ENV-01-09 · à étudier.
-- `ENV-C47` : Reprise végétale, densité et écologie après occupation ou perturbation · notice, catalogue · rapprochement ENV-05-12, ENV-05-13 · à étudier.
-- `ENV-C48` : Danger et déplacements : lecture visuelle distincte de la règle · notice, catalogue · rapprochement ENV-02-05, ENV-03-06, ENV-04-02 · à étudier.
-- `ENV-C49` : Faune et ressources comme indices de biome, pas comme promesses d’interaction · notice (écologie), catalogue, références initiales · rapprochement ENV-03-08, ENV-04-01 · à étudier.
-- `ENV-C50` : Saison comme état de référence, distincte de la météo d’une scène · notice, catalogue, références initiales · rapprochement ENV-01-01 à ENV-01-09 · à étudier.
+- `ENV-C22` : Haute mer (milieu au large) · catalogue · rapprochement ENV-03-12 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_HAUTE_MER.md).
+- `ENV-C23` : Abysses : pression et bioluminescence comme indices de milieu · références initiales · rapprochement ENV-03-13 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_ABYSSES_PRESSION_LUMIERE.md).
+- `ENV-C24` : Grottes calcaires : concrétions, ruissellement et faune · catalogue, références initiales · rapprochement ENV-02-09, ENV-04-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_GROTTES_CALCAIRES.md).
+- `ENV-C25` : Cavernes noyées · catalogue · rapprochement ENV-04-01, ENV-04-07 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_CAVERNES_NOYEES.md).
+- `ENV-C26` : Réseaux karstiques (continuité et limites) · catalogue · rapprochement ENV-02-09, ENV-04-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_RESEAUX_KARSTIQUES.md).
+- `ENV-C27` : Zones et poches géothermales · catalogue, références initiales · rapprochement ENV-02-10, ENV-04-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_GEOTHERMIE.md).
+- `ENV-C28` : Ville dense (morphologie et lisibilité) · catalogue · rapprochement ENV-05-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_VILLE_DENSE.md).
+- `ENV-C29` : Cimetière · catalogue · rapprochement ENV-05-12, ENV-05-13 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_CIMETIERE.md).
+- `ENV-C30` : Sanctuaire · catalogue · rapprochement ENV-05-01, ENV-05-13 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_SANCTUAIRE.md).
+- `ENV-C31` : Champ abandonné et paysage agricole délaissé · notice, catalogue · rapprochement ENV-05-05, ENV-05-12 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_CHAMP_ABANDONNE.md).
+- `ENV-C32` : Friche urbaine (reprise et discontinuités) · notice, catalogue · rapprochement ENV-05-01, ENV-05-12 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_FRICHE_URBAINE.md).
+- `ENV-C33` : Brouillard · catalogue, références initiales · rapprochement ENV-01-08, ENV-03-12 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_BROUILLARD.md).
+- `ENV-C34` : Pluie · catalogue · rapprochement ENV-01-03, ENV-01-07 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_PLUIE.md).
+- `ENV-C35` : Neige · catalogue, références initiales · rapprochement ENV-01-01, ENV-01-09 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_NEIGE.md).
+- `ENV-C36` : Gel · catalogue, références initiales · rapprochement ENV-01-01, ENV-02-12 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_GEL_AMBIANCE.md).
+- `ENV-C37` : Sécheresse · catalogue · rapprochement ENV-01-04, ENV-01-05 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_SECHERESSE.md).
+- `ENV-C38` : Poussière et poussière en suspension · catalogue · rapprochement ENV-01-05, ENV-02-08 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_POUSSIERE_AIR.md).
+- `ENV-C39` : Tempête · catalogue · rapprochement ENV-01-03, ENV-02-14 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_TEMPETE_AMBIANCE.md).
+- `ENV-C40` : Incendie et terres brûlées · notice, catalogue, références initiales · rapprochement ENV-01-02, ENV-01-04 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_INCENDIE_TERRES_BRULEES.md).
+- `ENV-C41` : Inondation · catalogue · rapprochement ENV-03-03, ENV-03-06 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_INONDATION_DECOR.md).
+- `ENV-C42` : Éboulement · catalogue · rapprochement ENV-02-05, ENV-04-02 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_EBOULEMENT.md).
+- `ENV-C43` : Marée · catalogue, références initiales · rapprochement ENV-02-14, ENV-03-08 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_MAREE_LITTORAL.md).
+- `ENV-C44` : Éruption, cendres et panache · catalogue, références initiales · rapprochement ENV-02-10, ENV-02-11 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_ERUPTION_CENDRES.md).
+- `ENV-C45` : Lisibilité de navigation : visibilité, points de repère et verticalité · notice, catalogue · rapprochement ENV-02-01 à ENV-02-16 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_REPERES_NAVIGATION.md).
+- `ENV-C46` : Grille sensorielle de biome : sol, lumière, acoustique et ambiance · notice, catalogue · rapprochement ENV-01-01 à ENV-01-09 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_GRILLE_SENSORIELLE.md).
+- `ENV-C47` : Reprise végétale, densité et écologie après occupation ou perturbation · notice, catalogue · rapprochement ENV-05-12, ENV-05-13 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_REPRISE_VEGETALE.md).
+- `ENV-C48` : Danger et déplacements : lecture visuelle distincte de la règle · notice, catalogue · rapprochement ENV-02-05, ENV-03-06, ENV-04-02 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_DANGER_DEPLACEMENTS.md).
+- `ENV-C49` : Faune et ressources comme indices de biome, pas comme promesses d’interaction · notice (écologie), catalogue, références initiales · rapprochement ENV-03-08, ENV-04-01 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_FAUNE_RESSOURCES_INDICES.md).
+- `ENV-C50` : Saison comme état de référence, distincte de la météo d’une scène · notice, catalogue, références initiales · rapprochement ENV-01-01 à ENV-01-09 · [étude complémentaire rédigée](../../litd_universe/libraries/environments/ETUDE_COMPLEMENT_SAISON_METEO.md).
 
 ## VEG · vegetation
 

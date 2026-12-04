@@ -69,3 +69,5 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 ## Compléments de la notice, du catalogue et des références
 
 - [Recoupement des compléments](BILAN_RECONCILIATION_ENVIRONNEMENTS.md) : 50 candidats séparés de l’index, 21 études rédigées. Premier lot : biomes terrestres, formes régionales, torrents et interfaces littorales. 29 compléments ouverts ; couverture de l’index inchangée, sans essai en jeu.
+
+- Deuxième passe hors index : 29 études, couvrant large, sous-sol, occupation, phénomènes et axes transversaux. [Bilan de couverture](BILAN_RECONCILIATION_ENVIRONNEMENTS.md) : **50/50 compléments, 5/5 thèmes et 60/60 entrées d’index** documentés sur ce corpus. Aucun essai en jeu.

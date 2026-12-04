@@ -1,6 +1,6 @@
 # Environnements : recoupement des compléments hors index
 
-**Date :** 4 décembre 2026. **Point de départ :** `9a7711e`. **Statut :** recoupement documentaire effectué ; études de détail en cours. **Confiance :** élevée sur les mentions directement relevées dans ces trois versions ; moyenne sur le regroupement sémantique, révisable. **Utilité :** clarifier les repères et la cohérence des biomes sans ouvrir de nouvelles mécaniques ni recopier des paysages connus.
+**Date :** 4 décembre 2026. **Point de départ :** `9a7711e`. **Statut :** recoupement documentaire effectué ; périmètre recensé couvert par les études de détail ; aucune validation expérimentale. **Confiance :** élevée sur les mentions directement relevées dans ces trois versions ; moyenne sur le regroupement sémantique, révisable. **Utilité :** clarifier les repères et la cohérence des biomes sans ouvrir de nouvelles mécaniques ni recopier des paysages connus.
 
 ## Démarche
 
@@ -17,6 +17,14 @@ Lire ensemble [notice](README.md), [catalogue](CATALOG_V1.md), [références ini
 
 Les 21 études distinguent climat et couvert (toundra, taïga, forêts, savane, prairie, steppe, maquis, déserts), forme et géographie située (plateaux, vallées, karsts, champs de lave et salars) et formes de bord ou de flux (torrent, cascade et rive). Les références de l’USGS, du NPS, de la NASA, de NOAA et de l’UNESCO sont conservées comme corpus et non comme plans à reproduire. Le cas du karst reste deux études de portée distincte : l’index décrit le processus et sa lecture générale, le complément compare contexte continental et côtier. Même distinction pour le climat aride et l’erg : champ de dunes n’est pas synonyme de désert.
 
-**Décompte :** 21/50 compléments recensés étudiés ; 29 restent à traiter. Les **5 thèmes et 60 entrées d’index** sont déjà documentés. Les compteurs généraux d’index restent **13/83 synthèses et 188/1 037 sous-thèmes**. Tout le périmètre supplémentaire reste `REFERENCE_ONLY`, sans essai en jeu ni décision de production.
+**Décompte :** 50/50 compléments recensés étudiés à l’issue du deuxième lot. Les **5 thèmes et 60 entrées d’index** sont déjà documentés. Les compteurs généraux d’index restent **13/83 synthèses et 188/1 037 sous-thèmes**. Tout le périmètre supplémentaire reste `REFERENCE_ONLY`, sans essai en jeu ni décision de production.
 
-Prochaine passe : milieux au large et cavités, lieux transformés, puis phénomènes et critères transversaux. Revalider sur évolution du corpus, de l’échelle de lecture ou première preuve d’expérience.
+Revalider sur évolution du corpus, de l’échelle de lecture ou première preuve d’expérience.
+
+## Deuxième passe et bilan de couverture (4 décembre 2026)
+
+- **Large et sous-sol (ENV-C22 à C27).** Pression, lumière, eau souterraine, vides et relief sont des variables distinctes. Ni un halo, ni une nappe, ni la présence de plusieurs cavités n'autorise une déduction automatique d'accès. Les cas du NPS, de NOAA et de l’USGS éclairent des différences et ne sont ni cartes à copier ni conseils de visite.
+- **Occupation et mémoire (ENV-C28 à C32).** Clarifier la voie fonctionnelle dans les tissus denses. Distinguer traces d’activité, vacance et occupation ultérieure. Les cas patrimoniaux chinois et agricoles restent situés ; pas de reprise de plans, de rites ni d’inscriptions.
+- **Phénomènes et lecture transversale (ENV-C33 à C50).** Distinguer climat et événement, trace et processus, ambiance et signal de navigation. Un bruit, une présence animale ou une ressource apparente ne crée pas une mécanique. La comparaison proposée conserve la topologie canonique et recherche de faux accès, de faux dangers et des indices qui ne survivent pas à la taille jouée.
+
+Il y a désormais **5 synthèses / 5 rubriques**, **60 études / 60 entrées d’index**, **50 études / 50 compléments** de la notice, des références initiales et du catalogue sur les versions inspectées. Ces deux décomptes restent séparés : ils couvrent des occurrences documentaires, pas une nomenclature définitive de phénomènes distincts. Aucune validation humaine, campagne expérimentale ou importation n’est impliquée. Une version différente d’une référence déclenche un recoupement ciblé, pas la réouverture des fiches intactes.

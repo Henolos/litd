@@ -4294,3 +4294,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : compléments d’Environnements (2026-12-04)
 
 - [Recoupement](../../litd_universe/libraries/environments/BILAN_RECONCILIATION_ENVIRONNEMENTS.md) de la notice, du catalogue et des références initiales : 50 candidats hors index recensés, 21 étudiés. Les comparaisons distinguent climat, couvert et topographie, et les sites patrimoniaux restent des cas situés. 29 compléments restent à examiner. Compteurs d’index inchangés : 5/5 thèmes et 60/60 entrées pour Environnements, 13/83 thèmes et 188/1 037 entrées tous domaines. Aucun essai exécuté, aucun actif importé, aucune décision ni règle du jeu modifiée.
+
+### Bibliothèques LITD : couverture du corpus Environnements (2026-12-04)
+
+- [Bilan de réconciliation Environnements](../../litd_universe/libraries/environments/BILAN_RECONCILIATION_ENVIRONNEMENTS.md) : 29 nouvelles études sur le large, les cavités, l’occupation et la lisibilité des phénomènes. Le corpus inspecté atteint 5/5 thèmes, 60/60 entrées d’index et 50/50 compléments hors index. Les comparaisons distinguent repères, états de décor et accès réels sans mécanique nouvelle. Aucune mise à l’épreuve en jeu, aucun actif importé, aucune décision de production. Les compteurs généraux d’index restent 13/83 thèmes et 188/1 037 sous-thèmes. Prochain chantier proposé : Végétation, en réutilisant les limites et le contexte des biomes d’Environnements.
