@@ -1789,3 +1789,6 @@ Sources de départ : [Godot Asset Library](https://godotengine.org/asset-library
 
 ## Renvoi technique — frameworks (2026-12-04)
 Les études transversales AGD disposent d'un index complémentaire [FRW-01 à FRW-20](frameworks/README.md), PR #688. Inventaire documentaire, sans qualification ni modification du périmètre des 19 bibliothèques. Les licences, versions et dépendances restent à consolider.
+
+### Clôture de présélection technique — 2026-12-04
+[Index consolidé des 12 documents](frameworks/README.md), [sélection conditionnelle](frameworks/SELECTION_CANDIDATS_LITD.md). Présélection documentaire close, non qualification exhaustive AGD/FRW ; dépendances et licences restantes conditionnent uniquement les adoptions pertinentes. Compteurs des 19 bibliothèques inchangés. Recherche Internet avant prochain choix.
