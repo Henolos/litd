@@ -54,3 +54,9 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - [ENV-01 Climat](ETUDE_CLIMATS.md) : synthèse et neuf études. Compare saisonnalité, humidité, climat et topographie sans modifier les règles du jeu.
 - [ENV-02 Relief](ETUDE_RELIEFS.md) : synthèse et seize études, dont karst et gorge déjà rédigés. Compare forme, origine et circulation sans nouvelle liaison.
 - Couverture d’index de la bibliothèque : 2/5 thèmes et 25/60 occurrences étudiés. Eau, Sous-sol, Anthropisation et le recoupement des compléments restent ouverts. Aucun essai exécuté.
+
+## Eau et Sous-sol : études de détail
+
+- [ENV-03 Eau](ETUDE_EAU_ENVIRONNEMENTS.md) : synthèse et treize études. Distinction du cycle, de la continuité d’interface et des accès jouables.
+- [ENV-04 Sous-sol](ETUDE_SOUS_SOL.md) : synthèse et huit études. Distinction de la section visible, de la genèse et des connexions de donjon, sans nouvelle liaison.
+- Couverture d’index de la bibliothèque : 4/5 thèmes et 46/60 entrées documentés. Anthropisation et recoupement des compléments restent à couvrir. Aucun essai en jeu.

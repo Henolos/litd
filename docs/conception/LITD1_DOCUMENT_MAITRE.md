@@ -4282,3 +4282,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : climats et reliefs de l’exploration (2026-12-04)
 
 - [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md) et [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md) : deux synthèses et 23 nouvelles études, ajoutées aux études conservées de gorge et de karst. Les comparaisons distinguent climat et météo, forme et possibilité de déplacement ; les épreuves proposées maintiennent la topologie et les accès de LITD. Environnements : 2/5 thèmes et 25/60 sous-thèmes d’index. [Registre général](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 10/83 et 153/1 037. Aucun essai, actif importé ou changement de règles. Eau, Sous-sol, Anthropisation et les compléments restent à couvrir.
+
+### Bibliothèques LITD : eau et sous-sol de l’exploration (2026-12-04)
+
+- [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md) et [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) : deux synthèses et 21 nouvelles études. Les comparaisons distinguent flux et accès, et volume, origine et circulation des cavités. Les épreuves proposées maintiennent la topologie canonique. Environnements atteint 4/5 thèmes et 46/60 entrées d’index ; [registre général](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 12/83 thèmes et 174/1 037 sous-thèmes. Aucun essai exécuté, actif importé ou changement de règles. Anthropisation et compléments restent ouverts.
