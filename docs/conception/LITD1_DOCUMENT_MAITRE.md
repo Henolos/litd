@@ -4354,3 +4354,6 @@ Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01
 
 ## Référence documentaire complémentaire — frameworks (2026-12-04)
 Bibliothèque technique : [docs/research/frameworks/README.md](../research/frameworks/README.md), PR #688. Vingt domaines recensés, études complémentaires enregistrées ; aucune adoption technique déduite. Qualification Hollowbrook distincte, SQLite et générateurs propres préservés. Avant tout choix ultérieur, rechercher sur Internet et présenter les sources. Ce renvoi ne modifie aucune décision de conception.
+
+### Clôture de la présélection documentaire frameworks — 2026-12-04
+[Index consolidé](../research/frameworks/README.md) et [sélection conditionnelle](../research/frameworks/SELECTION_CANDIDATS_LITD.md), PR #688. Réconciliation ciblée V8.1–8.3, sac commun/forge, factions et simulation hybride : exigences conservées, aucune conformité des kits présumée. Présélection close, qualification et décision moteur distinctes, suspendues aux preuves Hollowbrook/ORK. SQLite, générateurs et ART-2D conservés. Ne pas rouvrir sans lacune bloquante ou preuve nouvelle ; rechercher Internet avant prochain choix. Aucun changement de règle ni fusion.
