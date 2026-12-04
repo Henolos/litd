@@ -1,7 +1,7 @@
 # Addendum — qualification de Hollowbrook 2.5D 1.9.0 (2026-12-04)
 
 **État : 🟡 À CONSOLIDER — qualification initiale effectuée, intégration non décidée.**  
-**Branche d’étude isolée :** `research/hollowbrook-qualification-2026-12-04`, créée depuis `main` au commit `0554905bcfe6b9072be12d33876420ebabd30773`. Aucun changement à `main`, aucune PR créée et aucune fusion effectuée.
+**Branche d’étude isolée :** `research/hollowbrook-qualification-2026-12-04`, créée depuis `main` au commit `0554905bcfe6b9072be12d33876420ebabd30773`. PR dédiée [#692](https://github.com/Henolos/litd/pull/692), ouverte en brouillon ; aucun changement à `main` et aucune fusion effectuée.
 
 - Archive gratuite officielle `rpg-template-25d-godot-full-1.9.0.zip`, 24 665 300 octets, originale préservée séparément. SHA-256 : `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`. ZIP sain : 1 965 entrées, 1 875 fichiers, aucun chemin dangereux, doublon, lien symbolique ou fichier chiffré.
 - Godot 4.7.2 stable officiel (`ed1daf0bf`) déjà installé dans l’environnement isolé. Import headless sans erreur, code retour 0. Le manifeste SHA-256 après import et après test ne montre aucun fichier source modifié, manquant ni ajouté hors cache `.godot`.
