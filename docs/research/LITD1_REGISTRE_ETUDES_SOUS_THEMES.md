@@ -20,7 +20,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 48 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
 | ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 50 |
-| VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 18 |
+| VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 42 |
 | OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
 | SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
 | ANI | [animation_movement](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 58 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **360** |
+| **Total** | **19** | **83** | **1 037** | **384** |
 
 ## Suivi séparé des thèmes principaux
 
-**29/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-04 Créature fantastique](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_CREATURES_FANTASTIQUES.md) couvre ses 10 sous-thèmes d’index. Anatomie réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/anatomy/BILAN_RECONCILIATION_ANATOMIE.md), hors compteurs d’index. [ANI-01 États humains](../../litd_universe/libraries/animation_movement/ETUDE_ETATS_HUMAINS_ANIMATION.md) et [ANI-05 Animation LITD](../../litd_universe/libraries/animation_movement/ETUDE_PRINCIPES_ANIMATION_LITD.md) constituent les deux premières synthèses pour Animations et mouvements (19/58 sous-thèmes d’index). [ANI-02 Actions](../../litd_universe/libraries/animation_movement/ETUDE_ACTIONS_ANIMATION.md) couvre ses 19 sous-thèmes d’index. [ANI-03 Combat](../../litd_universe/libraries/animation_movement/ETUDE_PRESENTATION_COMBAT_ANIMATION.md) et [ANI-04 Non-humain](../../litd_universe/libraries/animation_movement/ETUDE_ANIMATIONS_NON_HUMAINES.md) couvrent 20 sous-thèmes d’index. Animations et mouvements réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/animation_movement/BILAN_RECONCILIATION_ANIMATIONS.md), hors compteurs d’index. [VET-01 Variables vêtement](../../litd_universe/libraries/clothing_armor/ETUDE_VARIABLES_VETEMENT.md) et [VET-05 Originalité](../../litd_universe/libraries/clothing_armor/ETUDE_ORIGINALITE_VETEMENT_LITD.md) constituent les deux premières synthèses de Vêtements et armures : 18/53 sous-thèmes d’index. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **360/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**31/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-04 Créature fantastique](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_CREATURES_FANTASTIQUES.md) couvre ses 10 sous-thèmes d’index. Anatomie réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/anatomy/BILAN_RECONCILIATION_ANATOMIE.md), hors compteurs d’index. [ANI-01 États humains](../../litd_universe/libraries/animation_movement/ETUDE_ETATS_HUMAINS_ANIMATION.md) et [ANI-05 Animation LITD](../../litd_universe/libraries/animation_movement/ETUDE_PRINCIPES_ANIMATION_LITD.md) constituent les deux premières synthèses pour Animations et mouvements (19/58 sous-thèmes d’index). [ANI-02 Actions](../../litd_universe/libraries/animation_movement/ETUDE_ACTIONS_ANIMATION.md) couvre ses 19 sous-thèmes d’index. [ANI-03 Combat](../../litd_universe/libraries/animation_movement/ETUDE_PRESENTATION_COMBAT_ANIMATION.md) et [ANI-04 Non-humain](../../litd_universe/libraries/animation_movement/ETUDE_ANIMATIONS_NON_HUMAINES.md) couvrent 20 sous-thèmes d’index. Animations et mouvements réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/animation_movement/BILAN_RECONCILIATION_ANIMATIONS.md), hors compteurs d’index. [VET-01 Variables vêtement](../../litd_universe/libraries/clothing_armor/ETUDE_VARIABLES_VETEMENT.md) et [VET-05 Originalité](../../litd_universe/libraries/clothing_armor/ETUDE_ORIGINALITE_VETEMENT_LITD.md) constituent les deux premières synthèses de Vêtements et armures : 18/53 sous-thèmes d’index. [VET-02 Construction](../../litd_universe/libraries/clothing_armor/ETUDE_CONSTRUCTION_VETEMENT.md) et [VET-04 Usure](../../litd_universe/libraries/clothing_armor/ETUDE_USURE_VETEMENT.md) ajoutent 24 sous-thèmes d’index de Vêtements et armures, désormais à 42/53. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **384/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -1111,19 +1111,19 @@ Le [bilan de recoupement](../../litd_universe/libraries/anatomy/BILAN_RECONCILIA
 
 [Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L6).
 
-- `VET-02-01` : Drapé
-- `VET-02-02` : coupe
-- `VET-02-03` : couture
-- `VET-02-04` : laçage
-- `VET-02-05` : nouage
-- `VET-02-06` : boutons historiques
-- `VET-02-07` : broderie
-- `VET-02-08` : matelassage
-- `VET-02-09` : feutre
-- `VET-02-10` : tissage
-- `VET-02-11` : cuir
-- `VET-02-12` : fourrure historique
-- `VET-02-13` : couches
+- `VET-02-01` : Drapé · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_DRAPE_VETEMENT.md)
+- `VET-02-02` : coupe · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_COUPE_VETEMENT.md)
+- `VET-02-03` : couture · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_COUTURE_VETEMENT.md)
+- `VET-02-04` : laçage · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_LACAGE_VETEMENT.md)
+- `VET-02-05` : nouage · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_NOUAGE_VETEMENT.md)
+- `VET-02-06` : boutons historiques · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_BOUTONS_HISTORIQUES_VETEMENT.md)
+- `VET-02-07` : broderie · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_BRODERIE_VETEMENT.md)
+- `VET-02-08` : matelassage · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_MATELASSAGE_VETEMENT.md)
+- `VET-02-09` : feutre · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_FEUTRE_VETEMENT.md)
+- `VET-02-10` : tissage · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_TISSAGE_VETEMENT.md)
+- `VET-02-11` : cuir · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_CUIR_VETEMENT.md)
+- `VET-02-12` : fourrure historique · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_FOURRURE_HISTORIQUE_VETEMENT.md)
+- `VET-02-13` : couches · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_COUCHES_VETEMENT.md)
 
 ### Protection
 
@@ -1145,17 +1145,17 @@ Le [bilan de recoupement](../../litd_universe/libraries/anatomy/BILAN_RECONCILIA
 
 [Rubrique d’origine](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `VET-04-01` : Transpiration
-- `VET-04-02` : pluie
-- `VET-04-03` : boue
-- `VET-04-04` : graisse
-- `VET-04-05` : sang
-- `VET-04-06` : poussière
-- `VET-04-07` : reprise
-- `VET-04-08` : rapiéçage
-- `VET-04-09` : décoloration
-- `VET-04-10` : bords effilochés
-- `VET-04-11` : rouille de contact
+- `VET-04-01` : Transpiration · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_TRANSPIRATION_USURE.md)
+- `VET-04-02` : pluie · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_PLUIE_USURE.md)
+- `VET-04-03` : boue · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_BOUE_USURE.md)
+- `VET-04-04` : graisse · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_GRAISSE_USURE.md)
+- `VET-04-05` : sang · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_SANG_USURE.md)
+- `VET-04-06` : poussière · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_POUSSIERE_USURE.md)
+- `VET-04-07` : reprise · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_REPRISE_USURE.md)
+- `VET-04-08` : rapiéçage · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_RAPIECAGE_USURE.md)
+- `VET-04-09` : décoloration · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_DECOLORATION_USURE.md)
+- `VET-04-10` : bords effilochés · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_BORDS_EFFILOCHES_USURE.md)
+- `VET-04-11` : rouille de contact · [étude rédigée](../../litd_universe/libraries/clothing_armor/ETUDE_ROUILLE_CONTACT_USURE.md)
 
 ### Originalité
 
