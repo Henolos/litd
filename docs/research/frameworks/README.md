@@ -47,3 +47,8 @@ README décrit exploration, dialogues, quêtes, talents, équipements et inventa
 
 ## Reprise
 Prochaine passe : vérifier sources exactes FRW-11/12/13, licences et versions, comparer rig existant et édition tabulaire. Puis approfondir les autres domaines sans répéter la qualification Hollowbrook. Aucun test runtime, audit de dépendances complet ou validation commerciale effectué. Aucun outil nouveau créé.
+
+## Études complémentaires enregistrées
+- [FRW-02 à 08](FRW-02-08_COMBAT_ECONOMIE.md)
+- [FRW-11 à 13](FRW-11-12-13_PERSONNAGES_ANIMATION_CONTENU.md)
+- [FRW-09/10/14–20](FRW-09-10-14-20_SYSTEMES_COMPLEMENTAIRES.md)
