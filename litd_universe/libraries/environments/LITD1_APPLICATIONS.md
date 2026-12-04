@@ -60,3 +60,8 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - [ENV-03 Eau](ETUDE_EAU_ENVIRONNEMENTS.md) : synthèse et treize études. Distinction du cycle, de la continuité d’interface et des accès jouables.
 - [ENV-04 Sous-sol](ETUDE_SOUS_SOL.md) : synthèse et huit études. Distinction de la section visible, de la genèse et des connexions de donjon, sans nouvelle liaison.
 - Couverture d’index de la bibliothèque : 4/5 thèmes et 46/60 entrées documentés. Anthropisation et recoupement des compléments restent à couvrir. Aucun essai en jeu.
+
+## Anthropisation : études de détail
+
+- [ENV-05 Anthropisation](ETUDE_ANTHROPISATION.md) : synthèse et quatorze études, qui distinguent occupation, traces d’usages passés et accès canoniques.
+- Index d’Environnements entièrement couvert : 5/5 thèmes et 60/60 entrées documentés. Les compléments de la notice, des références initiales et du catalogue restent à recouper et étudier. Aucun essai en jeu.

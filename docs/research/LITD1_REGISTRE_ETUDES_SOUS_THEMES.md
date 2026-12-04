@@ -16,7 +16,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 58 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 68 |
-| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 46 |
+| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 60 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
 | ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **174** |
+| **Total** | **19** | **83** | **1 037** | **188** |
 
 ## Suivi séparé des thèmes principaux
 
-**12/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md) et [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) pour Environnements. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **174/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**13/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **188/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -794,20 +794,20 @@ Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_unive
 
 [Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L15).
 
-- `ENV-05-01` : Ville
-- `ENV-05-02` : village
-- `ENV-05-03` : route
-- `ENV-05-04` : pont
-- `ENV-05-05` : ferme
-- `ENV-05-06` : terrasse
-- `ENV-05-07` : canal
-- `ENV-05-08` : digue
-- `ENV-05-09` : port
-- `ENV-05-10` : carrière
-- `ENV-05-11` : mine
-- `ENV-05-12` : friche
-- `ENV-05-13` : ruine
-- `ENV-05-14` : champ de bataille ancien
+- `ENV-05-01` : Ville · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_VILLE.md)
+- `ENV-05-02` : village · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_VILLAGE.md)
+- `ENV-05-03` : route · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_ROUTE.md)
+- `ENV-05-04` : pont · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_PONT.md)
+- `ENV-05-05` : ferme · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_FERME.md)
+- `ENV-05-06` : terrasse · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_TERRASSE.md)
+- `ENV-05-07` : canal · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_CANAL.md)
+- `ENV-05-08` : digue · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_DIGUE.md)
+- `ENV-05-09` : port · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_PORT.md)
+- `ENV-05-10` : carrière · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_CARRIERE.md)
+- `ENV-05-11` : mine · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_MINE.md)
+- `ENV-05-12` : friche · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_FRICHE.md)
+- `ENV-05-13` : ruine · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_RUINE.md)
+- `ENV-05-14` : champ de bataille ancien · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_EMPRISE_CHAMP_BATAILLE_ANCIEN.md)
 
 ## VEG · vegetation
 
