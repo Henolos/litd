@@ -105,7 +105,7 @@ Références officielles consultées : [ORK 4.0.0](https://orkframework.com/rele
 
 **Prochaine priorité pour quantifier le gain :** un prototype jetable, hors code de production, comparant un seul module métier pertinent (inventaire/équipement en premier) avec le modèle LITD : mêmes règles, mêmes scénarios contractuels, temps d’adaptation mesuré, code et tests nécessaires, puis contrôle de réversibilité. La source du lot de trois nœuds de pêche est maintenant isolée et corrigée dans une copie de travail ; il reste à attribuer les avertissements ObjectDB/RID distincts du runner. Une recette visuelle et Windows reste à effectuer si l’évaluation pratique le justifie.
 
-**Aucune modification de gameplay, intégration dans le projet, mise à jour de `main`, PR, fusion ou migration n’a été effectuée.**
+**Aucune modification de gameplay, intégration dans le projet, mise à jour de `main` ou migration n’a été effectuée.** La PR dédiée [#692](https://github.com/Henolos/litd/pull/692) est ouverte en brouillon et non fusionnée ; elle ne contient que les mises à jour documentaires.
 
 ## État et suivi
 
@@ -113,4 +113,4 @@ Références officielles consultées : [ORK 4.0.0](https://orkframework.com/rele
 - **Avancement du chantier actuel : 80 % (estimation)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à quantifier le gain par prototype LITD, attribuer les avertissements de fermeture résiduels, vérifier visuellement et tester Windows.
 - **Avancement du projet LITD global : À évaluer** — cette étude isolée ne mesure pas l’avancement total du jeu.
 - **Blocages :** aucun pour la phase d’étude documentaire/exécution. Les preuves de Windows, rendu, performance, session jouable humaine, intégration et gain en temps restent absentes.
-- **Risques résiduels :** avertissements de fermeture Godot non diagnostiqués ; absence de test Windows/graphique ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
+- **Risques résiduels :** autres avertissements de fermeture Godot (`ObjectDB`/RIDs, images et UI) dont la cause n’est pas encore attribuée ; absence de test Windows/graphique ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
