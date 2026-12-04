@@ -29,11 +29,35 @@ Les entrées composites ont été séparées quand le témoin, l’échelle ou l
 
 La base chinoise reste dominante. Habitat collectif et cour ne sont pas une géométrie imposée : le dossier Tulou compare différentes formes au service d’une fonction. L’habitat rural coréen, la rue de Kyoto et l’habitat de montagne japonais restent des cas distincts. Rongomaraeroa et Nan Madol sont comparés uniquement pour expliciter leur non-équivalence culturelle ; aucun réemploi.
 
+## Familles constructives : 19 études et 2 renvois
+
+[Synthèse comparative et contrôles de lecture](SYNTHESE_FAMILLES_CONSTRUCTIVES_ARC.md). Total cumulé : **36 dossiers hors index**. Aucun doublon avec les 68 sous-thèmes indexés.
+
+- ARC-HI-18 · [Pierre sèche](COMPLEMENT_PIERRE_SECHE_ARC.md)
+- ARC-HI-19 · [Mégalithe](COMPLEMENT_MEGALITHE_ARC.md)
+- ARC-HI-20 · [Appareil dit cyclopéen](COMPLEMENT_CYCLOPEEN_ARC.md)
+- ARC-HI-21 · [Pierre taillée](COMPLEMENT_PIERRE_TAILLEE_ARC.md)
+- ARC-HI-22 · [Brique crue](COMPLEMENT_BRIQUE_CRUE_ARC.md)
+- ARC-HI-23 · [Adobe : terminologie et périmètre patrimonial](COMPLEMENT_ADOBE_ARC.md)
+- ARC-HI-24 · [Pisé](COMPLEMENT_PISE_ARC.md)
+- ARC-HI-25 · [Terre battue : sols et ambiguïté du terme](COMPLEMENT_TERRE_BATTUE_ARC.md)
+- ARC-HI-26 · [Torchis](COMPLEMENT_TORCHIS_ARC.md)
+- ARC-HI-27 · [Colombage : ossature visible et matériaux de remplissage](COMPLEMENT_COLOMBAGE_ARC.md)
+- ARC-HI-28 · [Bois massif : pièce visible et famille de produits](COMPLEMENT_BOIS_MASSIF_ARC.md)
+- ARC-HI-29 · [Bambou : un exemple situé de guadua](COMPLEMENT_BAMBOU_ARC.md)
+- ARC-HI-30 · [Chaume : famille des couvertures végétales](COMPLEMENT_CHAUME_ARC.md)
+- ARC-HI-31 · [Roseau : distinguer ressource, matériau et silhouette](COMPLEMENT_ROSEAU_ARC.md)
+- ARC-HI-32 · [Voûte : lire un volume couvert, pas diagnostiquer sa structure](COMPLEMENT_VOUTE_ARC.md)
+- ARC-HI-33 · [Arc : ouverture, série et rôle dans l’image](COMPLEMENT_ARC_ARC.md)
+- ARC-HI-34 · [Coupole : volume centré et lumière](COMPLEMENT_COUPOLE_ARC.md)
+- ARC-HI-35 · [Charpente : rythme et lisibilité des éléments de bois](COMPLEMENT_CHARPENTE_ARC.md)
+- ARC-HI-36 · [Encorbellement : avancées, retraits et lecture de silhouette](COMPLEMENT_ENCORBELLEMENT_ARC.md)
+
 ## Reste à qualifier explicitement avant clôture
 
 | Ensemble | Recoupements | Reste hors index à documenter séparément |
 | --- | --- | --- |
-| Systèmes constructifs | Troglodyte et pilotis déjà étudiés à l’index ; pierre sèche documentée dans un cas, pas dans toute sa diversité. | Mégalithes, appareil dit cyclopéen et taille de pierre ; brique crue et adobe (vocabulaire à distinguer ou rapprocher selon les sources), pisé/terre battue, torchis et colombage ; bois massif, bambou, chaume et roseau ; arc, voûte, coupole, charpente et encorbellement. Limiter le transfert à la lecture visuelle et à la matière. |
+| Systèmes constructifs | 21 libellés rapprochés : 19 dossiers hors index et 2 renvois aux études d’index (troglodyte, pilotis). | Bloc rapproché dans ce périmètre documentaire ; pas de mesures ou d’inventaire mondial. |
 | Espaces domestiques, urbains et réseaux d’échanges | Tulou, Taos, hanok, machiya/minka et maison longue recoupés par des cas situés. ARC-01-05, ARC-01-13, ARC-01-16, ARC-02-01 et ARC-02-10 couvrent les types, pas toutes les traditions. | Maison à cour méditerranéenne et siheyuan chinois en comparaison distincte ; ksour, kasbahs et médinas (ne pas les assimiler) ; cités swahilies, tissus persans/arabes et d’Asie centrale au-delà de Yazd ; maisons longues au-delà du musée de Sarawak. |
 | Architecture cultuelle et monumentale | Les types mosquée, madrasa, temple, église, stupa, pagode et monastère existent à l’index ; Lalibela, Urnes et Angkor ont des dossiers situés. | Témoins grecs et romains, byzantins, romans et gothiques ; ottomans ; architecture indienne au-delà du puits à degrés ; architectures javanaises autour de Borobudur, maya et andine au-delà de Machu Picchu ; pagodes chinoises et espaces réservés. Culture vivante : pas d’emprunt rituel. |
 | Infrastructures et architecture historique de défense | Ponts, aqueducs, citernes, canaux, marchés, ports, greniers, bains, ateliers et mines ont chacun une étude d’index ; Himeji ne qualifie pas tout l’axe historique. | Distinguer digues et barrages, terrasses et gradins, routes et chemins. Fortifications médiévales uniquement en histoire et lecture plastique, sans documents tactiques, schémas de site, construction défensive ou analyse de performances. |
@@ -43,4 +67,4 @@ La base chinoise reste dominante. Habitat collectif et cour ne sont pas une géo
 
 Une notice d’inscription établit un périmètre et des attributs, non une représentativité mondiale. Les études de terrain et les sources communautaires répondent à d’autres questions. Les documents partageant le même témoin ne comptent pas comme observations indépendantes. Les cas ne démontrent ni performance physique ni bénéfice en jeu. Droits `REFERENCE_ONLY` : liens et paraphrases ; aucun transfert de plan, média, rite ou décor identifiable. Revalider avant toute esquisse de production et si la provenance ou la lecture communautaire change.
 
-**Suite :** réconcilier les matières et familles constructives, puis les autres traditions et infrastructures. Pas de clôture du hors-index à ce stade. Aucune variante, carte ni épreuve exécutée.
+**Suite :** documenter les autres traditions, les infrastructures et les compléments vernaculaires. Pas de clôture du hors-index à ce stade. Aucune variante, carte ni épreuve exécutée.
