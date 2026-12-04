@@ -23,17 +23,17 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
 | OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
 | SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
-| ANI | [animation_movement](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 38 |
+| ANI | [animation_movement](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 58 |
 | VFX | [visual_effects](../../litd_universe/libraries/visual_effects/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 49 | 0 |
 | LOR | [shared_lore](../../litd_universe/libraries/shared_lore/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 37 | 0 |
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **322** |
+| **Total** | **19** | **83** | **1 037** | **342** |
 
 ## Suivi séparé des thèmes principaux
 
-**25/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-04 Créature fantastique](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_CREATURES_FANTASTIQUES.md) couvre ses 10 sous-thèmes d’index. Anatomie réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/anatomy/BILAN_RECONCILIATION_ANATOMIE.md), hors compteurs d’index. [ANI-01 États humains](../../litd_universe/libraries/animation_movement/ETUDE_ETATS_HUMAINS_ANIMATION.md) et [ANI-05 Animation LITD](../../litd_universe/libraries/animation_movement/ETUDE_PRINCIPES_ANIMATION_LITD.md) constituent les deux premières synthèses pour Animations et mouvements (19/58 sous-thèmes d’index). [ANI-02 Actions](../../litd_universe/libraries/animation_movement/ETUDE_ACTIONS_ANIMATION.md) couvre ses 19 sous-thèmes d’index. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **322/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**27/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. [ANA-02 Comparée](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-03 Locomotion](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_COMPAREE.md) couvre ses 12 sous-thèmes d’index. [ANA-04 Créature fantastique](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_CREATURES_FANTASTIQUES.md) couvre ses 10 sous-thèmes d’index. Anatomie réconciliée : [27 compléments qualifiés sur 27 étudiés](../../litd_universe/libraries/anatomy/BILAN_RECONCILIATION_ANATOMIE.md), hors compteurs d’index. [ANI-01 États humains](../../litd_universe/libraries/animation_movement/ETUDE_ETATS_HUMAINS_ANIMATION.md) et [ANI-05 Animation LITD](../../litd_universe/libraries/animation_movement/ETUDE_PRINCIPES_ANIMATION_LITD.md) constituent les deux premières synthèses pour Animations et mouvements (19/58 sous-thèmes d’index). [ANI-02 Actions](../../litd_universe/libraries/animation_movement/ETUDE_ACTIONS_ANIMATION.md) couvre ses 19 sous-thèmes d’index. [ANI-03 Combat](../../litd_universe/libraries/animation_movement/ETUDE_PRESENTATION_COMBAT_ANIMATION.md) et [ANI-04 Non-humain](../../litd_universe/libraries/animation_movement/ETUDE_ANIMATIONS_NON_HUMAINES.md) couvrent 20 sous-thèmes d’index. L’index Animations et mouvements est couvert ; les compléments des autres documents restent à traiter. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **342/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -1370,31 +1370,31 @@ Le [bilan de recoupement](../../litd_universe/libraries/anatomy/BILAN_RECONCILIA
 
 [Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L9).
 
-- `ANI-03-01` : Préparation
-- `ANI-03-02` : transfert de poids
-- `ANI-03-03` : attaque
-- `ANI-03-04` : récupération
-- `ANI-03-05` : défense
-- `ANI-03-06` : parade
-- `ANI-03-07` : esquive
-- `ANI-03-08` : réaction
-- `ANI-03-09` : perte d’équilibre
-- `ANI-03-10` : finish court
+- `ANI-03-01` : Préparation · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_PREPARATION_COMBAT.md)
+- `ANI-03-02` : transfert de poids · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_TRANSFERT_POIDS_COMBAT.md)
+- `ANI-03-03` : attaque · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_ATTAQUE_ANIMATION_COMBAT.md)
+- `ANI-03-04` : récupération · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_RECUPERATION_COMBAT.md)
+- `ANI-03-05` : défense · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_DEFENSE_ANIMATION_COMBAT.md)
+- `ANI-03-06` : parade · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_PARADE_ANIMATION_COMBAT.md)
+- `ANI-03-07` : esquive · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_ESQUIVE_ANIMATION_COMBAT.md)
+- `ANI-03-08` : réaction · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_REACTION_ANIMATION_COMBAT.md)
+- `ANI-03-09` : perte d’équilibre · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_PERTE_EQUILIBRE_COMBAT.md)
+- `ANI-03-10` : finish court · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_FINISH_COURT_ANIMATION.md)
 
 ### Non-humain
 
 [Rubrique d’origine](../../litd_universe/libraries/animation_movement/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `ANI-04-01` : Quadrupède
-- `ANI-04-02` : oiseau
-- `ANI-04-03` : reptile
-- `ANI-04-04` : serpent
-- `ANI-04-05` : poisson
-- `ANI-04-06` : insecte
-- `ANI-04-07` : arachnide
-- `ANI-04-08` : céphalopode
-- `ANI-04-09` : hydrostat
-- `ANI-04-10` : créature segmentée
+- `ANI-04-01` : Quadrupède · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_QUADRUPEDE_ANIMATION.md)
+- `ANI-04-02` : oiseau · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_OISEAU_ANIMATION.md)
+- `ANI-04-03` : reptile · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_REPTILE_ANIMATION.md)
+- `ANI-04-04` : serpent · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_SERPENT_ANIMATION.md)
+- `ANI-04-05` : poisson · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_POISSON_ANIMATION.md)
+- `ANI-04-06` : insecte · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_INSECTE_ANIMATION.md)
+- `ANI-04-07` : arachnide · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_ARACHNIDE_ANIMATION.md)
+- `ANI-04-08` : céphalopode · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_CEPHALOPODE_ANIMATION.md)
+- `ANI-04-09` : hydrostat · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_HYDROSTAT_ANIMATION.md)
+- `ANI-04-10` : créature segmentée · [étude rédigée](../../litd_universe/libraries/animation_movement/ETUDE_CREATURE_SEGMENTEE_ANIMATION.md)
 
 ### Animation LITD
 
