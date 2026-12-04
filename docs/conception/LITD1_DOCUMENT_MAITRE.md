@@ -1,3 +1,21 @@
+# Addendum — qualification de Hollowbrook 2.5D 1.9.0 (2026-12-04)
+
+**État : 🟡 À CONSOLIDER — qualification initiale effectuée, intégration non décidée.**  
+**Branche d’étude isolée :** `research/hollowbrook-qualification-2026-12-04`, créée depuis `main` au commit `0554905bcfe6b9072be12d33876420ebabd30773`. Aucun changement à `main), aucune PR créée et aucune fusion effectuée.
+
+- Archive gratuite officielle `rpg-template-25d-godot-full-1.9.0.zip), 24 665 300 octets, originale préservée séparément. SHA-256 : `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`. ZIP sain : 1 965 entrées, 1 875 fichiers, aucun chemin dangereux, doublon, lien symbolique ou fichier chiffré.
+- Godot 4.7.2 stable officiel (`ed1daf0bf)) déjà installé dans l’environnement isolé. Import headless sans erreur, code retour 0. Le manifeste SHA-256 après import et après test ne montre aucun fichier source modifié, manquant ni ajouté hors cache `.godot`.
+- Suite annoncée par le projet : **88 réussis, 0 échoué** en 31,321 s. Le démarrage headless court se termine également avec code retour 0. Des fuites RID/ObjectDB sont toutefois signalées à la fermeture pendant le test et le smoke test ; cause non déterminée, réserve runtime ouverte.
+- Licences repérées : code et sept kits sous MIT ; assets KayKit annoncés CC0 ; interface/icônes soumises à une notice distincte autorisant l’usage dans un jeu mais interdisant leur redistribution autonome. Les notices sont conservées dans l’archive. Aucun binaire natif d’extension repéré ; ce constat ne constitue pas un audit juridique formel.
+- Adéquation : le projet est un RPG isométrique 3D. Son Battle Kit utilise un ordre par vitesse, alors que le combat tactique LITD validé repose sur quatre héros par rounds et des rangs/portées. Les sauvegardes du template répartissent l’état et l’inventaire dans deux fichiers JSON ; ne pas substituer ce système au choix SQLite et aux garanties persistantes de LITD.
+- ORK 4 est présenté dans sa documentation officielle comme disponible pour Unity ; la prise en charge Godot reste indiquée comme future. Cette recherche comparative ne prouve pas qu’ORK est inadéquat, mais ne justifie pas une migration immédiate.
+- **Conclusion provisoire :** conserver Hollowbrook comme référence et candidat de prototypage ciblé ; ne pas intégrer de composant, remplacer SQLite/SaveManager ou migrer sur la seule base de cette étude. Le gain en temps n’a pas été mesuré. Étape suivante recommandée : prototype jetable comparatif d’inventaire/équipement suivant les règles LITD, avec temps d’adaptation et scénarios identiques mesurés. Recette Windows/graphique et diagnostic des fuites restent à planifier.
+- Rapport détaillé : [docs/etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Archive originale conservée dans la bibliothèque privée sous son nom exact, sans ajout au dépôt public.
+
+**Avancement du chantier Hollowbrook : 80 % (estimation, voir critères et tâches restantes dans le rapport). Avancement global LITD : À évaluer.** Avant tout prochain choix technique ou achat, actualiser la recherche Internet et les sources officielles.
+
+---
+
 > **Révision proposée : V8.3 complétée par l’addendum de réconciliation du 24 novembre 2026 ci-dessous. La source V8.3 du 23 novembre est archivée sans modification.**
 
 # LITD 1 — Document maître V8.3 — clôture des 40 arbitrages
