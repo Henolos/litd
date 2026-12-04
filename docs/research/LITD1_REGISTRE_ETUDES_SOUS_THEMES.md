@@ -19,7 +19,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 60 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 48 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
-| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 2 |
+| ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 16 |
 | VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
 | OBJ | [weapons_objects](../../litd_universe/libraries/weapons_objects/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 49 | 0 |
 | SON | [sound_music](../../litd_universe/libraries/sound_music/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 58 | 0 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **236** |
+| **Total** | **19** | **83** | **1 037** | **250** |
 
 ## Suivi séparé des thèmes principaux
 
-**18/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **236/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**19/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. Végétation réconciliée : [33 compléments qualifiés sur 33 étudiés](../../litd_universe/libraries/vegetation/BILAN_RECONCILIATION_VEGETATION.md), hors compteurs d’index. [ANA-01 Humain](../../litd_universe/libraries/anatomy/ETUDE_ANATOMIE_HUMAINE.md) est couvert pour les 16 sous-thèmes d’index. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **250/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -1015,22 +1015,22 @@ Le [bilan de recoupement](../../litd_universe/libraries/vegetation/BILAN_RECONCI
 
 [Rubrique d’origine](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md#L3).
 
-- `ANA-01-01` : Os
+- `ANA-01-01` : Os · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_OS_HUMAINS.md)
 - `ANA-01-02` : articulations · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_ARTICULATIONS_HUMAINES.md)
-- `ANA-01-03` : muscles
-- `ANA-01-04` : tendons
-- `ANA-01-05` : fascias
-- `ANA-01-06` : peau
-- `ANA-01-07` : graisse
-- `ANA-01-08` : proportions
-- `ANA-01-09` : respiration
-- `ANA-01-10` : locomotion
+- `ANA-01-03` : muscles · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_MUSCLES_HUMAINS.md)
+- `ANA-01-04` : tendons · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_TENDONS_HUMAINS.md)
+- `ANA-01-05` : fascias · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_FASCIAS_HUMAINS.md)
+- `ANA-01-06` : peau · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_PEAU_HUMAINE.md)
+- `ANA-01-07` : graisse · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_GRAISSE_HUMAINE.md)
+- `ANA-01-08` : proportions · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_PROPORTIONS_HUMAINES.md)
+- `ANA-01-09` : respiration · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_RESPIRATION_HUMAINE.md)
+- `ANA-01-10` : locomotion · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_LOCOMOTION_HUMAINE.md)
 - `ANA-01-11` : préhension · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_PREHENSION.md)
-- `ANA-01-12` : mastication
-- `ANA-01-13` : vision
-- `ANA-01-14` : audition
-- `ANA-01-15` : vieillissement
-- `ANA-01-16` : variations individuelles
+- `ANA-01-12` : mastication · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_MASTICATION_HUMAINE.md)
+- `ANA-01-13` : vision · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_VISION_HUMAINE.md)
+- `ANA-01-14` : audition · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_AUDITION_HUMAINE.md)
+- `ANA-01-15` : vieillissement · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_VIEILLISSEMENT_HUMAIN.md)
+- `ANA-01-16` : variations individuelles · [étude rédigée](../../litd_universe/libraries/anatomy/ETUDE_VARIATIONS_INDIVIDUELLES.md)
 
 ### Comparée
 
