@@ -65,3 +65,7 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 
 - [ENV-05 Anthropisation](ETUDE_ANTHROPISATION.md) : synthèse et quatorze études, qui distinguent occupation, traces d’usages passés et accès canoniques.
 - Index d’Environnements entièrement couvert : 5/5 thèmes et 60/60 entrées documentés. Les compléments de la notice, des références initiales et du catalogue restent à recouper et étudier. Aucun essai en jeu.
+
+## Compléments de la notice, du catalogue et des références
+
+- [Recoupement des compléments](BILAN_RECONCILIATION_ENVIRONNEMENTS.md) : 50 candidats séparés de l’index, 21 études rédigées. Premier lot : biomes terrestres, formes régionales, torrents et interfaces littorales. 29 compléments ouverts ; couverture de l’index inchangée, sans essai en jeu.

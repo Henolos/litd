@@ -4290,3 +4290,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : anthropisation et couverture de l’index Environnements (2026-12-04)
 
 - [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) : une synthèse et quatorze études sur les réseaux habités, ouvrages et trajectoires d’usage. Environnements atteint 5/5 thèmes et 60/60 entrées **de son index**, sans clôture des compléments du catalogue, de la notice et des références initiales. [Registre général](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 13/83 thèmes et 188/1 037 sous-thèmes d’index. Aucun essai, actif importé ou changement de règles. Prochaine priorité : recoupement des compléments d’Environnements.
+
+### Bibliothèques LITD : compléments d’Environnements (2026-12-04)
+
+- [Recoupement](../../litd_universe/libraries/environments/BILAN_RECONCILIATION_ENVIRONNEMENTS.md) de la notice, du catalogue et des références initiales : 50 candidats hors index recensés, 21 étudiés. Les comparaisons distinguent climat, couvert et topographie, et les sites patrimoniaux restent des cas situés. 29 compléments restent à examiner. Compteurs d’index inchangés : 5/5 thèmes et 60/60 entrées pour Environnements, 13/83 thèmes et 188/1 037 entrées tous domaines. Aucun essai exécuté, aucun actif importé, aucune décision ni règle du jeu modifiée.
