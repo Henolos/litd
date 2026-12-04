@@ -52,3 +52,16 @@ Prochaine passe : vérifier sources exactes FRW-11/12/13, licences et versions, 
 - [FRW-02 à 08](FRW-02-08_COMBAT_ECONOMIE.md)
 - [FRW-11 à 13](FRW-11-12-13_PERSONNAGES_ANIMATION_CONTENU.md)
 - [FRW-09/10/14–20](FRW-09-10-14-20_SYSTEMES_COMPLEMENTAIRES.md)
+
+## Index consolidé et clôture de la présélection — 2026-12-04
+- [Lot 01 — sources et licences](ANALYSE_SOURCE_LOT_01.md)
+- [Lot 02 — cohabitation](ANALYSE_SOURCE_LOT_02_COHABITATION.md)
+- [Lot 03 — licences et animation](ANALYSE_SOURCE_LOT_03_LICENCES_ANIMATION.md)
+- [Lot 04 — quêtes et progression](ANALYSE_SOURCE_LOT_04_QUETES_PROGRESSION.md)
+- [Lot 05 — distributions économiques](ANALYSE_SOURCE_LOT_05_ECONOMIE_DISTRIBUTIONS.md)
+- [FRW-01 — comparatif ORK/Hollowbrook](FRW-01_COMPARATIF_ORK_HOLLOWBROOK.md)
+- [Lot 06 — lacunes ORK](ANALYSE_SOURCE_LOT_06_LACUNES_ORK.md)
+- [Sélection conditionnelle](SELECTION_CANDIDATS_LITD.md)
+
+Réconciliation ciblée avec document maître blob 5cbbd71772a6428e805626ac193d2d615abc9b39 : V8.1 arbitrages 1,4–10 (carte à noeuds, combat 2D, succession, réputation, quêtes), V8.2 arbitrages 11–36 (maîtrise personnelle et journal), V8.3 arbitrages 37–40 (invariants, migrations, récupération et Windows), section D §6 (sac commun unique en grille, forge au refuge, plans persistants, recyclage limité), ECO-12/STR-13 et simulation hybride validée (factions et monde). Les kits ne démontrent pas ces règles spécifiques ; elles restent des conditions d'adaptation. Classes et factions ne sont pas de simples options à supprimer : les besoins déjà validés priment. Aucun changement de règle.
+Présélection documentaire close pour décision conditionnelle, pas qualification complète des 20 domaines ni audit transitif. Les mentions historiques « reprise » et versions non épinglées sont conservées ; les lots ultérieurs les précisent. Décision moteur suspendue aux preuves Work et comparaison ORK. Ne rouvrir recherche générale que sur lacune bloquante ou preuve nouvelle. Avant choix rechercher Internet. Aucun achat, import, fusion ou test. Les 19 bibliothèques encyclopédiques et compteurs restent indépendants.
