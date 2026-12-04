@@ -17,7 +17,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 68 |
 | ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 60 |
-| VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 26 |
+| VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 48 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
 | ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 2 |
 | VET | [clothing_armor](../../litd_universe/libraries/clothing_armor/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 53 | 0 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **214** |
+| **Total** | **19** | **83** | **1 037** | **236** |
 
 ## Suivi séparé des thèmes principaux
 
-**16/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md) et [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md) pour Végétation. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **214/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**18/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md), [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md), [ENV-03 Eau](../../litd_universe/libraries/environments/ETUDE_EAU_ENVIRONNEMENTS.md), [ENV-04 Sous-sol](../../litd_universe/libraries/environments/ETUDE_SOUS_SOL.md) et [ENV-05 Anthropisation](../../litd_universe/libraries/environments/ETUDE_ANTHROPISATION.md) pour Environnements ; [VEG-01 Structures](../../litd_universe/libraries/vegetation/ETUDE_STRUCTURES_VEGETALES.md), [VEG-03 Cycle visuel](../../litd_universe/libraries/vegetation/ETUDE_CYCLE_VISUEL.md), [VEG-05 Production](../../litd_universe/libraries/vegetation/ETUDE_PRODUCTION_COMMUNAUTES.md), [VEG-02 Adaptations](../../litd_universe/libraries/vegetation/ETUDE_ADAPTATIONS_VEGETALES.md) et [VEG-04 Champignons/lichens](../../litd_universe/libraries/vegetation/ETUDE_CHAMPIGNONS_LICHENS.md) pour Végétation. L’inventaire d’index Végétation est couvert ; le recoupement des compléments du catalogue, de la notice et des références initiales reste ouvert. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **236/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -892,22 +892,22 @@ Passe du 4 décembre 2026 sur la révision `9a7711e` : [notice](../../litd_unive
 
 [Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L6).
 
-- `VEG-02-01` : Sécheresse
-- `VEG-02-02` : feu
-- `VEG-02-03` : sel
-- `VEG-02-04` : froid
-- `VEG-02-05` : altitude
-- `VEG-02-06` : immersion
-- `VEG-02-07` : faible lumière
-- `VEG-02-08` : sols pauvres
-- `VEG-02-09` : carnivorie
-- `VEG-02-10` : parasitisme
-- `VEG-02-11` : symbiose
-- `VEG-02-12` : épines
-- `VEG-02-13` : toxines
-- `VEG-02-14` : latex
-- `VEG-02-15` : écorce
-- `VEG-02-16` : dormance
+- `VEG-02-01` : Sécheresse · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_SECHERESSE_ADAPTATION.md)
+- `VEG-02-02` : feu · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_FEU_ADAPTATION.md)
+- `VEG-02-03` : sel · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_SEL_ADAPTATION.md)
+- `VEG-02-04` : froid · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_FROID_ADAPTATION.md)
+- `VEG-02-05` : altitude · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_ALTITUDE_ADAPTATION.md)
+- `VEG-02-06` : immersion · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_IMMERSION_ADAPTATION.md)
+- `VEG-02-07` : faible lumière · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_FAIBLE_LUMIERE_ADAPTATION.md)
+- `VEG-02-08` : sols pauvres · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_SOLS_PAUVRES_ADAPTATION.md)
+- `VEG-02-09` : carnivorie · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_CARNIVORIE_ADAPTATION.md)
+- `VEG-02-10` : parasitisme · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_PARASITISME_ADAPTATION.md)
+- `VEG-02-11` : symbiose · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_SYMBIOSE_ADAPTATION.md)
+- `VEG-02-12` : épines · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_EPINES_ADAPTATION.md)
+- `VEG-02-13` : toxines · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_TOXINES_ADAPTATION.md)
+- `VEG-02-14` : latex · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_LATEX_ADAPTATION.md)
+- `VEG-02-15` : écorce · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_ECORCE_ADAPTATION.md)
+- `VEG-02-16` : dormance · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_DORMANCE_ADAPTATION.md)
 
 ### Cycle visuel
 
@@ -926,12 +926,12 @@ Passe du 4 décembre 2026 sur la révision `9a7711e` : [notice](../../litd_unive
 
 [Rubrique d’origine](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md#L12).
 
-- `VEG-04-01` : Mycélium
-- `VEG-04-02` : fructifications
-- `VEG-04-03` : croûtes
-- `VEG-04-04` : lichens foliacés
-- `VEG-04-05` : lichens fruticuleux
-- `VEG-04-06` : moisissures
+- `VEG-04-01` : Mycélium · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_MYCELIUM_DECOR.md)
+- `VEG-04-02` : fructifications · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_FRUCTIFICATIONS_FONGIQUES.md)
+- `VEG-04-03` : croûtes · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_CROUTES_LICHENIQUES.md)
+- `VEG-04-04` : lichens foliacés · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_LICHENS_FOLIACES.md)
+- `VEG-04-05` : lichens fruticuleux · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_LICHENS_FRUTICULEUX.md)
+- `VEG-04-06` : moisissures · [étude rédigée](../../litd_universe/libraries/vegetation/ETUDE_MOISISSURES_DECOR.md)
 
 ### Production
 
