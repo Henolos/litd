@@ -48,3 +48,9 @@ Sources consultées le 3 décembre 2026. Toute source externe reste `REFERENCE_O
 - [ENV-02-09](ETUDE_KARST.md) : étude documentaire rédigée, application expérimentale ; aucun essai en jeu réalisé.
 
 - `ENV-02-06` : [gorge, étude documentaire](ETUDE_GORGE.md) ; application et essai proposés, non exécutés.
+
+## Climat et Relief : études de détail
+
+- [ENV-01 Climat](ETUDE_CLIMATS.md) : synthèse et neuf études. Compare saisonnalité, humidité, climat et topographie sans modifier les règles du jeu.
+- [ENV-02 Relief](ETUDE_RELIEFS.md) : synthèse et seize études, dont karst et gorge déjà rédigés. Compare forme, origine et circulation sans nouvelle liaison.
+- Couverture d’index de la bibliothèque : 2/5 thèmes et 25/60 occurrences étudiés. Eau, Sous-sol, Anthropisation et le recoupement des compléments restent ouverts. Aucun essai exécuté.

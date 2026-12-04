@@ -16,7 +16,7 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | PEI | [paintings](../../litd_universe/libraries/paintings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 58 | 58 |
 | MOS | [mosaics_drawings](../../litd_universe/libraries/mosaics_drawings/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 0 |
 | MAT | [materials_textures](../../litd_universe/libraries/materials_textures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 68 | 68 |
-| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 2 |
+| ENV | [environments](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 60 | 25 |
 | VEG | [vegetation](../../litd_universe/libraries/vegetation/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 48 | 0 |
 | CRE | [creatures](../../litd_universe/libraries/creatures/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 44 | 0 |
 | ANA | [anatomy](../../litd_universe/libraries/anatomy/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 50 | 2 |
@@ -29,11 +29,11 @@ Les 19 catalogues, 19 notices et 19 fichiers de références initiales ont été
 | SYM | [symbols](../../litd_universe/libraries/symbols/ENCYCLOPEDIC_INDEX_V2.md) | 5 | 57 | 0 |
 | PHI | [philosophies](../../litd_universe/libraries/philosophies/ENCYCLOPEDIC_INDEX_V2.md) | 3 | 43 | 0 |
 | TEC | [technologies](../../litd_universe/libraries/technologies/ENCYCLOPEDIC_INDEX_V2.md) | 4 | 38 | 0 |
-| **Total** | **19** | **83** | **1 037** | **130** |
+| **Total** | **19** | **83** | **1 037** | **153** |
 
 ## Suivi séparé des thèmes principaux
 
-**8/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **130/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
+**10/83 synthèses de thème rédigées** : [PEI-01 Sujets](../../litd_universe/libraries/paintings/ETUDE_SUJETS_PICTURAUX.md), [PEI-04 Données utiles](../../litd_universe/libraries/paintings/ETUDE_DONNEES_UTILES.md), [PEI-02 Grammaires](../../litd_universe/libraries/paintings/ETUDE_GRAMMAIRES_PICTURALES.md) et [PEI-03 Surfaces](../../litd_universe/libraries/paintings/ETUDE_SURFACES_PICTURALES.md) pour Peintures ; [MAT-01 Familles](../../litd_universe/libraries/materials_textures/ETUDE_FAMILLES_MATERIAUX.md), [MAT-02 Paramètres PBR/conception](../../litd_universe/libraries/materials_textures/ETUDE_PARAMETRES_PBR_CONCEPTION.md), [MAT-03 États de vie](../../litd_universe/libraries/materials_textures/ETUDE_ETATS_DE_VIE.md) et [MAT-04 Méthode](../../litd_universe/libraries/materials_textures/ETUDE_METHODE_TEXTURES.md) pour Matériaux et textures ; [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md) et [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md) pour Environnements. Les autres rubriques restent à étudier en tant que thèmes principaux. Une synthèse compare les sous-thèmes, traite leurs recouvrements et formule une conclusion de portée LITD ; ni un intitulé ni la somme de liens ne valent synthèse. **153/1 037 occurrences** ont une étude de détail rédigée dans l’inventaire provisoire. Aucun de ces compteurs ne vaut réconciliation du corpus ou validation dans le jeu.
 
 ## Critères d’une étude approfondie
 
@@ -728,36 +728,36 @@ Passe du 3 décembre 2026 sur la révision `d22f152` : [notice](../../litd_unive
 
 [Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L3).
 
-- `ENV-01-01` : Polaire
-- `ENV-01-02` : subpolaire
-- `ENV-01-03` : tempéré océanique/continental
-- `ENV-01-04` : méditerranéen
-- `ENV-01-05` : aride
-- `ENV-01-06` : semi-aride
-- `ENV-01-07` : tropical saisonnier
-- `ENV-01-08` : équatorial
-- `ENV-01-09` : montagnard
+- `ENV-01-01` : Polaire · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_POLAIRE.md)
+- `ENV-01-02` : subpolaire · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_SUBPOLAIRE.md)
+- `ENV-01-03` : tempéré océanique/continental · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMATS_TEMPERES.md)
+- `ENV-01-04` : méditerranéen · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_MEDITERRANEEN.md)
+- `ENV-01-05` : aride · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_ARIDE.md)
+- `ENV-01-06` : semi-aride · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_SEMI_ARIDE.md)
+- `ENV-01-07` : tropical saisonnier · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_TROPICAL_SAISONNIER.md)
+- `ENV-01-08` : équatorial · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_EQUATORIAL.md)
+- `ENV-01-09` : montagnard · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_CLIMAT_MONTAGNARD.md)
 
 ### Relief
 
 [Rubrique d’origine](../../litd_universe/libraries/environments/ENCYCLOPEDIC_INDEX_V2.md#L6).
 
-- `ENV-02-01` : Plaine
-- `ENV-02-02` : plateau
-- `ENV-02-03` : colline
-- `ENV-02-04` : montagne
-- `ENV-02-05` : falaise
+- `ENV-02-01` : Plaine · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_PLAINE.md)
+- `ENV-02-02` : plateau · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_PLATEAU.md)
+- `ENV-02-03` : colline · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_COLLINE.md)
+- `ENV-02-04` : montagne · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_MONTAGNE.md)
+- `ENV-02-05` : falaise · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_FALAISE.md)
 - `ENV-02-06` : gorge · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_GORGE.md)
-- `ENV-02-07` : canyon
-- `ENV-02-08` : dune
+- `ENV-02-07` : canyon · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_CANYON.md)
+- `ENV-02-08` : dune · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_DUNE.md)
 - `ENV-02-09` : karst · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_KARST.md)
-- `ENV-02-10` : volcan
-- `ENV-02-11` : caldeira
-- `ENV-02-12` : glacier
-- `ENV-02-13` : delta
-- `ENV-02-14` : littoral
-- `ENV-02-15` : île
-- `ENV-02-16` : archipel
+- `ENV-02-10` : volcan · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_VOLCAN.md)
+- `ENV-02-11` : caldeira · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_CALDEIRA.md)
+- `ENV-02-12` : glacier · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_GLACIER.md)
+- `ENV-02-13` : delta · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_DELTA.md)
+- `ENV-02-14` : littoral · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_LITTORAL.md)
+- `ENV-02-15` : île · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_ILE.md)
+- `ENV-02-16` : archipel · [étude rédigée](../../litd_universe/libraries/environments/ETUDE_RELIEF_ARCHIPEL.md)
 
 ### Eau
 

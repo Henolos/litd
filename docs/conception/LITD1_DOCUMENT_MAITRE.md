@@ -4278,3 +4278,7 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 ### Bibliothèques LITD : couverture du corpus Matériaux et textures (2026-12-04)
 
 - [Bilan de réconciliation Matériaux et textures](../../litd_universe/libraries/materials_textures/BILAN_RECONCILIATION_MATERIAUX.md) : 34 nouvelles études sur bois, céramiques, verre, surfaces et création originale, portant le corpus inspecté à 4/4 thèmes, 68/68 entrées d’index et 73/73 compléments hors index. Les études restent documentaires ; aucune mise à l’épreuve en jeu, aucun actif importé, aucune décision de production. Les compteurs généraux d’index restent 8/83 thèmes et 130/1 037 sous-thèmes. La priorité documentaire suivante est Environnements : poursuivre depuis les études karst et gorge déjà au registre, sans les recompter.
+
+### Bibliothèques LITD : climats et reliefs de l’exploration (2026-12-04)
+
+- [ENV-01 Climat](../../litd_universe/libraries/environments/ETUDE_CLIMATS.md) et [ENV-02 Relief](../../litd_universe/libraries/environments/ETUDE_RELIEFS.md) : deux synthèses et 23 nouvelles études, ajoutées aux études conservées de gorge et de karst. Les comparaisons distinguent climat et météo, forme et possibilité de déplacement ; les épreuves proposées maintiennent la topologie et les accès de LITD. Environnements : 2/5 thèmes et 25/60 sous-thèmes d’index. [Registre général](../research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md) : 10/83 et 153/1 037. Aucun essai, actif importé ou changement de règles. Eau, Sous-sol, Anthropisation et les compléments restent à couvrir.
