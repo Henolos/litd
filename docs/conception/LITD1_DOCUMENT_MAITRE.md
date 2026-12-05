@@ -4316,3 +4316,8 @@ Les runners sont intégrés dans le workflow Windows existant, mais aucun run n�
 ### Fermeture normale dans l’archive intacte
 
 Nouvelle extraction de l’archive originale et répétition du même parcours : 12/12 assertions passent et Quit retourne le code 0, mais la fermeture rapporte encore 1 RID CanvasItem, 67 ObjectDB, 13 RIDs DummyTexture, 6 RIDs RendererSceneCull Instance et 1 RID FontAdvanced ; le mode verbeux nomme entre autres un Label et des Node3D/MeshInstance3D sans chemin d’arbre. Avec les deux correctifs de diagnostic déjà documentés, le même parcours passe 12/12 sans diagnostic de fuite. Cela confirme leur effet combiné sur cette session, pas sur tout Hollowbrook ; la suite Windows combinée conserve 2 objets audio. Le code retour 0 ne prouve donc pas à lui seul une fermeture sans fuite.
+
+
+### État CI à la clôture de l’étape
+
+Contrôle PR #692 au head `c143dc5119f9001e5ac479cb572be7f157c19549` : ouverte en brouillon, non fusionnée ; aucun run `pull_request` n’est attaché à cette tête après modification du workflow. Les nouveaux runners restent localement validés sous Linux, pas encore sous Windows. La CI Windows antérieure valide séparément la suite native 88/88 et la capture titre.
