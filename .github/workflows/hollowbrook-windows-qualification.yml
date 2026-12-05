@@ -1,0 +1,169 @@
+name: Hollowbrook Windows qualification
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+    paths:
+      - ".github/workflows/hollowbrook-windows-qualification.yml"
+      - "docs/conception/LITD1_DOCUMENT_MAITRE.md"
+      - "docs/etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hollowbrook-windows-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: ${{ github.event.pull_request.head.ref == 'research/hollowbrook-qualification-2026-12-04' }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolDir = Join-Path $env:RUNNER_TEMP 'hollowbrook-browser'
+          New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
+          Push-Location $toolDir
+          npm init -y | Out-Null
+          npm install --no-audit --no-fund --save-exact playwright@1.65.2
+          npx playwright install chromium
+          Pop-Location
+
+      - name: Download the free official archive through its normal page
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolDir = Join-Path $env:RUNNER_TEMP 'hollowbrook-browser'
+          $scriptPath = Join-Path $toolDir 'fetch-archive.cjs'
+          $script = @'
+          const { chromium } = require("playwright");
+          const path = require("node:path");
+          let stage = "launch";
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            try {
+              const page = await browser.newPage({ acceptDownloads: true });
+              page.setDefaultTimeout(60000);
+              stage = "open_official_product_page";
+              await page.goto("https://elliottfhotmailfr.itch.io/rpg-template-25d-godot", { waitUntil: "domcontentloaded" });
+              stage = "choose_free_download";
+              await page.getByRole("link", { name: "Download Now" }).first().click();
+              await page.getByRole("link", { name: "No thanks, just take me to the downloads" }).click();
+              await page.waitForURL(url => url.pathname.includes("/download/"), { timeout: 60000 });
+              stage = "download_archive";
+              const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
+              await page.getByRole("link", { name: "Download", exact: true }).click();
+              const download = await downloadPromise;
+              const target = path.join(process.env.RUNNER_TEMP, "hollowbrook-original.zip");
+              await download.saveAs(target);
+              console.log("HOLLOWBROOK_FREE_DOWNLOAD_OK " + download.suggestedFilename());
+            } finally {
+              await browser.close();
+            }
+          })().catch(() => {
+            console.error("HOLLOWBROOK_FREE_DOWNLOAD_FAILED at stage=" + stage);
+            process.exit(1);
+          });
+          '@
+          Set-Content -Path $scriptPath -Value $script -Encoding utf8
+          Push-Location $toolDir
+          node $scriptPath
+          Pop-Location
+
+      - name: Verify source archive and official Godot binary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $results = Join-Path $env:RUNNER_TEMP 'hollowbrook-results'
+          $work = Join-Path $env:RUNNER_TEMP 'hollowbrook-work'
+          New-Item -ItemType Directory -Force -Path $results, $work | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP 'hollowbrook-original.zip'
+          $archiveHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($archiveHash -ne 'dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8') {
+            throw "Downloaded archive is not the pinned Hollowbrook 1.9.0 artifact; SHA-256=$archiveHash"
+          }
+          if ((Get-Item -LiteralPath $archive).Length -ne 24665300) {
+            throw 'Downloaded archive size does not match the recorded 1.9.0 artifact.'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $work 'project') -Force
+          $projectFile = Get-ChildItem -Path (Join-Path $work 'project') -Filter 'project.godot' -Recurse | Select-Object -First 1
+          if (-not $projectFile) { throw 'project.godot not found in the pinned archive.' }
+          $project = $projectFile.Directory.FullName
+          $project | Set-Content -Path (Join-Path $results 'project-path.txt') -Encoding utf8
+
+          $engineZip = Join-Path $work 'godot-win64.zip'
+          $engineUrl = 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip'
+          Invoke-WebRequest -Uri $engineUrl -OutFile $engineZip
+          $engineHash = (Get-FileHash -LiteralPath $engineZip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($engineHash -ne '731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953') {
+            throw "Official Godot Windows binary SHA-256 mismatch: $engineHash"
+          }
+          $engineDir = Join-Path $work 'godot'
+          Expand-Archive -LiteralPath $engineZip -DestinationPath $engineDir -Force
+          $godot = Join-Path $engineDir 'Godot_v4.7.2-stable_win64.exe'
+          if (-not (Test-Path -LiteralPath $godot)) { throw 'Godot 4.7.2 Windows executable missing after extraction.' }
+          "GODOT=$godot" | Add-Content -Path $env:GITHUB_ENV
+          "PROJECT=$project" | Add-Content -Path $env:GITHUB_ENV
+          "RESULTS=$results" | Add-Content -Path $env:GITHUB_ENV
+
+      - name: Import and run the native test suite on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $importLog = Join-Path $env:RESULTS 'windows-import.log'
+          $testLog = Join-Path $env:RESULTS 'windows-tests.log'
+          & $env:GODOT --headless --editor --path $env:PROJECT --quit *> $importLog
+          $importExit = $LASTEXITCODE
+          if ($importExit -ne 0) { throw "Windows Godot import failed; see windows-import.log (exit $importExit)." }
+
+          & $env:GODOT --headless --path $env:PROJECT res://tests/rpg/run_tests.tscn *> $testLog
+          $testExit = $LASTEXITCODE
+          $summary = Select-String -Path $testLog -Pattern '88 passed, 0 failed' -Quiet
+          if ($summary) { "Windows test summary: 88 passed, 0 failed" }
+          if ($testExit -ne 0 -or -not $summary) {
+            throw 'Windows native test suite did not produce the expected 88/88 success result; see windows-tests.log.'
+          }
+
+      - name: Capture the native Windows graphical title screen
+        id: graphics
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $frameBase = Join-Path $env:RESULTS 'hollowbrook-title.png'
+          $movieLog = Join-Path $env:RESULTS 'windows-graphics.log'
+          & $env:GODOT --path $env:PROJECT --write-movie $frameBase --fixed-fps 30 --quit-after 3 --resolution 1280x720 *> $movieLog
+          $graphicsExit = $LASTEXITCODE
+          $frames = @(Get-ChildItem -Path $env:RESULTS -Filter 'hollowbrook-title*.png' -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 1024 })
+          if ($graphicsExit -ne 0 -or $frames.Count -eq 0) {
+            "GRAPHICS_CAPTURE=FAILED (exit=$graphicsExit, frames=$($frames.Count)); inspect windows-graphics.log."
+            exit 1
+          }
+          "GRAPHICS_CAPTURE=OK ($($frames.Count) PNG frame(s), 1280x720 requested)."
+
+      - name: Upload qualification logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: hollowbrook-windows-qualification-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/hollowbrook-results
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Mark graphical failure explicitly
+        if: steps.graphics.outcome == 'failure'
+        shell: pwsh
+        run: |
+          "Windows tests are reported separately above; the native graphical capture failed." | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          exit 1
