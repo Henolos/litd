@@ -12,7 +12,10 @@
 - **Conclusion provisoire :** conserver Hollowbrook comme référence et candidat de prototypage ciblé ; ne pas intégrer de composant, remplacer SQLite/SaveManager ou migrer sur la seule base de cette étude. Le gain en temps n’a pas été mesuré. Étape suivante recommandée : prototype jetable comparatif d’inventaire/équipement suivant les règles LITD, avec temps d’adaptation et scénarios identiques mesurés. Recette Windows/graphique et attribution des autres avertissements de fermeture restent à planifier. Le diagnostic a corrigé dans la copie locale la fuite précise des trois nœuds de pêche, sans toucher à la production.
 - Rapport détaillé : [docs/etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Archive originale conservée dans la bibliothèque privée sous son nom exact, sans ajout au dépôt public.
 
-**Avancement du chantier Hollowbrook : 80 % (estimation, voir critères et tâches restantes dans le rapport). Avancement global LITD : À évaluer.** Avant tout prochain choix technique ou achat, actualiser la recherche Internet et les sources officielles.
+- Mesures complémentaires : la démo web officielle s’arrête sur une erreur WebGL2 dans le navigateur courant ; aucun rendu natif n’est donc validé. Aucun test Windows du projet n’a été exécuté ; le workflow LITD Windows exporte un build depuis Linux et ne vaut pas test d’exécution Hollowbrook sur Windows.
+- Mesure headless de la scène principale sur 600 frames, 3 répétitions : archive pristine 5,477 s / 109,6 frames logiques par seconde / ~190 688 KiB RSS ; copie diagnostique corrigée 5,568 s / 107,8 frames/s / ~190 816 KiB. Ce benchmark d’initialisation et de logique, sous renderer Dummy, ne mesure pas le rendu ni le gameplay complet. Les 88 tests sur archive intacte réussissent, mais la fermeture signale 356 instances ObjectDB, 29 RIDs CanvasItem et les allocations documentées au rapport ; la copie corrigée passe 88/88 sans ces avertissements.
+
+**Avancement du chantier Hollowbrook : 82 % (estimation révisée, critères et tâches restantes dans le rapport). Avancement global LITD : À évaluer.** Reste à obtenir un environnement graphique compatible, une exécution Windows et un prototype LITD comparatif. Avant tout prochain choix technique ou achat, actualiser la recherche Internet et les sources officielles.
 
 ---
 
