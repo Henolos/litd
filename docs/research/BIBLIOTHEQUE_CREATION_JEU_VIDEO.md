@@ -492,3 +492,6 @@ L’inventaire vérifié des analyses de jeux et de mods est conservé dans [`GA
 ### Hollowbrook 2.5D 1.9.0 — expérience de session et inventaire (2026-12-05)
 
 Étude détaillée : [qualification Hollowbrook](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Sous Godot 4.7.2, le parcours scripté avec combat, sauvegarde, reprise et sortie par le bouton Quit du titre passe 12/12 assertions et se ferme sans diagnostic ObjectDB/RID. Une fixture temporaire Inventory Kit vérifie sept mappings de catégories d’équipement et un sac de 12 cellules ; le benchmark headless indique un ratio médian de 1,054× pour l’API équipement contre un transfert direct, avec forte variabilité et sans preuve d’impact en jeu. Aucun item canonique ni règle de LITD n’est intégré ; SQLite reste inchangé. Résultat informatif, non décisionnel.
+
+
+Vérification complémentaire de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` : 24/27 objets de `data/equipment.json` et 9/9 objets de `data/equipment_starting_quartet.json` sont explicitement marqués `test_level`; les quatre héros du fichier de données ne sont pas dans le roster de départ. L’étude les exclut des fixtures d’intégration canonique.
