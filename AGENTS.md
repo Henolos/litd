@@ -1,6 +1,6 @@
 # Consignes permanentes de travail
 
-Avant toute analyse ou modification, lis intégralement [METHODE_TRAVAIL_REFERENCE.md](METHODE_TRAVAIL_REFERENCE.md), à la racine de ce dépôt. Ce document contient les 13 règles complètes demandées par l'utilisateur. Ne te contente pas du présent rappel. S'il manque ou est illisible, signale précisément le problème et ne prétends pas l'avoir appliqué.
+Avant toute analyse ou modification, lis intégralement [METHODE_TRAVAIL_REFERENCE.md](METHODE_TRAVAIL_REFERENCE.md) et [GUIDE_APPLICATION_REFERENCE.md](GUIDE_APPLICATION_REFERENCE.md), à la racine de ce dépôt. La méthode de référence est la V2.3 révisée approuvée par l’utilisateur : elle comprend les sections 1 à 50 et l’annexe A–F. Le guide V2.3 approuvé précise son application. Les avis de statut placés en tête de ces fichiers distinguent l’approbation documentaire de l’efficacité ou du déploiement technique. Ne te contente pas du présent rappel. Si l’un des fichiers manque ou est illisible, signale précisément le problème et ne prétends pas avoir appliqué son contenu.
 
 ## Application
 
@@ -16,6 +16,8 @@ Avant toute analyse ou modification, lis intégralement [METHODE_TRAVAIL_REFEREN
 
 ## Version et maintien de la référence
 
-La version initiale du document complet est datée du 11 novembre 2026 et provient du texte intégral approuvé dans la conversation. Son empreinte SHA-256 initiale est `edac5d280849a6574c3a782c7f9fc430bb47deda4fc0a85c25df279bcc55a0b6`.
+L’empreinte SHA-256 historique `edac5d280849a6574c3a782c7f9fc430bb47deda4fc0a85c25df279bcc55a0b6` identifie uniquement le socle original du 11 novembre 2026 à 13 sections ; elle ne décrit pas le contenu actuel de la référence V2.3.
 
-Ce fichier AGENTS.md est un point d'entrée et un rappel ; le document complet reste la référence commune. Toute évolution doit conserver la traçabilité de la version et être réconciliée avec les autres copies de projet, sans modifier silencieusement les règles validées.
+La référence courante est la méthode V2.3 révisée, sections 1 à 50 et annexe A–F, ainsi que son guide d’application V2.3. Leur approbation explicite par l’utilisateur est enregistrée dans leurs avis de statut. La date exacte de l’échange d’approbation n’est pas consignée dans les PDF fournis et ne doit pas être inventée. Les libellés historiques « proposition », « candidate » ou « pour approbation » décrivent les brouillons à leur date de rédaction.
+
+Ce fichier AGENTS.md est un point d’entrée et un rappel ; les deux références complètes restent la source de travail. Toute évolution doit préserver l’historique, réconcilier les copies de projet et distinguer approbation documentaire, adoption procédurale et validation technique.

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "status": "experimental",
+  "modules": [
+    {
+      "id": "LAB-01",
+      "name": "combat",
+      "status": "historical_sources_available"
+    },
+    {
+      "id": "LAB-02",
+      "name": "personnages_anatomie",
+      "status": "historical_sources_available"
+    },
+    {
+      "id": "LAB-03",
+      "name": "equipements",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-04",
+      "name": "exploration",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-05",
+      "name": "generation",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-06",
+      "name": "narration",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-07",
+      "name": "ia",
+      "status": "historical_sources_available"
+    },
+    {
+      "id": "LAB-08",
+      "name": "economie",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-09",
+      "name": "guilde",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-10",
+      "name": "factions",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-11",
+      "name": "persistance",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-12",
+      "name": "interfaces",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-13",
+      "name": "equilibrage",
+      "status": "historical_sources_available"
+    },
+    {
+      "id": "LAB-14",
+      "name": "boucle_jouable",
+      "status": "pending_integration"
+    },
+    {
+      "id": "LAB-15",
+      "name": "performances",
+      "status": "pending_integration"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "COMBAT01-V10",
+      "module": "LAB-01",
+      "script": "combat01_v10.py",
+      "dependencies": [
+        "combat01_v6.py",
+        "combat01_v7.py"
+      ],
+      "output": "combat01_v10_results.json",
+      "status": "historical_replay_verified",
+      "enabled": false
+    },
+    {
+      "id": "COMBAT01-V11",
+      "module": "LAB-01",
+      "script": "combat01_v11.py",
+      "status": "known_historical_failure",
+      "enabled": false
+    },
+    {
+      "id": "COM-BENCH",
+      "module": "LAB-01",
+      "status": "pending_implementation",
+      "enabled": false
+    }
+  ]
+}

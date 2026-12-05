@@ -1,0 +1,2537 @@
+{
+  "checks": 8,
+  "rows": {
+    "A:eliminate:front:front": {
+      "outcomes": {
+        "0": 9,
+        "-1": 16,
+        "1": 15
+      },
+      "coverage": {
+        "target_hp": 3637,
+        "rank_0": 1246,
+        "hit_hp": 2777,
+        "rank_1": 958,
+        "rank_2": 896,
+        "rank_3": 537
+      }
+    },
+    "A:eliminate:front:protect": {
+      "outcomes": {
+        "0": 19,
+        "-1": 16,
+        "1": 5
+      },
+      "coverage": {
+        "reserve": 177,
+        "target_hp": 3537,
+        "rank_0": 1297,
+        "hit_hp": 2702,
+        "rank_1": 901,
+        "rank_2": 816,
+        "rank_3": 523
+      }
+    },
+    "A:eliminate:front:diverse": {
+      "outcomes": {
+        "1": 33,
+        "-1": 7
+      },
+      "coverage": {
+        "target_hp": 2744,
+        "rank_0": 1401,
+        "hit_hp": 1875,
+        "target_arm": 616,
+        "rank_2": 766,
+        "hit_arm": 480,
+        "target_leg": 716,
+        "rank_1": 1372,
+        "hit_leg": 530,
+        "rank_3": 537
+      }
+    },
+    "A:eliminate:front:maneuver": {
+      "outcomes": {
+        "0": 26,
+        "-1": 14
+      },
+      "coverage": {
+        "target_hp": 3580,
+        "rank_0": 843,
+        "hit_hp": 2642,
+        "rank_3": 647,
+        "move": 476,
+        "rank_1": 1169,
+        "rank_2": 921
+      }
+    },
+    "A:eliminate:protect:front": {
+      "outcomes": {
+        "1": 17,
+        "-1": 22,
+        "0": 1
+      },
+      "coverage": {
+        "reserve": 168,
+        "target_hp": 3575,
+        "rank_0": 1227,
+        "hit_hp": 2711,
+        "rank_1": 954,
+        "rank_2": 875,
+        "rank_3": 519
+      }
+    },
+    "A:eliminate:protect:protect": {
+      "outcomes": {
+        "0": 3,
+        "-1": 35,
+        "1": 2
+      },
+      "coverage": {
+        "reserve": 968,
+        "target_hp": 3500,
+        "rank_1": 1379,
+        "intercept": 487,
+        "hit_hp": 2694,
+        "rank_0": 995,
+        "rank_2": 827,
+        "rank_3": 299
+      }
+    },
+    "A:eliminate:protect:diverse": {
+      "outcomes": {
+        "-1": 5,
+        "1": 35
+      },
+      "coverage": {
+        "reserve": 543,
+        "target_arm": 699,
+        "rank_0": 1329,
+        "target_hp": 2272,
+        "rank_1": 1307,
+        "hit_hp": 1534,
+        "intercept": 244,
+        "hit_arm": 545,
+        "target_leg": 698,
+        "rank_2": 548,
+        "hit_leg": 527,
+        "rank_3": 485
+      }
+    },
+    "A:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 38,
+        "1": 2
+      },
+      "coverage": {
+        "reserve": 800,
+        "target_hp": 3518,
+        "rank_3": 488,
+        "hit_hp": 2572,
+        "rank_1": 2120,
+        "move": 761,
+        "rank_2": 588,
+        "intercept": 366,
+        "rank_0": 322
+      }
+    },
+    "A:eliminate:diverse:front": {
+      "outcomes": {
+        "0": 30,
+        "-1": 9,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 661,
+        "rank_0": 1435,
+        "target_hp": 2676,
+        "hit_hp": 1813,
+        "rank_1": 1277,
+        "hit_arm": 498,
+        "target_leg": 698,
+        "rank_2": 783,
+        "hit_leg": 525,
+        "rank_3": 540
+      }
+    },
+    "A:eliminate:diverse:protect": {
+      "outcomes": {
+        "0": 36,
+        "-1": 4
+      },
+      "coverage": {
+        "reserve": 525,
+        "target_arm": 690,
+        "rank_0": 1377,
+        "rank_2": 527,
+        "hit_arm": 534,
+        "target_hp": 2293,
+        "rank_1": 1314,
+        "hit_hp": 1596,
+        "target_leg": 725,
+        "intercept": 252,
+        "hit_leg": 540,
+        "rank_3": 490
+      }
+    },
+    "A:eliminate:diverse:diverse": {
+      "outcomes": {
+        "-1": 30,
+        "0": 3,
+        "1": 7
+      },
+      "coverage": {
+        "target_arm": 1874,
+        "rank_0": 1596,
+        "rank_2": 1306,
+        "hit_arm": 1180,
+        "target_hp": 1890,
+        "rank_1": 1468,
+        "hit_hp": 1195,
+        "target_leg": 1940,
+        "hit_leg": 1199,
+        "rank_3": 1334
+      }
+    },
+    "A:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "0": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "target_arm": 642,
+        "rank_0": 502,
+        "target_hp": 2079,
+        "rank_3": 1298,
+        "hit_hp": 1421,
+        "rank_1": 557,
+        "hit_arm": 491,
+        "move": 494,
+        "target_leg": 692,
+        "hit_leg": 528,
+        "rank_2": 1056
+      }
+    },
+    "A:eliminate:maneuver:front": {
+      "outcomes": {
+        "-1": 18,
+        "1": 22
+      },
+      "coverage": {
+        "target_hp": 3639,
+        "rank_3": 618,
+        "hit_hp": 2690,
+        "rank_0": 915,
+        "move": 496,
+        "rank_2": 894,
+        "rank_1": 1212
+      }
+    },
+    "A:eliminate:maneuver:protect": {
+      "outcomes": {
+        "-1": 36,
+        "0": 4
+      },
+      "coverage": {
+        "reserve": 795,
+        "target_hp": 3476,
+        "rank_3": 460,
+        "hit_hp": 2547,
+        "move": 755,
+        "rank_1": 2090,
+        "rank_2": 594,
+        "intercept": 370,
+        "rank_0": 332
+      }
+    },
+    "A:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "1": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "target_hp": 2034,
+        "rank_3": 1237,
+        "hit_hp": 1378,
+        "target_arm": 671,
+        "rank_2": 1115,
+        "hit_arm": 514,
+        "move": 486,
+        "rank_1": 544,
+        "target_leg": 686,
+        "hit_leg": 533,
+        "rank_0": 495
+      }
+    },
+    "A:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 39,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 4465,
+        "rank_3": 3927,
+        "hit_hp": 3143,
+        "move": 1543,
+        "rank_2": 312,
+        "rank_1": 196,
+        "rank_0": 30
+      }
+    },
+    "A:hold:front:front": {
+      "outcomes": {
+        "0": 15,
+        "1": 21,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 2224,
+        "rank_0": 1246,
+        "hit_hp": 1731,
+        "rank_1": 854,
+        "rank_2": 124,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:front:protect": {
+      "outcomes": {
+        "-1": 10,
+        "0": 18,
+        "1": 12
+      },
+      "coverage": {
+        "reserve": 177,
+        "target_hp": 2053,
+        "rank_0": 1133,
+        "hit_hp": 1606,
+        "rank_1": 855,
+        "rank_2": 65,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:front:diverse": {
+      "outcomes": {
+        "0": 37,
+        "1": 1,
+        "-1": 2
+      },
+      "coverage": {
+        "target_hp": 1652,
+        "rank_0": 1092,
+        "hit_hp": 1187,
+        "target_arm": 352,
+        "rank_2": 312,
+        "hit_arm": 269,
+        "target_leg": 418,
+        "rank_1": 738,
+        "hit_leg": 314,
+        "rank_3": 280,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:front:maneuver": {
+      "outcomes": {
+        "0": 32,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1967,
+        "rank_0": 669,
+        "hit_hp": 1507,
+        "rank_3": 500,
+        "move": 292,
+        "rank_1": 421,
+        "rank_2": 377,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:protect:front": {
+      "outcomes": {
+        "1": 26,
+        "0": 9,
+        "-1": 5
+      },
+      "coverage": {
+        "reserve": 168,
+        "target_hp": 2061,
+        "rank_0": 1084,
+        "hit_hp": 1603,
+        "rank_1": 908,
+        "rank_2": 69,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:protect:protect": {
+      "outcomes": {
+        "0": 13,
+        "1": 16,
+        "-1": 11
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1376,
+        "rank_0": 394,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:protect:diverse": {
+      "outcomes": {
+        "0": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 318,
+        "target_arm": 376,
+        "rank_0": 654,
+        "target_hp": 1329,
+        "rank_1": 858,
+        "hit_hp": 931,
+        "intercept": 181,
+        "hit_arm": 293,
+        "target_leg": 402,
+        "rank_2": 304,
+        "hit_leg": 303,
+        "rank_3": 291,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 38,
+        "0": 2
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1709,
+        "rank_3": 488,
+        "hit_hp": 1303,
+        "rank_1": 794,
+        "move": 358,
+        "rank_2": 420,
+        "objective_hold": 40,
+        "rank_0": 7,
+        "intercept": 9
+      }
+    },
+    "A:hold:diverse:front": {
+      "outcomes": {
+        "1": 37,
+        "0": 2,
+        "-1": 1
+      },
+      "coverage": {
+        "target_arm": 377,
+        "rank_0": 1122,
+        "target_hp": 1631,
+        "hit_hp": 1141,
+        "rank_1": 706,
+        "hit_arm": 282,
+        "target_leg": 410,
+        "rank_2": 300,
+        "hit_leg": 303,
+        "rank_3": 290,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:diverse:protect": {
+      "outcomes": {
+        "1": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 355,
+        "rank_0": 655,
+        "rank_2": 300,
+        "hit_arm": 279,
+        "target_hp": 1339,
+        "rank_1": 844,
+        "hit_hp": 953,
+        "target_leg": 413,
+        "intercept": 184,
+        "hit_leg": 306,
+        "rank_3": 308,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 39,
+        "0": 1
+      },
+      "coverage": {
+        "target_arm": 836,
+        "rank_0": 635,
+        "rank_2": 636,
+        "hit_arm": 560,
+        "target_hp": 873,
+        "rank_1": 648,
+        "hit_hp": 603,
+        "target_leg": 843,
+        "hit_leg": 567,
+        "rank_3": 633,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 34,
+        "0": 6
+      },
+      "coverage": {
+        "target_arm": 373,
+        "rank_0": 313,
+        "target_hp": 1295,
+        "rank_3": 981,
+        "hit_hp": 901,
+        "rank_1": 283,
+        "hit_arm": 287,
+        "move": 370,
+        "target_leg": 422,
+        "hit_leg": 323,
+        "rank_2": 513,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:maneuver:front": {
+      "outcomes": {
+        "-1": 10,
+        "1": 30
+      },
+      "coverage": {
+        "target_hp": 1967,
+        "rank_3": 479,
+        "hit_hp": 1514,
+        "rank_0": 705,
+        "move": 299,
+        "rank_2": 397,
+        "rank_1": 386,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:maneuver:protect": {
+      "outcomes": {
+        "-1": 37,
+        "1": 3
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1691,
+        "rank_3": 460,
+        "hit_hp": 1291,
+        "move": 357,
+        "rank_1": 790,
+        "rank_2": 434,
+        "objective_hold": 40,
+        "intercept": 11,
+        "rank_0": 7
+      }
+    },
+    "A:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 34,
+        "1": 6
+      },
+      "coverage": {
+        "target_hp": 1284,
+        "rank_3": 941,
+        "hit_hp": 884,
+        "target_arm": 386,
+        "rank_2": 540,
+        "hit_arm": 299,
+        "move": 379,
+        "rank_1": 291,
+        "target_leg": 412,
+        "hit_leg": 316,
+        "rank_0": 310,
+        "objective_hold": 40
+      }
+    },
+    "A:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1840,
+        "rank_3": 1840,
+        "hit_hp": 1405,
+        "move": 720,
+        "objective_hold": 40
+      }
+    },
+    "A:escort:front:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 2224,
+        "rank_0": 1246,
+        "hit_hp": 1731,
+        "rank_1": 854,
+        "rank_2": 124,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:front:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 177,
+        "target_hp": 2053,
+        "rank_0": 1133,
+        "hit_hp": 1606,
+        "rank_1": 855,
+        "rank_2": 65,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:front:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1652,
+        "rank_0": 1092,
+        "hit_hp": 1187,
+        "target_arm": 352,
+        "rank_2": 312,
+        "hit_arm": 269,
+        "target_leg": 418,
+        "rank_1": 738,
+        "hit_leg": 314,
+        "rank_3": 280,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 32,
+        "1": 8
+      },
+      "coverage": {
+        "target_hp": 1967,
+        "rank_0": 669,
+        "hit_hp": 1507,
+        "rank_3": 500,
+        "move": 292,
+        "rank_1": 421,
+        "rank_2": 377,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:protect:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 168,
+        "target_hp": 2061,
+        "rank_0": 1084,
+        "hit_hp": 1603,
+        "rank_1": 908,
+        "rank_2": 69,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:protect:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1376,
+        "rank_0": 394,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 318,
+        "target_arm": 376,
+        "rank_0": 654,
+        "target_hp": 1329,
+        "rank_1": 858,
+        "hit_hp": 931,
+        "intercept": 181,
+        "hit_arm": 293,
+        "target_leg": 402,
+        "rank_2": 304,
+        "hit_leg": 303,
+        "rank_3": 291,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1709,
+        "rank_3": 488,
+        "hit_hp": 1303,
+        "rank_1": 794,
+        "move": 358,
+        "rank_2": 420,
+        "objective_escort": 40,
+        "rank_0": 7,
+        "intercept": 9
+      }
+    },
+    "A:escort:diverse:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 377,
+        "rank_0": 1122,
+        "target_hp": 1631,
+        "hit_hp": 1141,
+        "rank_1": 706,
+        "hit_arm": 282,
+        "target_leg": 410,
+        "rank_2": 300,
+        "hit_leg": 303,
+        "rank_3": 290,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 355,
+        "rank_0": 655,
+        "rank_2": 300,
+        "hit_arm": 279,
+        "target_hp": 1339,
+        "rank_1": 844,
+        "hit_hp": 953,
+        "target_leg": 413,
+        "intercept": 184,
+        "hit_leg": 306,
+        "rank_3": 308,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 836,
+        "rank_0": 635,
+        "rank_2": 636,
+        "hit_arm": 560,
+        "target_hp": 873,
+        "rank_1": 648,
+        "hit_hp": 603,
+        "target_leg": 843,
+        "hit_leg": 567,
+        "rank_3": 633,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 27,
+        "1": 13
+      },
+      "coverage": {
+        "target_arm": 373,
+        "rank_0": 313,
+        "target_hp": 1295,
+        "rank_3": 981,
+        "hit_hp": 901,
+        "rank_1": 283,
+        "hit_arm": 287,
+        "move": 370,
+        "target_leg": 422,
+        "hit_leg": 323,
+        "rank_2": 513,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:maneuver:front": {
+      "outcomes": {
+        "0": 10,
+        "-1": 30
+      },
+      "coverage": {
+        "target_hp": 1967,
+        "rank_3": 479,
+        "hit_hp": 1514,
+        "rank_0": 705,
+        "move": 299,
+        "rank_2": 397,
+        "rank_1": 386,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1691,
+        "rank_3": 460,
+        "hit_hp": 1291,
+        "move": 357,
+        "rank_1": 790,
+        "rank_2": 434,
+        "objective_escort": 40,
+        "intercept": 11,
+        "rank_0": 7
+      }
+    },
+    "A:escort:maneuver:diverse": {
+      "outcomes": {
+        "0": 11,
+        "-1": 29
+      },
+      "coverage": {
+        "target_hp": 1284,
+        "rank_3": 941,
+        "hit_hp": 884,
+        "target_arm": 386,
+        "rank_2": 540,
+        "hit_arm": 299,
+        "move": 379,
+        "rank_1": 291,
+        "target_leg": 412,
+        "hit_leg": 316,
+        "rank_0": 310,
+        "objective_escort": 40
+      }
+    },
+    "A:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1840,
+        "rank_3": 1840,
+        "hit_hp": 1405,
+        "move": 720,
+        "objective_escort": 40
+      }
+    },
+    "B:eliminate:front:front": {
+      "outcomes": {
+        "0": 13,
+        "-1": 15,
+        "1": 12
+      },
+      "coverage": {
+        "target_hp": 3526,
+        "rank_0": 1227,
+        "hit_hp": 2761,
+        "rank_1": 887,
+        "rank_2": 866,
+        "rank_3": 546
+      }
+    },
+    "B:eliminate:front:protect": {
+      "outcomes": {
+        "0": 26,
+        "-1": 9,
+        "1": 5
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 3416,
+        "rank_0": 1247,
+        "hit_hp": 2673,
+        "rank_1": 872,
+        "rank_2": 799,
+        "rank_3": 498
+      }
+    },
+    "B:eliminate:front:diverse": {
+      "outcomes": {
+        "1": 14,
+        "-1": 9,
+        "0": 17
+      },
+      "coverage": {
+        "target_hp": 2790,
+        "rank_0": 1124,
+        "hit_hp": 2063,
+        "target_arm": 578,
+        "rank_2": 971,
+        "hit_arm": 451,
+        "target_leg": 608,
+        "rank_1": 1031,
+        "hit_leg": 464,
+        "rank_3": 850
+      }
+    },
+    "B:eliminate:front:maneuver": {
+      "outcomes": {
+        "-1": 21,
+        "0": 17,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 3465,
+        "rank_0": 970,
+        "hit_hp": 2672,
+        "rank_3": 568,
+        "move": 481,
+        "rank_1": 1194,
+        "rank_2": 733
+      }
+    },
+    "B:eliminate:protect:front": {
+      "outcomes": {
+        "1": 24,
+        "-1": 12,
+        "0": 4
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 3409,
+        "rank_0": 1203,
+        "hit_hp": 2652,
+        "rank_1": 923,
+        "rank_2": 783,
+        "rank_3": 500
+      }
+    },
+    "B:eliminate:protect:protect": {
+      "outcomes": {
+        "0": 3,
+        "-1": 31,
+        "1": 6
+      },
+      "coverage": {
+        "reserve": 931,
+        "target_hp": 3454,
+        "rank_1": 1379,
+        "intercept": 487,
+        "hit_hp": 2706,
+        "rank_0": 923,
+        "rank_2": 826,
+        "rank_3": 326
+      }
+    },
+    "B:eliminate:protect:diverse": {
+      "outcomes": {
+        "-1": 8,
+        "1": 31,
+        "0": 1
+      },
+      "coverage": {
+        "reserve": 556,
+        "target_arm": 640,
+        "rank_0": 1181,
+        "target_hp": 2267,
+        "rank_1": 1175,
+        "hit_hp": 1699,
+        "intercept": 245,
+        "hit_arm": 496,
+        "target_leg": 671,
+        "rank_2": 702,
+        "hit_leg": 528,
+        "rank_3": 520
+      }
+    },
+    "B:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 30
+      },
+      "coverage": {
+        "reserve": 763,
+        "target_hp": 3244,
+        "rank_3": 455,
+        "hit_hp": 2497,
+        "rank_1": 1831,
+        "move": 716,
+        "rank_2": 506,
+        "intercept": 306,
+        "rank_0": 452
+      }
+    },
+    "B:eliminate:diverse:front": {
+      "outcomes": {
+        "1": 13,
+        "0": 17,
+        "-1": 10
+      },
+      "coverage": {
+        "target_arm": 581,
+        "rank_0": 1140,
+        "target_hp": 2794,
+        "hit_hp": 2024,
+        "rank_1": 1067,
+        "hit_arm": 446,
+        "target_leg": 628,
+        "rank_2": 990,
+        "hit_leg": 477,
+        "rank_3": 806
+      }
+    },
+    "B:eliminate:diverse:protect": {
+      "outcomes": {
+        "0": 30,
+        "-1": 9,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 522,
+        "target_arm": 623,
+        "rank_0": 1181,
+        "rank_2": 747,
+        "hit_arm": 486,
+        "target_hp": 2284,
+        "rank_1": 1188,
+        "hit_hp": 1713,
+        "target_leg": 699,
+        "intercept": 239,
+        "hit_leg": 549,
+        "rank_3": 490
+      }
+    },
+    "B:eliminate:diverse:diverse": {
+      "outcomes": {
+        "1": 16,
+        "-1": 7,
+        "0": 17
+      },
+      "coverage": {
+        "target_arm": 1483,
+        "rank_0": 1353,
+        "rank_2": 994,
+        "hit_arm": 1027,
+        "target_hp": 1539,
+        "rank_1": 1138,
+        "hit_hp": 1123,
+        "target_leg": 1498,
+        "hit_leg": 1056,
+        "rank_3": 1035
+      }
+    },
+    "B:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "-1": 7,
+        "0": 33
+      },
+      "coverage": {
+        "target_arm": 606,
+        "rank_0": 533,
+        "target_hp": 2127,
+        "rank_3": 1062,
+        "hit_hp": 1563,
+        "rank_1": 733,
+        "hit_arm": 465,
+        "move": 509,
+        "target_leg": 661,
+        "hit_leg": 516,
+        "rank_2": 1066
+      }
+    },
+    "B:eliminate:maneuver:front": {
+      "outcomes": {
+        "0": 6,
+        "1": 19,
+        "-1": 15
+      },
+      "coverage": {
+        "target_hp": 3455,
+        "rank_3": 576,
+        "hit_hp": 2667,
+        "rank_0": 972,
+        "move": 477,
+        "rank_2": 744,
+        "rank_1": 1163
+      }
+    },
+    "B:eliminate:maneuver:protect": {
+      "outcomes": {
+        "-1": 13,
+        "0": 27
+      },
+      "coverage": {
+        "reserve": 759,
+        "target_hp": 3176,
+        "rank_3": 436,
+        "hit_hp": 2447,
+        "move": 710,
+        "rank_1": 1771,
+        "rank_2": 524,
+        "rank_0": 445,
+        "intercept": 312
+      }
+    },
+    "B:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "1": 36,
+        "-1": 4
+      },
+      "coverage": {
+        "target_hp": 2044,
+        "rank_3": 1035,
+        "hit_hp": 1521,
+        "target_arm": 633,
+        "rank_2": 1056,
+        "hit_arm": 510,
+        "move": 519,
+        "rank_1": 751,
+        "target_leg": 662,
+        "hit_leg": 516,
+        "rank_0": 497
+      }
+    },
+    "B:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "0": 17,
+        "1": 17,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 3941,
+        "rank_3": 3165,
+        "hit_hp": 2991,
+        "move": 1325,
+        "rank_2": 472,
+        "rank_1": 181,
+        "rank_0": 123
+      }
+    },
+    "B:hold:front:front": {
+      "outcomes": {
+        "0": 16,
+        "-1": 6,
+        "1": 18
+      },
+      "coverage": {
+        "target_hp": 2214,
+        "rank_0": 1227,
+        "hit_hp": 1754,
+        "rank_1": 830,
+        "rank_2": 157,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:front:protect": {
+      "outcomes": {
+        "0": 22,
+        "-1": 6,
+        "1": 12
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 2045,
+        "rank_0": 1114,
+        "hit_hp": 1619,
+        "rank_1": 848,
+        "rank_2": 83,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:front:diverse": {
+      "outcomes": {
+        "0": 39,
+        "1": 1
+      },
+      "coverage": {
+        "target_hp": 1623,
+        "rank_0": 931,
+        "hit_hp": 1235,
+        "target_arm": 359,
+        "rank_2": 364,
+        "hit_arm": 276,
+        "target_leg": 392,
+        "rank_1": 794,
+        "hit_leg": 301,
+        "rank_3": 285,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:front:maneuver": {
+      "outcomes": {
+        "0": 32,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1940,
+        "rank_0": 638,
+        "hit_hp": 1531,
+        "rank_3": 451,
+        "move": 290,
+        "rank_1": 444,
+        "rank_2": 407,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:protect:front": {
+      "outcomes": {
+        "1": 27,
+        "0": 8,
+        "-1": 5
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 2054,
+        "rank_0": 1068,
+        "hit_hp": 1620,
+        "rank_1": 897,
+        "rank_2": 89,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:protect:protect": {
+      "outcomes": {
+        "0": 13,
+        "1": 16,
+        "-1": 11
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1395,
+        "rank_0": 394,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:protect:diverse": {
+      "outcomes": {
+        "0": 39,
+        "-1": 1
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 365,
+        "rank_0": 728,
+        "target_hp": 1327,
+        "rank_1": 772,
+        "hit_hp": 994,
+        "intercept": 171,
+        "hit_arm": 285,
+        "target_leg": 384,
+        "rank_2": 294,
+        "hit_leg": 297,
+        "rank_3": 282,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 37,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1693,
+        "rank_3": 455,
+        "hit_hp": 1323,
+        "rank_1": 804,
+        "move": 357,
+        "rank_2": 428,
+        "objective_hold": 40,
+        "rank_0": 6,
+        "intercept": 19
+      }
+    },
+    "B:hold:diverse:front": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "target_arm": 365,
+        "rank_0": 931,
+        "target_hp": 1609,
+        "hit_hp": 1204,
+        "rank_1": 821,
+        "hit_arm": 282,
+        "target_leg": 391,
+        "rank_2": 330,
+        "hit_leg": 294,
+        "rank_3": 283,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:diverse:protect": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_arm": 340,
+        "rank_0": 727,
+        "rank_2": 289,
+        "hit_arm": 268,
+        "target_hp": 1328,
+        "rank_1": 768,
+        "hit_hp": 985,
+        "target_leg": 409,
+        "intercept": 183,
+        "hit_leg": 319,
+        "rank_3": 293,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 34,
+        "0": 4,
+        "1": 2
+      },
+      "coverage": {
+        "target_arm": 832,
+        "rank_0": 631,
+        "rank_2": 628,
+        "hit_arm": 613,
+        "target_hp": 865,
+        "rank_1": 650,
+        "hit_hp": 644,
+        "target_leg": 830,
+        "hit_leg": 613,
+        "rank_3": 618,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 32,
+        "0": 8
+      },
+      "coverage": {
+        "target_arm": 363,
+        "rank_0": 297,
+        "target_hp": 1271,
+        "rank_3": 827,
+        "hit_hp": 948,
+        "rank_1": 269,
+        "hit_arm": 276,
+        "move": 368,
+        "target_leg": 401,
+        "hit_leg": 310,
+        "rank_2": 642,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:maneuver:front": {
+      "outcomes": {
+        "-1": 8,
+        "1": 32
+      },
+      "coverage": {
+        "target_hp": 1933,
+        "rank_3": 446,
+        "hit_hp": 1520,
+        "rank_0": 635,
+        "move": 288,
+        "rank_2": 416,
+        "rank_1": 436,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:maneuver:protect": {
+      "outcomes": {
+        "1": 5,
+        "-1": 35
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1678,
+        "rank_3": 436,
+        "hit_hp": 1319,
+        "move": 355,
+        "rank_1": 792,
+        "rank_2": 438,
+        "rank_0": 12,
+        "objective_hold": 40,
+        "intercept": 21
+      }
+    },
+    "B:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 35,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1263,
+        "rank_3": 796,
+        "hit_hp": 943,
+        "target_arm": 368,
+        "rank_2": 656,
+        "hit_arm": 293,
+        "move": 379,
+        "rank_1": 282,
+        "target_leg": 397,
+        "hit_leg": 303,
+        "rank_0": 294,
+        "objective_hold": 40
+      }
+    },
+    "B:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1830,
+        "rank_3": 1792,
+        "hit_hp": 1434,
+        "move": 710,
+        "rank_2": 38,
+        "objective_hold": 40
+      }
+    },
+    "B:escort:front:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 2214,
+        "rank_0": 1227,
+        "hit_hp": 1754,
+        "rank_1": 830,
+        "rank_2": 157,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:front:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 2045,
+        "rank_0": 1114,
+        "hit_hp": 1619,
+        "rank_1": 848,
+        "rank_2": 83,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:front:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1623,
+        "rank_0": 931,
+        "hit_hp": 1235,
+        "target_arm": 359,
+        "rank_2": 364,
+        "hit_arm": 276,
+        "target_leg": 392,
+        "rank_1": 794,
+        "hit_leg": 301,
+        "rank_3": 285,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 32,
+        "1": 8
+      },
+      "coverage": {
+        "target_hp": 1940,
+        "rank_0": 638,
+        "hit_hp": 1531,
+        "rank_3": 451,
+        "move": 290,
+        "rank_1": 444,
+        "rank_2": 407,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:protect:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 2054,
+        "rank_0": 1068,
+        "hit_hp": 1620,
+        "rank_1": 897,
+        "rank_2": 89,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:protect:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1395,
+        "rank_0": 394,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 365,
+        "rank_0": 728,
+        "target_hp": 1327,
+        "rank_1": 772,
+        "hit_hp": 994,
+        "intercept": 171,
+        "hit_arm": 285,
+        "target_leg": 384,
+        "rank_2": 294,
+        "hit_leg": 297,
+        "rank_3": 282,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1693,
+        "rank_3": 455,
+        "hit_hp": 1323,
+        "rank_1": 804,
+        "move": 357,
+        "rank_2": 428,
+        "objective_escort": 40,
+        "rank_0": 6,
+        "intercept": 19
+      }
+    },
+    "B:escort:diverse:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 365,
+        "rank_0": 931,
+        "target_hp": 1609,
+        "hit_hp": 1204,
+        "rank_1": 821,
+        "hit_arm": 282,
+        "target_leg": 391,
+        "rank_2": 330,
+        "hit_leg": 294,
+        "rank_3": 283,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_arm": 340,
+        "rank_0": 727,
+        "rank_2": 289,
+        "hit_arm": 268,
+        "target_hp": 1328,
+        "rank_1": 768,
+        "hit_hp": 985,
+        "target_leg": 409,
+        "intercept": 183,
+        "hit_leg": 319,
+        "rank_3": 293,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 832,
+        "rank_0": 631,
+        "rank_2": 628,
+        "hit_arm": 613,
+        "target_hp": 865,
+        "rank_1": 650,
+        "hit_hp": 644,
+        "target_leg": 830,
+        "hit_leg": 613,
+        "rank_3": 618,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 26,
+        "1": 14
+      },
+      "coverage": {
+        "target_arm": 363,
+        "rank_0": 297,
+        "target_hp": 1271,
+        "rank_3": 827,
+        "hit_hp": 948,
+        "rank_1": 269,
+        "hit_arm": 276,
+        "move": 368,
+        "target_leg": 401,
+        "hit_leg": 310,
+        "rank_2": 642,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:maneuver:front": {
+      "outcomes": {
+        "0": 8,
+        "-1": 32
+      },
+      "coverage": {
+        "target_hp": 1933,
+        "rank_3": 446,
+        "hit_hp": 1520,
+        "rank_0": 635,
+        "move": 288,
+        "rank_2": 416,
+        "rank_1": 436,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1678,
+        "rank_3": 436,
+        "hit_hp": 1319,
+        "move": 355,
+        "rank_1": 792,
+        "rank_2": 438,
+        "rank_0": 12,
+        "objective_escort": 40,
+        "intercept": 21
+      }
+    },
+    "B:escort:maneuver:diverse": {
+      "outcomes": {
+        "0": 15,
+        "-1": 25
+      },
+      "coverage": {
+        "target_hp": 1263,
+        "rank_3": 796,
+        "hit_hp": 943,
+        "target_arm": 368,
+        "rank_2": 656,
+        "hit_arm": 293,
+        "move": 379,
+        "rank_1": 282,
+        "target_leg": 397,
+        "hit_leg": 303,
+        "rank_0": 294,
+        "objective_escort": 40
+      }
+    },
+    "B:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1830,
+        "rank_3": 1792,
+        "hit_hp": 1434,
+        "move": 710,
+        "rank_2": 38,
+        "objective_escort": 40
+      }
+    },
+    "C:eliminate:front:front": {
+      "outcomes": {
+        "0": 13,
+        "-1": 15,
+        "1": 12
+      },
+      "coverage": {
+        "target_hp": 3526,
+        "rank_0": 1227,
+        "hit_hp": 2761,
+        "rank_1": 887,
+        "rank_2": 866,
+        "rank_3": 546
+      }
+    },
+    "C:eliminate:front:protect": {
+      "outcomes": {
+        "0": 26,
+        "-1": 9,
+        "1": 5
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 3416,
+        "rank_0": 1247,
+        "hit_hp": 2673,
+        "rank_1": 872,
+        "rank_2": 799,
+        "rank_3": 498
+      }
+    },
+    "C:eliminate:front:diverse": {
+      "outcomes": {
+        "1": 24,
+        "-1": 12,
+        "0": 4
+      },
+      "coverage": {
+        "target_hp": 2769,
+        "rank_0": 1228,
+        "hit_hp": 1990,
+        "target_arm": 608,
+        "rank_2": 939,
+        "hit_arm": 475,
+        "target_leg": 625,
+        "rank_1": 1144,
+        "hit_leg": 476,
+        "rank_3": 691
+      }
+    },
+    "C:eliminate:front:maneuver": {
+      "outcomes": {
+        "-1": 21,
+        "0": 17,
+        "1": 2
+      },
+      "coverage": {
+        "target_hp": 3465,
+        "rank_0": 970,
+        "hit_hp": 2672,
+        "rank_3": 568,
+        "move": 481,
+        "rank_1": 1194,
+        "rank_2": 733
+      }
+    },
+    "C:eliminate:protect:front": {
+      "outcomes": {
+        "1": 24,
+        "-1": 12,
+        "0": 4
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 3409,
+        "rank_0": 1203,
+        "hit_hp": 2652,
+        "rank_1": 923,
+        "rank_2": 783,
+        "rank_3": 500
+      }
+    },
+    "C:eliminate:protect:protect": {
+      "outcomes": {
+        "0": 3,
+        "-1": 31,
+        "1": 6
+      },
+      "coverage": {
+        "reserve": 931,
+        "target_hp": 3454,
+        "rank_1": 1379,
+        "intercept": 487,
+        "hit_hp": 2706,
+        "rank_0": 923,
+        "rank_2": 826,
+        "rank_3": 326
+      }
+    },
+    "C:eliminate:protect:diverse": {
+      "outcomes": {
+        "-1": 8,
+        "1": 32
+      },
+      "coverage": {
+        "reserve": 537,
+        "target_arm": 640,
+        "rank_0": 1223,
+        "target_hp": 2279,
+        "rank_1": 1199,
+        "hit_hp": 1660,
+        "intercept": 233,
+        "hit_arm": 490,
+        "target_leg": 677,
+        "rank_2": 668,
+        "hit_leg": 532,
+        "rank_3": 506
+      }
+    },
+    "C:eliminate:protect:maneuver": {
+      "outcomes": {
+        "-1": 10,
+        "1": 30
+      },
+      "coverage": {
+        "reserve": 763,
+        "target_hp": 3244,
+        "rank_3": 455,
+        "hit_hp": 2497,
+        "rank_1": 1831,
+        "move": 716,
+        "rank_2": 506,
+        "intercept": 306,
+        "rank_0": 452
+      }
+    },
+    "C:eliminate:diverse:front": {
+      "outcomes": {
+        "-1": 8,
+        "0": 25,
+        "1": 7
+      },
+      "coverage": {
+        "target_arm": 604,
+        "rank_0": 1230,
+        "target_hp": 2738,
+        "hit_hp": 1949,
+        "rank_1": 1151,
+        "hit_arm": 467,
+        "target_leg": 643,
+        "rank_2": 936,
+        "hit_leg": 482,
+        "rank_3": 668
+      }
+    },
+    "C:eliminate:diverse:protect": {
+      "outcomes": {
+        "0": 34,
+        "-1": 5,
+        "1": 1
+      },
+      "coverage": {
+        "reserve": 532,
+        "target_arm": 649,
+        "rank_0": 1257,
+        "rank_2": 674,
+        "hit_arm": 504,
+        "target_hp": 2234,
+        "rank_1": 1211,
+        "hit_hp": 1628,
+        "target_leg": 728,
+        "intercept": 238,
+        "hit_leg": 566,
+        "rank_3": 469
+      }
+    },
+    "C:eliminate:diverse:diverse": {
+      "outcomes": {
+        "-1": 12,
+        "0": 11,
+        "1": 17
+      },
+      "coverage": {
+        "target_arm": 1636,
+        "rank_0": 1397,
+        "rank_2": 1091,
+        "hit_arm": 1083,
+        "target_hp": 1643,
+        "rank_1": 1248,
+        "hit_hp": 1137,
+        "target_leg": 1624,
+        "hit_leg": 1095,
+        "rank_3": 1167
+      }
+    },
+    "C:eliminate:diverse:maneuver": {
+      "outcomes": {
+        "0": 37,
+        "-1": 3
+      },
+      "coverage": {
+        "target_arm": 593,
+        "rank_0": 497,
+        "target_hp": 2059,
+        "rank_3": 1101,
+        "hit_hp": 1476,
+        "rank_1": 646,
+        "hit_arm": 458,
+        "move": 499,
+        "target_leg": 666,
+        "hit_leg": 527,
+        "rank_2": 1074
+      }
+    },
+    "C:eliminate:maneuver:front": {
+      "outcomes": {
+        "0": 6,
+        "1": 19,
+        "-1": 15
+      },
+      "coverage": {
+        "target_hp": 3455,
+        "rank_3": 576,
+        "hit_hp": 2667,
+        "rank_0": 972,
+        "move": 477,
+        "rank_2": 744,
+        "rank_1": 1163
+      }
+    },
+    "C:eliminate:maneuver:protect": {
+      "outcomes": {
+        "-1": 13,
+        "0": 27
+      },
+      "coverage": {
+        "reserve": 759,
+        "target_hp": 3176,
+        "rank_3": 436,
+        "hit_hp": 2447,
+        "move": 710,
+        "rank_1": 1771,
+        "rank_2": 524,
+        "rank_0": 445,
+        "intercept": 312
+      }
+    },
+    "C:eliminate:maneuver:diverse": {
+      "outcomes": {
+        "1": 37,
+        "-1": 3
+      },
+      "coverage": {
+        "target_hp": 1999,
+        "rank_3": 1061,
+        "hit_hp": 1449,
+        "target_arm": 637,
+        "rank_2": 1102,
+        "hit_arm": 505,
+        "move": 488,
+        "rank_1": 649,
+        "target_leg": 666,
+        "hit_leg": 529,
+        "rank_0": 490
+      }
+    },
+    "C:eliminate:maneuver:maneuver": {
+      "outcomes": {
+        "0": 17,
+        "1": 17,
+        "-1": 6
+      },
+      "coverage": {
+        "target_hp": 3941,
+        "rank_3": 3165,
+        "hit_hp": 2991,
+        "move": 1325,
+        "rank_2": 472,
+        "rank_1": 181,
+        "rank_0": 123
+      }
+    },
+    "C:hold:front:front": {
+      "outcomes": {
+        "0": 16,
+        "-1": 6,
+        "1": 18
+      },
+      "coverage": {
+        "target_hp": 2214,
+        "rank_0": 1227,
+        "hit_hp": 1754,
+        "rank_1": 830,
+        "rank_2": 157,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:front:protect": {
+      "outcomes": {
+        "0": 22,
+        "-1": 6,
+        "1": 12
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 2045,
+        "rank_0": 1114,
+        "hit_hp": 1619,
+        "rank_1": 848,
+        "rank_2": 83,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:front:diverse": {
+      "outcomes": {
+        "0": 38,
+        "1": 1,
+        "-1": 1
+      },
+      "coverage": {
+        "target_hp": 1627,
+        "rank_0": 978,
+        "hit_hp": 1210,
+        "target_arm": 368,
+        "rank_2": 324,
+        "hit_arm": 284,
+        "target_leg": 399,
+        "rank_1": 807,
+        "hit_leg": 305,
+        "rank_3": 285,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:front:maneuver": {
+      "outcomes": {
+        "0": 32,
+        "-1": 8
+      },
+      "coverage": {
+        "target_hp": 1940,
+        "rank_0": 638,
+        "hit_hp": 1531,
+        "rank_3": 451,
+        "move": 290,
+        "rank_1": 444,
+        "rank_2": 407,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:protect:front": {
+      "outcomes": {
+        "1": 27,
+        "0": 8,
+        "-1": 5
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 2054,
+        "rank_0": 1068,
+        "hit_hp": 1620,
+        "rank_1": 897,
+        "rank_2": 89,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:protect:protect": {
+      "outcomes": {
+        "0": 13,
+        "1": 16,
+        "-1": 11
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1395,
+        "rank_0": 394,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:protect:diverse": {
+      "outcomes": {
+        "0": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 362,
+        "rank_0": 709,
+        "target_hp": 1328,
+        "rank_1": 797,
+        "hit_hp": 980,
+        "intercept": 170,
+        "hit_arm": 282,
+        "target_leg": 395,
+        "rank_2": 295,
+        "hit_leg": 306,
+        "rank_3": 284,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:protect:maneuver": {
+      "outcomes": {
+        "-1": 37,
+        "0": 3
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1693,
+        "rank_3": 455,
+        "hit_hp": 1323,
+        "rank_1": 804,
+        "move": 357,
+        "rank_2": 428,
+        "objective_hold": 40,
+        "rank_0": 6,
+        "intercept": 19
+      }
+    },
+    "C:hold:diverse:front": {
+      "outcomes": {
+        "1": 38,
+        "-1": 2
+      },
+      "coverage": {
+        "target_arm": 368,
+        "rank_0": 983,
+        "target_hp": 1622,
+        "hit_hp": 1193,
+        "rank_1": 798,
+        "hit_arm": 283,
+        "target_leg": 394,
+        "rank_2": 314,
+        "hit_leg": 296,
+        "rank_3": 289,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:diverse:protect": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_arm": 344,
+        "rank_0": 708,
+        "rank_2": 292,
+        "hit_arm": 272,
+        "target_hp": 1331,
+        "rank_1": 787,
+        "hit_hp": 979,
+        "target_leg": 408,
+        "intercept": 182,
+        "hit_leg": 317,
+        "rank_3": 296,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:diverse:diverse": {
+      "outcomes": {
+        "-1": 36,
+        "0": 3,
+        "1": 1
+      },
+      "coverage": {
+        "target_arm": 832,
+        "rank_0": 640,
+        "rank_2": 638,
+        "hit_arm": 596,
+        "target_hp": 867,
+        "rank_1": 644,
+        "hit_hp": 632,
+        "target_leg": 838,
+        "hit_leg": 597,
+        "rank_3": 615,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:diverse:maneuver": {
+      "outcomes": {
+        "-1": 32,
+        "0": 8
+      },
+      "coverage": {
+        "target_arm": 363,
+        "rank_0": 301,
+        "target_hp": 1278,
+        "rank_3": 871,
+        "hit_hp": 937,
+        "rank_1": 266,
+        "hit_arm": 279,
+        "move": 366,
+        "target_leg": 406,
+        "hit_leg": 315,
+        "rank_2": 609,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:maneuver:front": {
+      "outcomes": {
+        "-1": 8,
+        "1": 32
+      },
+      "coverage": {
+        "target_hp": 1933,
+        "rank_3": 446,
+        "hit_hp": 1520,
+        "rank_0": 635,
+        "move": 288,
+        "rank_2": 416,
+        "rank_1": 436,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:maneuver:protect": {
+      "outcomes": {
+        "1": 5,
+        "-1": 35
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1678,
+        "rank_3": 436,
+        "hit_hp": 1319,
+        "move": 355,
+        "rank_1": 792,
+        "rank_2": 438,
+        "rank_0": 12,
+        "objective_hold": 40,
+        "intercept": 21
+      }
+    },
+    "C:hold:maneuver:diverse": {
+      "outcomes": {
+        "-1": 35,
+        "1": 5
+      },
+      "coverage": {
+        "target_hp": 1261,
+        "rank_3": 821,
+        "hit_hp": 927,
+        "target_arm": 375,
+        "rank_2": 633,
+        "hit_arm": 300,
+        "move": 376,
+        "rank_1": 285,
+        "target_leg": 404,
+        "hit_leg": 310,
+        "rank_0": 301,
+        "objective_hold": 40
+      }
+    },
+    "C:hold:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1830,
+        "rank_3": 1792,
+        "hit_hp": 1434,
+        "move": 710,
+        "rank_2": 38,
+        "objective_hold": 40
+      }
+    },
+    "C:escort:front:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 2214,
+        "rank_0": 1227,
+        "hit_hp": 1754,
+        "rank_1": 830,
+        "rank_2": 157,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:front:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 175,
+        "target_hp": 2045,
+        "rank_0": 1114,
+        "hit_hp": 1619,
+        "rank_1": 848,
+        "rank_2": 83,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:front:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1627,
+        "rank_0": 978,
+        "hit_hp": 1210,
+        "target_arm": 368,
+        "rank_2": 324,
+        "hit_arm": 284,
+        "target_leg": 399,
+        "rank_1": 807,
+        "hit_leg": 305,
+        "rank_3": 285,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:front:maneuver": {
+      "outcomes": {
+        "-1": 32,
+        "1": 8
+      },
+      "coverage": {
+        "target_hp": 1940,
+        "rank_0": 638,
+        "hit_hp": 1531,
+        "rank_3": 451,
+        "move": 290,
+        "rank_1": 444,
+        "rank_2": 407,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:protect:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 167,
+        "target_hp": 2054,
+        "rank_0": 1068,
+        "hit_hp": 1620,
+        "rank_1": 897,
+        "rank_2": 89,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:protect:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 640,
+        "target_hp": 1761,
+        "rank_1": 1367,
+        "intercept": 481,
+        "hit_hp": 1395,
+        "rank_0": 394,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:protect:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 319,
+        "target_arm": 362,
+        "rank_0": 709,
+        "target_hp": 1328,
+        "rank_1": 797,
+        "hit_hp": 980,
+        "intercept": 170,
+        "hit_arm": 282,
+        "target_leg": 395,
+        "rank_2": 295,
+        "hit_leg": 306,
+        "rank_3": 284,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:protect:maneuver": {
+      "outcomes": {
+        "1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1693,
+        "rank_3": 455,
+        "hit_hp": 1323,
+        "rank_1": 804,
+        "move": 357,
+        "rank_2": 428,
+        "objective_escort": 40,
+        "rank_0": 6,
+        "intercept": 19
+      }
+    },
+    "C:escort:diverse:front": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 368,
+        "rank_0": 983,
+        "target_hp": 1622,
+        "hit_hp": 1193,
+        "rank_1": 798,
+        "hit_arm": 283,
+        "target_leg": 394,
+        "rank_2": 314,
+        "hit_leg": 296,
+        "rank_3": 289,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:diverse:protect": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_arm": 344,
+        "rank_0": 708,
+        "rank_2": 292,
+        "hit_arm": 272,
+        "target_hp": 1331,
+        "rank_1": 787,
+        "hit_hp": 979,
+        "target_leg": 408,
+        "intercept": 182,
+        "hit_leg": 317,
+        "rank_3": 296,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:diverse:diverse": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_arm": 832,
+        "rank_0": 640,
+        "rank_2": 638,
+        "hit_arm": 596,
+        "target_hp": 867,
+        "rank_1": 644,
+        "hit_hp": 632,
+        "target_leg": 838,
+        "hit_leg": 597,
+        "rank_3": 615,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:diverse:maneuver": {
+      "outcomes": {
+        "-1": 27,
+        "1": 13
+      },
+      "coverage": {
+        "target_arm": 363,
+        "rank_0": 301,
+        "target_hp": 1278,
+        "rank_3": 871,
+        "hit_hp": 937,
+        "rank_1": 266,
+        "hit_arm": 279,
+        "move": 366,
+        "target_leg": 406,
+        "hit_leg": 315,
+        "rank_2": 609,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:maneuver:front": {
+      "outcomes": {
+        "0": 8,
+        "-1": 32
+      },
+      "coverage": {
+        "target_hp": 1933,
+        "rank_3": 446,
+        "hit_hp": 1520,
+        "rank_0": 635,
+        "move": 288,
+        "rank_2": 416,
+        "rank_1": 436,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:maneuver:protect": {
+      "outcomes": {
+        "0": 40
+      },
+      "coverage": {
+        "reserve": 320,
+        "target_hp": 1678,
+        "rank_3": 436,
+        "hit_hp": 1319,
+        "move": 355,
+        "rank_1": 792,
+        "rank_2": 438,
+        "rank_0": 12,
+        "objective_escort": 40,
+        "intercept": 21
+      }
+    },
+    "C:escort:maneuver:diverse": {
+      "outcomes": {
+        "0": 12,
+        "-1": 28
+      },
+      "coverage": {
+        "target_hp": 1261,
+        "rank_3": 821,
+        "hit_hp": 927,
+        "target_arm": 375,
+        "rank_2": 633,
+        "hit_arm": 300,
+        "move": 376,
+        "rank_1": 285,
+        "target_leg": 404,
+        "hit_leg": 310,
+        "rank_0": 301,
+        "objective_escort": 40
+      }
+    },
+    "C:escort:maneuver:maneuver": {
+      "outcomes": {
+        "-1": 40
+      },
+      "coverage": {
+        "target_hp": 1830,
+        "rank_3": 1792,
+        "hit_hp": 1434,
+        "move": 710,
+        "rank_2": 38,
+        "objective_escort": 40
+      }
+    }
+  },
+  "mirror_pairs": 5760,
+  "coverage": {
+    "target_hp": 301797,
+    "rank_0": 103543,
+    "hit_hp": 227971,
+    "rank_1": 118189,
+    "rank_2": 68762,
+    "rank_3": 82532,
+    "reserve": 25281,
+    "target_arm": 34482,
+    "hit_arm": 25821,
+    "target_leg": 36747,
+    "hit_leg": 27325,
+    "move": 30972,
+    "intercept": 10112,
+    "objective_hold": 1920,
+    "objective_escort": 1920
+  },
+  "seeds": 40,
+  "required_coverage": [
+    "intercept",
+    "move",
+    "hit_hp",
+    "hit_arm",
+    "hit_leg",
+    "objective_hold",
+    "objective_escort",
+    "rank_0",
+    "rank_1",
+    "rank_2",
+    "rank_3"
+  ],
+  "sha256": {
+    "combat01_v10.py": "e47436a2516d5956a56f2fc7f2d22b8b15d7b38c4bef7e1b809faf18b1837c63",
+    "combat01_v7.py": "3cc42d756b53d32f72d7b14bd63553d516d8a877688315e7410140eb67ab1a49",
+    "combat01_v6.py": "54865087d6d02c15f783bc565bb0334fea8e3acd6a32c7a2c7ab010c24003b82"
+  }
+}
