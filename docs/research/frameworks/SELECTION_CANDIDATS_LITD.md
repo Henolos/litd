@@ -28,3 +28,18 @@ Relecture des lots 01–06 et de la réconciliation du README. Statut documentai
 | GAS / GLoot / ARPG / Taos / Skelerealms | réserves des lots 01–06 | pas d'intégration concurrente ; extraction ciblée uniquement si lacune |
 
 Les risques historiques restent tracés. Les droits graphiques externes ne sont pas assimilés au MIT du code. Les contrôles de sécurité transitifs ne sont pas clos ; aucune absence de vulnérabilité certifiée. La présélection reste close ; qualification des distributions réellement retenues avant intégration, sans réauditer les alternatives écartées. Réconciliation exhaustive avec document maître encore à terminer ; grille 20/38/13,75/15 conservée faute de preuve suffisante pour repondérer. Recherche Internet avant tout choix.
+
+## Réconciliation ciblée finale de la présélection — 2026-12-05
+Document maître blob 809bad2bbde15787231b5ac2e4d1845e10c28b2a, lignes 134–178, 290–340, 4123–4127 et 4358–4362. Les six lots sont rapprochés des exigences suivantes ; aucune conformité runtime présumée.
+| Exigence | Lots | Écart / contrôle d'adoption |
+|---|---|---|
+| Carte à nœuds, combat 2D | 01, 02, 06 | Ne pas reprendre exploration libre 3D de Hollowbrook ; conserver générateurs |
+| Succession, mort définitive, réservistes | 04, 05, 06 | Persister monde et réservistes, niveau hérité mais classe et maîtrise nouvelles ; pas de résurrection automatique |
+| Quêtes indépendantes et héros uniques | 04, 06 | Interrompre quêtes personnelles à la mort, conserver acquis ; aucun blocage de trame principale |
+| Anatomie, HUD et ciblage | 01, 03 | Cibles par membre, inspection sans PA, blessures et prothèses visibles ; ART-2D conservé |
+| Compétences et combos | 01, 02, 04 | Compatibilité armes, changement hors combat, interruption et PA ; aucun moteur concurrent |
+| Sac commun et forge | 02, 05 | Grille unique, plans persistants, recyclage au refuge, pas d'usure ordinaire ; capacités provisoires non figées |
+| Réputation et relations | 04, 05, 06 | Séparer réputation collective et affinités individuelles ; préserver acquis permanents |
+| Persistance | 01–06 | SQLite métier unique ; transactions et reprise à qualifier |
+
+Conclusion : réconciliation ciblée de la présélection terminée sur ces exigences ; pas audit exhaustif des 4416 lignes ni des PR gameplay parallèles. Les écarts deviennent conditions d'adoption, non nouvelles règles. La qualification Work et les contrôles de sécurité restent ouverts. Recherche Internet avant prochain choix. Aucun test ni fusion.
