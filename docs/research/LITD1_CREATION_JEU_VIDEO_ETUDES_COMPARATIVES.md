@@ -48,6 +48,8 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 
 ## JEU-04 · Localisation du combat, du journal et du lore
 
+**Recette associée :** [JEU-04, localisation du HUD, de la carte et du journal](LITD1_JEU04_RECETTE_LOCALISATION.md) : huit cas proposés, non exécutés.
+
 **Utilité : pertinente en préproduction.** Approfondit la section 13. La [documentation d'internationalisation de Godot](https://docs.godotengine.org/en/stable/tutorials/i18n/internationalizing_games.html) documente la pseudolocalisation et le traitement des textes. Le [retour de Mega Crit sur la diffusion](https://www.gdcvault.com/play/1026463/) cite l'internationalisation parmi plusieurs facteurs ; il n'isole pas son effet.
 
 **Sujets :** identifiants stables de jeu séparés des traductions, accords et pluriels, variables non concaténées, glossaire d'afflictions, termes du lore vs termes d'interface, police de secours et test des textes longs. La longueur simulée ne valide ni une langue, ni la traduction, ni la direction du texte. Le profil de combat ne doit pas s'inverser parce que l'interface d'une langue est en miroir.

@@ -5851,6 +5851,21 @@ Dossier de revue : contrôler REC-01–03 et le mandat indépendant déjà inscr
 
 CI e6b8c4d0ca2683ff1cac13d24571e9cdf3e96293 : 1581 tests Python réussis ; benchmark initial à 10000 états indéterminé sur region_150_c4 et dungeon_120_c4. Balayage à 20000 états : trois répétitions valides chacune, 12928 et 10288 états. Variante combinée : cinq répétitions stables, 696 états chacune, médianes 69,3 et 65,0 ms, contre 751,1 et 599,5 ms pour la référence. Mémoire région référence indéterminée sous instrumentation lors des cinq répétitions ; aucune garantie de performance production. Comparaison historique ligne de bilan MAP-BENCH : 71,2 et 68,1 ms, mêmes états région. Le benchmark run.py utilise explicitement 20000 états, option 10000 conservée et balayage inchangé. Aucun changement de l'oracle V1.10, des attentes, des générateurs ou des variantes. Nouvelle CI requise ; pas de nouvelle qualification mondiale sans régression démontrée. Recherche Internet avant prochain choix important.
 
+
+## Vision directrice — références graphiques, gameplay, HUD et cartographie (5 décembre 2026)
+
+**Statut : objectifs de conception approuvés pour inscription par l’utilisateur ; qualification technique, artistique et ergonomique non réalisée.**
+
+- No Rest for the Wicked : cible de qualité visuelle, profondeur, relief, éclairages, textures et atmosphère ; aucune reproduction des ressources originales.
+- Darkest Dungeon : référence de profondeur tactique, combats de profil et richesse fonctionnelle des menus. Exigence explicite de l’utilisateur : « pour le hud je le veux plus clair et intuitif que darkest Dungeon ». La lisibilité et l’intuitivité priment sur la reproduction de son interface.
+- Slay the Spire : référence de cartographie à nœuds et embranchements, sans remplacer les règles mondiales, régionales et de donjons déjà validées.
+- Préserver l’identité sino-gothico-dark fantasy, les personnages 2D articulés, les corps réutilisables par physionomie et les équipements interchangeables. Godot reste le moteur actuel ; rendu hybride 2.5D à qualifier, Blender et Spine facultatifs, aucun achat ni migration autorisé par cette inscription.
+
+### Qualification proposée, non exécutée
+Réutiliser les laboratoires existants : tranche verticale avec décor de temple chinois abandonné, Seth et Mathilde, deux ennemis, combat jouable, HUD, inventaire et carte à dix nœuds. Mesurer performances à 1080p et 1440p, temps de production et qualité visuelle. HUD : hiérarchie des informations, cibles et conséquences prévisibles, coûts et conditions des compétences, afflictions lisibles, infobulles contextuelles, comparaison d’équipement, contrastes et taille des textes, navigation cohérente. Comparer à Darkest Dungeon par tâches équivalentes : temps de compréhension, clics, erreurs, réussite et appréciation utilisateur ; fixer les seuils avant les essais. Aucun résultat de supériorité revendiqué. Ne pas rouvrir les qualifications closes sans justification objective.
+
+Trace : échanges utilisateur du 5 décembre 2026 demandant l’inscription au document maître et précisant le HUD. Avant de proposer les prochains choix liés à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées. Préserver les décisions antérieures ; aucune modification du gameplay, des sauvegardes ou du code par cet addendum.
+
 ### Bibliothèques LITD : couverture des rubriques de référence (2026-12-03)
 
 - [Bilan de couverture](../research/LITD1_BILAN_COUVERTURE_BIBLIOTHEQUES_2026-12-03.md) : 19 bibliothèques, 83 rubriques d’index enrichies par des applications et des conditions de vérification. Fiches et annexes expérimentales, aucun changement de canon ni essai de jeu ; sources externes en `REFERENCE_ONLY`. Index et catalogues gelés conservés. Configurations, implémentations et résultats de CI ne découlent pas de ce décompte.
@@ -6077,3 +6092,5 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 ### Bibliothèque de création : recette HUD et carte, JEU-02 / JEU-05 (5 décembre 2026)
 
 - [Recette HUD et carte](../research/LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) : dix cas documentaires reliant les règles et les contrôles existants à des tâches joueur. Lisibilité supérieure à Darkest Dungeon : objectif mesurable, non testé. Navigation à nœuds, maintien des retours et consultation sans déplacement inchangés. Aucun changement de jeu.
+
+- Bibliothèque de création de jeu vidéo : [JEU-04, recette de localisation](../research/LITD1_JEU04_RECETTE_LOCALISATION.md). Huit cas proposés pour le HUD, la carte et le journal ; vérification documentaire des points d'entrée et des sources Godot, aucun essai exécuté. Aucun choix de langues, de format de traduction, de police ni de règle. [JEU-03, économie de l’expédition](../research/LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas documentaires, aucune simulation exécutée. Les deux approfondissements sont hors index des 19 bibliothèques.
