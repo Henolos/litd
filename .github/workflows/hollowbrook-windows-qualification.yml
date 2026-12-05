@@ -6,8 +6,6 @@ on:
     types: [opened, reopened, synchronize]
     paths:
       - ".github/workflows/hollowbrook-windows-qualification.yml"
-      - "docs/conception/LITD1_DOCUMENT_MAITRE.md"
-      - "docs/etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md"
 
 permissions:
   contents: read
