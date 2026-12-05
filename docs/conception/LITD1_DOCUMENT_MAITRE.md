@@ -2270,6 +2270,8 @@ Source : [référence narrative consolidée V0.4 du 18 novembre](../research/lit
 
 Le joueur peut poursuivre plusieurs missions pendant une même expédition, à condition que leurs objectifs et leurs conditions soient compatibles.
 
+Précision MAP-PT-001 (30 novembre 2026) : toutes les quêtes acceptées avant un même départ de la Guilde partagent une seule génération ; les quêtes commencées après le départ ne déclenchent aucune recomposition.
+
 1. Une expédition peut permettre de poursuivre plusieurs missions.
 2. Les missions doivent respecter le périmètre régional de l'expédition.
 3. Une mission peut progresser sans être entièrement accomplie.
@@ -2353,7 +2355,7 @@ La carte et l'état effectif du monde sont communs aux missions compatibles. Acc
 **VALIDÉ EN CONCEPTION — option C.** Accord explicite : « Pour LITD 1, je valide explicitement l'option C de l'arbitrage ARCH-03 concernant la génération procédurale hybride structurée des cartes, avec les douze règles complémentaires proposées. Enregistre cette décision et réconcilie V7.19 et V7.24. »
 
 1. Chaque région possède sa propre bibliothèque de lieux, rencontres et événements conçus manuellement.
-2. Chaque nouvelle expédition produit une nouvelle configuration procédurale.
+2. Chaque départ effectif de la Guilde pour une quête ou une expédition produit une seule configuration procédurale des régions et donjons concernés, quel que soit le nombre de quêtes. Voir MAP-PT-001 (30 novembre 2026).
 3. L'assemblage respecte l'identité artistique, écologique et territoriale de la région.
 4. Les contraintes narratives prévalent sur les choix aléatoires.
 5. Les objectifs obligatoires restent accessibles lorsque leurs prérequis sont réunis.
@@ -2369,7 +2371,7 @@ Les dimensions, la densité, les algorithmes et les proportions des différents 
 
 ### Réconciliation V7.19 et V7.24
 
-ARCH-03 confirme les principes communs de ces sections historiques : nouvelle configuration par expédition, stabilité intra-expédition, découverte progressive, identité régionale, assemblage sous contraintes et persistance. ARCH-03 fait autorité ; les formulations historiques ci-dessous sont conservées comme provenance, sans prétendre avoir retrouvé leurs accords originaux ni valider par transitivité leurs références. ARCH-01, ARCH-02, V7.38 et V7.43 restent applicables. Aucun changement de mission ne déclenche de recomposition automatique. Aucun code ou test runtime modifié.
+ARCH-03 confirme les principes communs de ces sections historiques : nouvelle configuration par départ de la Guilde pour une quête ou expédition, stabilité jusqu'au retour, découverte progressive, identité régionale, assemblage sous contraintes et persistance. MAP-PT-001 précise le déclencheur et prévaut sur les formulations historiques V7.19 et V7.24, conservées comme provenance. ARCH-03 fait autorité ; les formulations historiques ci-dessous sont conservées comme provenance, sans prétendre avoir retrouvé leurs accords originaux ni valider par transitivité leurs références. ARCH-01, ARCH-02, V7.38 et V7.43 restent applicables. Aucun changement de mission ne déclenche de recomposition automatique. Aucun code ou test runtime modifié.
 
 ### Sources historiques (commit f558dbf)
 
@@ -4133,6 +4135,133 @@ Les 160 règles restent inchangées. Ces articulations documentaires ne constitu
 **Précision utilisateur :** les donjons disposent eux aussi d'une carte interactive à nœuds. L'exploration interne des donjons n'est pas une exploration libre en 3D. Les règles de génération, de retours, de chemins cachés et de persistance déjà validées restent applicables. Aucun nouveau paramètre de navigation n'est fixé ici.
 
 
+## Règles cartographiques — diversité régionale (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION : décision explicitement approuvée par l'utilisateur.** Une région est un territoire géographique, culturel, historique et politique, et non un biome. Un biome peut être prédominant dans une région, sans exclure la diversité environnementale.
+
+1. Une région contient plusieurs biomes.
+2. Un même biome peut s'étendre sur plusieurs régions.
+3. Une région peut réunir plusieurs influences mythologiques.
+4. Les frontières politiques et culturelles ne correspondent pas nécessairement aux frontières naturelles.
+5. Les transitions entre biomes doivent être progressives et géographiquement cohérentes.
+6. Les créatures sont réparties selon leurs habitats, leur histoire et leurs comportements, pas uniquement leur mythologie d'origine.
+7. Les donjons possèdent leur propre diversité architecturale et environnementale.
+8. L'ensemble conserve l'identité sino-gothico-dark fantasy de LITD.
+
+Ces règles complètent la réconciliation architecturale du 28 novembre et les contraintes de génération régionale et interne des donjons déjà validées. Elles ne modifient ni la navigation à nœuds, ni la persistance, ni les règles temporelles. Le nombre de régions et de biomes, leurs proportions, leurs frontières, leurs noms et les affectations précises des créatures restent à définir. Les maquettes artistiques ne sont pas validées par cette décision. Modification documentaire uniquement ; aucune validation runtime.
+
+## MAP-PT-001 — Direction artistique et cycles de génération (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION — décision utilisateur.** La direction artistique cartographique est validée : rendu pictural sombre sino-gothico-dark fantasy, diversité mythologique et architecturale, plusieurs biomes par région, lisibilité des ramifications ; pas de statues monumentales systématiques. La validation de la DA ne vaut pas validation individuelle des maquettes.
+
+- Monde : génération procédurale uniquement au début d'une nouvelle partie ; géographie mondiale conservée pendant la partie.
+- Régions et donjons : génération procédurale lors du départ du hub (Guilde) pour une nouvelle quête ou expédition. Un seul tirage par départ, quel que soit le nombre de quêtes acceptées à la Guilde ou associées à une expédition. L'acceptation des quêtes au hub ne déclenche aucun tirage. La génération prend en compte les objectifs obligatoires des quêtes acceptées et leurs prérequis, conformément aux contraintes d'accessibilité déjà validées. Toute quête commencée après le départ utilise les cartes existantes, sans régénération. Tester notamment les départs avec plusieurs quêtes et les déclenchements dupliqués. Le retour seul à la Guilde ne déclenche pas de tirage. Aucun nouveau tirage lors du zoom, de la consultation, du retour en arrière ou du chargement. Préserver les conséquences persistantes et les identités durables.
+- Playtest : région de 13 nœuds, donjon de 15 nœuds. Autres cibles expérimentales : régions de 80 et 150, donjons de 60 et 120 nœuds ; aucune taille définitive de production imposée.
+- Réseau de navigation indépendant de l'illustration ; zoom et contrôles topologiques à réaliser. Conserver les règles de temps, de retours réels, de brouillard et de chemins secrets.
+
+**Arbitrage utilisateur du 30 novembre 2026 — déclencheur définitif en conception :** le départ de la Guilde pour une quête ou une expédition déclenche la génération régionale et des donjons concernés. Toute quête démarrant après ce départ, y compris une quête secondaire ou imbriquée, conserve la configuration procédurale existante. Cette règle remplace le critère antérieur d'absence de quête ou expédition active. Les transformations légitimes et conséquences persistantes restent applicables. La carte mondiale est générée uniquement au début d'une nouvelle partie. Tester ces invariants. ARCH-01 et ARCH-03 explicités dans ce document ; ARCH-02 conserve ses règles distinctes de renouvellement des rencontres et ressources, sans autoriser de recomposition supplémentaire. V7.19 et V7.24 historiques subordonnées au déclencheur MAP-PT-001. Réconcilier la PR #667 et les autres références historiques avant fusion ; aucun changement moteur ni test runtime dans cet ajout.
+
+
+## MAP-PT-001 — Références cartographiques et bilan de qualification (30 novembre 2026)
+
+Références approuvées par le porteur du projet : Unexplored (graphes cycliques et obstacles conditionnels), Darkest Dungeon II (lisibilité de la navigation régionale), Slay the Spire (hasard contrôlé), Path of Exile (organisation des grandes cartes). Ces références ne remplacent ni les règles de génération validées ni la direction artistique sino-gothico-dark fantasy. Aucun algorithme propriétaire n'est réputé inspecté ou reproduit.
+
+Bilan expérimental : 180/180 validations contradictoires, 18/18 contrôles de qualification, 10/10 tests topologiques, 10/10 tests de rejeu, 9/9 tests de reconstruction et abandon, diagnostics exacts V1.10 et OPT-04 réussis (run 46500189717). Cinq répétitions, 390 validations principales stables sur le corpus (run 46480484528). Région 150 C4 : 12928 vers 696 états, médianes 760,8 ms vers 71,2 ms. Donjon 120 C4 : 607,2 ms vers 68,1 ms. Ces mesures ne garantissent pas les performances en production. Mesure mémoire région 150 du V1.10 incomplète sous instrumentation.
+
+Candidat expérimental retenu sous réserve : OPT-02 + OPT-04. Dernier contrôle exact combiné ajouté au commit b98e784eb093371a4a1fd080a46f52c1032007a6, résultat encore attendu. Le benchmark historique à 10000 états reste en échec sur deux cas connus ; ne pas assimiler cet échec à une régression nouvelle ni masquer le statut CI. Aucune qualification définitive, fusion ou intégration Godot avant vérification. Pas de nouvelle optimisation sans défaut critique démontré. Après bilan final, passer au générateur procédural et au playtest régional de 13 noeuds. Le V1.10 original et le SaveManager restent inchangés.
+
+
+### Clôture de la qualification expérimentale MAP-PT-001
+
+Les runs 46503717709 et 46503660831 confirment la concordance exacte des diagnostics sur les trois configurations V1.10, OPT-04 et OPT-02 + OPT-04. Les répétitions 46503717698 et 46503660395 réussissent. Qualification expérimentale close pour le corpus testé ; candidat combiné retenu pour prototype isolé. CI principale toujours en échec sur le budget historique, fusion non autorisée. Aucune garantie universelle ni qualification de production. Prochaine étape : générateur procédural isolé, sans modification Godot ni SaveManager.
+
+
+### MAP-WORLD — Clôture du prototype logique mondial (1 décembre 2026)
+
+Run 46591601864 : 17/17 tests réussis, trois exports réels de 32 régions (Alpha 40 connexions, Bêta 41, Gamma 38 ; quatre routes fluviales chacun). Archive 15459726043 téléchargée, SHA-256 conforme à GitHub : 835998ee8ab091feeffcca5fc23ae0c47839bb6331a3c6fd69c51577a3f2ea4f. Analyse des JSON : dominantes Alpha forêt 18/plaine 11/montagne 3 ; Bêta forêt 19/marais 8/montagne 3/plaine 2 ; Gamma montagne 13/plaine 12/forêt 7. Littoraux 25/23/27 ; routes fluviales toutes de deux régions. Limites assumées du prototype : grille, littoraux surreprésentés, fleuves courts, palette réduite, pas de validation artistique, Windows ou Godot. Clôture du périmètre logique isolé, sans fusion ni qualification production. Prochaine priorité : générateur régional de 13 noeuds et cycle de départ unique de la Guilde. Aucun raffinement mondial supplémentaire avant playtest sauf défaut bloquant.
+
+### MAP-REGION-01 — Recette logique régionale (1 décembre 2026)
+
+- Workflow MAP-GENERATOR-01 46599889618 : 31/31 tests unitaires, 300/300 validations principales (100 graphes, trois méthodes), aucune divergence. Artefact régional 15463495844, SHA-256 vérifié d1b39d0c63597152e02e113986a52758710cd8e62f1823cb6e8d30e46bbb9185.
+- Alpha, Beta, Gamma : 13 nœuds, 18 connexions bidirectionnelles dont deux secrètes, deux objectifs chacun. Alpha/Beta : forêt 7, plaine 3, littoral 3 ; Gamma : plaine 7, forêt 3, littoral 3. Répartition expérimentale, non normative.
+- Examen visuel des SVG réels : connexions traversant des nœuds, croisements ambigus, textes traversés, placement fixe et biomes dispersés. Rendu non validé pour le playtest. Corriger le routage et la lisibilité avant clôture régionale ; aucune validation artistique nouvelle.
+- Persistance expérimentale mono-écrivain : reçu immuable, journal des objectifs tardifs et fermeture, reprise d'un reçu fermé refusée dans le test. Suppression du journal, concurrence, état complet, Windows et panne réelle non qualifiés ; garanties de production renvoyées à DEV-02. Aucun changement Godot/SaveManager, aucune fusion.
+
+### MAP-LAYOUT-01 — Comparaison expérimentale V1/V2 (1 décembre 2026)
+
+- Workflow 46601187191 réussi, 33/33 tests. Artefact 15463752041, SHA-256 vérifié 200c1736b5041e575565942f3fbd10575ba827e59b5ecd5682edb327f17ad3e3. Six SVG examinés.
+- Segments partagés Alpha/Beta/Gamma : 68/45/80 ; points partagés : 130/107/174. Mesures incluant les zones proches des nœuds, non comparables directement à V1.
+- V2 orthogonale sur grille par identifiant non retenue comme rendu principal : longs détours, superpositions, lecture dégradée. Conserver les tests de préservation du graphe et de contournement. Priorité proposée : placement topologique et géographique, chemins courts, contrôle des croisements, A* en recours. Aucun changement de règles de gameplay ni validation artistique nouvelle. Prototype régional non clos.
+
+### MAP-LAYOUT-01 — Comparaison V1/V2/V3 (1 décembre 2026)
+
+- Workflow 46603125611 réussi, 34/34 tests, validation régionale réussie. Artefact 15464244235, SHA-256 vérifié b0f558415f56507af922be65b78aabc908365376c76b14702da773988515be6f ; neuf SVG convertis.
+- V1/V3 croisements stricts Alpha 3/4, Beta 2/2, Gamma 0/4 ; longueurs en pixels Alpha 4592/3254, Beta 4349/3372, Gamma 4018/2686. Espacement minimal V3 112/104/102 px. V3 réduit la longueur mais augmente les croisements stricts ; ne pas valider le rendu. Mesures ne couvrant pas les contacts colinéaires ni les textes. V2 non retenue comme rendu principal.
+- Priorité proposée : conserver V3 comme candidate et appliquer une correction ciblée des croisements, obstacles et textes avec critères mesurables, sans ouvrir une nouvelle famille algorithmique. Qualification à 150 nœuds et continuité des biomes encore non démontrées. Aucun changement de gameplay, Godot ou SaveManager ; aucune fusion.
+
+### MAP-LAYOUT-01 — Clôture du périmètre régional expérimental (1 décembre 2026)
+
+Workflow 46606079508 réussi : 35 tests unitaires et validation régionale. Artefact 15465733297 téléchargé, SHA-256 recalculé 56e85c68ee96a3ccd5550863ae0d292c4ecadb06f7ea442122f2ce2fd7177f94 conforme. Trois SVG convertis et examinés : Alpha/Beta/Gamma espacement minimal 100.59/104.41/100.01 px, zéro passage sur un noeud tiers selon seuil 18 px, croisements stricts 4/2/4, textes lisibles. Retenir V3.1 corrigée pour le prototype logique à 13 noeuds. Clôture limitée à ce périmètre expérimental ; aucun test joueur, rendu artistique, fog of war, persistance de production ni qualification 80/150 noeuds. Les chemins secrets visibles sont réservés au diagnostic. MAP-DUNGEON-01 ouvert : prototype 15 noeuds, génération unique au départ effectif de la Guilde, aucune régénération à l'entrée, contexte régional préservé, sorties réelles, validation V5 et tests de reproductibilité. Aucun changement Godot/SaveManager ni fusion.
+
+
+### MAP-DUNGEON-01 — Qualification des transitions expérimentales (2 décembre 2026)
+
+- Référence testée : commit 0ad1dfbf9b1e8e9e1e91c3300f9dc3176225f626 ; workflow MAP-GENERATOR-01 https://github.com/Henolos/litd/actions/runs/46696331484 : trois tâches réussies, 40/40 tests unitaires, 300/300 validations de 100 donjons et 300/300 validations de 100 régions, aucune divergence de statut observée dans les résultats individuels.
+- Emplacements des outils : `tools/qa/map_generator_01/dungeon.py` (générateur et sorties), `dungeon_cases.py`, `test_dungeon.py`, `test_dungeon_journal.py`, `expedition_journal.py`, `dungeon_preview.py` dans le même répertoire ; workflow `.github/workflows/map-generator-01.yml`. Validateur de référence : `tools/qa/litd_exploration_validator/v1_10/` au commit 42f9b16541dae2046a0824dc0d99629948b7ec6e ; comparateur `tools/qa/map_bench_01/combined.py`.
+- Les tests de parcours couvrent les deux variantes de sortie, la reprise de position et découvertes, le refus de sortie invalide, la conservation du reçu immuable et un échec simulé de remplacement du journal. Pas de preuve de résistance à une panne réelle, de concurrence, ni de qualification Godot/Windows.
+- Paramètres expérimentaux non canoniques : 15 nœuds, un donjon par région, sortie secondaire facultative vers la tour. La persistance des événements, des récompenses, du temps et des objectifs internes reste à traiter conformément aux règles existantes et à DEV-02 ; aucune modification du SaveManager. Les exports diagnostiques restent à consolider (croisements). PR #670 non fusionnée.
+
+
+### MAP-DUNGEON-01 — Frontière de persistance et DEV-02 (2 décembre 2026)
+
+Revue des règles BOU-C19/C21/C24, D29, E31, G01–40 (PR #667), TEM-01–20 et du contrat proposé non validé `docs/qa/DEV02_TRANSACTION_CONTRACT.md` (PR #669, ac38930eb83d184af75d2cb20a892141240c4d21). Recherche : https://docs.godotengine.org/en/latest/tutorials/io/saving_games.html ; https://sqlite.org/atomiccommit.html ; https://www.sqlite.org/transactional.html. Ces sources confortent l'identification des états et l'atomicité, sans sélectionner un stockage.
+
+- MAP-DUNGEON-01 : identités stables des lieux et objets à référencer, transitions, rattachement des objectifs, états cartographiques ; aucun nouveau propriétaire des inventaires, récompenses, combats, ressources, horloge ou sauvegardes. Le journal Python demeure un prototype isolé, non un système de production.
+- DEV-02 : SaveManager unique, confirmation durable, idempotence, cohérence inter-domaines, récupération, migrations et tests Windows. Contrat et sélection du stockage restent ouverts. Ne pas dupliquer ces travaux dans MAP.
+- PER-01 mécanismes : C19/G13/G16 ; PER-02 combats : D29/G09/G12/G37 ; PER-03 récompenses : G11/G14/G19 ; PER-04 ressources : C21/TEM17/G14 ; PER-05 quêtes : C24/G15/G16 ; PER-06 temps : TEM01–20/G15 ; PER-07 reprise : G01–40. Références de chantier provisoires, pas nouvelles règles de jeu. Aucun coefficient temporel, renouvellement, allocation de récompense ou arbitrage de stockage introduit.
+- Prochaine action : spécifier les identités et références de lieux nécessaires aux événements internes sans créer de moteur parallèle ; tester leur stabilité et appartenance à la carte, puis transmettre les exigences au contrat DEV-02. Ne rejouer le corpus de graphes que si une modification peut affecter les graphes ou leur validation.
+
+
+### MAP-DUNGEON-01 — Références persistantes expérimentales (2 décembre 2026)
+Outils : `tools/qa/map_generator_01/dungeon_references.py` et `test_dungeon_references.py`, commit a23ff4e61e0f86121fcf0616d56167a58fe6b214. Références versionnées par campagne/région/départ/carte/nœud/catégorie/slot ; aucune mutation du graphe ni propriété d'état gameplay. Les slots sont fournis par les domaines responsables, leur existence métier reste à vérifier ; les identités d'occurrence ne remplacent pas les identités mondiales ou transactionnelles. Transmission DEV-02 : PR #669, `docs/qa/DEV02_MAP_REFERENCE_HANDOFF.md`, commit e984b68eed08eb94e332203d20cfcde6b6518a9d. Tests écrits, résultat CI à contrôler ; représentation définitive non arbitrée.
+
+
+### MAP-DUNGEON-01 — Clôture du prototype expérimental (2 décembre 2026)
+
+- Workflow https://github.com/Henolos/litd/actions/runs/46831816412 : trois tâches réussies, 42/42 tests unitaires. Références persistantes testées également dans le run 46831332220 (600/600 validations). Placement partagé `tools/qa/map_generator_01/organic_layout.py`, commit e561095474107ef5a41bcebc1c3c4a1f9258a008 ; export `dungeon_preview.py` dans le même répertoire. Archive 15579996691, SHA256 recalculé 5c580ec3fb52d43c8d42442bd1863f1b07d36ff11949a6c2b46f863aa9237c03.
+- Alpha/Beta/Gamma : croisements 13/10/7 vers 10/5/3 (-40 % cumulé), espacement minimal 100.13/100.05/100.08 px, zéro proximité de nœud tiers selon seuil et zéro paire proche. Inspection des trois SVG convertis : libellés lisibles, croisements résiduels et espace inutilisé ; passages secrets visibles en diagnostic uniquement. Durée de l'étape d'export des trois cartes environ 4.9 s sur CI, pas un benchmark moteur ni une mesure comparative isolée.
+- Clôture limitée au prototype logique et aux exports diagnostiques de 15 nœuds. Aucune recette joueur, DA finale, qualification des grandes cartes, persistance gameplay complète ou intégration Godot. Ces travaux restent distincts ; DEV-02 conserve les garanties de stockage. Pas de fusion. Ne pas poursuivre l'optimisation visuelle avant les retours du playtest.
+
+
+### MAP-GODOT-01 — Export et raccordement initial (2 décembre 2026)
+- Export expérimental : `tools/qa/map_generator_01/export_godot.py` ; workflow `.github/workflows/map-generator-01.yml`, run 46835854904 réussi, artefact 15581699752. Destination générée : `data/prototypes/generated_map_playtest.json` (artefact CI, pas encore ressource versionnée).
+- Vue commune : `scripts/prototype/map_graph_view.gd` ; raccordement initial à `scripts/prototype/litd1_node_map_loop.gd`, commit e07e19d804e6a883f166346b9295f0aaa7350d1c. Parcours historique de cinq nœuds affiché ; chargement facultatif du bundle, non exploité pour les déplacements. Connexions explicites dans `data/prototypes/litd1_node_map_loop.json`. Aucun changement SaveManager.
+- Compilation et recette Godot non constatées à ce stade ; import effectif du bundle, navigation trois échelles et génération runtime restent à réaliser. Aucun arbitrage de gameplay définitif.
+
+
+### MAP-GODOT-01 — Recette moteur expérimentale (2 décembre 2026)
+Workflow `.github/workflows/map-godot-playtest.yml` ; test `tests/godot/test_map_playtest_headless.gd` ; export préalable via `tools/qa/map_generator_01/export_godot.py`. Tests écrits : chargement, adjacency, refus de téléportation, découverte, entrée/sortie physique et conservation en mémoire. Commit tests bb8a5769785f5be5f0ecdba1e3754747b71e501c. Aucun résultat CI disponible pour 40bc471 lors du contrôle ; compilation et exécution non validées. Zoom réel, sortie alternative, temps, génération native et persistance durable restent à qualifier. Aucun changement SaveManager.
+
+
+### MAP-GODOT-01 — Navigation trois échelles (2 décembre 2026)
+- Recette initiale au commit 7c6a0077 : succès MAP_PLAYTEST_OK communiqué par le responsable du projet ; journaux non contrôlés indépendamment dans cette intervention.
+- Vue mondiale consultative ajoutée au contrôleur existant (4cd6f2730e3984a29a1babfa69c42808abe83818), tests de non-mutation de la position et du bundle (0467cd57d7e056836a7a9b2dcf43e49933bf8dfd). Aucun résultat de workflow retourné pour cette dernière révision.
+- Contrat de génération runtime à respecter : monde une fois par nouvelle campagne ; cartes locales une fois par départ effectif de la Guilde, ensemble des quêtes acceptées pris en compte ; aucune régénération pour les quêtes découvertes après départ, consultation, zoom, transitions, retour ou rechargement. Le bundle CI fixe ne satisfait pas encore la génération runtime. Réutiliser les générateurs expérimentaux comme référence, sans créer de propriétaire concurrent de la persistance DEV-02.
+- Ordre de livraison : recette navigation, génération native et vérification des cycles, intégration artistique selon DA validée, export Windows et playtest. Aucun changement SaveManager ni fusion.
+
+
+### MAP-GODOT-01 — Validation de la navigation trois échelles (2 décembre 2026)
+Run GitHub Actions 46889175919, job smoke 143488299498, commit testé bef1a5dca006a18b76ee874891b61c5fcbae0a36. Journaux directement contrôlés : 19 MAP_PASS, MAP_PLAYTEST_OK, job success ; export Python et import Godot headless réussis. Les quatre contrôles world overview, world cannot travel, world consultation preserves state, world consultation from dungeon sont présents et réussis, ainsi que les quinze contrôles antérieurs. Recette automatisée de navigation sur bundle fixe validée ; clôture de ce sous-périmètre, sans réouverture sauf régression démontrée. Déclenchement push suffisant ; aucune nécessité de workflow_dispatch sur main. Limites : aucune recette visuelle humaine, aucun export Windows, génération runtime et persistance durable non validées. Prochaine priorité : transposition des générateurs en GDScript avec référence Python indépendante et respect des cycles validés. Aucun changement SaveManager ni fusion.
+
+
+### MAP-GEN-NATIVE-01 — Parité mondiale expérimentale
+Port GDScript : `scripts/prototype/map_world_generator.gd` (85aa0878). Référence indépendante : `tools/qa/map_generator_01/world_native_reference.py` ; 25 graines x 4 tailles (3,8,16,32), corpus généré `data/prototypes/world_native_reference.json`. Recette : `tests/godot/test_world_native_headless.gd`, intégrée au workflow existant `.github/workflows/map-godot-playtest.yml` (b608dfb). Comparaison structurelle complète, déterminisme et refus des paramètres invalides ; compilation et résultats non encore confirmés. Ne pas considérer les tailles expérimentales comme des choix définitifs. Aucun changement SaveManager.
+
+
+### MAP-GEN-NATIVE-01 — Qualification mondiale (2 décembre 2026)
+Run 46921022022 (#10), job 143602175204, commit 1eab05e18fc241df7b1131d921aa50f02e5d4aa6 : journaux directement vérifiés, WORLD_NATIVE_OK 100/100 et MAP_PLAYTEST_OK, job success. Parité mondiale expérimentale close pour le corpus défini, sans validation de la persistance ni du cycle campagne runtime. Recherche CI : préciser event=push pour les exécutions push ; le filtre pull_request par défaut ne suffit pas. Prochaine priorité : port régional. Aucun changement SaveManager.
+
+
 ### Registre des outils de développement — ARCH-12 (2026-12-02)
 
 Inventaire technique non normatif, sans validation de gameplay :
@@ -5714,3 +5843,8 @@ Socle main 0554905bcfe6b9072be12d33876420ebabd30773 ; bloc #673 préservé à pa
 - REC-03 — Afflictions : AFF-03/04/11/18/20, ANA-19/20, FIN-02/05/06/18/20, AUD-01/03/05, COM-RES-01/04/05/10 et V8.3 imposent persistance et causalité sans double résolution ni anticipation. Vérifier interruption/reprise aux frontières durables, conservation des identités, intensités, échéances, lésions et sources, sans nouveau tirage. Aucun schéma SQLite ni modification SaveManager décidé ici.
 
 Dossier de revue : contrôler REC-01–03 et le mandat indépendant déjà inscrit ci-dessus (78 paires normatives, 191 références EL, 22 AEL, 20 REB, 10 COM-RES, 10 CTRL), avec preuves et gravité des constats. Aucun gel ni validation expérimentale revendiqués. Les contrôles ciblés sont documentés ; revue indépendante, qualification des priorités défensives et tests restent ouverts. Avant de proposer les prochains choix, effectuer une recherche Internet pertinente et présenter les sources consultées.
+
+
+#### Réconciliation MAP-BENCH — 5 décembre 2026
+
+CI e6b8c4d0ca2683ff1cac13d24571e9cdf3e96293 : 1581 tests Python réussis ; benchmark initial à 10000 états indéterminé sur region_150_c4 et dungeon_120_c4. Balayage à 20000 états : trois répétitions valides chacune, 12928 et 10288 états. Variante combinée : cinq répétitions stables, 696 états chacune, médianes 69,3 et 65,0 ms, contre 751,1 et 599,5 ms pour la référence. Mémoire région référence indéterminée sous instrumentation lors des cinq répétitions ; aucune garantie de performance production. Comparaison historique ligne de bilan MAP-BENCH : 71,2 et 68,1 ms, mêmes états région. Le benchmark run.py utilise explicitement 20000 états, option 10000 conservée et balayage inchangé. Aucun changement de l'oracle V1.10, des attentes, des générateurs ou des variantes. Nouvelle CI requise ; pas de nouvelle qualification mondiale sans régression démontrée. Recherche Internet avant prochain choix important.
