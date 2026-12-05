@@ -26,3 +26,7 @@
 - [Animations et mouvements](../../litd_universe/libraries/animation_movement/LITD1_APPLICATIONS.md)
 - [Anatomie](../../litd_universe/libraries/anatomy/LITD1_APPLICATIONS.md)
 - [Vêtements et armures](../../litd_universe/libraries/clothing_armor/LITD1_APPLICATIONS.md)
+
+## Étude comparative complémentaire
+
+[JEU-01 · Production artistique 2D et réemploi](LITD1_CREATION_JEU_VIDEO_ETUDES_COMPARATIVES.md#jeu-01--production-artistique-2d-et-réemploi-des-personnages) propose une épreuve de coût et de réutilisation, sans modifier le rig ni présumer d’un gain.
