@@ -112,18 +112,43 @@ LITD a déjà validé la direction SQLite et possède des exigences de transacti
 
 Références officielles consultées : [ORK 4.0.0](https://orkframework.com/release/ork-framework-4-0-0/), [FAQ/support ORK 4](https://orkframework.com/ork-4-beta/), [téléchargements et licences ORK](https://orkframework.com/download/). Sources Hollowbrook : [fiche produit](https://elliottfhotmailfr.itch.io/rpg-template-25d-godot) et [journal 1.9.0 qui annonce 88 tests](https://elliottfhotmailfr.itch.io/rpg-template-25d-godot/devlog/1823483/rain-fog-and-thunderstorms-rpg-template-25d-19).
 
+## Rendu, exécution Windows et performances
+
+### Contrôle visuel
+
+- La capture par --headless --write-movie a échoué avec le renderer Dummy : Godot a signalé Parameter "t" is null dans le stockage de textures factices et aucun fichier image n’a été produit. Ce mode headless n’est donc pas une preuve du rendu graphique.
+- La démo officielle du fournisseur (https://banc-essai.site-testeurs.workers.dev/rpg-template-25d/) s’intègre dans la page et démarre son iframe. Le jeu affiche ensuite l’erreur Godot « WebGL2 … missing » dans le navigateur courant. **Le rendu et le parcours de jeu ne sont pas qualifiés** ; cette erreur caractérise l’environnement WebGL2 du navigateur, sans établir un défaut du build natif.
+
+### Windows
+
+- **Aucune exécution Windows native n’a été réalisée.** L’environnement de travail est Linux sans Wine/Windows ; le dépôt source du prototype n’est pas présent dans cette session. Le workflow LITD nommé Windows vérifié précédemment exporte un EXE/PCK depuis un conteneur Linux : cette exportation ne prouve pas l’exécution du projet Hollowbrook sous Windows. Les runners Windows GitHub existent, mais le ZIP source privé n’est pas dans le dépôt et n’a pas été transmis à une exécution CI. Ne pas interpréter le succès du test Linux comme validation Windows.
+- GitHub documente des runners Windows x64 standard ; leur existence rend un futur test CI faisable si un transfert d’archive autorisé et traçable est mis en place. Aucun workflow ni artefact n’a été ajouté ici.
+
+### Mesure headless reproductible
+
+Protocole : Godot 4.7.2, démarrage de la scène principale game/main.tscn, arrêt après 600 frames, trois répétitions par copie ; import préalable réalisé sur la copie pristine. Temps mural par chronomètre monotone Python ; pic RSS échantillonné dans /proc toutes les 5 ms. Les résultats décrivent **le démarrage et la logique de la scène principale en mode headless**, pas des FPS graphiques ni le gameplay complet.
+
+| Copie testée | Médiane temps | Débit logique indicatif | Pic RSS médian | Diagnostics Godot |
+|---|---:|---:|---:|---:|
+| Archive pristine importée | 5,477 s | 109,6 frames/s | ~190 688 KiB | 5 fuites/alertes à la fermeture |
+| Copie de diagnostic avec les 2 corrections expérimentales | 5,568 s | 107,8 frames/s | ~190 816 KiB | 0 WARNING/ERROR |
+
+Écart observé : +1,7 % de temps et +0,07 % de RSS sur la copie corrigée ; avec trois répétitions, une seule machine et des mesures RSS échantillonnées, cet écart **n’est pas une preuve de régression de performance**. Les deux valeurs sont compatibles avec un démarrage et une consommation mémoire proches dans ce protocole. Les 88 tests natifs passent aussi sur l’archive pristine (30,234 s, 0 échec), mais terminent avec 29 RIDs CanvasItem, 356 instances ObjectDB et les allocations RID indiquées dans le journal ; dans la copie diagnostique après corrections, 88/88 passent (31,775 s) sans avertissement ObjectDB/RID. Les correctifs demeurent expérimentaux et la ZIP originale reste intacte.
+
+Sources techniques consultées : [Godot 4.7 — ligne de commande et mode headless](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html), [Godot 4.7 — création de captures vidéo](https://docs.godotengine.org/en/4.7/tutorials/animation/creating_movies.html), [GitHub — runners hébergés](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [démo officielle Hollowbrook 2.5D](https://banc-essai.site-testeurs.workers.dev/rpg-template-25d/).
+
 ## Décision de qualification et prochaine étape
 
 **Décision provisoire de cette étude :** conserver Hollowbrook comme référence source et candidat de prototypage ciblé ; ne pas intégrer de composant, ne pas remplacer SaveManager/SQLite, ne pas migrer de moteur sur la seule base de la présence de sept systèmes. Cette conclusion est limitée à la preuve obtenue ; elle n’est ni une validation d’intégration ni un arbitrage humain final d’architecture.
 
-**Prochaine priorité pour quantifier le gain :** un prototype jetable, hors code de production, comparant un seul module métier pertinent (inventaire/équipement en premier) avec le modèle LITD : mêmes règles, mêmes scénarios contractuels, temps d’adaptation mesuré, code et tests nécessaires, puis contrôle de réversibilité. Les deux causes des avertissements ObjectDB/RID headless sont isolées et supprimées dans la copie de travail ; les 88 tests passent sans ces avertissements. La recette graphique et Windows reste à effectuer si l’évaluation pratique le justifie.
+**Prochaine priorité pour quantifier le gain :** un prototype jetable, hors code de production, comparant un seul module métier pertinent (inventaire/équipement en premier) avec le modèle LITD : mêmes règles, mêmes scénarios contractuels, temps d’adaptation mesuré, code et tests nécessaires, puis contrôle de réversibilité. Les deux causes des avertissements ObjectDB/RID headless sont isolées et supprimées dans la copie de travail ; les 88 tests passent sans ces avertissements. La recette graphique et Windows reste non validée (WebGL2 absent dans la démo courante ; aucune exécution Windows). Une mesure headless courte est consignée ci-dessus et ne se substitue pas aux performances graphiques.
 
 **Aucune modification de gameplay, intégration dans le projet, mise à jour de `main` ou migration n’a été effectuée.** La PR dédiée [#692](https://github.com/Henolos/litd/pull/692) est ouverte en brouillon et non fusionnée ; elle ne contient que les mises à jour documentaires.
 
 ## État et suivi
 
 - **Chantier actuel — qualification Hollowbrook : 🟡 À CONSOLIDER.**
-- **Avancement du chantier actuel : 80 % (estimation)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à quantifier le gain par prototype LITD, vérifier visuellement et tester Windows.
+- **Avancement du chantier actuel : 82 % (estimation révisée)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à qualifier le rendu et le gameplay sur un système graphique compatible, obtenir une exécution Windows, puis mesurer le gain par prototype LITD.
 - **Avancement du projet LITD global : À évaluer** — cette étude isolée ne mesure pas l’avancement total du jeu.
-- **Blocages :** aucun pour la phase d’étude documentaire/exécution. Les preuves de Windows, rendu, performance, session jouable humaine, intégration et gain en temps restent absentes.
-- **Risques résiduels :** les deux correctifs sont uniquement expérimentaux et ne sont pas appliqués au template distribué ; absence de test Windows/graphique et de longue session ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
+- **Blocages :** aucun pour la phase d’étude documentaire/exécution. Une mesure de performances headless limitée existe ; les performances graphiques, Windows, la session jouable humaine, l’intégration et le gain en temps restent non qualifiés.
+- **Risques résiduels :** les deux correctifs sont uniquement expérimentaux et ne sont pas appliqués au template distribué ; absence de test natif Windows/graphique et de longue session ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
