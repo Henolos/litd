@@ -4311,3 +4311,8 @@ Lecture de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` : `data/e
 ### Portabilité des nouveaux runners
 
 Les runners sont intégrés dans le workflow Windows existant, mais aucun run n’est encore attaché à la dernière tête PR après leur ajout. Leur résultat testé est Linux headless (Godot 4.7.2) ; la CI Windows précédente ne couvrait pas encore ces runners. À garder comme validation expérimentale locale, et non multiplateforme, jusqu’à une nouvelle exécution Actions.
+
+
+### Fermeture normale dans l’archive intacte
+
+Nouvelle extraction de l’archive originale et répétition du même parcours : 12/12 assertions passent et Quit retourne le code 0, mais la fermeture rapporte encore 1 RID CanvasItem, 67 ObjectDB, 13 RIDs DummyTexture, 6 RIDs RendererSceneCull Instance et 1 RID FontAdvanced ; le mode verbeux nomme entre autres un Label et des Node3D/MeshInstance3D sans chemin d’arbre. Avec les deux correctifs de diagnostic déjà documentés, le même parcours passe 12/12 sans diagnostic de fuite. Cela confirme leur effet combiné sur cette session, pas sur tout Hollowbrook ; la suite Windows combinée conserve 2 objets audio. Le code retour 0 ne prouve donc pas à lui seul une fermeture sans fuite.
