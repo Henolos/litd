@@ -7,7 +7,7 @@
 
 ## Conclusion exécutive
 
-**Résultat : Hollowbrook est un bon corpus de référence et une source potentielle de modules à adapter, mais il n’est pas un socle directement réutilisable pour LITD.** L’import et les 88 tests annoncés passent avec Godot 4.7.2, et les sources sont restées inchangées. En revanche, la preuve actuelle ne mesure pas le gain réel en jours de développement et ne couvre ni une intégration dans LITD, ni le fonctionnement Windows, les performances, le rendu visuel ou les essais humains.
+**Résultat : Hollowbrook est un bon corpus de référence et une source potentielle de modules à adapter, mais il n’est pas un socle directement réutilisable pour LITD.** L’import et les 88 tests annoncés passent avec Godot 4.7.2, et les sources sont restées inchangées. La preuve actuelle mesure seulement un proxy court de scène principale en headless ; elle ne mesure ni les performances graphiques ni le gain en jours de développement. Elle ne couvre pas l’intégration dans LITD, l’exécution native Windows, le rendu natif ou les essais humains.
 
 **Recommandation provisoire : poursuivre LITD sous Godot et ne pas migrer vers Unity + ORK sur la seule base de cette étude.** Cette recommandation est une inférence : LITD vise déjà Godot 4.7.x et Hollowbrook passe son test initial sur Godot 4.7.2, tandis que la documentation officielle d’ORK décrit ORK 4 comme disponible pour Unity et présente Godot comme une prise en charge future. Cela ne démontre ni l’équivalence d’ORK avec les besoins de LITD ni l’absence d’avantage de Unity après prototype. Il faut mesurer les modules séparément avant toute décision d’architecture.
 
@@ -39,7 +39,7 @@
 | Import froid éditeur/headless | Code retour 0 ; aucune erreur ou alerte d’import relevée | Pas d’ouverture graphique ni de contrôle visuel des scènes importées. |
 | Tests annoncés | **88 réussis, 0 échoué**, 31,321 s ; code retour 0 | Ces tests sont ceux du projet Hollowbrook, pas une recette des besoins LITD. |
 | Démarrage de la scène principale | Smoke test headless arrêté après cinq secondes, code retour 0 | N’atteste pas une session jouable complète ni le rendu à l’écran. |
-| Fermeture headless | La scène minimale de pêche avec la source d’origine reproduit 3 objets ObjectDB (1 Node3D, 2 MeshInstance3D) et 2 RIDs de rendu ; la scène vide n’en reproduit aucun. Après correction dans une copie de travail, ces objets n’apparaissent plus sur la scène isolée. | La suite complète passe encore 88/88 après correction, mais sa fermeture signale d’autres ressources ObjectDB/RID, notamment Image, ImageTexture, FontFile, StyleBox et Label. Elles restent à attribuer ; ne pas assimiler cette réserve aux trois objets de pêche identifiés. |
+| Fermeture headless | La scène minimale de pêche avec la source d’origine reproduit 3 objets ObjectDB (1 Node3D, 2 MeshInstance3D) et 2 RIDs de rendu ; la scène vide n’en reproduit aucun. Après le premier correctif uniquement (état intermédiaire, avant retrait du Label inutilisé), ces objets n’apparaissent plus sur la scène isolée. | Dans ce même état intermédiaire, la suite complète passe 88/88 mais la fermeture signale encore des ressources ObjectDB/RID, notamment Image, ImageTexture, FontFile, StyleBox et Label. La cause Label a ensuite été isolée et corrigée dans la copie diagnostique ; la vérification finale après les deux correctifs est décrite ci-dessous. |
 
 Les journaux et manifeste locaux issus de cette exécution sont conservés dans le dossier de qualification de travail ; ils ne sont pas inclus dans le dépôt GitHub.
 
