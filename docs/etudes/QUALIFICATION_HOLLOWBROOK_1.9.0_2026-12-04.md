@@ -251,3 +251,8 @@ Journaux locaux détaillés créés pendant l’essai : `/tmp/hollowbrook-pristi
 ### Vérification Actions après mise à jour des documents
 
 Au contrôle final du 5 décembre, PR #692 est ouverte en brouillon, non fusionnée et la tête est `c143dc5119f9001e5ac479cb572be7f157c19549`. GitHub Actions ne retourne aucun run `pull_request` attaché à cette tête. La modification du workflow et des scripts n’a donc pas encore été exécutée sur le runner Windows via cette intégration. Les tests cités ci-dessus sont ceux du Godot local 4.7.2 sous Linux ; garder séparée la preuve CI Windows antérieure de 88/88 tests.
+
+
+### Portée des mesures de performance
+
+Godot distingue le profileur standard (scripts/physique) du profileur visuel qui mesure le coût du rendu, et recommande une résolution viewport identique pour comparer des captures de profiler. Le micro-benchmark ci-dessus ne mesure que des opérations de conteneur en headless ; il ne remplace ni profilage de rendu/GPU ni profilage de la boucle de jeu. Référence officielle : [Debugger panel / Visual Profiler, Godot 4.7](https://docs.godotengine.org/en/4.7/tutorials/scripting/debug/debugger_panel.html).
