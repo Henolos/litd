@@ -1,6 +1,6 @@
 # Créatures : suivi des compléments hors index
 
-**Date :** 4 décembre 2026. **Statut :** réconciliation partielle, 60 dossiers documentaires, sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
+**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 71 dossiers documentaires (32 vivant, 14 fossiles, 25 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
 
 ## Méthode de rapprochement
 
@@ -14,12 +14,14 @@ Comparer l’[index](ENCYCLOPEDIC_INDEX_V2.md), le [catalogue](CATALOG_V1.md), l
 
 - [Corpus 03 : 15 dossiers](COMPLEMENTS_CREATURES_COMPARAISONS_03.md). Sept comparaisons du vivant, quatre fossiles et quatre mythologiques. Les précédents écarts sur cognition de la pieuvre et crâne du serpent ont des sources propres. Le cas du Tokoloshe reste contextuel. Les annélides, petits embranchements, équidés et reptiles marins ne sont pas déclarés intégralement couverts.
 
+- [Corpus 04, vivant spécialisé](COMPLEMENTS_CREATURES_VIVANT_04.md) : **11 dossiers** (CRE-C-V22 à V32). Des témoins individuels complètent les cas de myxine et de poissons, les comparaisons d’invertébrés et le dossier de milieu. Rotifères et deux cas de vers restent bornés à la qualification taxonomique lorsque la source ne documente pas le contour. Aucune couverture universelle des groupes ni essai en jeu.
+
 ## Restes à qualifier
 
 | Source | Compléments encore ouverts ou partiels |
 | --- | --- |
-| Vivant, liste initiale et carte | Diversifier les groupes sous-échantillonnés : agnathes, poissons osseux et cartilagineux dont espèces de grande profondeur, autres invertébrés marins et terrestres, nématodes, plathelminthes, rotifères, annélides, échinodermes, porifères. Les nouveaux cas ne remplacent pas des dossiers d’espèces distinctes ; approfondir notamment lamproies, nématodes, plathelminthes et rotifères à l’échelle graphique et taxonomique seulement. |
-| Vivant, milieux et formes | Échantillonner habitats de la carte encore non couverts, et ajouter des cas visuels de plantes, champignons et protistes distincts de ceux déjà étudiés dans Végétation. Les micro-organismes et milieux extrêmes restent en contexte écologique descriptif ; aucune méthode d’ingénierie, de culture, de dissémination ou de production de toxines. Les traits sans intérêt observable pour LITD sont à écarter ou maintenir en contexte, non à présenter comme étudiés. |
+| Vivant, liste initiale et carte | Diversifier les groupes sous-échantillonnés : agnathes, poissons osseux et cartilagineux dont espèces de grande profondeur, autres invertébrés marins et terrestres, nématodes, plathelminthes, rotifères, annélides, échinodermes, porifères. Lamproie, annélide plumeau, holothuries et crinoïde ont de nouveaux témoins ; rotifères, nématode marin et polyclades : cas nommés, couverture graphique encore partielle. Aucun crédit de couverture de groupe au seul nom d’une espèce. |
+| Vivant, milieux et formes | Foraminifères et forêt de kelp ont un témoin, pas une couverture des protistes ou milieux sous-marins. Échantillonner les autres habitats pertinents et ajouter des cas de plantes, champignons et protistes distincts de ceux déjà étudiés dans Végétation. Les micro-organismes et milieux extrêmes restent en contexte écologique descriptif ; aucune méthode d’ingénierie, de culture, de dissémination ou de production de toxines. Les traits sans intérêt observable pour LITD sont à écarter ou maintenir en contexte, non à présenter comme étudiés. |
 | Fossiles, catalogue | Les premiers cas de reptiles marins, d’Acanthostega, d’équidés cénozoïques et de flore sont documentés. Les autres lignées et la diversité des flores par milieu restent ouvertes ; pas de cadre complet du vivant disparu. |
 | Mythologie, références initiales non approfondies | Variantes et témoins communautaires au-delà des premiers dossiers Roc/Rukh, Baba Yaga, Leshy et Tokoloshe ; source attribuée et située pour Mapinguari ; témoins communautaires ou localisés pour Curupira et Chonchon. Variantes non couvertes des autres cas : ne les intégrer qu’à partir d’un témoin situé, sans multiplier des fiches de simple synonyme. Plusieurs entrées combinent deux figures distinctes : les séparer lors de l’étude. |
 | Mythologie, carte régionale | Poursuivre les régions insuffisamment représentées sans attribuer une tradition à un continent entier. Chercher attribution et contexte d’usage avant tout transfert. Les cultures vivantes ou données sensibles restent contextuelles ; l’existence d’une notice n’est pas une autorisation d’adaptation. |
