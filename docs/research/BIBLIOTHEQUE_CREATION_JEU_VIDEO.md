@@ -495,3 +495,6 @@ L’inventaire vérifié des analyses de jeux et de mods est conservé dans [`GA
 
 
 Vérification complémentaire de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` : 24/27 objets de `data/equipment.json` et 9/9 objets de `data/equipment_starting_quartet.json` sont explicitement marqués `test_level`; les quatre héros du fichier de données ne sont pas dans le roster de départ. L’étude les exclut des fixtures d’intégration canonique.
+
+
+La comparaison de fermeture normale a également été réalisée sur une extraction pristine : 12/12 assertions et code retour 0, mais 1 RID CanvasItem et 67 ObjectDB persistent, avec un Label et des nœuds 3D orphelins listés en mode verbeux. Dans la copie avec les deux corrections diagnostiques, le même parcours ne rapporte pas de fuite ; la suite combinée conserve toutefois les deux résidus audio déjà identifiés.
