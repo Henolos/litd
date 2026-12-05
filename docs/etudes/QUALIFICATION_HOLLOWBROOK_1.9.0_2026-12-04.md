@@ -148,7 +148,7 @@ Sources techniques consultées : [Godot 4.7 — ligne de commande et mode headle
 ## État et suivi
 
 - **Chantier actuel — qualification Hollowbrook : 🟡 À CONSOLIDER.**
-- **Avancement du chantier actuel : 82 % (estimation révisée)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à qualifier le rendu et le gameplay sur un système graphique compatible, obtenir une exécution Windows, puis mesurer le gain par prototype LITD.
+- **Avancement du chantier actuel : 80 % (estimation conservée)** — cadrage documentaire, archivage/intégrité, licences, import et tests annoncés vérifiés ; comparaison fonctionnelle initiale réalisée. Reste à qualifier le rendu et le gameplay sur un système graphique compatible, obtenir une exécution Windows, puis mesurer le gain par prototype LITD.
 - **Avancement du projet LITD global : À évaluer** — cette étude isolée ne mesure pas l’avancement total du jeu.
 - **Blocages :** aucun pour la phase d’étude documentaire/exécution. Une mesure de performances headless limitée existe ; les performances graphiques, Windows, la session jouable humaine, l’intégration et le gain en temps restent non qualifiés.
 - **Risques résiduels :** les deux correctifs sont uniquement expérimentaux et ne sont pas appliqués au template distribué ; absence de test natif Windows/graphique et de longue session ; conditions spécifiques aux assets UI ; gain réel non mesuré ; état d’ORK/Godot et tarifs à re-vérifier avant un choix d’achat.
