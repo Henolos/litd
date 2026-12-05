@@ -246,3 +246,8 @@ La session a été rejouée dans une extraction neuve du ZIP original (l’archi
 Le motif pristine est **compatible avec** les causes précédemment isolées (Label orphelin et nœuds de pêche alloués puis remplacés) ; le contrôle de cette route ne sépare pas à nouveau chaque modification individuellement. Il confirme que le parcours normal ne masque pas les fuites : le processus rend un code 0 tout en rapportant des ressources perdues. La copie corrigée ferme proprement cette session précise, mais la suite Windows combinée conserve toujours deux résidus audio `AudioStreamWAV` / `AudioStreamPlaybackWAV` ; cela interdit toute conclusion générale « sans fuite ».
 
 Journaux locaux détaillés créés pendant l’essai : `/tmp/hollowbrook-pristine-session.log`, `/tmp/hollowbrook-session-normal-close.log`, `/tmp/hollowbrook-pristine-adapter.log`. Les fichiers instrumentés par le workflow de PR #692 seront conservés dans le futur artefact Actions une fois le runner Windows déclenché. Aucun correctif du template distribué n’a été réalisé.
+
+
+### Vérification Actions après mise à jour des documents
+
+Au contrôle final du 5 décembre, PR #692 est ouverte en brouillon, non fusionnée et la tête est `c143dc5119f9001e5ac479cb572be7f157c19549`. GitHub Actions ne retourne aucun run `pull_request` attaché à cette tête. La modification du workflow et des scripts n’a donc pas encore été exécutée sur le runner Windows via cette intégration. Les tests cités ci-dessus sont ceux du Godot local 4.7.2 sous Linux ; garder séparée la preuve CI Windows antérieure de 88/88 tests.
