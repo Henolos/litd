@@ -18,6 +18,8 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 
 ## JEU-01 · Production artistique 2D et réemploi des personnages
 
+[Protocole comparatif du rig 2D et du réemploi](LITD1_JEU01_PROTOCOLE_RIG_2D.md) : inventaire des preuves, échantillon et grille de relevé ; non exécuté.
+
 **Utilité : prioritaire.** Approfondit les sections 4–5 et le [rig 2D modulaire](LITD1_RIG_2D_MODULAIRE.md). Red Hook a décrit l'emploi de Spine pour le premier jeu dans un [entretien donnant la parole aux créateurs](https://www.gamedeveloper.com/audio/road-to-the-igf-red-hook-studios-i-darkest-dungeon-i-) ; le retour sur le deuxième jeu est un contrepoint : changer le support change le travail artistique et le flux de production. La [documentation Skeleton2D](https://docs.godotengine.org/en/stable/tutorials/animation/2d_skeletons.html) et les [runtimes Spine](https://esotericsoftware.com/spine-runtimes/) attestent des capacités documentées, pas du coût de mise en œuvre pour LITD.
 
 **Question et sujets :** profils gauche/droite, hiérarchie des os, points d'attache et contact visuel, ordre des calques, transitions, silhouette des corps réutilisables, coût d'une correction. Ne pas imposer un gabarit humain à une créature dont les appuis sont différents, ni confondre contact visible et coïncidence de marqueurs.
