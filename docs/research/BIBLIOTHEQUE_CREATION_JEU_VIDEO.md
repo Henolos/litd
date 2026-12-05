@@ -489,53 +489,6 @@ Aucune « bonne pratique » n'est appliquée mécaniquement si elle n'améliore 
 L’inventaire vérifié des analyses de jeux et de mods est conservé dans [`GAME_STUDIES_INVENTORY_2026-10-03.md`](GAME_STUDIES_INVENTORY_2026-10-03.md), avec son snapshot structuré [`GAME_STUDIES_INVENTORY_2026-10-03.json`](GAME_STUDIES_INVENTORY_2026-10-03.json). Il distingue les preuves de code, la documentation technique, les observations historiques et les lacunes restantes ; il ne constitue pas à lui seul une promotion dans le canon LITD.
 
 
----
+### Hollowbrook 2.5D 1.9.0 — expérience de session et inventaire (2026-12-05)
 
-## Session normale et prototype temporaire inventaire/équipement — 2026-12-05
-
-### Session scriptée, sauvegarde puis fermeture normale
-
-- **Révision testée :** archive Hollowbrook 1.9.0 originale, SHA-256 `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`, dans la copie Linux déjà modifiée uniquement par les deux corrections diagnostiques décrites plus haut. Godot `4.7.2.stable.official.ed1daf0bf`, mode `--headless --verbose`.
-- **Parcours :** le runner démarre par le bouton New game de l’écran titre, place le joueur dans la forêt, provoque la rencontre par contact, gagne le combat par les boutons d’attaque/cible du jeu, vérifie les 16 XP, revient sur la carte, ouvre le menu Pause, sauvegarde le slot 1, revient au titre par « Quit to title », reprend la partie avec « Continue », puis ferme via le bouton « Quit » du titre.
-- **Résultats :** 12 assertions PASS ; victoire après deux ou trois rounds selon exécution ; XP 16 ; or 48 ; carte `forest` ; équipement restauré `cloth_chest, dagger` ; état d’inventaire et XP conservés après chargement ; bouton de fermeture normale appelé ; processus terminé avec code 0. Aucun message ObjectDB/RID/leak WARNING ou ERROR dans le journal verbeux de fermeture normale.
-- **Limite :** c’est une exécution fonctionnelle pilotée par code qui émet les signaux des boutons de l’interface et marche le personnage vers l’ennemi. Elle exerce les transitions de l’application et sa fermeture normale, mais ce n’est ni un test d’utilisabilité par une personne, ni une validation visuelle, ni un benchmark GPU. Les assets et le code du template n’ont pas été copiés dans LITD.
-- **Runner reproductible :** `qualification/hollowbrook/session_runner.gd` et `qualification/hollowbrook/session_runner.tscn`. Commande : `godot --verbose --headless --path <archive Hollowbrook> res://qualification/hollowbrook/session_runner.tscn`.
-
-### Adaptation temporaire à l’inventaire LITD
-
-Le prototype est une fixture jetable autour de l’API du composant Inventory Kit, pas une intégration dans le jeu LITD. Il adapte les sept catégories documentées à des types de slots techniques du kit : armor→body, helmet→head, gloves→hands, leggings→legs, boots→feet, necklace→amulet, ring→ring. Il utilise un conteneur grille 4×3 (12 cellules) conforme à la capacité initiale LITD indiquée au document maître. La géométrie 4×3 et un seul emplacement par catégorie sont des choix de fixture uniquement ; le nombre d’anneaux n’est pas fixé par cette expérience.
-
-| Contrôle / métrique | Résultat observé |
-|---|---:|
-| Définitions de fixture valides | 12 / 12 |
-| Ajouts dans le sac de 12 cellules | 12 / 12 |
-| Refus du 13e ajout quand le sac est plein | PASS |
-| Refus de placer les bottes dans le slot armure | PASS, sans transfert |
-| Équipement par les 7 mappings | 7 / 7 |
-| Conservation des objets pendant équipement / retour | PASS |
-| Jeu de données métier LITD utilisé | non ; identifiants synthétiques `fixture_*` |
-| Bonus numériques, UI de production et persistance ajoutés | aucun |
-
-Benchmark du transfert équipement/retour. Chaque ligne est la médiane de cinq lots de 1 000 paires d’opérations dans un processus Godot distinct. Le chemin « API kit » appelle `IKEquipment.equip_from/unequip`; le chemin témoin appelle le transfert direct de `IKContainer` sur les mêmes deux conteneurs et le même slot.
-
-| Processus | API équipement du kit, µs / 1 000 paires | Transfert direct, µs / 1 000 paires | Ratio |
-|---:|---:|---:|---:|
-| 1 | 140,44 | 119,41 | 1,176× |
-| 2 | 140,47 | 137,20 | 1,024× |
-| 3 | 147,72 | 137,75 | 1,072× |
-| 4 | 134,36 | 131,60 | 1,021× |
-| 5 | 133,85 | 126,94 | 1,054× |
-| Médiane des ratios | — | — | **1,054×** |
-
-Cette mesure CPU/headless suggère environ 5,4 % de surcoût médian pour l’abstraction de l’équipement dans cette micro-boucle, avec un ratio variant de 1,021× à 1,176× entre processus. Ce résultat n’est pas une mesure de FPS, de temps d’écran ni d’impact joueur ; la variabilité impose de ne pas en tirer de conclusion d’optimisation. Ce travail ne mesure pas le temps humain d’intégration (chronométrage absent) et ne qualifie pas les données canoniques, les règles de poids, de durabilité, de vente/forge ou les sauvegardes SQLite.
-
-- **Prototype et commande :** `qualification/hollowbrook/equipment_adapter.gd`, `qualification/hollowbrook/equipment_adapter.tscn`; `godot --verbose --headless --path <archive Hollowbrook> res://qualification/hollowbrook/equipment_adapter.tscn`.
-- **Persistance :** la session utilise la sauvegarde existante de Hollowbrook pour son propre parcours. Le prototype d’inventaire ne crée pas de système de sauvegarde et ne remplace ni le SaveManager LITD ni SQLite.
-- **Sources techniques déjà consultées :** [documentation officielle Godot 4.7 sur la ligne de commande et le mode headless](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html) ; documentation locale fournie dans l’archive, `addons/inventory_kit/docs/core_api.md` et `addons/inventory_kit/pro/nodes/equipment.gd`. Les sources et l’archive restent celles du candidat étudié ; aucun composant n’est adopté.
-
-### État mis à jour
-
-- **Deux priorités exécutées : 🟢 TERMINÉ / VALIDÉ** pour la session scriptée à fermeture normale et pour les invariants de fixture/benchmark d’API. Les runners et les journaux locaux détaillés sont disponibles ; les résultats résumés sont consignés ici.
-- **Qualification globale Hollowbrook : 🟡 À CONSOLIDER — 85 % (estimation de progression)**. Restent notamment la mesure sur matériel graphique, une observation humaine du parcours, la substitution des données métier LITD et une intégration de boucle LITD complète, la comparaison expérimentale avec ORK et le chronométrage réel du travail d’adaptation.
-- **Projet global LITD : À évaluer** ; cette étude ne fournit pas un pourcentage défendable pour le jeu complet.
-- Pas de fusion dans `main`, de règle gameplay modifiée, d’achat, ni de changement du SaveManager/SQLite.
+Étude détaillée : [qualification Hollowbrook](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Sous Godot 4.7.2, le parcours scripté avec combat, sauvegarde, reprise et sortie par le bouton Quit du titre passe 12/12 assertions et se ferme sans diagnostic ObjectDB/RID. Une fixture temporaire Inventory Kit vérifie sept mappings de catégories d’équipement et un sac de 12 cellules ; le benchmark headless indique un ratio médian de 1,054× pour l’API équipement contre un transfert direct, avec forte variabilité et sans preuve d’impact en jeu. Aucun item canonique ni règle de LITD n’est intégré ; SQLite reste inchangé. Résultat informatif, non décisionnel.
