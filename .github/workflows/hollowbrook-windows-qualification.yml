@@ -123,12 +123,14 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $importLog = Join-Path $env:RESULTS 'windows-import.log'
           $testLog = Join-Path $env:RESULTS 'windows-tests.log'
-          & $env:GODOT --headless --editor --path $env:PROJECT --quit *> $importLog
-          $importExit = $LASTEXITCODE
+          $importErr = "$importLog.stderr"
+          $importProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--headless', '--editor', '--path', $env:PROJECT, '--quit') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $importLog -RedirectStandardError $importErr
+          $importExit = $importProc.ExitCode
           if ($importExit -ne 0) { throw "Windows Godot import failed; see windows-import.log (exit $importExit)." }
 
-          & $env:GODOT --headless --path $env:PROJECT res://tests/rpg/run_tests.tscn *> $testLog
-          $testExit = $LASTEXITCODE
+          $testErr = "$testLog.stderr"
+          $testProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $testLog -RedirectStandardError $testErr
+          $testExit = $testProc.ExitCode
           $summary = Select-String -Path $testLog -Pattern '88 passed, 0 failed' -Quiet
           if ($summary) { "Windows test summary: 88 passed, 0 failed" }
           if ($testExit -ne 0 -or -not $summary) {
@@ -143,8 +145,9 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $frameBase = Join-Path $env:RESULTS 'hollowbrook-title.png'
           $movieLog = Join-Path $env:RESULTS 'windows-graphics.log'
-          & $env:GODOT --path $env:PROJECT --write-movie $frameBase --fixed-fps 30 --quit-after 3 --resolution 1280x720 *> $movieLog
-          $graphicsExit = $LASTEXITCODE
+          $movieErr = "$movieLog.stderr"
+          $movieProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--path', $env:PROJECT, '--write-movie', $frameBase, '--fixed-fps', '30', '--quit-after', '3', '--resolution', '1280x720') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $movieLog -RedirectStandardError $movieErr
+          $graphicsExit = $movieProc.ExitCode
           $frames = @(Get-ChildItem -Path $env:RESULTS -Filter 'hollowbrook-title*.png' -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 1024 })
           if ($graphicsExit -ne 0 -or $frames.Count -eq 0) {
             "GRAPHICS_CAPTURE=FAILED (exit=$graphicsExit, frames=$($frames.Count)); inspect windows-graphics.log."
