@@ -216,3 +216,14 @@ Cette mesure CPU/headless suggère environ 5,4 % de surcoût médian pour l’ab
 - **Qualification globale Hollowbrook : 🟡 À CONSOLIDER — 85 % (estimation de progression)**. Restent notamment la mesure sur matériel graphique, une observation humaine du parcours, la substitution des données métier LITD et une intégration de boucle LITD complète, la comparaison expérimentale avec ORK et le chronométrage réel du travail d’adaptation.
 - **Projet global LITD : À évaluer** ; cette étude ne fournit pas un pourcentage défendable pour le jeu complet.
 - Pas de fusion dans `main`, de règle gameplay modifiée, d’achat, ni de changement du SaveManager/SQLite.
+
+
+## Vérification des jeux de données LITD disponibles — 2026-12-05
+
+Contrôle en lecture seule de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` afin de déterminer si le prototype pouvait être alimenté avec des données existantes :
+
+- `data/equipment.json` : 27 objets ; 24 portent `test_level: true`. Classes renseignées : `occultist`, `breaker`, `vestal`, `watcher` et valeurs vides ; types de slot présents : `weapon`, `armor`, `ring`, `necklace`.
+- `data/equipment_starting_quartet.json` : 9 objets et 9 `test_level: true`, pour les classes `duelist`, `mystic` et `surgeon`.
+- `data/heroes.json` : 4 personnages, tous avec `canon_status: canonical_hero_not_in_starting_roster`.
+
+Ces fichiers ne sont donc pas une source fiable de catalogue d’équipement final LITD1. Ils n’ont pas été copiés dans Hollowbrook ni utilisés dans le prototype. La fixture générique (IDs `fixture_*`, aucun bonus) reste le périmètre sûr pour cette mesure. Le chemin de remplacement progressif par les données canoniques est bloqué jusqu’à l’existence d’un catalogue LITD1 explicitement canonique ; aucune valeur ou règle n’a été inventée pour combler ce manque.
