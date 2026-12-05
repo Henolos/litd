@@ -232,3 +232,17 @@ Ces fichiers ne sont donc pas une source fiable de catalogue d’équipement fin
 ## État de la vérification Windows sur la révision des nouveaux runners
 
 Les quatre scripts/scènes sont ajoutés à `qualification/hollowbrook/`, et le workflow Windows existant contient désormais une étape pour exécuter la session et l’adaptateur puis archiver leurs sorties. Le dernier contrôle PR #692 lit la tête `2beffa31aae6180e0c80f0166f524a79e4874a05` sans exécution Actions attachée à cette nouvelle révision. Les résultats actuellement vérifiés pour ces runners sont donc ceux de Godot 4.7.2 sous Linux headless, pas de Windows. La CI Windows antérieure (88/88 tests et titre graphique) demeure une preuve distincte. Ne pas étendre ces résultats à Windows avant un run de ces scripts.
+
+
+## Comparaison de la fermeture normale : archive pristine / copie corrigée
+
+La session a été rejouée dans une extraction neuve du ZIP original (l’archive elle-même reste inchangée et son SHA-256 est toujours `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`). Résultat de chaque parcours : 12/12 assertions fonctionnelles, combat gagné, XP/sac/équipement chargés et bouton « Quit » activé ; les deux processus retournent 0.
+
+| Variante | Warnings / ressources à la fermeture après le bouton Quit |
+|---|---|
+| Extraction originale, sans corrections | 1 RID CanvasItem ; 67 objets ObjectDB ; 13 RIDs DummyTexture, 6 RIDs RendererSceneCull Instance, 1 RID FontAdvanced ; erreurs répétées « Cannot get path of node as it is not in a scene tree ». Le mode verbeux liste un Label détaché, des Node3D/MeshInstance3D sans chemin et leurs ressources Image/Texture/StyleBox. |
+| Copie avec les deux correctifs diagnostiques déjà étudiés (allocations pêche retirées + Label inutilisé retiré) | Aucun message WARNING/ERROR ObjectDB/RID ou instance fuyante dans la fermeture de cette session. |
+
+Le motif pristine est **compatible avec** les causes précédemment isolées (Label orphelin et nœuds de pêche alloués puis remplacés) ; le contrôle de cette route ne sépare pas à nouveau chaque modification individuellement. Il confirme que le parcours normal ne masque pas les fuites : le processus rend un code 0 tout en rapportant des ressources perdues. La copie corrigée ferme proprement cette session précise, mais la suite Windows combinée conserve toujours deux résidus audio `AudioStreamWAV` / `AudioStreamPlaybackWAV` ; cela interdit toute conclusion générale « sans fuite ».
+
+Journaux locaux détaillés créés pendant l’essai : `/tmp/hollowbrook-pristine-session.log`, `/tmp/hollowbrook-session-normal-close.log`, `/tmp/hollowbrook-pristine-adapter.log`. Les fichiers instrumentés par le workflow de PR #692 seront conservés dans le futur artefact Actions une fois le runner Windows déclenché. Aucun correctif du template distribué n’a été réalisé.
