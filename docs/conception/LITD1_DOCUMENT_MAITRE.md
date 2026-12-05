@@ -4245,3 +4245,1472 @@ MC-007 reste ouverte ; aucun des 70 scénarios fonctionnels n'est déclaré exé
 
 ### LAB-CHECK — clôture vérifiée (2026-12-04)
 Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01dc02538a7d90f46be3112a`. Run manuel https://github.com/Henolos/litd/actions/runs/47175971666, job 144501787734 : succès, 17/17 empreintes, 28/28 baseline, 77/77 tests (1,616 s), audit et installation réussis. PR #683 fermée sans fusion. Les entrées antérieures décrivent leur état historique. Consolidation documentaire #686/#687 sans changement de règles ni activation COM-BENCH. Avant de proposer les prochains choix, effectuer une recherche Internet pertinente et présenter les sources consultées.
+
+
+
+---
+## COM-BENCH — Caractéristiques fondamentales (30 novembre 2026)
+
+**VALIDÉ EN CONCEPTION par décision explicite de l'utilisateur :**
+
+| Caractéristique | Fonction principale validée |
+|---|---|
+| Force | Puissance physique et poussées |
+| Constitution | Points de vie et robustesse corporelle |
+| Dextérité | Précision des gestes et des attaques physiques |
+| Agilité | Esquive, initiative et mobilité |
+| Intelligence | Puissance magique |
+| Chance | Taux de critique et de butin exceptionnel |
+
+**VALIDÉ EN CONCEPTION — décision complémentaire du 30 novembre 2026 :** suppression de l’Endurance comme caractéristique fondamentale (option D). Le référentiel comporte exactement les six caractéristiques ci-dessus. Cette suppression ne tranche pas l’existence éventuelle d’un système de fatigue distinct. Les fonctions secondaires, coefficients, plafonds, modalités de chance collective et formules restent à arbitrer. Les principes de progression et l’échelle sont précisés ci-dessous. Cette décision ne réintroduit aucune ancienne statistique ni aucun ancien ennemi. Elle ne modifie pas V4.2 : un PA par combattant et par tour, héros comme ennemis ; les propositions expérimentales à plusieurs PA ne constituent pas une règle de LITD. Les règles de fiche de caractéristiques (valeur effective puis détail des contributions) restent applicables. Aucune implémentation ni validation technique n'est revendiquée.
+
+### Progression des caractéristiques — décision validée du 30 novembre 2026
+
+- Échelle de référence : 1 à 20, sans préjuger du plafond absolu.
+- Attribution libre des points de caractéristiques obtenus par niveau ; bonus d’équipements et d’événements autorisés.
+- Plafond définitif, budget initial et nombre de points gagnés par niveau : à déterminer après simulation.
+- Répartition initiale des héros recrutés : à déterminer.
+- Les points de caractéristiques ne sont pas assimilés aux points de compétence ou aux emplacements passifs. Les règles existantes d’héritage du niveau et les éventuelles contraintes de classe devront être réconciliées explicitement avant implémentation ; aucun changement implicite de ces règles.
+- Aucune valeur expérimentale antérieure n’est validée par cette décision. Aucun benchmark ni changement moteur réalisé.
+
+### Principes offensifs et maîtrise — décision validée du 30 novembre 2026
+
+- Puissance physique déterminée par la force, l’arme, sa maîtrise et la compétence utilisée.
+- Influence variable des caractéristiques selon les familles d’armes ; la dextérité contribue aux dégâts de certaines armes, en plus de la précision.
+- Intelligence déterminant la puissance des dégâts, soins et protections magiques.
+- Précision magique dépendant de la maîtrise du sort ; précision physique dépendant de la dextérité et de la maîtrise.
+- Difficulté de précision variable selon la zone anatomique.
+- Taux de critique déterminé par la chance ; multiplicateur critique dépendant de l’arme ou de la compétence ; effets critiques supplémentaires selon l’attaque et la cible.
+- Pénétration dépendant des armes, sorts et compétences.
+- Une mécanique de maîtrise des armes et des sorts est obligatoire, distincte des six caractéristiques fondamentales. Étudier son articulation avec la maîtrise individuelle déjà documentée (situations résolues, contributions significatives, jalons, succession), sans créer de système parallèle ni réactiver les clauses historiques suspendues de classes, maîtrise et emplacements. Granularité, acquisition, seuils, effets, plafonds et règles de transfert à préciser explicitement avant implémentation.
+- Critiques sur les soins : à étudier. Aucun coefficient, formule, liste de familles d’armes, effet critique particulier ou barème de maîtrise n’est validé ici. V4.2 (un PA par tour) demeure inchangée.
+
+### Double maîtrise des armes — précision utilisateur du 30 novembre 2026
+
+- Chaque classe de héros utilise une famille d’armes associée, pour simplifier le système.
+- La maîtrise des armes comporte deux niveaux distincts : maîtrise générale de la famille d’armes et maîtrise spécifique de l’arme utilisée.
+- La maîtrise individuelle des sorts demeure applicable. Une éventuelle maîtrise générale par école magique n’est pas arbitrée.
+- Effets respectifs, barèmes de progression, transfert, changement de classe et coefficients restent à définir. Les principes d’acquisition et d’identité sont précisés ci-dessous. Aucun système parallèle n’est validé.
+
+### Acquisition et identité des maîtrises — décision validée du 30 novembre 2026
+
+- Maîtrise spécifique hybride et individuelle : par modèle pour les armes ordinaires, par exemplaire pour les armes uniques ; aucune mutualisation de l’expérience entre héros.
+- La maîtrise spécifique progresse plus rapidement que la maîtrise générale de la famille ; vitesses et seuils exacts à déterminer.
+- Acquisition des maîtrises exclusivement en combat réel. L’entraînement à la Guilde ou au refuge ne confère aucun crédit de maîtrise ; cette décision prévaut sur la disposition historique d’entraînement complémentaire pour ces maîtrises.
+- Maîtrise individuelle des sorts maintenue ; maîtrise générale magique à étudier ultérieurement.
+- Critères de combat réel, contributions admissibles, prévention des répétitions artificielles, classification des armes uniques, conservation et effets numériques restent à préciser. Aucun benchmark ni changement moteur réalisé.
+
+### Effets, acquisition et conservation des maîtrises — décision validée du 30 novembre 2026
+
+- Progression selon la contribution réelle des actions en combat ; gain réduit lors des attaques manquées ; bonus pour les actions particulièrement efficaces. Les critères et barèmes restent à définir, sans crédit d’entraînement ni exploitation artificielle.
+- Les maîtrises influencent les dégâts et la précision ; la maîtrise générale améliore les techniques de la famille d’armes ; la maîtrise spécifique améliore les techniques propres à l’arme et peut débloquer des propriétés propres aux armes.
+- La maîtrise acquise est conservée lorsque l’arme est vendue ou perdue, selon son identité de modèle ordinaire ou d’exemplaire unique. Aucune transmission de maîtrise entre héros et aucune diminution avec le temps.
+- La mort définitive entraîne la perte des maîtrises personnelles du héros concerné ; aucune perte des maîtrises des survivants ni des connaissances collectives n’est impliquée.
+- Ces décisions précisent les principes précédents d’acquisition, d’effets et de conservation. Seuils, coefficients, conditions de déblocage, changement de classe, critères anti-abus et maîtrise générale magique restent à arbitrer. Aucun barème historique n’est réactivé ; aucune implémentation ou simulation n’est revendiquée.
+
+### Équilibrage conjoint et report des barèmes de maîtrise — décision du 30 novembre 2026
+
+- Les barèmes numériques de maîtrise sont reportés aux simulations COM-BENCH : comparer progression continue, par paliers et hybride ; nombres de paliers, courbes, ratios de vitesse spécifique/générale, gains sur échec, bonus d’efficacité, difficulté, plafonds et seuils de déblocage. Les exemples précédemment proposés (3/5/7/10 paliers, ratios 1,5/2/3/5, gains sur échec 10/25/50 %) sont uniquement des candidats expérimentaux, non des valeurs validées.
+- Équilibrer conjointement caractéristiques, maîtrise, compétences, équipements, défense et anatomie avant de fixer les coefficients. Préserver les règles fonctionnelles validées, notamment acquisition en combat réel et un PA par combattant et par tour.
+- Reprendre la conception des statistiques défensives avant fixation des barèmes. Aucun benchmark, changement moteur ou résultat technique n’est revendiqué.
+
+### Principes défensifs — décision validée du 30 novembre 2026
+
+- Points de vie maximum déterminés par la constitution ; intégrité corporelle distincte des points de vie généraux.
+- Esquive déterminée par l’agilité ; parade influencée par la dextérité, l’arme et la maîtrise ; blocage influencé par la force, l’équipement et la maîtrise.
+- Protection physique localisée selon la couverture des équipements ; protection magique apportée par les équipements et effets magiques.
+- Robustesse corporelle influencée par la constitution ; stabilité influencée par la force, l’agilité, la masse et la posture.
+- Résistances et vulnérabilités dépendant également de l’anatomie et de la nature des créatures.
+- Les dix principes sont validés en conception. Formules, seuils, ordre de résolution, cumul des défenses, conditions de déclenchement, représentation de l’intégrité locale et modalités de réaction restent à arbitrer. V4.2 (un PA par combattant et par tour) et CIB-19 (exclusion de la simulation spécifique des organes vitaux) restent applicables. Aucune ancienne statistique n’est réintroduite ; aucune implémentation ni simulation n’est revendiquée.
+
+### Prédispositions défensives des classes — décision validée du 30 novembre 2026
+
+- Chaque classe possède des prédispositions propres à l’esquive, à la parade et au blocage.
+- Ces prédispositions favorisent certaines défenses sans interdire systématiquement les autres.
+- Les caractéristiques individuelles influencent les capacités défensives ; les équipements et maîtrises les modifient ; les blessures et postures les influencent également.
+- Les prédispositions et coefficients de chaque classe seront déterminés lors de leur conception et des simulations.
+- Les six principes sont validés en conception. Ils complètent les principes défensifs précédents sans réintroduire les anciens catalogues de classes ni modifier V4.2 (un PA par combattant et par tour). Choix automatique de la défense, déclenchement actif/passif, cumul, compatibilité contextuelle et formules restent à arbitrer. Aucun changement moteur ni simulation réalisé.
+
+### Modalités défensives — décision validée du 30 novembre 2026
+
+- Défenses passives et techniques défensives actives utilisant le PA du combattant. V4.2 demeure applicable : un seul PA par combattant et par tour ; aucune action active supplémentaire gratuite n’est autorisée par cette décision.
+- Cumul des défenses à déterminer après simulation.
+- Compatibilité entre attaque et défense déterminée par les propriétés de l’attaque et les capacités du défenseur.
+- Ces décisions complètent les prédispositions défensives des classes et les dix principes défensifs. Choix automatique, ordre de résolution, conditions précises, coefficients et durée des techniques restent à arbitrer. Aucun benchmark ni changement moteur réalisé.
+
+### Sélection des défenses passives — décision validée du 30 novembre 2026
+
+- Sélection automatique des défenses passives, sans choix manuel à chaque attaque. La classe détermine prioritairement la manière de se défendre ; les capacités individuelles du héros en affinent l’efficacité. Cette règle remplace le modèle D antérieur dans lequel la classe était un facteur contextuel parmi les autres.
+- Orientations validées : guerrier, blocage ; assassin, esquive ; bretteur, parade ; magicien, défense selon sa magie, ses compétences acquises et la répartition de ses points de compétence. Ces orientations ne réactivent aucun ancien catalogue de classes.
+- Caractéristiques, équipements, maîtrises, compétences, blessures et posture modulent la défense. La compatibilité avec les propriétés de l’attaque demeure obligatoire ; les règles de recours à une défense secondaire et de protection magique sont précisées ci-dessous.
+- La sélection ne garantit pas la réussite de la défense. Les techniques défensives actives utilisent toujours le PA conformément à V4.2.
+- Cumul à déterminer après simulation ; algorithme de sélection, probabilités, ordre de résolution et durée des techniques actives restent à arbitrer. Aucun changement moteur ni simulation réalisé.
+
+### Défenses secondaires et protections magiques — décision validée du 30 novembre 2026
+
+- La défense naturelle de classe se déclenche automatiquement à chaque attaque compatible, sans intervention du joueur ni consommation de PA. Son déclenchement ne garantit pas sa réussite.
+- Si la défense principale est possible mais échoue, appliquer les conséquences de l’attaque sans seconde tentative défensive automatique. Si elle est impossible, tenter automatiquement une défense secondaire compatible avec l’attaque et les capacités du combattant, sans PA. En l’absence de défense compatible, aucune tentative de ce type n’est possible.
+- La défense secondaire dépend des capacités individuelles, sans bonus artificiel de classe. Exemple : bretteur désarmé ou guerrier confronté à une attaque impossible à bloquer pouvant tenter une esquive compatible.
+- Pour les magiciens : protections magiques passives automatiques selon les compétences et effets disponibles ; sorts et techniques défensives actifs consommant le PA ; défense physique secondaire compatible selon capacités et équipement.
+- Ces règles ne fixent ni les probabilités, ni les coefficients, ni le cumul des protections, ni l’ordre de résolution détaillé : ces éléments restent à étudier par simulation. V4.2 demeure applicable. Aucun changement moteur ni benchmark réalisé.
+
+### Moyens d’exécution de la défense naturelle — décision validée du 30 novembre 2026
+
+- La classe détermine le type de défense naturelle, non un équipement unique pour son exécution. Avant de recourir à une défense secondaire, vérifier si la défense naturelle reste réalisable par un autre moyen compatible avec l’anatomie, l’équipement, les maîtrises et l’attaque.
+- Exemple : un guerrier bloque prioritairement avec son bouclier ; si le bras portant le bouclier est amputé, il peut encore bloquer avec son arme si celle-ci et ses capacités restantes le permettent. Si aucun moyen de blocage n’est réalisable, appliquer la règle de défense secondaire déjà validée. Un échec de blocage ne donne pas droit à une nouvelle tentative automatique.
+- Le blocage avec une arme et la parade constituent deux mécanismes distincts. Leurs conditions détaillées et différences d’efficacité seront étudiées en simulation.
+- Règle applicable aux héros et ennemis, sans PA supplémentaire pour les défenses passives. Aucun changement moteur ni benchmark réalisé.
+
+### Influence des blessures localisées sur les défenses — décision validée du 30 novembre 2026
+
+- Pour tous les héros et ennemis, la localisation et la gravité des blessures réduisent progressivement l’efficacité des défenses dont l’exécution dépend des fonctions corporelles atteintes, jusqu’à leur impossibilité si ces fonctions sont perdues.
+- Exemples : bras blessé du bretteur, parade affaiblie ; jambes blessées de l’assassin, esquive affaiblie ; bras portant le bouclier blessé du guerrier, blocage affaibli. Les protections magiques ne sont affectées que si la blessure entrave effectivement leur exécution.
+- La défense naturelle reste prioritaire tant qu’elle est réalisable, même affaiblie. Si un moyen devient impossible, vérifier les autres moyens de la même défense avant le recours à une défense secondaire compatible. Aucun second essai automatique après un échec.
+- Les pénalités, seuils fonctionnels et interactions seront déterminés par simulation selon l’anatomie et les capacités du combattant. V4.2 et CIB-19 restent applicables. Aucun changement moteur ni benchmark réalisé.
+
+### Initiative dynamique déterministe — décision validée du 30 novembre 2026
+
+- Cette décision remplace la composante aléatoire du modèle E du 26 novembre et les dispositions INIT-07, INIT-11, INIT-12, INIT-18 et INIT-19 relatives aux tirages. Les autres règles INIT restent applicables.
+- Recalcul au début de chaque round, ordre visible et verrouillé pendant le round. L’initiative dépend de l’agilité, du poids et de l’encombrement de l’équipement, des blessures, de la fatigue, des compétences et des effets magiques. Aucun tirage aléatoire dans le calcul ou le départage.
+- À initiative égale : priorité à la meilleure agilité, puis au moindre encombrement, puis à un identifiant stable attribué au début du combat. Vérifier par simulation l’absence de biais systématique entre héros et ennemis ; modalités d’attribution des identifiants des arrivants à préciser.
+- Conserver l’ordre du round et les données nécessaires au départage dans la sauvegarde ; aucun recalcul artificiel à la reprise. Le bonus collectif léger de guet-apens déjoué reste limité au premier round. Aucun PA supplémentaire.
+- Formules, coefficients et vérifications d’équilibrage restent ouverts. Aucun changement moteur ni benchmark réalisé.
+
+### Rattachement des capacités physiques aux caractéristiques fondamentales — décision validée du 30 novembre 2026
+
+- Agilité : mobilité, esquive, initiative.
+- Force : stabilité physique, puissance de projection, blocage.
+- Constitution : robustesse, points de vie, résistance aux déplacements forcés.
+- Dextérité : précision, parade.
+- Ces rattachements désignent les caractéristiques principales, sans exclusivité ni création de nouvelles caractéristiques indépendantes. La résistance aux projections dépend notamment aussi de la force, de la masse corporelle et des appuis ; la stabilité reste modulée par l’agilité, la masse, l’anatomie et la posture. Blessures localisées, équipement, compétences et effets pertinents modifient les capacités selon leur faisabilité réelle.
+- Complète les règles MOB, COL et les défenses validées ; aucun changement du coût des déplacements ni de l’économie de PA. Formules, coefficients et interactions quantitatives à vérifier en simulation. Aucun nouveau catalogue de compétences ni changement moteur.
+
+### Puissance, maîtrise et résistances magiques — décision validée du 30 novembre 2026
+
+- Intelligence : puissance des sorts offensifs, curatifs et défensifs (dégâts, soins, protections).
+- Maîtrise individuelle du sort : précision, efficacité et progression de son utilisation ; aucune maîtrise générale par école arbitrée ici.
+- Constitution : résistance corporelle aux conséquences physiques des attaques magiques, selon leur nature ; aucune immunité universelle aux effets magiques.
+- Équipements, compétences et protections spécifiques : résistance aux dégâts et aux afflictions magiques selon leurs propriétés, la nature de la cible et la compatibilité de la protection. Distinguer résistance aux dégâts et aux afflictions conformément à AFF-08.
+- L’intelligence ne confère pas automatiquement une résistance magique universelle. Les règles de défense passive et active, de blessures localisées et de PA restent applicables.
+- Formules, coefficients, seuils et interactions quantitatives restent à déterminer et vérifier en simulation. Aucun changement moteur ni nouveau catalogue de sorts.
+
+### Double maîtrise magique — décision validée du 30 novembre 2026
+
+- Deux niveaux individuels par personnage : maîtrise générale d’une école de magie et maîtrise spécifique de chaque sort. Cette décision clôt l’arbitrage précédemment ouvert sur la maîtrise générale magique.
+- La maîtrise d’école améliore les capacités communes aux sorts de cette école ; la maîtrise spécifique améliore la puissance, la précision et l’efficacité du sort selon sa nature, en complément de l’intelligence et des règles magiques validées.
+- La maîtrise spécifique progresse plus rapidement que celle de l’école. Acquisition exclusivement en combat réel, proportionnée à la contribution effective ; une utilisation ratée apporte moins de progression qu’une utilisation réussie. Les sorts offensifs, curatifs et défensifs sont concernés.
+- Des évolutions et techniques spécifiques peuvent être débloquées par les maîtrises, dans le respect des arbres de compétences. Réutiliser le principe de double maîtrise des armes sans créer de système parallèle.
+- Écoles, seuils, coefficients, plafonds et modalités détaillées de progression à définir et vérifier par simulation. Aucun catalogue de sorts ni changement moteur validé ici.
+
+### Économie des sorts et contrepartie de puissance — décision du 30 novembre 2026
+
+- Aucun système de mana : le PA est l’unique ressource d’action nécessaire au lancement des sorts, conformément à V4.2 (un PA par combattant et par tour). Aucun coût supplémentaire en mana ni réserve magique dédiée.
+- Principe retenu pour l’équilibrage : au-delà d’un seuil de puissance du sort, appliquer un malus de précision proportionnel au dépassement. La maîtrise individuelle du sort demeure un facteur de précision.
+- Le rattachement du seuil à la maîtrise d’école, la distinction quantitative entre puissance intrinsèque et effective, les coefficients et les modalités détaillées par sort restent à arbitrer et à simuler. Les catégories d’échec autorisées sont validées ci-dessous. Aucun barème expérimental validé.
+- Aucun changement moteur ni simulation réalisé.
+
+### Conséquences des échecs magiques — décision validée du 30 novembre 2026
+
+- Conséquences autorisées : échec total, efficacité réduite, déviation, tir allié, contrecoup magique, durée réduite et effet indésirable.
+- Les conséquences sont propres à chaque sort, selon sa nature ; cette liste n’impose pas que chaque sort puisse produire toutes ces conséquences.
+- Le PA reste consommé en cas d’échec, conformément à V4.2. Aucun remboursement de PA ni coût en mana.
+- Les conséquences précises par sort, leurs conditions, probabilités, intensités et éventuels cumuls restent à définir et à vérifier par simulation. Aucun changement moteur ni simulation réalisé.
+
+### Conditions d’incantation — décision validée du 30 novembre 2026
+
+- Chaque sort possède ses propres conditions d’incantation : gestuelles, vocales, mentales, instrumentales ou combinées.
+- Les blessures réduisent les capacités d’incantation concernées ; les amputations empêchent les gestes anatomiquement impossibles. Les afflictions perturbent les incantations selon leur nature.
+- Les équipements influencent ou conditionnent certains sorts ; la posture et la stabilité influencent certains sorts.
+- Si le sort est impossible avant son lancement, le PA est conservé. Si le sort est lancé mais échoue, le PA est consommé, conformément à V4.2 et aux conséquences d’échec validées. Aucun mana ni PA supplémentaire.
+- Ces règles s’appliquent identiquement aux héros et aux ennemis, selon leurs capacités et leur anatomie. Les règles ANA, AFF et les principes de maîtrise restent applicables.
+- Exigences détaillées par sort, effets quantitatifs des blessures et afflictions, seuils et coefficients restent à définir et à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Familles de dégâts, protections et résistances — décision validée du 30 novembre 2026
+
+- Types physiques validés : tranchants, perforants et contondants.
+- Autres types validés : feu, froid, foudre, acide et poison. Une attaque peut combiner plusieurs types de dégâts.
+- Distinguer dégâts directs, dégâts persistants et afflictions ; la persistance décrit un mode d’application et non une nature supplémentaire de dégâts. AFF-01 à AFF-20 restent applicables, notamment AFF-08 distinguant résistance aux dégâts et résistance aux afflictions.
+- Les protections varient selon les matériaux et leur couverture ; les résistances varient selon l’anatomie et la nature des créatures. Conserver les règles existantes relatives à la vulnérabilité du métal à la foudre, du bois au feu, à la conductivité des métaux et aux rebonds électriques. CIB-19 reste applicable : aucun système spécifique de ciblage des organes internes vitaux.
+- Magie arcanique, spirituelle et psychique : catégories candidates restant à étudier, non validées.
+- La matrice qualitative des matériaux, les associations détaillées dégâts/afflictions, l’ordre de résolution, les coefficients, les cumuls et les seuils restent à arbitrer et à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Protections, résistances, vulnérabilités, immunités et pénétration — décision validée du 30 novembre 2026
+
+- Protection anatomique naturelle, protection localisée par les équipements et protection magique.
+- Résistances spécifiques à chaque type de dégâts ; résistances aux afflictions indépendantes des résistances aux dégâts, conformément à AFF-08.
+- Vulnérabilités anatomiques, matérielles et magiques ; immunités spécifiques selon la nature des créatures, conformément à AFF-07.
+- Pénétration physique et magique, limitée aux protections compatibles. Une pénétration ordinaire ne permet pas de contourner une immunité.
+- Plusieurs sources de protection et de résistance peuvent se cumuler. Les modalités de cumul, plafonds et interactions restent à déterminer par simulation ; aucune addition ou multiplication systématique n’est validée.
+- Règles identiques pour les héros et les ennemis, selon leurs propriétés respectives. Conserver les règles de couverture anatomique, de matériaux, de défense naturelle, de vulnérabilités et de rebonds électriques déjà validées.
+- Les douze principes sont validés en conception. Formules, coefficients, ordre de résolution et paramètres restent à déterminer et à vérifier par simulation ; le calculateur illustratif ne constitue pas un barème validé. Aucun changement moteur ni simulation réalisé.
+
+### Approfondissement des afflictions — suivi COM-BENCH du 30 novembre 2026
+
+- Socle validé conservé : REFONTE-COMP-01 bloc 08, modèle D, AFF-01 à AFF-20 ; FIN-18 pour la persistance après combat ; ANA, INIT, ARCH-12 et règles de protections/résistances validées. Aucun système parallèle.
+- Catalogue de référence existant conservé : brûlure, poison, gel, paralysie, saignement, confusion, silence, corrosion, aveuglement, fracture. La foudre est une nature de dégâts pouvant notamment déclencher la paralysie ; conserver les règles de rebonds existantes.
+- Programme d’étude : conditions de déclenchement, intensités et durées distinctes, cumuls et aggravations, interactions et propagations, conséquences anatomiques, purification/neutralisation/guérison, persistance et progression après combat. Les modalités précises par affliction restent à arbitrer.
+- Candidats à étudier, NON VALIDÉS : brûlure (dégâts périodiques de feu), poison (dégâts périodiques toxiques), gel (mobilité réduite), paralysie (fonctions concernées perturbées), saignement (perte périodique de PV), confusion (concentration perturbée), silence (incantations vocales empêchées), corrosion (protection compatible affaiblie, sans introduire d’usure générale), aveuglement (visée perturbée), fracture (capacités anatomiques réduites). Ne pas assimiler ces exemples à des règles définitives ni imposer un déclenchement automatique.
+- À comparer par simulation : renouvellement de durée, augmentation d’intensité, instances indépendantes plafonnées et remplacement par effet plus fort ; moments de résolution et traitements compatibles ; prévention des contrôles infinis et des boucles de propagation ; conservation des sources et reprise exacte de sauvegarde. Aucun coefficient ni changement moteur validé ou testé.
+
+### Afflictions : règle transversale, saignement, brûlure, poison et gel — décisions validées du 30 novembre 2026
+
+- Règle transversale : aucune affliction ne modifie ni ne perturbe directement les compétences acquises ou leur niveau de maîtrise. Seules les fonctions concernées et les conditions réelles d’exécution des actions peuvent être affectées ; une action impossible faute de conditions réunies ne constitue pas une perte de compétence. Cette clarification prévaut sur toute formulation antérieure ambiguë, notamment concernant les incantations.
+- Saignement : déclenchement principalement par dégâts tranchants ou perforants ; intensité et durée distinctes ; interaction avec protections anatomiques et matériaux compatibles ; arrêt du saignement distinct de la guérison des PV.
+- Brûlure : exposition au feu sans déclenchement systématique ; dégâts persistants, intensité et durée indépendantes ; aggravation possible lors de nouvelles expositions ; résistance à la brûlure distincte de celle au feu ; blessures localisées possibles ; extinction sans guérison automatique ; interaction avec le gel à simuler.
+- Poison : sources possibles (arme, sort, créature, piège, substance toxique) ; dégâts persistants, intensité et durée indépendantes ; aggravation possible par nouvelle exposition ; résistance à l’empoisonnement distincte de celle aux dégâts toxiques ; immunité selon la nature de la créature ; antidotes spécifiques ou traitements compatibles ; persistance après combat tant que l’effet reste actif. Aucun effet direct sur les compétences ou maîtrises.
+- Gel : réduction de mobilité et des gestes réalisables, jusqu’à immobilisation partielle ou totale selon intensité ; localisation anatomique possible ; aggravation lors d’expositions successives au froid ; résistance au gel distincte de celle aux dégâts de froid ; réduction ou suppression par chaleur compatible, sans brûlure automatique.
+- Ces décisions remplacent le statut candidat des quatre afflictions concernées dans le programme précédent. AFF-01 à AFF-20 et FIN-18 restent applicables. Coefficients, seuils, modalités précises de cumul et interactions à simuler. Paralysie et autres afflictions restantes non arbitrées en détail. Aucun changement moteur ni simulation réalisé.
+
+### Paralysie — décision validée du 30 novembre 2026
+
+- Paralysie partielle ou totale selon intensité, avec localisation anatomique possible.
+- Une action nécessitant une fonction paralysée devient impossible ; aucune modification directe des compétences ou maîtrises.
+- Déclenchement possible par la foudre, certains poisons ou sorts, sans automaticité.
+- Résistance à la paralysie indépendante de la résistance aux dégâts, notamment de foudre (AFF-08).
+- Neutralisation naturelle ou traitement compatible ; plafonnement des cumuls pour empêcher un contrôle indéfiniment renouvelé (AFF-06, AFF-12).
+- Durées, seuils, coefficients et modalités de cumul à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Confusion — décision validée du 30 novembre 2026
+
+- Perturbation de la perception ou de la concentration, sans modification directe des compétences acquises ni des maîtrises.
+- Erreurs de ciblage ou d’exécution possibles selon intensité, liées aux fonctions affectées ; aucune perte de contrôle ni attaque alliée systématique. Ces conséquences éventuelles restent à étudier par simulation.
+- Déclenchement possible par certains sorts, poisons ou capacités de créatures ; intensité et durée indépendantes ; résistance spécifique.
+- Aggravation possible avec cumul plafonné ; dissipation naturelle ou traitement compatible.
+- AFF-01 à AFF-20 et règle transversale sur les compétences conservées. Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Silence — décision validée du 30 novembre 2026
+
+- Impossibilité de prononcer les incantations vocales ; maintien des sorts sans parole lorsque leurs autres conditions sont réunies. Les sorts combinés exigeant une incantation vocale deviennent impossibles.
+- Déclenchement possible par certains sorts, afflictions ou blessures affectant la parole ; résistance et immunité spécifiques selon la nature des créatures.
+- Intensité et durée indépendantes, cumul plafonné ; dissipation naturelle ou traitement compatible.
+- Aucune modification directe des compétences ou maîtrises. Un sort impossible avant lancement ne consomme pas de PA ; les règles existantes sur les actions lancées restent applicables.
+- Seuils, coefficients et modalités détaillées à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Corrosion — décision validée du 30 novembre 2026
+
+- Dégradation progressive des équipements et protections anatomiques sensibles ; déclenchement possible par acide, substances, sorts ou créatures.
+- Résistance propre au matériau ; localisation possible sur une pièce ou partie du corps ; intensité et durée indépendantes, aggravation possible et cumul plafonné.
+- Réduction de l’efficacité des équipements ou protections effectivement endommagés, jusqu’à inutilisabilité éventuelle ; aucune modification directe des compétences ou maîtrises.
+- Tout traitement anticorrosion neutralise la corrosion indépendamment du matériau et de l’agent causal. Neutraliser ne répare pas les dommages déjà subis.
+- Seuils et coefficients à simuler.
+
+### Traitements par nature d’affliction — précision validée du 30 novembre 2026
+
+- Un traitement contre les brûlures traite toutes les brûlures, quelle que soit leur origine, y compris les brûlures dues au gel. Cette règle complète les décisions antérieures sur brûlure et gel et prévaut sur toute formulation incompatible.
+- Distinguer la brûlure due au froid de l’immobilisation par le gel : traiter une brûlure ne signifie pas automatiquement supprimer une autre affliction concomitante. Les modalités de guérison et de neutralisation restent distinctes selon les règles existantes.
+- Aucun changement moteur ni simulation réalisé.
+
+### Règle transversale obligatoire — traitements de toutes les afflictions (30 novembre 2026)
+
+- Pour toutes les afflictions, un traitement destiné à une affliction donnée agit indépendamment de son origine, de son agent causal et du mode d’application. Aucun traitement spécifique à une origine n’est requis pour une même affliction.
+- Cette règle s’applique aux afflictions existantes et futures et prévaut sur toute formulation antérieure incompatible concernant la compatibilité avec l’origine du mal.
+- Les résistances, immunités, intensités et durées restent distinctes ; traiter une affliction ne neutralise pas automatiquement les autres afflictions concomitantes ni ne répare automatiquement les dommages déjà occasionnés. Les modalités et l’efficacité restent à simuler.
+
+### Aveuglement — décision validée du 30 novembre 2026
+
+- Perte partielle ou totale de la vision selon intensité ; localisation possible sur un seul œil.
+- Difficultés de ciblage pour les actions nécessitant la vision ; maintien des actions ne nécessitant pas la vue ; prise en compte des sens alternatifs des créatures.
+- Intensité et durée indépendantes, cumul plafonné.
+- Traitement indépendant de l’origine conformément à la règle transversale ; les lésions anatomiques permanentes ne sont pas automatiquement réparées.
+- Aucune modification directe des compétences ni des maîtrises. Seuils et coefficients à simuler ; aucun changement moteur ni simulation réalisé.
+
+### Fracture — décision validée du 30 novembre 2026
+
+- Localisation anatomique précise ; degrés de gravité de la fissure à la fracture complète ; déclenchement possible par impacts, chutes, écrasements ou capacités.
+- Résistance selon la structure anatomique ; limitation ou impossibilité des actions nécessitant la partie touchée ; aggravation possible lors de nouveaux traumatismes.
+- Traitement indépendant de l’origine ; persistance après combat jusqu’à guérison, stabilisation temporaire possible.
+- Aucune modification directe des compétences ou maîtrises. Durées de guérison, seuils et conséquences fonctionnelles à simuler.
+- Les dix afflictions de cette série sont désormais validées sur le plan conceptuel. Aucun changement moteur ni simulation réalisé.
+
+### Extension des afflictions et interactions — décisions du 30 novembre 2026
+
+- Ajout validé de deux afflictions : immersion/trempage (eau) et déséquilibre (vent). Le vent doit pouvoir empêcher les créatures volantes de voler. Modalités, seuils, chute éventuelle et distinction immersion/trempage à détailler et valider ; aucun ajout de type de dégâts décidé ici.
+- Périmètre : douze afflictions, dont dix détaillées et deux à détailler ; 66 paires distinctes à examiner.
+- Cinq catégories d’interactions validées : indépendance par défaut, synergie, aggravation, antagonisme, transformation ; aucune propagation infinie.
+- Principe brûlure/gel validé : la chaleur peut réduire le gel, le froid peut réduire une brûlure thermique active sans effacer les lésions ; une brûlure due au froid ne relève pas automatiquement de cette neutralisation. Conditions et coefficients à simuler.
+- Règles transversales de traitement indépendant de l’origine et de préservation des compétences applicables. Aucun changement moteur ni simulation réalisé.
+
+
+### Élément terre et déséquilibre aérien — décisions validées du 30 novembre 2026
+
+- Ajout validé de la terre au catalogue élémentaire de combat : feu, froid, foudre, eau, vent et terre. Les types physiques, acide et poison précédemment validés sont conservés. Les modalités de dégâts de l’eau, du vent et de la terre restent à préciser et à simuler.
+- Déséquilibre aérien : trois degrés validés. Faible : perturbation des déplacements aériens ; modéré : impossibilité de décoller ou de maintenir le vol, avec atterrissage forcé ; fort : chute potentielle avec dégâts d’impact. Conséquences selon intensité, masse, anatomie et mode de vol naturel ou magique ; aucune perte de maîtrise du vol.
+- Pétrification associée à la terre : affliction candidate, définition détaillée en attente de validation. Le catalogue comprend douze afflictions retenues et une candidate ; 78 paires si cette dernière est validée, contre 66 actuellement.
+- Les règles transversales sur les compétences et les traitements indépendants de l’origine restent applicables. Aucun changement moteur ni simulation réalisé.
+
+### Pétrification — décision validée du 30 novembre 2026
+
+- Transformation progressive des tissus en matière minérale ; pétrification localisée, partielle ou totale.
+- Restriction progressive des fonctions anatomiques, jusqu’à immobilisation complète en cas de pétrification totale.
+- Résistance à la pétrification indépendante de la résistance aux dégâts de terre ; aggravation possible avec cumul plafonné.
+- Traitement de la pétrification indépendant de son origine, conformément à la règle transversale ; aucune modification directe des compétences ni des maîtrises acquises.
+- Cette validation remplace le statut candidat indiqué précédemment. Catalogue : treize afflictions retenues, onze définies en détail ; immersion/trempage et déséquilibre terrestre à approfondir. 78 paires distinctes à examiner.
+- Seuils, durées, coefficients et interactions à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Trempage — décision validée du 30 novembre 2026
+
+- Déclenchement par exposition à l’eau, sans application systématique ; intensité et durée indépendantes.
+- Alourdissement possible de certains vêtements et équipements ; vulnérabilité accrue possible au froid et à la foudre.
+- Résistance spécifique au trempage ; dissipation naturelle par séchage ou traitement indépendant de l’origine.
+- Distinguer trempage, immersion et noyade ; les modalités propres à l’immersion et à la noyade restent à définir. Aucune modification directe des compétences ni des maîtrises.
+- Douze afflictions sur treize définies et validées ; déséquilibre terrestre à approfondir. Les coefficients, seuils et interactions restent à simuler. Aucun changement moteur ni simulation réalisé.
+
+### Déséquilibre — décision validée du 30 novembre 2026
+
+- Déclenchement possible par vent, impact, explosion ou perte d’appui ; trois degrés terrestres : déstabilisation, perte d’équilibre, chute.
+- Limitation des actions nécessitant une posture stable ; déplacement forcé possible selon la puissance de l’impact.
+- Résistance dépendant notamment de la masse, de l’anatomie et des appuis ; aggravation possible avec cumul plafonné.
+- Récupération naturelle de l’équilibre ou traitement indépendant de l’origine ; aucune modification directe des compétences ni des maîtrises.
+- Conservation des trois degrés de déséquilibre aérien validés précédemment.
+- Treize afflictions définies et validées conceptuellement ; 78 paires distinctes à examiner. Seuils, coefficients et interactions à simuler ; aucun changement moteur ni simulation réalisé.
+
+### COM-BENCH V1 — interactions thérapeutiques validées le 30 novembre 2026
+
+- Les interactions thérapeutiques peuvent ralentir, suspendre ou supprimer une affliction sans réparer automatiquement les lésions. Elles s’appliquent aux héros et ennemis selon leurs propriétés et leur anatomie ; seuils et coefficients à simuler.
+- Saignement : feu par cautérisation (arrêt local possible, risque de brûlure supplémentaire) ; froid par ralentissement ou suspension temporaire, reprise possible au dégel ; terre par pansement d’argile, neutralisation uniquement tant que le pansement tient, reprise possible si celui-ci se détériore et que la plaie demeure. Le pansement remplace la pétrification comme mécanisme thérapeutique retenu.
+- Brûlure : eau pour éteindre une brûlure thermique active ; froid pour réduire celle-ci avec risque de brûlure par le froid en cas d’excès ; feu pour réchauffer progressivement et neutraliser l’exposition au froid responsable d’une brûlure par gel. Pas de réparation automatique des lésions. Les interactions élémentaires dépendent ici du mécanisme causal ; les traitements dédiés restent universels.
+- Poison : aucune distinction entre types de poisons pour le traitement. Terre : absorption et neutralisation immédiates ; eau : élimination immédiate ; froid : ralentissement immédiat mais temporaire de la propagation, sans neutralisation ; antidote dédié universel à neutralisation immédiate. Cette décision remplace toute proposition de traitement progressif ou limité à certains poisons. Intensités, durées et efficacité à simuler.
+- Trois afflictions sur treize traitées conceptuellement pour les interactions thérapeutiques. Aucun changement Godot ou SaveManager, aucune simulation ni fusion.
+
+### Règle transversale — immédiateté des traitements (30 novembre 2026)
+
+- Pour toutes les afflictions actuelles et futures, les traitements dédiés et les interactions thérapeutiques validées produisent leur effet immédiatement lors de leur application réussie, indépendamment de la variante de l’affliction traitée. Aucun délai de prise d’effet ni élimination progressive par traitement.
+- L’immédiateté ne signifie pas nécessairement suppression définitive : réduction, suspension temporaire et neutralisation restent distinctes. Exemple : le pansement d’argile suspend immédiatement le saignement tant qu’il tient ; le froid ralentit immédiatement le poison sans le neutraliser.
+- Les interactions élémentaires restent soumises à leurs conditions de déclenchement validées ; les traitements dédiés restent indépendants de l’origine. Les lésions préexistantes ne sont pas automatiquement réparées. Cette règle prévaut sur les formulations antérieures incompatibles relatives au délai d’effet thérapeutique. Seuils et coefficients à simuler.
+
+### Gel — interactions thérapeutiques validées le 30 novembre 2026
+
+- Feu : réduction ou suppression immédiate du gel selon la puissance, avec risque de brûlure en cas d’excès.
+- Vent chaud : réduction ou suppression immédiate du gel selon la puissance ; le vent froid peut au contraire aggraver le gel.
+- Le dégel ne répare pas automatiquement les lésions anatomiques préexistantes. Règles transversales conservées ; seuils et coefficients à simuler.
+- Quatre afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Paralysie — interactions thérapeutiques validées le 30 novembre 2026
+
+- Foudre : stimulation nerveuse ou musculaire fictive permettant de réduire ou supprimer immédiatement la paralysie, avec risque d’aggravation si la puissance est excessive.
+- Feu : stimulation thermique fictive réduisant immédiatement certaines limitations musculaires liées à la paralysie, indépendamment de son origine.
+- Traitement dédié universel et immédiat ; aucune réparation automatique des lésions nerveuses ou musculaires. Seuils et coefficients à simuler.
+- Cinq afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Confusion — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : purification mentale magique réduisant ou supprimant immédiatement la confusion.
+- Froid : stimulation sensorielle fictive permettant de retrouver immédiatement sa lucidité.
+- Foudre : stimulation nerveuse magique supprimant immédiatement la confusion, avec risque de paralysie en cas de puissance excessive.
+- Interactions indépendantes de l’origine de la confusion ; traitement dédié universel et immédiat. Seuils et coefficients à simuler.
+- Six afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Silence — interactions thérapeutiques validées le 30 novembre 2026
+
+- Vent : rétablissement magique immédiat de la capacité à produire des sons et à prononcer des incantations.
+- Eau : purification magique neutralisant immédiatement le silence.
+- Interactions indépendantes de l’origine du silence ; traitement dédié universel et immédiat. Aucune réparation automatique des lésions anatomiques ; les autres conditions d’incantation restent applicables. Seuils et coefficients à simuler.
+- Sept afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Corrosion — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : élimination immédiate de l’agent corrosif.
+- Terre : absorption et neutralisation immédiates de l’agent corrosif.
+- Froid : suspension immédiate et temporaire du processus de corrosion.
+- Dans le système de jeu, ces interactions s’appliquent indépendamment de l’origine de la corrosion et du matériau touché. Aucune réparation automatique des équipements ou tissus déjà endommagés. Seuils et coefficients à simuler.
+- Huit afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Aveuglement — interactions thérapeutiques validées le 30 novembre 2026
+
+- Eau : purification oculaire magique réduisant ou supprimant immédiatement l’aveuglement.
+- Vent : dissipation magique des obstacles à la vision, permettant de retrouver immédiatement la vue dans la limite des fonctions anatomiques disponibles.
+- Interactions indépendantes de l’origine de l’affliction ; traitement dédié universel et immédiat. Aucune régénération automatique des organes visuels détruits. Seuils et coefficients à simuler.
+- Neuf afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+### Fracture — interactions thérapeutiques validées le 30 novembre 2026
+
+- Terre : attelle minérale stabilisant immédiatement la fracture tant que l’attelle reste intacte.
+- Froid : réduction immédiate et temporaire de la douleur et des limitations associées, sans réparation de la fracture.
+- Eau : régénération magique réparant immédiatement la fracture ; cette réparation explicite constitue une exception à l’absence de réparation automatique des lésions.
+- Traitement dédié universel et immédiat, indépendamment de l’origine. Seuils et coefficients à simuler.
+- Dix afflictions sur treize validées pour leurs interactions thérapeutiques. Aucun changement moteur ni simulation.
+
+
+### Complément de traçabilité — validations explicites GEL-T, PAR-T, CONF-T et SIL-T du 30 novembre 2026
+
+Les textes ci-dessous reproduisent les règles soumises puis explicitement validées dans la conversation de conception. Les divergences signalées restent ouvertes à réconciliation ; aucune suppression silencieuse des décisions antérieures.
+
+#### Gel
+- GEL-T01 : le feu réduit ou neutralise immédiatement le gel selon sa puissance.
+- GEL-T02 : un excès de chaleur peut provoquer une brûlure.
+- GEL-T03 : le vent chaud peut également traiter le gel.
+- GEL-T04 : le froid, le vent froid et l'eau dans certaines conditions peuvent aggraver le gel.
+- GEL-T05 : les lésions anatomiques persistent après neutralisation.
+- GEL-T06 : les seuils de puissance seront déterminés pendant l'équilibrage numérique.
+
+#### Paralysie
+- PAR-T01 : la foudre et le feu (stimulation thermique) peuvent neutraliser la paralysie immédiatement si leur puissance est adaptée, conformément à l'arbitrage explicite du 30 novembre 2026.
+- PAR-T02 : une puissance insuffisante peut réduire l'intensité de la paralysie.
+- PAR-T03 : une puissance excessive peut aggraver la paralysie ou provoquer de nouvelles lésions.
+- PAR-T04 : le froid peut aggraver la paralysie.
+- PAR-T05 : les lésions anatomiques persistent après neutralisation.
+- PAR-T06 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Confusion
+- CONF-T01 : l'eau, le froid et la foudre peuvent neutraliser la confusion.
+- CONF-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- CONF-T03 : une puissance insuffisante peut réduire l'intensité de la confusion.
+- CONF-T04 : une puissance excessive peut provoquer une nouvelle affliction selon l'élément utilisé.
+- CONF-T05 : les lésions anatomiques préexistantes persistent après le traitement.
+- CONF-T06 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Silence
+- SIL-T01 : le vent et l'eau (purification magique) peuvent neutraliser le silence, conformément à l'arbitrage explicite du 30 novembre 2026.
+- SIL-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- SIL-T03 : une puissance insuffisante peut réduire l'intensité de l'affliction.
+- SIL-T04 : une puissance excessive peut provoquer un déséquilibre ou des lésions.
+- SIL-T05 : les lésions anatomiques préexistantes persistent après le traitement.
+- SIL-T06 : le traitement ne restaure pas la capacité de parler si les organes nécessaires restent endommagés ou détruits.
+- SIL-T07 : les seuils de puissance seront définis pendant l'équilibrage numérique.
+
+#### Réserves de réconciliation
+- Paralysie : le tableau accompagnant PAR-T indiquait aucun traitement direct par le feu, alors que le document antérieur prévoit une stimulation thermique. Arbitrage utilisateur requis avant implémentation de cette interaction.
+- Silence : le tableau accompagnant SIL-T indiquait aucun traitement direct par l'eau, alors que le document antérieur prévoit une purification magique. Arbitrage utilisateur requis avant implémentation de cette interaction.
+- Les décisions thérapeutiques antérieures concernant saignement, brûlure, poison, corrosion, aveuglement et fracture sont conservées sans modification. Leur présence documentaire ne constitue pas une nouvelle authentification des validations historiques.
+- Les règles transversales d'immédiateté, d'indépendance de l'origine pour les traitements dédiés et de distinction entre neutralisation et réparation restent applicables.
+- Périmètre documentaire : dix afflictions sur treize disposent de sections thérapeutiques ; trempage, déséquilibre et pétrification restent à détailler. Aucun changement Godot, simulation ou fusion dans cette intervention.
+
+
+### Arbitrage explicite des réserves thérapeutiques — 30 novembre 2026
+
+- L'utilisateur valide explicitement le maintien des deux traitements supplémentaires proposés : paralysie par la foudre et le feu ; silence par le vent et l'eau.
+- Les réserves de réconciliation PAR-T et SIL-T ci-dessus sont levées pour ces deux interactions. Les mentions « aucun traitement direct » concernant respectivement le feu et l'eau sont remplacées dans ce seul périmètre. Les autres règles validées restent applicables.
+- Validation originale : « Je valide et passe à la suite », en réponse à la proposition de maintien des deux traitements supplémentaires.
+- Seuils et coefficients à simuler ; aucune validation technique ni fusion.
+
+
+### Trempage — interactions thérapeutiques validées le 30 novembre 2026
+
+- TRE-T01 : le feu, le vent et la terre peuvent neutraliser le trempage, respectivement par séchage thermique, séchage par le vent et absorption par une matière sèche compatible, sans changement d'état simulé.
+- TRE-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- TRE-T03 : une puissance insuffisante réduit l'intensité du trempage.
+- TRE-T04 : une puissance excessive peut provoquer une autre affliction selon l'élément utilisé, notamment brûlure par le feu ou déséquilibre par le vent.
+- TRE-T05 : le froid peut déclencher la transition de l'affliction trempage vers gel selon AUD-08 et EL-07, sans changement d'état de matière simulé.
+- TRE-T06 : la foudre peut exploiter le trempage pour amplifier ses effets, notamment dégâts électriques et paralysie.
+- TRE-T07 : une nouvelle exposition à l'eau peut aggraver le trempage.
+- TRE-T08 : traiter le trempage ne neutralise pas l'immersion si le personnage demeure dans l'eau.
+- TRE-T09 : les lésions préexistantes persistent.
+- TRE-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Oui la suite ». Onze traitements sur treize documentés ; déséquilibre et pétrification restent à détailler. Aucun changement moteur, simulation ou fusion.
+
+
+### Déséquilibre — interactions thérapeutiques validées le 30 novembre 2026
+
+- DES-T01 : la terre peut neutraliser le déséquilibre terrestre en stabilisant les appuis.
+- DES-T02 : le vent peut neutraliser le déséquilibre terrestre et aérien.
+- DES-T03 : le traitement agit immédiatement si sa puissance est suffisante.
+- DES-T04 : une puissance insuffisante réduit le degré de déséquilibre.
+- DES-T05 : une puissance excessive du vent peut aggraver le déséquilibre ou provoquer un déplacement forcé.
+- DES-T06 : l'eau et le froid peuvent aggraver le déséquilibre selon les conditions du terrain.
+- DES-T07 : neutraliser le déséquilibre aérien peut permettre de reprendre le vol si les conditions anatomiques et environnementales le permettent.
+- DES-T08 : les lésions et dégâts de chute déjà subis persistent.
+- DES-T09 : les trois degrés de déséquilibre terrestre et les trois degrés de déséquilibre aérien précédemment validés sont conservés.
+- DES-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Je valide, la suite ».
+
+### Pétrification — interactions thérapeutiques validées le 30 novembre 2026
+
+- PET-T01 : l'eau et la terre peuvent neutraliser la pétrification, respectivement par dissolution magique de la minéralisation et inversion magique du processus.
+- PET-T02 : le traitement agit immédiatement si sa puissance est suffisante.
+- PET-T03 : une puissance insuffisante réduit le degré de pétrification.
+- PET-T04 : la terre peut provoquer ou neutraliser la pétrification selon la nature de la compétence utilisée.
+- PET-T05 : les parties dépétrifiées retrouvent leurs fonctions anatomiques si elles sont intactes.
+- PET-T06 : les fissures, fractures et destructions anatomiques survenues pendant la pétrification persistent après le traitement.
+- PET-T07 : une exposition excessive au feu peut endommager les parties pétrifiées.
+- PET-T08 : le traitement est indépendant de l'origine de la pétrification.
+- PET-T09 : aucune modification des compétences acquises ni de leur maîtrise.
+- PET-T10 : les seuils et coefficients seront déterminés pendant l'équilibrage numérique.
+- Validation explicite : « Je valide et mets le doc maître à jour ».
+
+### Bilan documentaire des traitements — 30 novembre 2026
+
+- Treize afflictions sur treize disposent de décisions thérapeutiques documentées : saignement, brûlure, poison, gel, paralysie, confusion, silence, corrosion, aveuglement, fracture, trempage, déséquilibre, pétrification.
+- Les règles transversales et arbitrages antérieurs restent applicables. Les bilans intermédiaires de couverture sont historiques.
+- Restent à contrôler la cohérence des interactions (78 paires distinctes), les conditions de résolution, les seuils et coefficients, puis les simulations et tests. La couverture documentaire ne vaut pas validation technique. Aucun changement Godot, simulation ou fusion dans cette intervention.
+
+
+### COM-BENCH V1 — matrice préliminaire des 78 paires (30 novembre 2026)
+
+Statut : étude, non validée comme ensemble de nouvelles règles. C = lien conditionnel documenté ; A = interaction élémentaire associée, pas nécessairement interaction directe entre états ; P = proposition à arbitrer ; I = indépendance par défaut. Les catégories conceptuelles validées restent indépendance, synergie, aggravation, antagonisme, transformation. Les codes C/A/P/I décrivent le statut de l'examen, pas un remplacement de ces catégories. Examiner les deux directions et les conditions anatomiques, sources, immunités et ordre de résolution avant implémentation. AFF-01 à AFF-20 conservées. Aucun coefficient, simulation ou changement moteur.
+
+| ID | Affliction A | Affliction B | Code | Observation |
+|---|---|---|---|---|
+| INT-01 | Saignement | Brûlure | A | Cautérisation par feu, risque de brûlure ; pas d'effet automatique de brûlure active. |
+| INT-02 | Saignement | Poison | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-03 | Saignement | Gel | A | Froid ralentit ou suspend saignement ; gel actif seul à préciser. |
+| INT-04 | Saignement | Paralysie | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-05 | Saignement | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-06 | Saignement | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-07 | Saignement | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-08 | Saignement | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-09 | Saignement | Fracture | P | Fracture ouverte pourrait provoquer saignement. |
+| INT-10 | Saignement | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-11 | Saignement | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-12 | Saignement | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-13 | Brûlure | Poison | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-14 | Brûlure | Gel | A | Antagonisme thermique conditionnel. |
+| INT-15 | Brûlure | Paralysie | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-16 | Brûlure | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-17 | Brûlure | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-18 | Brûlure | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-19 | Brûlure | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-20 | Brûlure | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-21 | Brûlure | Trempage | A | Feu sèche, eau éteint certaines brûlures ; pas d'automaticité. |
+| INT-22 | Brûlure | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-23 | Brûlure | Pétrification | P | Feu excessif endommage parties pétrifiées ; effet brûlure active à arbitrer. |
+| INT-24 | Poison | Gel | A | Froid ralentit poison ; gel actif à préciser. |
+| INT-25 | Poison | Paralysie | C | Certains poisons déclenchent paralysie. |
+| INT-26 | Poison | Confusion | C | Certains poisons déclenchent confusion. |
+| INT-27 | Poison | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-28 | Poison | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-29 | Poison | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-30 | Poison | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-31 | Poison | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-32 | Poison | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-33 | Poison | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-34 | Gel | Paralysie | A | Froid peut aggraver paralysie. |
+| INT-35 | Gel | Confusion | A | Froid traite confusion ; gel actif non automatique. |
+| INT-36 | Gel | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-37 | Gel | Corrosion | A | Froid suspend corrosion. |
+| INT-38 | Gel | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-39 | Gel | Fracture | A | Froid réduit temporairement limitations fracture. |
+| INT-40 | Gel | Trempage | C | Trempage augmente vulnérabilité au froid ; transformation possible en gel. |
+| INT-41 | Gel | Déséquilibre | P | Mobilité réduite ou glace pourrait favoriser déséquilibre. |
+| INT-42 | Gel | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-43 | Paralysie | Confusion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-44 | Paralysie | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-45 | Paralysie | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-46 | Paralysie | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-47 | Paralysie | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-48 | Paralysie | Trempage | C | Trempage peut amplifier effets foudre dont paralysie. |
+| INT-49 | Paralysie | Déséquilibre | P | Paralysie motrice pourrait compromettre appuis ou vol. |
+| INT-50 | Paralysie | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-51 | Confusion | Silence | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-52 | Confusion | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-53 | Confusion | Aveuglement | P | Limitations perceptives superposées ; éviter pénalités arbitraires. |
+| INT-54 | Confusion | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-55 | Confusion | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-56 | Confusion | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-57 | Confusion | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-58 | Silence | Corrosion | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-59 | Silence | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-60 | Silence | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-61 | Silence | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-62 | Silence | Déséquilibre | A | Vent excessif lors du traitement silence peut provoquer déséquilibre. |
+| INT-63 | Silence | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-64 | Corrosion | Aveuglement | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-65 | Corrosion | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-66 | Corrosion | Trempage | A | Eau neutralise corrosion ; trempage actif non automatiquement thérapeutique. |
+| INT-67 | Corrosion | Déséquilibre | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-68 | Corrosion | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-69 | Aveuglement | Fracture | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-70 | Aveuglement | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-71 | Aveuglement | Déséquilibre | P | Perte vision pourrait compromettre déplacements. |
+| INT-72 | Aveuglement | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-73 | Fracture | Trempage | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-74 | Fracture | Déséquilibre | P | Fracture compromet appuis ; chute pourrait provoquer fracture. |
+| INT-75 | Fracture | Pétrification | C | Fractures pendant pétrification persistent après traitement. |
+| INT-76 | Trempage | Déséquilibre | P | Alourdissement ou terrain glissant pourrait favoriser déséquilibre. |
+| INT-77 | Trempage | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+| INT-78 | Déséquilibre | Pétrification | I | Indépendance par défaut, conséquences fonctionnelles conservées. |
+
+Bilan de couverture : 78 paires uniques ; 5 liens conditionnels documentés, 11 interactions élémentaires associées, 8 propositions, 54 indépendances par défaut. Audit de cohérence approfondi et arbitrages encore requis. Ne pas confondre couverture et validation.
+
+
+### COM-BENCH V1 — règles transversales d'interaction passive validées
+
+- INT-R01 : deux afflictions peuvent coexister sans interagir.
+- INT-R02 : une affliction ne produit pas automatiquement les propriétés de son élément d'origine.
+- INT-R03 : une interaction directe entre deux afflictions nécessite une règle explicite.
+- INT-R04 : les conséquences anatomiques et fonctionnelles peuvent se combiner sans modifier les compétences acquises.
+- INT-R05 : aucune interaction ne contourne les résistances et immunités applicables.
+- INT-R06 : aucune interaction ne peut engendrer une boucle infinie.
+- Validation explicite : « Je valide ». Les 78 paires restent à auditer individuellement ; aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 1/12 : saignement, validation explicite
+
+- INT-SA01 : la corrosion peut provoquer un saignement lorsqu'elle occasionne une lésion anatomique compatible.
+- INT-SA02 : une fracture ouverte peut provoquer un saignement.
+- INT-SA03 : une chute consécutive à un déséquilibre peut provoquer un saignement selon les blessures occasionnées.
+- INT-SA04 : ces trois interactions ne sont jamais systématiques. Elles dépendent des lésions, des résistances et de l'anatomie de la cible.
+- INT-SA05 : les neuf autres paires restent indépendantes, sans supprimer les traitements élémentaires précédemment validés : brûlure, poison, gel, paralysie, confusion, silence, aveuglement, trempage, pétrification.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires des paires INT-01 à INT-12. Couverture validée de cet audit : 12/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 2/12 : brûlure, validation explicite
+
+- INT-BR01 : la brûlure et le gel ne se neutralisent pas automatiquement. Leurs interactions thermiques nécessitent des conditions compatibles.
+- INT-BR02 : une brûlure peut provoquer une paralysie si elle endommage les fonctions nerveuses ou musculaires.
+- INT-BR03 : une brûlure peut provoquer un silence si elle affecte les organes nécessaires à la parole.
+- INT-BR04 : une brûlure peut provoquer un aveuglement si elle endommage les fonctions visuelles.
+- INT-BR05 : le trempage ne neutralise pas automatiquement une brûlure. Une application d'eau compatible peut néanmoins éteindre une brûlure thermique active.
+- INT-BR06 : une brûlure active ne fissure pas automatiquement les parties pétrifiées. Une exposition excessive au feu peut en revanche les endommager.
+- INT-BR07 : les cinq autres paires restent indépendantes : poison, confusion, corrosion, fracture et déséquilibre.
+- INT-BR08 : toutes ces interactions respectent les conditions anatomiques, les résistances et les immunités de la cible.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-13 à INT-23. Couverture validée : 23/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 3/12 : poison, validation explicite
+
+- INT-PO01 : le gel ne neutralise pas automatiquement le poison. Une application de froid adaptée peut ralentir temporairement sa propagation.
+- INT-PO02 : certains poisons peuvent provoquer une paralysie.
+- INT-PO03 : certains poisons peuvent provoquer une confusion.
+- INT-PO04 : certains poisons peuvent provoquer un silence.
+- INT-PO05 : certains poisons peuvent provoquer un aveuglement.
+- INT-PO06 : certains poisons peuvent provoquer un déséquilibre terrestre ou aérien.
+- INT-PO07 : neutraliser le poison ne supprime pas automatiquement les afflictions secondaires déjà déclenchées.
+- INT-PO08 : tous les traitements antipoison validés restent universels, indépendamment des effets du poison.
+- INT-PO09 : les interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- INT-PO10 : les cinq autres paires restent indépendantes : gel (hors traitement élémentaire PO01), corrosion, fracture, trempage et pétrification.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-24 à INT-33. Couverture validée : 33/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 4/12 : gel, validation explicite
+
+- INT-GE01 : le gel peut provoquer ou aggraver une paralysie lorsque les fonctions nerveuses ou musculaires sont affectées.
+- INT-GE02 : le gel ne neutralise pas automatiquement la confusion.
+- INT-GE03 : le gel peut provoquer un silence si les organes nécessaires à la parole sont affectés.
+- INT-GE04 : le gel ne suspend pas automatiquement la corrosion.
+- INT-GE05 : le gel peut provoquer un aveuglement si les fonctions visuelles sont affectées.
+- INT-GE06 : le gel ne soigne ni ne stabilise automatiquement une fracture.
+- INT-GE07 : le trempage augmente la vulnérabilité au froid ; au seuil prévu, le gel remplace l'affliction trempage concernée selon AUD-08 et EL-07, sans changement d'état de matière simulé.
+- INT-GE08 : le gel peut provoquer ou aggraver un déséquilibre terrestre ou aérien.
+- INT-GE09 : le gel et la pétrification restent indépendants. Leurs limitations fonctionnelles peuvent coexister sans pénalité artificiellement doublée.
+- INT-GE10 : neutraliser le gel ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-GE11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Les traitements élémentaires précédemment validés restent intégralement applicables.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-34 à INT-42. Couverture validée : 42/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 5/12 : paralysie, validation explicite
+
+- INT-PA01 : la paralysie et la confusion restent indépendantes.
+- INT-PA02 : la paralysie peut provoquer un silence si elle affecte les fonctions nécessaires à la parole.
+- INT-PA03 : la paralysie et la corrosion restent indépendantes.
+- INT-PA04 : la paralysie peut provoquer un aveuglement si elle affecte les fonctions nécessaires à la vision.
+- INT-PA05 : la paralysie ne provoque pas directement de fracture. Une chute consécutive à la paralysie peut néanmoins occasionner une fracture.
+- INT-PA06 : le trempage peut amplifier les effets de la foudre et ainsi provoquer ou aggraver une paralysie. Le trempage seul ne provoque pas de paralysie.
+- INT-PA07 : la paralysie peut provoquer ou aggraver un déséquilibre terrestre ou aérien.
+- INT-PA08 : la paralysie et la pétrification restent indépendantes, sans doublement artificiel des limitations fonctionnelles.
+- INT-PA09 : neutraliser la paralysie ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-PA10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Oui ». Ces décisions prévalent sur les classifications préliminaires INT-43 à INT-50. Couverture validée : 50/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 6/12 : confusion, validation explicite
+
+- INT-CO01 : la confusion et le silence restent indépendants.
+- INT-CO02 : la confusion et la corrosion restent indépendantes.
+- INT-CO03 : la confusion et l'aveuglement peuvent combiner leurs perturbations perceptives et augmenter les difficultés de ciblage.
+- INT-CO04 : la confusion et la fracture restent indépendantes.
+- INT-CO05 : le trempage ne neutralise pas automatiquement la confusion. Une purification magique par l'eau reste un traitement compatible.
+- INT-CO06 : la confusion peut provoquer ou aggraver un déséquilibre terrestre ou aérien si elle perturbe suffisamment l'orientation spatiale.
+- INT-CO07 : la confusion et la pétrification restent indépendantes.
+- INT-CO08 : aucune combinaison ne modifie directement les compétences acquises ni leur maîtrise.
+- INT-CO09 : les perturbations affectant une même fonction ne doivent pas entraîner de pénalités artificiellement multipliées.
+- INT-CO10 : neutraliser la confusion ne supprime pas automatiquement les afflictions secondaires déjà déclenchées.
+- INT-CO11 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-51 à INT-57. Couverture validée : 57/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 7/12 : silence, validation explicite
+
+- INT-SI01 : la corrosion peut provoquer un silence si elle endommage les fonctions anatomiques nécessaires à la parole.
+- INT-SI02 : le silence et l'aveuglement restent indépendants.
+- INT-SI03 : une fracture peut provoquer un silence si elle empêche le fonctionnement des organes nécessaires à la parole.
+- INT-SI04 : le trempage ne neutralise pas automatiquement le silence.
+- INT-SI05 : le silence et le déséquilibre restent indépendants. Une puissance excessive du vent utilisé comme traitement peut néanmoins provoquer un déséquilibre.
+- INT-SI06 : la pétrification peut provoquer un silence lorsqu'elle affecte les organes nécessaires à la parole.
+- INT-SI07 : neutraliser le silence ne restaure pas automatiquement les fonctions anatomiques endommagées, immobilisées ou détruites.
+- INT-SI08 : les sorts ne nécessitant aucune incantation vocale restent utilisables si leurs autres conditions sont réunies.
+- INT-SI09 : les traitements par l'eau et le vent précédemment validés restent applicables.
+- INT-SI10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-58 à INT-63. Couverture validée : 63/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 8/12 : corrosion, validation explicite
+
+- INT-CR01 : la corrosion peut provoquer un aveuglement si elle endommage les fonctions visuelles.
+- INT-CR02 : la corrosion peut fragiliser les os ou les structures anatomiques équivalentes et provoquer une fracture si les contraintes mécaniques dépassent leur résistance restante.
+- INT-CR03 : le trempage ne neutralise pas automatiquement la corrosion.
+- INT-CR04 : la corrosion peut provoquer ou aggraver un déséquilibre terrestre ou aérien si elle affecte les fonctions correspondantes.
+- INT-CR05 : la corrosion peut endommager les parties pétrifiées si leur composition minérale est vulnérable.
+- INT-CR06 : la destruction d'une partie pétrifiée par corrosion ne constitue pas un traitement de la pétrification.
+- INT-CR07 : neutraliser la corrosion ne restaure pas les tissus, les structures anatomiques ou les équipements déjà endommagés.
+- INT-CR08 : les traitements par l'eau, la terre et le froid précédemment validés restent applicables.
+- INT-CR09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-64 à INT-68. Couverture validée : 68/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 9/12 : aveuglement, validation explicite
+
+- INT-AV01 : une fracture peut provoquer un aveuglement si elle endommage les structures anatomiques nécessaires à la vision.
+- INT-AV02 : le trempage ne neutralise pas automatiquement l'aveuglement.
+- INT-AV03 : l'aveuglement peut provoquer ou aggraver un déséquilibre terrestre ou aérien lorsque la cible dépend de sa vision pour s'orienter.
+- INT-AV04 : les créatures disposant de capacités perceptives alternatives peuvent compenser partiellement ou totalement leur aveuglement, selon leurs caractéristiques.
+- INT-AV05 : la pétrification peut provoquer un aveuglement lorsqu'elle affecte les fonctions visuelles.
+- INT-AV06 : neutraliser l'aveuglement ne régénère pas automatiquement les organes visuels endommagés ou détruits.
+- INT-AV07 : les traitements par l'eau et le vent précédemment validés restent applicables.
+- INT-AV08 : l'aveuglement ne modifie pas directement les compétences acquises ni leur maîtrise, mais peut empêcher leur utilisation normale.
+- INT-AV09 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-69 à INT-72. Couverture validée : 72/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 10/12 : fracture, validation explicite
+
+- INT-FR01 : le trempage ne soigne pas automatiquement une fracture.
+- INT-FR02 : la régénération magique par l'eau peut réparer une fracture, conformément aux règles précédemment validées.
+- INT-FR03 : une fracture peut provoquer ou aggraver un déséquilibre terrestre ou aérien selon sa localisation et sa gravité.
+- INT-FR04 : une chute provoquée par un déséquilibre peut occasionner une fracture selon les conditions de l'impact.
+- INT-FR05 : la pétrification ne répare pas une fracture préexistante.
+- INT-FR06 : une partie pétrifiée peut se fracturer si les contraintes mécaniques dépassent sa résistance structurelle.
+- INT-FR07 : neutraliser la pétrification ne répare pas automatiquement les fractures occasionnées pendant celle-ci.
+- INT-FR08 : l'immobilisation par la terre, le soulagement temporaire par le froid et la régénération magique par l'eau restent applicables.
+- INT-FR09 : les interactions entre fracture et déséquilibre ne doivent jamais engendrer de boucle infinie.
+- INT-FR10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-73 à INT-75. Couverture validée : 75/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 11/12 : trempage, validation explicite
+
+- INT-TR01 : le trempage peut provoquer ou aggraver un déséquilibre terrestre lorsque l'adhérence ou la répartition du poids est suffisamment perturbée.
+- INT-TR02 : le trempage peut provoquer ou aggraver un déséquilibre aérien lorsque l'eau compromet les capacités de vol.
+- INT-TR03 : les conséquences du trempage dépendent de l'anatomie, des équipements et des matériaux de la cible.
+- INT-TR04 : le trempage ne neutralise pas automatiquement la pétrification.
+- INT-TR05 : le trempage et la pétrification peuvent coexister.
+- INT-TR06 : les traitements de la pétrification par l'eau et la terre restent applicables.
+- INT-TR07 : neutraliser le trempage ne supprime pas automatiquement les afflictions secondaires ni les lésions occasionnées.
+- INT-TR08 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide ». Ces décisions prévalent sur les classifications préliminaires INT-76 à INT-77. Couverture validée : 77/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit lot 12/12 : déséquilibre, validation explicite
+
+- INT-DE01 : la pétrification peut provoquer ou aggraver un déséquilibre terrestre lorsqu'elle compromet les appuis ou la répartition du poids.
+- INT-DE02 : la pétrification peut provoquer ou aggraver un déséquilibre aérien lorsqu'elle compromet les capacités de vol.
+- INT-DE03 : une chute peut fissurer, fracturer ou détruire une partie pétrifiée selon les conditions de l'impact.
+- INT-DE04 : le déséquilibre ne provoque pas directement de pétrification.
+- INT-DE05 : une chute ne constitue jamais un traitement de la pétrification.
+- INT-DE06 : neutraliser la pétrification ne rétablit pas automatiquement l'équilibre de la cible.
+- INT-DE07 : neutraliser le déséquilibre ne répare pas les lésions occasionnées par une chute.
+- INT-DE08 : les traitements du déséquilibre par la terre et le vent restent applicables.
+- INT-DE09 : les interactions entre pétrification, déséquilibre, chute et fracture ne doivent jamais engendrer de boucle infinie.
+- INT-DE10 : toutes ces interactions respectent les résistances, les immunités et les propriétés anatomiques et matérielles de la cible.
+- Validation explicite : « Je valide et passe à l’audit transversale ». Ces décisions prévalent sur la classification préliminaire INT-78. Couverture validée : 78/78. Aucun changement moteur, simulation ou fusion.
+
+
+### COM-BENCH V1 — audit transversal, cycle 1
+
+Statut : constats documentaires et risques à arbitrer, aucune nouvelle règle validée. Relecture des 78 entrées préliminaires, des douze lots validés, de INT-R01 à INT-R06 et AFF-01 à AFF-20. Couverture conceptuelle 78/78 ; validation technique non effectuée.
+
+- AUD-01 : cycles fracture/déséquilibre/chute ; mécanisme de terminaison à spécifier (AFF-16, INT-FR09, INT-DE09).
+- AUD-02 : éviter les pénalités multiples d'une même limitation fonctionnelle (INT-R04, INT-GE09, INT-PA08, INT-CO09).
+- AUD-03 : distinguer affliction secondaire autonome, effet dépendant d'une source encore active et lésion persistante (INT-PO07, INT-GE10, AFF-14).
+- AUD-04 : préciser la portée des immunités face aux conséquences physiques et anatomiques (AFF-07, AFF-08, AFF-10, INT-R05), sans contourner une immunité validée.
+- AUD-05 : ordre déterministe des effets et traitements simultanés (AFF-11, AFF-14).
+- AUD-06 : vérifier le contrôle permanent par alternance d'afflictions malgré leurs plafonds individuels (AFF-06, AFF-12).
+- AUD-07 : matrice préliminaire non consolidée ; les lots validés prévalent, mais une matrice normative unique reste à produire et vérifier.
+- AUD-08 : préciser la consommation du trempage lors de sa transformation en gel et la persistance de l'immersion (INT-GE07).
+
+Priorité proposée : AUD-01, AUD-02 et AUD-03, puis ordre de résolution, immunités, contrôle, transformation et consolidation documentaire. Aucun coefficient fixé, aucune simulation, modification Godot ou fusion. Les constats ne constituent pas une validation des solutions.
+
+
+### COM-BENCH V1 — AUD-01 : garanties validées
+
+- AUD-01-R01 : chaque événement de combat possède un identifiant unique.
+- AUD-01-R02 : chaque conséquence secondaire conserve la référence de son événement d'origine.
+- AUD-01-R03 : une même interaction ne peut pas se déclencher indéfiniment à partir du même événement et du même état anatomique.
+- AUD-01-R04 : une nouvelle action ou une nouvelle modification réelle de l'état de la cible peut déclencher une nouvelle interaction.
+- AUD-01-R05 : le moteur dispose d'une limite de sécurité supplémentaire pour interrompre toute propagation anormale et enregistrer l'anomalie.
+- Validation explicite : « Je valide et corrigeons les risques et incohérence trouvés ». Garanties validées en conception ; terminaison effective, seuil de sécurité et tests non démontrés. Aucun changement moteur ni fusion.
+
+
+### COM-BENCH V1 — corrections transversales validées, cycle 2
+
+Validation explicite : « je valise » en réponse à la validation commune AUD-02 à AUD-08. AUD-06 reste expérimental.
+
+- AUD-02 : évaluer les limitations par fonction ; aucune neutralisation supplémentaire d'une fonction déjà indisponible ; dommages physiques et limitations de fonctions distinctes cumulables selon leurs règles.
+- AUD-03 : distinguer effet dépendant d'une cause active, affliction autonome et lésion ; disparition du premier si aucune cause ne le maintient, persistance des autres selon leurs règles ; traitements réussis immédiats.
+- AUD-04 : distinguer immunités aux dégâts, afflictions et déclencheurs ; incapacité anatomique possible sans attribuer une affliction interdite ; aucun contournement d'immunité.
+- AUD-05 : ordre proposé validé en conception : identification action/sources, protections/résistances, calcul dégâts et traitements, effets directs, conséquences anatomiques, interactions secondaires, fonctions, survie/fin de combat, enregistrement. INIT et FIN restent applicables. Priorités intra-phase et tests restent ouverts.
+- AUD-06 : comparer résistance progressive, rendement décroissant et protection temporaire ; aucun mécanisme définitif sélectionné ; préserver les incapacités anatomiques réelles.
+- AUD-07 : matrice consolidée ci-dessous remplace la matrice préliminaire comme index normatif des paires ; les règles détaillées validées et traitements associés restent applicables. Les références CT sont des identifiants de scénarios à préparer, non des tests exécutés.
+- AUD-08 : froid insuffisant maintient trempage ; seuil atteint permet la transition de l'affliction trempage vers gel, sans simulation de changement d'état de la matière ; immersion maintenue si la cible demeure dans l'eau ; retour du trempage uniquement selon exposition ou eau disponible ; aucune boucle.
+
+#### Matrice consolidée des 78 paires
+
+Conditions communes : chaque interaction conditionnelle respecte anatomie, matériaux, sources, intensité, résistances et immunités ; aucune automaticité non prévue ; INT-R01 à R06, AFF-01 à AFF-20, traitements validés et règles transversales ci-dessus applicables. Les flèches indiquent le sens causal possible, non une garantie de déclenchement. Les règles référencées précisent les conditions et traitements ; les seuils restent ouverts.
+
+| ID | Affliction A | Affliction B | Interaction consolidée | Références | Scénario prévu |
+|---|---|---|---|---|---|
+| INT-01 | Saignement | Brûlure | Indépendance ; cautérisation par feu | INT-SA05, INT-R02 | CT-01 |
+| INT-02 | Saignement | Poison | Indépendance | INT-SA05 | CT-02 |
+| INT-03 | Saignement | Gel | Indépendance ; froid suspend | INT-SA05, INT-R02 | CT-03 |
+| INT-04 | Saignement | Paralysie | Indépendance | INT-SA05 | CT-04 |
+| INT-05 | Saignement | Confusion | Indépendance | INT-SA05 | CT-05 |
+| INT-06 | Saignement | Silence | Indépendance | INT-SA05 | CT-06 |
+| INT-07 | Saignement | Corrosion | Corrosion → saignement si lésion | INT-SA01 | CT-07 |
+| INT-08 | Saignement | Aveuglement | Indépendance | INT-SA05 | CT-08 |
+| INT-09 | Saignement | Fracture | Fracture ouverte → saignement | INT-SA02 | CT-09 |
+| INT-10 | Saignement | Trempage | Indépendance | INT-SA05 | CT-10 |
+| INT-11 | Saignement | Déséquilibre | Déséquilibre → chute → saignement | INT-SA03 | CT-11 |
+| INT-12 | Saignement | Pétrification | Indépendance | INT-SA05 | CT-12 |
+| INT-13 | Brûlure | Poison | Indépendance | INT-BR07 | CT-13 |
+| INT-14 | Brûlure | Gel | Aucune neutralisation automatique ; interaction thermique sous conditions compatibles | INT-BR01 | CT-14 |
+| INT-15 | Brûlure | Paralysie | Brûlure → paralysie anatomique | INT-BR02, AUD-04, AEL-06 | CT-15 |
+| INT-16 | Brûlure | Confusion | Indépendance | INT-BR07 | CT-16 |
+| INT-17 | Brûlure | Silence | Brûlure → silence anatomique | INT-BR03, AUD-04, AEL-06 | CT-17 |
+| INT-18 | Brûlure | Corrosion | Indépendance ; lésions cumulables | INT-BR07 | CT-18 |
+| INT-19 | Brûlure | Aveuglement | Brûlure → aveuglement anatomique | INT-BR04, AUD-04, AEL-06 | CT-19 |
+| INT-20 | Brûlure | Fracture | Indépendance | INT-BR07 | CT-20 |
+| INT-21 | Brûlure | Trempage | Indépendance ; eau compatible éteint | INT-BR05, INT-R02 | CT-21 |
+| INT-22 | Brûlure | Déséquilibre | Indépendance | INT-BR07 | CT-22 |
+| INT-23 | Brûlure | Pétrification | Indépendance ; feu excessif endommage minéral | INT-BR06 | CT-23 |
+| INT-24 | Poison | Gel | Indépendance ; froid ralentit poison | INT-PO01, INT-PO10 | CT-24 |
+| INT-25 | Poison | Paralysie | Poison → paralysie | INT-PO02 | CT-25 |
+| INT-26 | Poison | Confusion | Poison → confusion | INT-PO03 | CT-26 |
+| INT-27 | Poison | Silence | Poison → silence | INT-PO04 | CT-27 |
+| INT-28 | Poison | Corrosion | Indépendance | INT-PO10 | CT-28 |
+| INT-29 | Poison | Aveuglement | Poison → aveuglement | INT-PO05 | CT-29 |
+| INT-30 | Poison | Fracture | Indépendance | INT-PO10 | CT-30 |
+| INT-31 | Poison | Trempage | Indépendance | INT-PO10 | CT-31 |
+| INT-32 | Poison | Déséquilibre | Poison → déséquilibre | INT-PO06 | CT-32 |
+| INT-33 | Poison | Pétrification | Indépendance | INT-PO10 | CT-33 |
+| INT-34 | Gel | Paralysie | Gel → paralysie | INT-GE01, AUD-04, AEL-06 | CT-34 |
+| INT-35 | Gel | Confusion | Indépendance ; froid thérapeutique | INT-GE02, CONF-T01, INT-R02 | CT-35 |
+| INT-36 | Gel | Silence | Gel → silence | INT-GE03, AUD-04, AEL-06 | CT-36 |
+| INT-37 | Gel | Corrosion | Indépendance ; froid suspend corrosion | INT-GE04, INT-CR08, INT-R02 | CT-37 |
+| INT-38 | Gel | Aveuglement | Gel → aveuglement | INT-GE05, AUD-04, AEL-06 | CT-38 |
+| INT-39 | Gel | Fracture | Indépendance ; froid soulage | INT-GE06, INT-FR08, INT-R02 | CT-39 |
+| INT-40 | Gel | Trempage | Trempage augmente la vulnérabilité au froid ; transition d'affliction au seuil, sans changement d'état de matière simulé | INT-GE07, AUD-08, OPT-03-R06, EL-07 | CT-40 |
+| INT-41 | Gel | Déséquilibre | Gel → déséquilibre | INT-GE08 | CT-41 |
+| INT-42 | Gel | Pétrification | Indépendance | INT-GE09 | CT-42 |
+| INT-43 | Paralysie | Confusion | Indépendance | INT-PA01 | CT-43 |
+| INT-44 | Paralysie | Silence | Paralysie → silence | INT-PA02, AUD-04, AEL-06 | CT-44 |
+| INT-45 | Paralysie | Corrosion | Indépendance | INT-PA03 | CT-45 |
+| INT-46 | Paralysie | Aveuglement | Paralysie → aveuglement | INT-PA04, AUD-04, AEL-06 | CT-46 |
+| INT-47 | Paralysie | Fracture | Paralysie → chute → fracture | INT-PA05 | CT-47 |
+| INT-48 | Paralysie | Trempage | Trempage + foudre → paralysie | INT-PA06 | CT-48 |
+| INT-49 | Paralysie | Déséquilibre | Paralysie → déséquilibre | INT-PA07 | CT-49 |
+| INT-50 | Paralysie | Pétrification | Indépendance | INT-PA08 | CT-50 |
+| INT-51 | Confusion | Silence | Indépendance | INT-CO01 | CT-51 |
+| INT-52 | Confusion | Corrosion | Indépendance | INT-CO02 | CT-52 |
+| INT-53 | Confusion | Aveuglement | Synergie perceptive conditionnelle | INT-CO03 | CT-53 |
+| INT-54 | Confusion | Fracture | Indépendance | INT-CO04 | CT-54 |
+| INT-55 | Confusion | Trempage | Indépendance ; eau magique traite | INT-CO05 | CT-55 |
+| INT-56 | Confusion | Déséquilibre | Confusion → déséquilibre | INT-CO06 | CT-56 |
+| INT-57 | Confusion | Pétrification | Indépendance | INT-CO07 | CT-57 |
+| INT-58 | Silence | Corrosion | Corrosion → silence | INT-SI01, AUD-04, AEL-06 | CT-58 |
+| INT-59 | Silence | Aveuglement | Indépendance | INT-SI02 | CT-59 |
+| INT-60 | Silence | Fracture | Fracture → silence | INT-SI03, AUD-04, AEL-06 | CT-60 |
+| INT-61 | Silence | Trempage | Indépendance ; eau traite | INT-SI04, INT-SI09, INT-R02 | CT-61 |
+| INT-62 | Silence | Déséquilibre | Indépendance ; vent excessif → déséquilibre | INT-SI05 | CT-62 |
+| INT-63 | Silence | Pétrification | Pétrification → silence | INT-SI06, AUD-04, AEL-06 | CT-63 |
+| INT-64 | Corrosion | Aveuglement | Corrosion → aveuglement | INT-CR01, AUD-04, AEL-06 | CT-64 |
+| INT-65 | Corrosion | Fracture | Corrosion → fragilisation → fracture | INT-CR02 | CT-65 |
+| INT-66 | Corrosion | Trempage | Indépendance ; eau traite | INT-CR03, INT-CR08, INT-R02 | CT-66 |
+| INT-67 | Corrosion | Déséquilibre | Corrosion → déséquilibre | INT-CR04 | CT-67 |
+| INT-68 | Corrosion | Pétrification | Corrosion → dommage minéral compatible | INT-CR05, INT-CR06 | CT-68 |
+| INT-69 | Aveuglement | Fracture | Fracture → aveuglement | INT-AV01, AUD-04, AEL-06 | CT-69 |
+| INT-70 | Aveuglement | Trempage | Indépendance ; eau traite | INT-AV02, INT-AV07, INT-R02 | CT-70 |
+| INT-71 | Aveuglement | Déséquilibre | Aveuglement → déséquilibre si orientation visuelle nécessaire ; compensation perceptive possible | INT-AV03, INT-AV04 | CT-71 |
+| INT-72 | Aveuglement | Pétrification | Pétrification → aveuglement | INT-AV05, AUD-04, AEL-06 | CT-72 |
+| INT-73 | Fracture | Trempage | Indépendance ; eau magique répare | INT-FR01, INT-FR02 | CT-73 |
+| INT-74 | Fracture | Déséquilibre | Fracture ↔ déséquilibre via chute | INT-FR03, INT-FR04, INT-FR09, AUD-01, AEL-07 | CT-74 |
+| INT-75 | Fracture | Pétrification | Coexistence ; contraintes mécaniques dépassant la résistance → fracture minérale ; aucune réparation automatique | INT-FR05, INT-FR06, INT-FR07 | CT-75 |
+| INT-76 | Trempage | Déséquilibre | Trempage → déséquilibre | INT-TR01, INT-TR02, INT-TR03 | CT-76 |
+| INT-77 | Trempage | Pétrification | Indépendance | INT-TR04, INT-TR05, INT-TR06 | CT-77 |
+| INT-78 | Déséquilibre | Pétrification | Pétrification → déséquilibre → chute → dommage minéral ; neutralisation sans restauration automatique de l'équilibre ni réparation des lésions | INT-DE01, INT-DE02, INT-DE03, INT-DE04, INT-DE05, INT-DE06, INT-DE07, INT-DE09, AUD-01, AEL-07 | CT-78 |
+
+#### Contrôle documentaire cycle 2
+
+Contrôles structurels exécutés : 78 lignes, 78 identifiants uniques, 78 paires non ordonnées uniques, références de règles présentes dans le document. Vérification de fidélité sémantique indépendante et tests runtime non réalisés. AUD-01 à AUD-05 et AUD-08 : orientations validées, preuves techniques restantes ; AUD-06 : choix ouvert ; AUD-07 : consolidation produite, contrôle final de fidélité restant. Aucun coefficient fixé, aucune modification Godot, simulation ou fusion.
+
+
+### COM-BENCH V1 — étude comparative et corrections FID
+
+Synthèse de l'étude comparative précédente, sans nouvelle vérification externe lors de cette sauvegarde. Références communautaires et expérimentales à revalider avant choix définitif ; aucun accès au code source ni test direct des jeux.
+
+- Baldur's Gate 3 : groupes de compatibilité, priorités et moments de résolution.
+- Divinity: Original Sin 2 : protections et interactions élémentaires explicites.
+- Genshin Impact : quantités élémentaires, consommation et transformations partielles (modèle communautaire KQM).
+- Elden Ring : accumulation et seuils spécifiques.
+- Darkest Dungeon 1 : résistance temporaire aux contrôles et instances de dégâts persistants.
+- Darkest Dungeon 2 : lisibilité et résolution des dégâts persistants par tour.
+- Monster Hunter: World : seuils de tolérance croissants.
+- Guild Wars 2 : modes de cumul et barre de défiance.
+- Pokémon : distinction états persistants et temporaires.
+- Path of Exile : modes de cumul différenciés, conservation des instances.
+
+OPT-01 seuils spécifiques ; OPT-02 cumuls différenciés ; OPT-03 quantités élémentaires consommables ; OPT-04 tolérance croissante ; OPT-05 compatibilité et priorités ; OPT-06 moments de résolution ; OPT-07 prévisualisation ; OPT-08 journal causal. Toutes restent candidates, à examiner individuellement. Aucun changement des six éléments, treize afflictions, traitements immédiats, anatomie, persistance, initiative ou symétrie héros/ennemis.
+
+FID-01 à FID-06 : corrections éditoriales appliquées à BR07 et INT-14/40/71/75/78, sans nouvelle mécanique. BR07 : confusion rétablie conformément à INT-16 et à l'indépendance par défaut INT-R01/R03 ; pétrification reste traitée par BR06. Contrôle de relecture et unicité des 78 paires prévu après écriture. Aucun test runtime, coefficient, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-01 validé
+
+Option D (modèle hybride) et dix règles approuvées par « go » en réponse à la proposition explicite.
+
+- OPT-01-R01 : chaque affliction possède ses propres conditions de déclenchement.
+- OPT-01-R02 : une application suffisamment puissante peut déclencher immédiatement une affliction compatible.
+- OPT-01-R03 : plusieurs applications peuvent progressivement atteindre un seuil.
+- OPT-01-R04 : les seuils dépendent de la cible, de ses protections, de ses résistances et de son anatomie.
+- OPT-01-R05 : aucune accumulation ne contourne une immunité.
+- OPT-01-R06 : les accumulations peuvent diminuer naturellement selon la nature de l'affliction.
+- OPT-01-R07 : les accumulations peuvent être localisées ou globales.
+- OPT-01-R08 : l'accumulation préalable et l'intensité de l'affliction active sont deux données distinctes.
+- OPT-01-R09 : les traitements réussis conservent leur efficacité immédiate.
+- OPT-01-R10 : les seuils, vitesses d'accumulation et vitesses de diminution seront déterminés par simulation.
+
+Les treize afflictions peuvent admettre un déclenchement immédiat et une accumulation compatible avec leur nature ; aucune jauge universelle imposée. Les modes précis de cumul restent à arbitrer dans OPT-02. Aucun coefficient, test runtime, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-02 validé en conception
+
+Accord « go » en réponse à la proposition de validation des six modes, de leur répartition et des seize règles. Modes : instances indépendantes, addition des intensités, addition des durées, effet dominant, renouvellement, cumul anatomique.
+
+| Affliction | Principal | Complémentaire |
+|---|---|---|
+| Saignement | Instances indépendantes | Localisation anatomique |
+| Brûlure | Intensité | Localisation anatomique |
+| Poison | Intensité plafonnée | Instances indépendantes |
+| Gel | Intensité | Extension anatomique |
+| Paralysie | Effet dominant par fonction | Durée plafonnée |
+| Confusion | Intensité plafonnée | Durée plafonnée |
+| Silence | Effet dominant par fonction | Durée plafonnée |
+| Corrosion | Intensité | Dégradation anatomique ou matérielle |
+| Aveuglement | Localisation anatomique | Capacité visuelle restante |
+| Fracture | Dégradation anatomique | Aggravation des lésions |
+| Trempage | Saturation plafonnée | Durée et exposition |
+| Déséquilibre | Intensité | Effet dominant par fonction |
+| Pétrification | Extension anatomique | Intensité |
+
+- OPT-02-R01 : Chaque affliction possède ses propres modes de cumul.
+- OPT-02-R02 : Plusieurs modes peuvent être combinés pour une même affliction.
+- OPT-02-R03 : Intensité, durée, accumulation préalable et localisation restent distinctes.
+- OPT-02-R04 : Chaque source d'application reste identifiable.
+- OPT-02-R05 : Les instances indépendantes peuvent expirer séparément.
+- OPT-02-R06 : Les cumuls d'intensité respectent des plafonds spécifiques.
+- OPT-02-R07 : Les cumuls de durée respectent des plafonds spécifiques.
+- OPT-02-R08 : Le renouvellement d'une affliction n'est jamais systématique.
+- OPT-02-R09 : Les afflictions dominantes peuvent masquer des effets plus faibles sans nécessairement les supprimer.
+- OPT-02-R10 : Les lésions anatomiques restent individualisées.
+- OPT-02-R11 : Une fonction totalement neutralisée ne peut pas subir de pénalité fonctionnelle supplémentaire.
+- OPT-02-R12 : Les afflictions peuvent continuer à occasionner des dommages physiques malgré une fonction déjà neutralisée.
+- OPT-02-R13 : Aucun cumul ne contourne une résistance ou une immunité.
+- OPT-02-R14 : Les traitements réussis conservent leur efficacité immédiate et leur universalité selon leur périmètre d'application.
+- OPT-02-R15 : Aucun cumul ne doit permettre un contrôle permanent artificiel.
+- OPT-02-R16 : Les plafonds et coefficients seront déterminés par simulation.
+
+Répartition approuvée comme modèle candidat à expérimenter ; aucune efficacité technique démontrée. AFF, ANA, AUD-02, AUD-03 et AUD-06 restent applicables. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — OPT-03 validé en conception
+
+Accord « go » en réponse à la proposition de validation des seize règles et d'examen des quinze combinaisons élémentaires.
+
+- OPT-03-R01 : Chaque élément possède ses propres propriétés mesurables.
+- OPT-03-R02 : Aucune unité de mesure universelle n'est imposée.
+- OPT-03-R03 : Les quantités élémentaires restent distinctes des afflictions.
+- OPT-03-R04 : Une interaction explicitement autorisée peut réduire, neutraliser ou dissiper une quantité élémentaire, sans changement d'état de matière simulé.
+- OPT-03-R05 : Toute interaction respecte les quantités disponibles et les apports identifiés ; les transitions entre afflictions suivent exclusivement leurs règles validées.
+- OPT-03-R06 : Aucun changement d'état de la matière simulé, partiel ou complet. Les transitions explicites entre afflictions restent distinctes et binaires.
+- OPT-03-R07 : Plusieurs éléments peuvent coexister.
+- OPT-03-R08 : Les éléments peuvent être localisés sur une partie anatomique, un équipement ou une zone.
+- OPT-03-R09 : L'environnement peut alimenter continuellement une exposition élémentaire.
+- OPT-03-R10 : Les propriétés des matériaux influencent les interactions.
+- OPT-03-R11 : La disparition d'un élément ne supprime pas automatiquement les afflictions autonomes.
+- OPT-03-R12 : Une interaction élémentaire ne répare pas automatiquement les lésions ; les traitements réparateurs explicitement validés restent applicables.
+- OPT-03-R13 : Les traitements validés conservent leur efficacité immédiate.
+- OPT-03-R14 : Les interactions élémentaires et transitions entre afflictions ne doivent jamais produire de boucle infinie.
+- OPT-03-R15 : Les quantités persistantes et leurs sources doivent être sauvegardables.
+- OPT-03-R16 : Les coefficients des interactions élémentaires autorisées seront déterminés par simulation.
+
+Propriétés candidates : feu (intensité thermique, exposition), froid (refroidissement, exposition), foudre (puissance, conductivité, propagation), eau (quantité, saturation, immersion), vent (force, direction, durée), terre (quantité, masse, résistance, absorption). Les quinze paires élémentaires restent à examiner ; aucune nouvelle interaction approuvée par cette validation. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+### COM-BENCH V1 — Registre des quinze paires élémentaires
+
+Registre des quinze combinaisons approuvées en conception ; audit transversal en cours. Aucun produit élémentaire ni changement d'état de matière n'est généré automatiquement ; les terrains et effets dédiés restent distincts.
+
+- EL-01 : Feu + Froid : opposition thermique — validé en conception
+- EL-02 : Feu + Foudre : inflammation conditionnelle — validé en conception
+- EL-03 : Feu + Eau : séchage, extinction — validé sans changement d'état simulé
+- EL-04 : Feu + Vent : propagation ou extinction — validé en conception
+- EL-05 : Feu + Terre : étouffement, protections et dégradation — validé en conception
+- EL-06 : Froid + Foudre : indépendance par défaut — validé en conception
+- EL-07 : Froid + Eau : synergie trempage et gel sans changement d'état simulé — validé en conception
+- EL-08 : Froid + Vent : synergie thermique conditionnelle — validé en conception
+- EL-09 : Froid + Terre : indépendance et complémentarité thérapeutique — validé en conception
+- EL-10 : Foudre + Eau : amplification et propagation électrique — validé en conception
+- EL-11 : Foudre + Vent : indépendance par défaut — validé en conception
+- EL-12 : Foudre + Terre : protection conditionnelle — validé en conception
+- EL-13 : Eau + Vent : séchage et complémentarité thérapeutique — validé en conception
+- EL-14 : Eau + Terre : absorption et complémentarité thérapeutique — validé en conception
+- EL-15 : Vent + Terre : protection mécanique et stabilisation — validé en conception
+
+#### EL-01 — Feu et Froid, validé
+
+Accord « go » sur les dix règles proposées.
+
+- EL-01-R01 : Le feu et le froid peuvent s'opposer thermiquement.
+- EL-01-R02 : Leur opposition dépend de leur puissance et de leur exposition effective.
+- EL-01-R03 : Les interactions tiennent compte de la localisation.
+- EL-01-R04 : Une neutralisation partielle est possible.
+- EL-01-R05 : Une puissance résiduelle peut provoquer une nouvelle affliction compatible si ses conditions propres sont satisfaites, conformément à AEL-06 et COM-RES-07.
+- EL-01-R06 : Le feu et le froid peuvent coexister sur des zones différentes.
+- EL-01-R07 : Les résistances, immunités et matériaux restent déterminants.
+- EL-01-R08 : Les lésions préexistantes persistent après neutralisation.
+- EL-01-R09 : Aucune interaction élémentaire ni transition d'affliction ne doit provoquer de boucle infinie (OPT-03-R14).
+- EL-01-R10 : Les coefficients seront déterminés par simulation.
+
+Les traitements déjà validés restent applicables : feu contre gel, froid contre brûlure selon conditions ; excès susceptible de provoquer brûlure ou gel. Pas de neutralisation automatique entre afflictions, ni de réparation automatique. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-02 — Feu et Foudre, validé
+
+Validation explicite de l'utilisateur : « Je valide ».
+
+- EL-02-R01 : Le feu et la foudre sont indépendants par défaut.
+- EL-02-R02 : La foudre peut produire un effet thermique.
+- EL-02-R03 : La foudre peut enflammer un matériau compatible.
+- EL-02-R04 : Le feu n'amplifie pas systématiquement la foudre.
+- EL-02-R05 : La foudre n'amplifie pas systématiquement le feu.
+- EL-02-R06 : Les dommages thermiques et électriques sont évalués séparément, sans double comptage.
+- EL-02-R07 : Les brûlures et la paralysie peuvent coexister.
+- EL-02-R08 : Les résistances et immunités propres à chaque effet restent applicables.
+- EL-02-R09 : Les matériaux et l'anatomie déterminent les conséquences possibles.
+- EL-02-R10 : Les sources initiales et secondaires restent identifiables.
+- EL-02-R11 : Aucune interaction ne doit produire de boucle infinie.
+- EL-02-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-03 — Feu et Eau, validé avec correction
+
+Validation explicite : « je valide mais je refuse les transformations partielle qui von venir complexifier le jeu ». Cette décision remplace les autorisations antérieures de transformation élémentaire partielle (OPT-03-R06, AUD-08, INT-40). Elle ne supprime pas les réductions d'intensité, accumulations, neutralisations partielles (EL-01-R04), ni les afflictions anatomiques localisées : ces mécanismes sont distincts des transformations élémentaires. Les modalités de granularité et les seuils restent à spécifier. La référence comparative Genshin reste historique, non normative.
+
+- EL-03-R01 : Le feu et l'eau peuvent s'opposer thermiquement.
+- EL-03-R02 : L'eau peut réduire ou éteindre un feu compatible.
+- EL-03-R03 : Le feu peut réchauffer et réduire le trempage, sans simulation d'évaporation.
+- EL-03-R04 : Aucun changement d'état de matière simulé.
+- EL-03-R05 : Les quantités disponibles et les apports extérieurs sont pris en compte.
+- EL-03-R06 : Le feu résiduel peut provoquer une brûlure sous réserve de ses conditions propres et des immunités (AEL-06).
+- EL-03-R07 : Vapeur exclue des mécaniques.
+- EL-03-R08 : Retirée (aucune brûlure liée à une mécanique de vapeur).
+- EL-03-R09 : Retirée (aucune réduction de visibilité liée à une mécanique de vapeur).
+- EL-03-R10 : Condensation exclue.
+- EL-03-R11 : L'immersion maintient une exposition à l'eau tant que la cible reste immergée.
+- EL-03-R12 : Les traitements par l'eau précédemment validés restent applicables.
+- EL-03-R13 : L'extinction d'une brûlure ne répare pas automatiquement les lésions.
+- EL-03-R14 : Les résistances, immunités et matériaux restent déterminants.
+- EL-03-R15 : Aucune création artificielle de matière ni boucle infinie n'est autorisée.
+- EL-03-R16 : Les coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-04 — Feu et Vent, validé avec simplification générale
+
+Validation explicite : « je valide mais pas de vapeur ni de condensation, on n’ajoute pas de transformation d’état pour ne pas complexifier le jeu ». Cette décision prévaut sur toutes les propositions antérieures de changements d'état de matière, y compris les exemples de vapeur, condensation, évaporation, fonte et congélation physiques. Les transitions entre afflictions explicitement validées, les traitements, intensités et lésions restent distincts et conservés. Les références historiques de benchmark ne sont pas normatives. Aucun nouveau produit d'interaction simulé n'est ajouté automatiquement.
+
+- EL-04-R01 : Le vent peut amplifier un feu existant.
+- EL-04-R02 : Un vent suffisamment puissant peut éteindre un feu compatible.
+- EL-04-R03 : Le vent peut propager les flammes dans sa direction.
+- EL-04-R04 : La propagation nécessite des conditions compatibles, des quantités et apports identifiés, et respecte les matériaux et la causalité (OPT-03-R05, R10 ; AEL-07).
+- EL-04-R05 : Le vent chaud peut traiter le gel.
+- EL-04-R06 : Un vent excessivement chaud peut provoquer une brûlure.
+- EL-04-R07 : Le vent peut disperser un effet de fumée compatible explicitement défini par une compétence. Aucune simulation autonome de fumée, production automatique par interaction élémentaire ou propagation volumétrique ; aucune mécanique de vapeur (ARB-01, option A).
+- EL-04-R08 : Le vent seul ne crée pas de feu.
+- EL-04-R09 : Aucun changement d'état de matière simulé.
+- EL-04-R10 : Les résistances et immunités restent applicables.
+- EL-04-R11 : Aucune propagation infinie.
+- EL-04-R12 : Les seuils seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-05 — Feu et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-05-R01 : La terre et le feu sont indépendants par défaut.
+- EL-05-R02 : La terre peut étouffer ou éteindre un feu compatible.
+- EL-05-R03 : Une protection de terre peut réduire les dégâts thermiques.
+- EL-05-R04 : Le feu peut dégrader une protection de terre.
+- EL-05-R05 : Le feu peut détériorer un pansement d'argile.
+- EL-05-R06 : Un pansement détruit peut laisser reprendre un saignement non guéri.
+- EL-05-R07 : Le feu peut endommager les parties pétrifiées selon leur résistance.
+- EL-05-R08 : Aucune transformation d'état de la matière.
+- EL-05-R09 : Aucun nouveau matériau produit par interaction.
+- EL-05-R10 : Les résistances et immunités restent applicables.
+- EL-05-R11 : Les lésions préexistantes persistent.
+- EL-05-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-06 — Froid et Foudre, validé
+
+Accord « go » sur la proposition de validation.
+
+- EL-06-R01 : Le froid et la foudre sont indépendants par défaut.
+- EL-06-R02 : Le froid ne modifie pas directement la puissance de la foudre.
+- EL-06-R03 : La foudre ne neutralise pas automatiquement le gel.
+- EL-06-R04 : Le froid peut aggraver les limitations fonctionnelles liées à la paralysie.
+- EL-06-R05 : Le gel et la paralysie peuvent coexister.
+- EL-06-R06 : Une même fonction ne subit pas de double pénalité artificielle.
+- EL-06-R07 : Les dégâts de froid et de foudre sont évalués séparément.
+- EL-06-R08 : Les traitements précédemment validés restent applicables.
+- EL-06-R09 : Les résistances, immunités et particularités anatomiques restent déterminantes.
+- EL-06-R10 : Aucune transformation d'état ni simulation de conductivité thermique.
+
+Amplification liée au trempage uniquement si celui-ci reste actif, conformément aux règles existantes. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-07 — Froid et Eau, validé
+
+Validation explicite : « je valide ».
+
+- EL-07-R01 : Le trempage augmente la vulnérabilité au froid.
+- EL-07-R02 : Le trempage facilite le déclenchement du gel.
+- EL-07-R03 : Un froid insuffisant maintient le trempage.
+- EL-07-R04 : Lorsque le seuil est atteint et que les conditions du gel sont satisfaites, le gel remplace le trempage concerné. Si l'immunité au gel empêche la transition, le trempage reste présent, sauf traitement compatible distinct (ARB-02, option A).
+- EL-07-R05 : Aucune transformation partielle.
+- EL-07-R06 : Aucune simulation de changement d'état de la matière.
+- EL-07-R07 : L'immersion maintient l'exposition à l'eau.
+- EL-07-R08 : L'eau peut aggraver le gel selon les conditions.
+- EL-07-R09 : La neutralisation du gel ne répare pas automatiquement les lésions.
+- EL-07-R10 : Les résistances et immunités restent applicables.
+- EL-07-R11 : Aucune création de surface glacée par cette interaction.
+- EL-07-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+R11 n'interdit pas les terrains naturellement glacés. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-08 — Froid et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-08-R01 : Le froid et le vent sont indépendants par défaut.
+- EL-08-R02 : Le vent froid peut provoquer ou aggraver le gel.
+- EL-08-R03 : Le vent neutre n'aggrave pas automatiquement le gel.
+- EL-08-R04 : Le vent chaud peut réduire ou neutraliser immédiatement le gel.
+- EL-08-R05 : Un vent excessivement chaud peut provoquer une brûlure.
+- EL-08-R06 : Les effets thermiques et mécaniques sont évalués séparément.
+- EL-08-R07 : Un vent puissant peut provoquer un déséquilibre ou une chute.
+- EL-08-R08 : Les limitations fonctionnelles ne sont pas artificiellement multipliées.
+- EL-08-R09 : Les résistances, immunités et particularités anatomiques restent applicables.
+- EL-08-R10 : Les lésions préexistantes persistent après traitement.
+- EL-08-R11 : Aucune transformation d'état ni simulation météorologique complexe.
+- EL-08-R12 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-09 — Froid et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-09-R01 : Le froid et la terre sont indépendants par défaut.
+- EL-09-R02 : Le froid ne fragilise pas automatiquement les protections de terre.
+- EL-09-R03 : La terre ne neutralise pas automatiquement le gel.
+- EL-09-R04 : Le froid n'aggrave pas automatiquement la pétrification.
+- EL-09-R05 : Le froid ne détériore pas spécifiquement les pansements d'argile.
+- EL-09-R06 : Les traitements du saignement par le froid et la terre peuvent coexister.
+- EL-09-R07 : Les traitements des fractures par le froid et la terre peuvent se compléter.
+- EL-09-R08 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-09-R09 : Les résistances, immunités et propriétés anatomiques restent applicables.
+- EL-09-R10 : Aucune transformation d'état ni création de nouveaux matériaux.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-10 — Foudre et Eau, validé
+
+Validation explicite : « je valide ».
+
+- EL-10-R01 : Le trempage augmente la vulnérabilité à la foudre.
+- EL-10-R02 : Le trempage peut amplifier les dégâts électriques.
+- EL-10-R03 : Le trempage augmente le risque de paralysie électrique.
+- EL-10-R04 : L'eau seule ne provoque pas de paralysie.
+- EL-10-R05 : La foudre peut rebondir entre des cibles conductrices conformément aux règles REB-01 à REB-20, qui définissent notamment l'ordre linéaire et les interruptions.
+- EL-10-R06 : Les cibles trempées, immergées ou portant du métal peuvent être conductrices.
+- EL-10-R07 : Trois rebonds maximum après l'impact initial.
+- EL-10-R08 : La puissance diminue à chaque rebond.
+- EL-10-R09 : Une même cible ne peut être touchée deux fois par la même chaîne.
+- EL-10-R10 : Les résistances et immunités sont évaluées individuellement.
+- EL-10-R11 : Le cumul des facteurs de conductivité est plafonné.
+- EL-10-R12 : La foudre ne supprime pas automatiquement le trempage.
+- EL-10-R13 : Aucune transformation d'état de la matière.
+- EL-10-R14 : Aucune propagation infinie.
+- EL-10-R15 : Les coefficients seront déterminés par simulation.
+- EL-10-R16 : La source initiale conserve l'attribution des dégâts indirects.
+
+Périmètre historique des rebonds limité aux ennemis conservé provisoirement ; dégâts collatéraux sur les alliés non arbitrés à cette date. Voir désormais REB-01 à REB-19 et ARB-03. Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-11 — Foudre et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-11-R01 : La foudre et le vent sont indépendants par défaut.
+- EL-11-R02 : Le vent ne dévie pas automatiquement la foudre.
+- EL-11-R03 : Le vent n'amplifie pas directement les dégâts électriques.
+- EL-11-R04 : La paralysie peut compromettre les capacités de vol.
+- EL-11-R05 : Le vent peut aggraver le déséquilibre d'une cible paralysée.
+- EL-11-R06 : Le séchage par le vent peut réduire la vulnérabilité électrique liée au trempage.
+- EL-11-R07 : Les effets électriques et mécaniques sont évalués séparément.
+- EL-11-R08 : Les limitations fonctionnelles ne sont pas artificiellement multipliées.
+- EL-11-R09 : Le vent ne modifie pas les règles de propagation électrique.
+- EL-11-R10 : Les résistances, immunités et particularités anatomiques restent applicables.
+- EL-11-R11 : Aucune création de foudre par le vent seul.
+- EL-11-R12 : Aucune transformation d'état de la matière.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-12 — Foudre et Terre, validé
+
+Accord « go » sur la proposition de validation.
+
+- EL-12-R01 : La foudre et la terre sont indépendantes par défaut.
+- EL-12-R02 : Une protection de terre adaptée peut réduire les dégâts électriques.
+- EL-12-R03 : La terre ne confère pas automatiquement une immunité électrique.
+- EL-12-R04 : La terre ne neutralise pas directement la paralysie.
+- EL-12-R05 : L'absorption du trempage par la terre réduit la vulnérabilité électrique associée.
+- EL-12-R06 : La pétrification ne confère pas automatiquement une résistance électrique.
+- EL-12-R07 : La foudre ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
+- EL-12-R08 : Les règles de conductivité des métaux restent inchangées.
+- EL-12-R09 : Les règles de propagation électrique REB-01 à REB-20 restent applicables.
+- EL-12-R10 : Les résistances, immunités et matériaux restent déterminants.
+- EL-12-R11 : Aucune transformation d'état ni création de nouveaux matériaux.
+- EL-12-R12 : Aucune simulation complexe de conductivité des sols.
+- EL-12-R13 : Les coefficients de protection seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-13 — Eau et Vent, validé
+
+Validation explicite : « je valide ».
+
+- EL-13-R01 : Le vent peut neutraliser le trempage par séchage.
+- EL-13-R02 : Le traitement agit immédiatement si sa puissance est suffisante.
+- EL-13-R03 : Une puissance insuffisante réduit l'intensité du trempage.
+- EL-13-R04 : Une puissance excessive peut provoquer un déséquilibre.
+- EL-13-R05 : Le vent ne neutralise pas l'immersion tant que la cible demeure dans l'eau.
+- EL-13-R06 : Le séchage réduit les vulnérabilités associées au trempage.
+- EL-13-R07 : Les traitements du silence par l'eau (purification magique) et le vent peuvent se compléter selon SIL-T01 à SIL-T07 et l'arbitrage du 30 novembre 2026.
+- EL-13-R08 : Les traitements de l'aveuglement par l'eau (purification oculaire magique) et le vent (dissipation magique des obstacles à la vision) peuvent se compléter dans la limite des fonctions anatomiques disponibles, sans régénération automatique des organes visuels détruits, selon la validation du 30 novembre 2026.
+- EL-13-R09 : Le vent peut exploiter des appuis fragilisés par l'eau.
+- EL-13-R10 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-13-R11 : Les lésions préexistantes persistent.
+- EL-13-R12 : Les résistances et immunités restent applicables.
+- EL-13-R13 : Aucune transformation d'état ni création de nouveau produit élémentaire.
+- EL-13-R14 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-14 — Eau et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-14-R01 : La terre peut neutraliser le trempage par absorption.
+- EL-14-R02 : Une puissance suffisante entraîne un traitement immédiat.
+- EL-14-R03 : Une puissance insuffisante réduit l'intensité du trempage.
+- EL-14-R04 : L'absorption ne neutralise pas l'immersion.
+- EL-14-R05 : L'eau peut dégrader une protection de terre compatible.
+- EL-14-R06 : L'eau peut détériorer un pansement d'argile.
+- EL-14-R07 : Un pansement détruit peut laisser reprendre un saignement non guéri.
+- EL-14-R08 : L'eau ne détériore pas automatiquement les attelles minérales.
+- EL-14-R09 : Les traitements du poison et de la corrosion peuvent se compléter.
+- EL-14-R10 : Les traitements magiques de la pétrification (PET-T01 à PET-T10) restent applicables, sans simulation de changement d'état de la matière (OPT-03-R06).
+- EL-14-R11 : La stabilisation et la régénération des fractures peuvent se compléter.
+- EL-14-R12 : Aucun cumul thérapeutique ne crée de guérison artificielle.
+- EL-14-R13 : Les résistances, immunités et matériaux restent déterminants.
+- EL-14-R14 : Aucune création de boue ni de nouveau produit élémentaire.
+- EL-14-R15 : Aucune simulation de changement d'état de la matière.
+- EL-14-R16 : Les coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### EL-15 — Vent et Terre, validé
+
+Validation explicite : « je valide ».
+
+- EL-15-R01 : Le vent et la terre sont indépendants par défaut.
+- EL-15-R02 : Une protection de terre peut réduire les effets mécaniques du vent.
+- EL-15-R03 : Un vent suffisamment puissant peut endommager une protection de terre.
+- EL-15-R04 : La terre peut neutraliser le déséquilibre terrestre en stabilisant les appuis.
+- EL-15-R05 : La terre ne neutralise pas directement le déséquilibre aérien.
+- EL-15-R06 : Le vent peut neutraliser le déséquilibre terrestre et aérien.
+- EL-15-R07 : Un vent excessif peut provoquer ou aggraver un déséquilibre.
+- EL-15-R08 : Le vent peut provoquer un déplacement forcé.
+- EL-15-R09 : Le vent ne détériore pas spécifiquement les pansements d'argile ou les attelles minérales.
+- EL-15-R10 : Les lésions préexistantes persistent après traitement.
+- EL-15-R11 : Les résistances, immunités et matériaux restent déterminants.
+- EL-15-R12 : Aucun nouveau produit élémentaire ni changement d'état.
+- EL-15-R13 : Aucune simulation complexe d'érosion.
+- EL-15-R14 : Les seuils et coefficients seront déterminés par simulation.
+
+Aucun coefficient, simulation, changement Godot ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 1
+
+Contrôle structurel : 15 combinaisons et 191 références EL-R, dont règles retirées conservées pour traçabilité. AEL-01 à AEL-05 : harmonisation TRE-T01, registre des produits candidats, OPT-03-R04 et R05, référence INT-23. Corrections documentaires conformes aux décisions explicites antérieures. Audit sémantique exhaustif, arbitrage des rebonds alliés, ordre intra-phase, coefficients et tests restaient ouverts à cette date ; voir les cycles suivants pour les décisions REB et COM-RES. Aucun changement Godot, simulation ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 2
+
+Relecture des 191 références EL-R et confrontation aux règles AFF, ANA, FIN, AUD et OPT-02/03. Constats documentaires, non preuves runtime.
+
+- AEL-06 : préciser les conditions de déclenchement d'une affliction lorsque les dégâts sont entièrement absorbés ; immunités distinctes et aucun contournement selon AUD-04. Arbitrage restant.
+- AEL-07 : démontrer la terminaison des chaînes malgré les modifications anatomiques successives ; AUD-01 applicable, tests à préparer.
+- AEL-08 : préciser la combinaison des limitations fonctionnelles partielles et compensations selon ANA et AUD-02 ; aucune double neutralisation.
+- AEL-09 : harmonisation documentaire OPT-03-R12, R14 et R16 avec exclusion des changements d'état simulés.
+- AEL-10 : proposition d'expliciter la symétrie des interactions, traitements, résistances et afflictions entre héros et ennemis ; ANA-14 couvre déjà l'anatomie. Validation utilisateur restante.
+
+AEL-09 corrigée ; autres constats ouverts à cette date. Voir désormais le cycle 3, REB-01 à REB-19, COM-RES-01 à COM-RES-10 et CTRL-01 à CTRL-10 ; le mécanisme numérique de contrôle permanent reste à sélectionner après simulation. Aucun coefficient, test runtime, changement Godot ou fusion.
+
+
+#### Audit transversal élémentaire — cycle 3 : décisions utilisateur validées
+
+Validations explicites du 1er décembre 2026 dans la conversation de conception : AEL-06/07/08/10, option C pour les dégâts collatéraux, arrêt en extrémité de ligne, option A pour les obstacles non conducteurs et six compléments REB, dix garanties RES corrigées et dix garanties CTRL. Les identifiants RES proposés sont renommés COM-RES pour éviter la collision avec les ressources. Ce registre complète les cycles historiques sans les effacer ; leurs mentions d'arbitrages ouverts sont historiques pour ces décisions. Validation de conception uniquement.
+
+##### Immunités
+
+- AEL-06-R01 : Une immunité à une affliction est absolue, y compris face aux synergies.
+- AEL-06-R02 : Une immunité aux dégâts ne constitue pas automatiquement une immunité aux afflictions.
+- AEL-06-R03 : Une attaque entièrement bloquée ne déclenche pas une affliction exigeant une blessure effective.
+- AEL-06-R04 : Une affliction indépendante des dégâts peut être appliquée si ses propres conditions sont satisfaites, y compris par un sort dédié.
+
+##### Terminaison
+
+- AEL-07-R01 : Toutes les conséquences d'une action restent rattachées à son événement d'origine.
+- AEL-07-R02 : Une conséquence secondaire ne réinitialise pas les limites de propagation de cet événement.
+- AEL-07-R03 : Une modification anatomique réelle peut déclencher une nouvelle conséquence conformément à AUD-01.
+- AEL-07-R04 : La limite de sécurité couvre toute la chaîne, branches secondaires comprises.
+- AEL-07-R05 : L'interruption d'une propagation anormale ne supprime pas les blessures déjà valablement produites.
+- AEL-07-R06 : Les limites définitives seront déterminées et vérifiées par simulation.
+
+##### Fonctions
+
+- AEL-08-R01 : Chaque fonction possède une capacité effective de 0 à 100 %, interne et pas nécessairement affichée.
+- AEL-08-R02 : Plusieurs afflictions peuvent limiter une fonction sans comptabiliser plusieurs fois une incapacité identique.
+- AEL-08-R03 : Les blessures physiques restent distinctes de leurs conséquences fonctionnelles.
+- AEL-08-R04 : Une compensation restaure uniquement les capacités qu'elle permet effectivement de récupérer.
+- AEL-08-R05 : La disparition d'une affliction entraîne une réévaluation tenant compte des autres afflictions présentes.
+- AEL-08-R06 : Les formules de combinaison et coefficients restent soumis aux simulations.
+
+##### Symétrie
+
+- AEL-10-R01 : Héros et ennemis utilisent les mêmes règles fondamentales d'affliction.
+- AEL-10-R02 : Les interactions élémentaires suivent les mêmes règles pour les deux camps.
+- AEL-10-R03 : Les résistances et immunités dépendent des caractéristiques de la cible, non de son camp.
+- AEL-10-R04 : Les traitements suivent les mêmes conditions d'efficacité.
+- AEL-10-R05 : Les différences anatomiques, biologiques, magiques et matérielles restent applicables.
+- AEL-10-R06 : Un changement de camp ne modifie pas automatiquement les afflictions, blessures, résistances ou immunités.
+
+##### Rebonds
+
+- REB-01 : Une compétence précise si ses rebonds peuvent atteindre les alliés.
+- REB-02 : Par défaut les rebonds restent limités aux ennemis.
+- REB-03 : Une compétence autorisant les dégâts collatéraux peut atteindre les deux camps.
+- REB-04 : Les propriétés conductrices sont identiques pour tous les combattants.
+- REB-05 : Trois rebonds maximum après l'impact initial.
+- REB-06 : Une même cible ne peut être touchée deux fois dans une chaîne.
+- REB-07 : La puissance diminue à chaque rebond.
+- REB-08 : Protections, résistances et immunités s'appliquent individuellement.
+- REB-09 : Les rebonds suivent la disposition linéaire des combattants.
+- REB-10 : La propagation s'arrête au dernier ennemi ou héros de la ligne.
+- REB-11 : Aucun retour en arrière après avoir atteint l'extrémité.
+- REB-12 : Trois rebonds constituent un maximum, non une obligation.
+- REB-13 : Chaque chaîne possède une direction unique.
+- REB-14 : La propagation suit l'ordre des combattants dans cette direction.
+- REB-15 : Un combattant non conducteur interrompt la chaîne (option A).
+- REB-16 : Le trempage ou l'immersion peuvent rendre conducteur un combattant dépourvu de métal.
+- REB-17 : La conductivité est évaluée au moment de chaque rebond.
+- REB-18 : Les dégâts indirects restent attribués à la source initiale.
+- REB-19 : Un allié non ciblable par la compétence interrompt la chaîne, même s'il est conducteur ; aucun saut ni transmission sans dégâts à travers cet allié. Option A (ARB-03) explicitement validée le 1er décembre 2026.
+- REB-20 : Un combattant conducteur et ciblable, immunisé aux dégâts électriques, peut transmettre le rebond sans subir ces dégâts. L'immunité aux dégâts ne supprime pas automatiquement la conductivité ; les autres conditions de propagation et immunités aux afflictions restent applicables. CTG-04 option A explicitement validée le 1er décembre 2026.
+
+##### Résolution
+
+- COM-RES-01 : Respect de l'ordre causal des événements.
+- COM-RES-02 : Respect des priorités explicites des compétences sans contourner immunités, conditions anatomiques ou garanties fondamentales.
+- COM-RES-03 : Les effets nuisibles précèdent les traitements uniquement en cas de simultanéité réelle sans ordre causal ni priorité explicite préexistante.
+- COM-RES-04 : Aucun effet différé n'est artificiellement anticipé.
+- COM-RES-05 : Aucun effet déjà résolu n'est appliqué une seconde fois.
+- COM-RES-06 : Les immunités restent absolues dans leur périmètre.
+- COM-RES-07 : Les conséquences secondaires respectent leurs propres protections et conditions de déclenchement.
+- COM-RES-08 : Aucun traitement ne guérit une lésion hors de son périmètre.
+- COM-RES-09 : À état initial, actions et tirages aléatoires identiques, le résultat est identique.
+- COM-RES-10 : La fin du combat ne peut interrompre une résolution valablement engagée.
+
+##### Contrôle permanent
+
+- CTRL-01 : Aucun contrôle artificiel ne doit neutraliser indéfiniment un combattant.
+- CTRL-02 : L'alternance des afflictions ne doit pas contourner cette protection.
+- CTRL-03 : Les effets sont évalués selon les fonctions réellement affectées.
+- CTRL-04 : Les incapacités anatomiques réelles restent applicables.
+- CTRL-05 : La protection contre le contrôle ne constitue pas un traitement.
+- CTRL-06 : Les dégâts physiques associés restent applicables selon leurs règles.
+- CTRL-07 : Les immunités naturelles restent absolues.
+- CTRL-08 : Les mêmes règles s'appliquent aux héros et ennemis.
+- CTRL-09 : Le mécanisme retenu doit être compréhensible par le joueur.
+- CTRL-10 : Les trois solutions sont comparées par simulation avant sélection définitive.
+
+AUD-05 : conserver les neuf phases existantes (identification, protections, calcul, effets directs, anatomie, interactions secondaires, fonctions, survie/fin, enregistrement). FIN, INIT et les garanties transactionnelles restent applicables. AEL-09 demeure applicable : aucune transformation d'état simulée ni produit élémentaire nouveau. AUD-06 : comparer résistance progressive, rendement décroissant (candidat prioritaire) et protection temporaire ; aucune sélection définitive avant simulation. Coefficients, seuils et preuves techniques restent ouverts. Gel documentaire non prononcé ; revue indépendante et contrôle sémantique exhaustif restent nécessaires. Aucun changement Godot, SaveManager, simulation ou fusion.
+
+
+#### Audit final des interactions — corrections documentaires
+
+COR-F01 à COR-F05 : renvois complémentaires dans 26 entrées de la matrice normative ; harmonisation de TRE-T05 et INT-GE07. INT-R02 distingue affliction et élément actif ; AUD-04 et AEL-06 distinguent affliction interdite et incapacité anatomique réelle. Les traitements cités restent soumis à leurs conditions détaillées, sans extension automatique. AUD-01 et AEL-07 encadrent les chaînes INT-74 et INT-78 ; leur terminaison reste à démontrer par simulation. Aucune nouvelle mécanique ni coefficient. Revue indépendante et contrôle sémantique exhaustif des règles élémentaires restent ouverts.
+
+
+#### Audit élémentaire — corrections rédactionnelles
+
+Sept références EL clarifiées sans nouvel arbitrage. EL-13-R07 : traitement magique du silence par l'eau confirmé par validation historique explicite ; EL-13-R08 : purification oculaire magique par l'eau et traitements antérieurement validés à respecter sans extension automatique. ARB-01 et ARB-02 restaient ouverts à cette date ; voir les arbitrages élémentaires finaux validés ci-dessous. ARB-03 enregistré dans REB-19. Revue indépendante et simulations non réalisées.
+
+
+#### Arbitrages élémentaires finaux — validation explicite du 1er décembre 2026
+
+- ARB-01 : option A validée. Fumée limitée aux effets explicitement définis par certaines compétences ; aucune simulation autonome, production automatique par interaction élémentaire ni propagation volumétrique. Dispersion par le vent uniquement pour un effet compatible. Effets tactiques précis à définir lors de la conception des compétences.
+- ARB-02 : option A validée. Si l'immunité au gel empêche la transition, le trempage est maintenu sauf traitement compatible distinct. L'immersion reste indépendante et maintient l'exposition. AEL-06, AUD-08, EL-07 et OPT-03 restent applicables.
+- ARB-03 : option A précédemment validée et enregistrée dans REB-19.
+
+Les mentions historiques d'arbitrages ouverts ne prévalent pas sur ces décisions. Validation de conception uniquement ; revue indépendante, contrôle transversal et simulations restent nécessaires avant gel ou intégration selon leurs critères respectifs.
+
+
+#### Dossier de revue indépendante avant gel — périmètre afflictions et éléments
+
+Socle de comparaison : commit 86666df9f0917758983ca0434dc3c4f3e85d96a1 et décisions historiques du 30 novembre et du 1er décembre 2026. Réconciliation CTG-01/02 et PAR-T : SIL-T01, PAR-T01, EL-13-R07/R08 harmonisés ; quatre mentions historiques contextualisées. Aucun nouvel arbitrage.
+
+Mandat du relecteur indépendant : vérifier les 78 paires normatives (et non la matrice préliminaire), 191 références EL dont deux retirées, 22 AEL, 19 REB, 10 COM-RES, 10 CTRL ; confronter AFF, ANA, AUD, INIT, FIN, ARCH-12 et les contrats de sauvegarde. Examiner les deux directions des interactions, les immunités, les lésions persistantes, les fonctions compensables, la terminaison, le contrôle permanent, les rebonds, l'ordre causal, la symétrie et la persistance. Vérifier la fidélité aux décisions originales et l'absence de nouvelles mécaniques implicites. Consigner chaque constat avec identifiant, preuve, gravité et correction proposée ; distinguer contradiction documentaire et hypothèse à tester. Ne pas modifier le moteur ni fixer les coefficients. Le gel exige résolution des contradictions bloquantes et revue indépendante effective ; les preuves de simulation et le choix du mécanisme CTRL restent à produire. Aucun gel prononcé.
+
+
+#### Addendum au dossier de revue indépendante — CTG-04
+
+CTG-04 option A validée explicitement ; REB-20 et renvois EL-10-R05/EL-12-R09 actualisés. Le périmètre de revue comprend désormais 20 REB et 62 garanties complémentaires (22 AEL, 20 REB, 10 COM-RES, 10 CTRL). Cas à vérifier : cible conductrice ciblable immunisée aux dégâts électriques, allié non ciblable, obstacle non conducteur, limite de trois rebonds et immunités aux afflictions. CTG-03 : vérifier qu'un traitement électrique ne réapplique pas automatiquement la paralysie ; CTG-05 : terminaison des transitions sous immersion continue ; CTG-06 : protection contre contrôle sans restauration anatomique. Ces trois cas restent à tester, pas de nouveau choix de gameplay. Revue indépendante non exécutée, gel non prononcé.
+
+
+#### Réconciliation #673 → #691 — contrôle ciblé du 4 décembre 2026
+
+Socle main 0554905bcfe6b9072be12d33876420ebabd30773 ; bloc #673 préservé à partir de 391fda4f368764d59fbedbc3aceb82f74d264aa9 ; réconciliation fcbbf82c6d2c6b1a289481b1228f5be380142358. Neuf workflows PR réussis sur cette dernière révision. Contrôle documentaire ciblé, non revue indépendante ni qualification runtime.
+
+- REC-01 — Initiative : la décision du 30 novembre remplace explicitement les dispositions aléatoires INIT-07/11/12/18/19 ; INIT-05/09/10/13/14/15/16/17/20 et V4.2 restent applicables. Conserver ordre verrouillé, créneaux, PA et données de départage à la reprise selon V8.3 ; tester reprise à mi-round et égalités, sans recalcul ni PA supplémentaire. Aucun format de stockage choisi.
+- REC-02 — Défenses : DEF-02/03/04/06/11–18/20 restent applicables. Distinguer recours à un autre moyen de défense naturelle, défense secondaire si la principale est impossible, et déclenchement d'une technique préparée ou interception admissible. Aucun second essai passif automatique après échec. La priorité et le cumul des protections concurrentes restent à qualifier ; ne pas déduire une interdiction des interceptions ou un déclenchement gratuit supplémentaire. Vérifier notamment perte de capacité entre préparation et déclenchement, défense incompatible, échec et reprise de sauvegarde.
+- REC-03 — Afflictions : AFF-03/04/11/18/20, ANA-19/20, FIN-02/05/06/18/20, AUD-01/03/05, COM-RES-01/04/05/10 et V8.3 imposent persistance et causalité sans double résolution ni anticipation. Vérifier interruption/reprise aux frontières durables, conservation des identités, intensités, échéances, lésions et sources, sans nouveau tirage. Aucun schéma SQLite ni modification SaveManager décidé ici.
+
+Dossier de revue : contrôler REC-01–03 et le mandat indépendant déjà inscrit ci-dessus (78 paires normatives, 191 références EL, 22 AEL, 20 REB, 10 COM-RES, 10 CTRL), avec preuves et gravité des constats. Aucun gel ni validation expérimentale revendiqués. Les contrôles ciblés sont documentés ; revue indépendante, qualification des priorités défensives et tests restent ouverts. Avant de proposer les prochains choix, effectuer une recherche Internet pertinente et présenter les sources consultées.
