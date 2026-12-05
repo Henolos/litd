@@ -21,3 +21,9 @@ jobs:
           git config user.name "Read-only qualification"
           git config user.email "qualification@example.invalid"
           python3 tools/qa/reconcile_map_670.py
+      - name: Export immutable Git object references
+        run: |
+          git rev-parse 9d0b31956229a3d38f2221826d685b8f6c7712fc^{tree}
+          git diff --name-only -z 6091316ac9938d4aba23d88c7c99e2b79f539b15 12c6a772b1ae0664f20e114d37baafff61e2c37b | while IFS= read -r -d '' path; do
+            git ls-tree 12c6a772b1ae0664f20e114d37baafff61e2c37b -- "$path"
+          done
