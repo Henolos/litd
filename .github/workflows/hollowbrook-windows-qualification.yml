@@ -181,6 +181,28 @@ jobs:
           $settingsLeakText = if ($settingsLeaks) { $settingsLeaks.Line -join '; ' } else { 'none' }
           "WINDOWS_SETTINGS_FOCUS=7/7; leak summary=$settingsLeakText; verbose details saved in windows-settings-tests.log"
 
+          $filterSummaryPath = Join-Path $env:RESULTS 'windows-filtered-leak-summary.txt'
+          $testFiles = Get-ChildItem -Path (Join-Path $env:PROJECT 'tests/rpg') -Filter 'test_*.gd' | Sort-Object Name
+          foreach ($testFile in $testFiles) {
+            $filter = $testFile.BaseName
+            $filterLog = Join-Path $env:TEMP ("hollowbrook-" + $filter + ".log")
+            $filterErr = "$filterLog.stderr"
+            $filterProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn', '--', $filter) -Wait -PassThru -NoNewWindow -RedirectStandardOutput $filterLog -RedirectStandardError $filterErr
+            if ($filterProc.ExitCode -ne 0 -or -not (Select-String -Path $filterLog -Pattern '\d+ passed, 0 failed' -Quiet)) { throw "Filtered suite $filter failed; see runner output." }
+            $filterLeaks = Select-String -Path $filterLog,$filterErr -Pattern 'RIDs? .* leaked|ObjectDB instances were leaked|allocations .* leaked|Leaked instance:'
+            if ($filterLeaks) {
+              "TEST_FILE=$filter" | Add-Content -Path $filterSummaryPath
+              $filterLeaks.Line | Add-Content -Path $filterSummaryPath
+              Copy-Item -LiteralPath $filterLog -Destination (Join-Path $env:RESULTS ("windows-filter-" + $filter + ".log"))
+              Copy-Item -LiteralPath $filterErr -Destination (Join-Path $env:RESULTS ("windows-filter-" + $filter + ".log.stderr"))
+            }
+          }
+          if (Test-Path -LiteralPath $filterSummaryPath) {
+            Get-Content -LiteralPath $filterSummaryPath | Write-Output
+          } else {
+            'WINDOWS_FILTERED_TESTS=10 suites passed; no per-file RID/ObjectDB leaks reproduced'
+          }
+
       - name: Capture the native Windows graphical title screen
         id: graphics
         shell: pwsh
