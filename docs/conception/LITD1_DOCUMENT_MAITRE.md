@@ -4289,51 +4289,15 @@ Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01
 
 ---
 
-## Session normale et prototype temporaire inventaire/équipement — 2026-12-05
+## Hollowbrook — session normale et prototype inventaire/équipement (2026-12-05)
 
-### Session scriptée, sauvegarde puis fermeture normale
+**Étape actuelle : 🟢 TERMINÉ / VALIDÉ.** Le périmètre de cette étape était la session scriptée avec fermeture normale et le prototype temporaire d’adaptation Inventory Kit.
 
-- **Révision testée :** archive Hollowbrook 1.9.0 originale, SHA-256 `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`, dans la copie Linux déjà modifiée uniquement par les deux corrections diagnostiques décrites plus haut. Godot `4.7.2.stable.official.ed1daf0bf`, mode `--headless --verbose`.
-- **Parcours :** le runner démarre par le bouton New game de l’écran titre, place le joueur dans la forêt, provoque la rencontre par contact, gagne le combat par les boutons d’attaque/cible du jeu, vérifie les 16 XP, revient sur la carte, ouvre le menu Pause, sauvegarde le slot 1, revient au titre par « Quit to title », reprend la partie avec « Continue », puis ferme via le bouton « Quit » du titre.
-- **Résultats :** 12 assertions PASS ; victoire après deux ou trois rounds selon exécution ; XP 16 ; or 48 ; carte `forest` ; équipement restauré `cloth_chest, dagger` ; état d’inventaire et XP conservés après chargement ; bouton de fermeture normale appelé ; processus terminé avec code 0. Aucun message ObjectDB/RID/leak WARNING ou ERROR dans le journal verbeux de fermeture normale.
-- **Limite :** c’est une exécution fonctionnelle pilotée par code qui émet les signaux des boutons de l’interface et marche le personnage vers l’ennemi. Elle exerce les transitions de l’application et sa fermeture normale, mais ce n’est ni un test d’utilisabilité par une personne, ni une validation visuelle, ni un benchmark GPU. Les assets et le code du template n’ont pas été copiés dans LITD.
-- **Runner reproductible :** `qualification/hollowbrook/session_runner.gd` et `qualification/hollowbrook/session_runner.tscn`. Commande : `godot --verbose --headless --path <archive Hollowbrook> res://qualification/hollowbrook/session_runner.tscn`.
+- Archive étudiée : Hollowbrook 1.9.0, SHA-256 `dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8`; Godot 4.7.2, Linux headless. La session a tourné dans la copie de diagnostic portant les deux modifications locales de fuites déjà documentées ; le ZIP original n’a pas été modifié.
+- Runner : `qualification/hollowbrook/session_runner.gd` et `.tscn`. 12/12 assertions passent : nouvelle partie, combat par contact, victoire, +16 XP, sauvegarde slot 1 par menu, retour titre, reprise avec XP/sac/équipement conservés, puis appel du bouton titre « Quit ». Code retour 0 ; aucun diagnostic de fuite ObjectDB/RID en mode verbeux.
+- Prototype jetable : `qualification/hollowbrook/equipment_adapter.gd` et `.tscn`. Grille expérimentale 4×3 (12 cellules) ; sept correspondances de slots armor→body, helmet→head, gloves→hands, leggings→legs, boots→feet, necklace→amulet, ring→ring. Capacité, refus d’un item dans le mauvais slot, équipement des sept catégories et conservation des items passent. Un slot anneau et cette géométrie sont des paramètres de fixture, pas des décisions LITD.
+- Benchmark logique headless : cinq exécutions indépendantes, chacune médiane de 5 lots de 1 000 paires équipement/retour. Médiane des ratios `IKEquipment` / transfert direct `IKContainer` : **1,054×** (plage 1,021–1,176×). Signal faible et variable, sans conclusion de performance joueur ou GPU.
+- Aucun item canonique LITD, bonus numérique, règle de gameplay, UI de production, chronométrage du temps humain d’intégration ou sauvegarde concurrente n’a été ajouté. SQLite/SaveManager restent hors de ce prototype.
+- Rapport détaillé : [QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Référence de CLI/headless : [Godot 4.7](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html).
 
-### Adaptation temporaire à l’inventaire LITD
-
-Le prototype est une fixture jetable autour de l’API du composant Inventory Kit, pas une intégration dans le jeu LITD. Il adapte les sept catégories documentées à des types de slots techniques du kit : armor→body, helmet→head, gloves→hands, leggings→legs, boots→feet, necklace→amulet, ring→ring. Il utilise un conteneur grille 4×3 (12 cellules) conforme à la capacité initiale LITD indiquée au document maître. La géométrie 4×3 et un seul emplacement par catégorie sont des choix de fixture uniquement ; le nombre d’anneaux n’est pas fixé par cette expérience.
-
-| Contrôle / métrique | Résultat observé |
-|---|---:|
-| Définitions de fixture valides | 12 / 12 |
-| Ajouts dans le sac de 12 cellules | 12 / 12 |
-| Refus du 13e ajout quand le sac est plein | PASS |
-| Refus de placer les bottes dans le slot armure | PASS, sans transfert |
-| Équipement par les 7 mappings | 7 / 7 |
-| Conservation des objets pendant équipement / retour | PASS |
-| Jeu de données métier LITD utilisé | non ; identifiants synthétiques `fixture_*` |
-| Bonus numériques, UI de production et persistance ajoutés | aucun |
-
-Benchmark du transfert équipement/retour. Chaque ligne est la médiane de cinq lots de 1 000 paires d’opérations dans un processus Godot distinct. Le chemin « API kit » appelle `IKEquipment.equip_from/unequip`; le chemin témoin appelle le transfert direct de `IKContainer` sur les mêmes deux conteneurs et le même slot.
-
-| Processus | API équipement du kit, µs / 1 000 paires | Transfert direct, µs / 1 000 paires | Ratio |
-|---:|---:|---:|---:|
-| 1 | 140,44 | 119,41 | 1,176× |
-| 2 | 140,47 | 137,20 | 1,024× |
-| 3 | 147,72 | 137,75 | 1,072× |
-| 4 | 134,36 | 131,60 | 1,021× |
-| 5 | 133,85 | 126,94 | 1,054× |
-| Médiane des ratios | — | — | **1,054×** |
-
-Cette mesure CPU/headless suggère environ 5,4 % de surcoût médian pour l’abstraction de l’équipement dans cette micro-boucle, avec un ratio variant de 1,021× à 1,176× entre processus. Ce résultat n’est pas une mesure de FPS, de temps d’écran ni d’impact joueur ; la variabilité impose de ne pas en tirer de conclusion d’optimisation. Ce travail ne mesure pas le temps humain d’intégration (chronométrage absent) et ne qualifie pas les données canoniques, les règles de poids, de durabilité, de vente/forge ou les sauvegardes SQLite.
-
-- **Prototype et commande :** `qualification/hollowbrook/equipment_adapter.gd`, `qualification/hollowbrook/equipment_adapter.tscn`; `godot --verbose --headless --path <archive Hollowbrook> res://qualification/hollowbrook/equipment_adapter.tscn`.
-- **Persistance :** la session utilise la sauvegarde existante de Hollowbrook pour son propre parcours. Le prototype d’inventaire ne crée pas de système de sauvegarde et ne remplace ni le SaveManager LITD ni SQLite.
-- **Sources techniques déjà consultées :** [documentation officielle Godot 4.7 sur la ligne de commande et le mode headless](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html) ; documentation locale fournie dans l’archive, `addons/inventory_kit/docs/core_api.md` et `addons/inventory_kit/pro/nodes/equipment.gd`. Les sources et l’archive restent celles du candidat étudié ; aucun composant n’est adopté.
-
-### État mis à jour
-
-- **Deux priorités exécutées : 🟢 TERMINÉ / VALIDÉ** pour la session scriptée à fermeture normale et pour les invariants de fixture/benchmark d’API. Les runners et les journaux locaux détaillés sont disponibles ; les résultats résumés sont consignés ici.
-- **Qualification globale Hollowbrook : 🟡 À CONSOLIDER — 85 % (estimation de progression)**. Restent notamment la mesure sur matériel graphique, une observation humaine du parcours, la substitution des données métier LITD et une intégration de boucle LITD complète, la comparaison expérimentale avec ORK et le chronométrage réel du travail d’adaptation.
-- **Projet global LITD : À évaluer** ; cette étude ne fournit pas un pourcentage défendable pour le jeu complet.
-- Pas de fusion dans `main`, de règle gameplay modifiée, d’achat, ni de changement du SaveManager/SQLite.
+**Progression :** cette étape ciblée est achevée. La qualification Hollowbrook complète demeure **🟡 À CONSOLIDER — 85 % (estimation)** : intégration progressive des données canoniques, parcours LITD complet, mesure sur GPU et comparaison expérimentale avec ORK restent à faire. Progression globale LITD : **À évaluer**. PR #692 reste ouverte en brouillon, non fusionnée ; aucune modification de `main` ni de règles gameplay.
