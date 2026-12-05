@@ -1,0 +1,9 @@
+# PEI-01-15 : sujet pictural, catastrophe
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire, essai non exécuté. **Utilité :** pertinente pour la DA, la narration ou la lisibilité de LITD selon le cas. **Confiance :** élevée sur les références institutionnelles, moyenne sur l’interprétation et le transfert. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment peindre un bouleversement qui reste compréhensible sans devenir une reconstitution ? Le [CMN sur l’éruption de Volaire](https://www.monuments-nationaux.fr/en/conservation-and-research/collections/a-focus-on-the-collections-of-paintings-from-the-french-school/18th-century-french-school/une-eruption-monumentale-du-vesuve-a-monumental-eruption-of-vesuvius-by-pierre-jacques-volaire) situe un motif d’éruption dans une œuvre construite. La [peinture de l’incendie du Parlement par Turner, Cleveland](https://www.clevelandart.org/art/122351) offre un cas urbain distinct ; les [autres versions, dont Philadelphie](https://www.philamuseum.org/objects/103831), rappellent qu’un événement visible peut être recomposé. Ces rapprochements concernent perception et composition, pas la physique ni les circonstances opérationnelles d’un sinistre.
+
+**Application et contre-test.** Sur un événement naturel fictif, comparer paysage avant/après puis variante où le danger visuel efface tout point stable. Vérifier orientation, lisibilité de l’état du monde et séparation signal narratif / chemin réellement fermé. **Conclusion :** conserver un repère stable et une variation lisible ; l’intensité du décor ne remplace ni état de jeu ni carte.
+
+**Périmètre et réexamen.** Cas documentaires situés, non inventaire mondial. Réexaminer si de nouvelles preuves rectifient la notice, si un usage culturel distinct est envisagé ou après le premier essai LITD.

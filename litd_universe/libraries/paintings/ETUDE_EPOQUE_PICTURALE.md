@@ -1,0 +1,9 @@
+# PEI-04-01 : Époque, données d’une référence picturale
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire ; contre-test proposé, non exécuté dans le jeu. **Utilité :** pertinente pour qualifier les sources de la direction artistique LITD. **Confiance :** élevée sur les constats sourcés, transfert à comparer. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Quelle date est exploitable quand un objet associe récit, copie et ajouts ? La [Nymphe de la rivière Luo](https://www.si.edu/object/nymph-luo-river%3Afsg_F1914.53) illustre un texte daté de 222 ; la composition est traditionnellement attribuée à Gu Kaizhi, mais le rouleau conservé est des Song du Sud et porte un colophon de Dong Qichang. Le [Met sur les rouleaux chinois](https://www.metmuseum.org/pt/essays/chinese-handscrolls) documente d’autres interventions de lecteurs : le colophon peut renseigner une réception et non dater la couche peinte. En contrepoint, la [série Degas](https://www.metmuseum.org/art/collection/search/436155) présente plusieurs versions et un ordre seulement probable. Le degré de précision n’est donc pas transférable d’une version à l’autre.
+
+**Application et contre-test.** Dans la fiche d’inspiration LITD, séparer période représentée, réalisation de l’exemplaire, ajouts et étude moderne ; noter intervalle et nature de l’attribution. Tester un carton fictif dont le colophon précède le premier propriétaire connu sans lui attribuer la réalisation de l’objet. **Conclusion :** toute date utilisée en conception doit répondre à « date de quoi ? ». Rouvrir après redatation ou changement d’exemplaire.
+
+**Périmètre.** Comparaison de cas documentés et de leur utilité pour LITD, non inventaire historique mondial. Revalider après apparition d’une preuve contradictoire, changement d’usage ou premier essai appliqué.

@@ -1,0 +1,9 @@
+# PEI-04-05 : support, données d’une référence picturale
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire ; contre-test proposé, non exécuté dans le jeu. **Utilité :** pertinente pour qualifier les sources de la direction artistique LITD. **Confiance :** élevée sur les constats sourcés, transfert à comparer. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment renseigner le support d’un exemplaire sans écraser ses couches et ses remontages ? Les [examens des tableaux germaniques du Met](https://resources.metmuseum.org/resources/metpublications/pdf/German_Paintings_in_The_Metropolitan_Museum_of_Art_1350_1600.pdf#page=16) distinguent papier collé tardivement sur bois et parchemin monté sur tilleul. Le [rapport Puvis](https://www.getty.edu/publications/conserving-canvas/ii-present-practice/12/) documente une toile installée sur paroi puis sur panneau ; le [diagnostic de la grotte 85](https://www.getty.edu/projects/wall-paintings-conservation-mogao-grottoes/information-gathering-assessment/) distingue roche, enduit et film peint. L’étiquette « panneau », « mur » ou « bois » seule perd au moins une relation.
+
+**Application et contre-test.** Faire trois champs minimaux (couche porteuse de peinture, support d’assemblage, support d’exposition), avec date et preuve si montage changé. Un filtrage « peint sur bois » doit exclure papier monté sur bois, tout en pouvant le retrouver sous « montage bois ». **Conclusion :** cette étude concerne la qualification des métadonnées ; les onze [études de surfaces](ETUDE_SURFACES_PICTURALES.md) restent les références d’usage.
+
+**Périmètre.** Comparaison de cas documentés et de leur utilité pour LITD, non inventaire historique mondial. Revalider après apparition d’une preuve contradictoire, changement d’usage ou premier essai appliqué.

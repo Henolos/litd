@@ -1,0 +1,9 @@
+# PEI-04-04 : pigments, données d’une référence picturale
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire ; contre-test proposé, non exécuté dans le jeu. **Utilité :** pertinente pour qualifier les sources de la direction artistique LITD. **Confiance :** élevée sur les constats sourcés, transfert à comparer. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Quand peut-on nommer un colorant, plutôt que décrire une teinte ? Le [rapport Getty sur l’imagerie du retable de Gand](https://www.getty.edu/conservation/our_projects/imaging_experts_mtg_rep.pdf#page=12) décrit des méthodes complémentaires (fluorescence et diffraction X, spectroscopies, imagerie). Une carte élémentaire seule ne suffit pas toujours à distinguer des composés ou des couches superposées ; une couleur d’écran n’est pas une analyse. Le [projet sur les oliveraies de Van Gogh](https://www.vangoghmuseum.nl/en/about/knowledge-and-research/completed-research-projects/research-into-van-goghs-olive-groves) confirme que la décoloration de certains rouges a modifié des zones roses ou violacées : la teinte visible ne révèle pas l’ensemble des matières d’origine. Pas de recette chimique ni de liste d’ingrédients de production.
+
+**Application et contre-test.** Annoter « mesuré », « nommé par la notice », « teinte observée » ou « hypothèse », source et zone étudiée. Associer deux nuanciers fictifs visuellement proches à des analyses différentes ; une revue ne doit pas les confondre. **Conclusion :** conserver une palette originale LITD et traiter l’identification matérielle comme un fait distinct, à réviser seulement sur preuve.
+
+**Périmètre.** Comparaison de cas documentés et de leur utilité pour LITD, non inventaire historique mondial. Revalider après apparition d’une preuve contradictoire, changement d’usage ou premier essai appliqué.

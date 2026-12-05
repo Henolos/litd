@@ -1,0 +1,9 @@
+# PEI-02-06 : narration continue
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment reconnaître un même personnage à deux moments dans une seule image ? Le [Smithsonian](https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-object/nymph-of-the-luo-river/) documente le retour des personnages de la Nymphe de la rivière Luo dans plusieurs épisodes ; l’exemplaire est incomplet. [Night-Shining White](https://www.metmuseum.org/fr/art/collection/search/39901) fournit le contre-exemple d’un portrait dans un rouleau dont les inscriptions ne sont pas des épisodes peints. Distinguer une narration figurée, une consultation segmentée et l’histoire matérielle du document.
+
+**Transfert et épreuve.** Sur image fictive à trois étapes, conserver deux signes d’identité en changeant pose et environnement ; comparer à une version avec panneaux. Relever ordre raconté, personnages dont l’identité a été confondue et capacité à revenir au passage. Si la continuité crée un faux choix de quête, ajouter un repère temporel, pas un état de jeu supplémentaire. Conclusion : le format peut soutenir la progression, mais le récit provient des relations entre épisodes.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.
