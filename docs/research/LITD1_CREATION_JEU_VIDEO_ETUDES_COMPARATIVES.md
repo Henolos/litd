@@ -91,3 +91,5 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 - Aucun asset, adaptation, résultat mesuré, licence acquise, décision de migration ou modification du Core. Pas de modification des index gelés.
 
 **Complément JEU-02 / JEU-05 :** [Recette HUD et carte](LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) en dix cas, sans nouvel essai.
+
+**Complément JEU-03 :** [Économie de l'expédition et choix de retour](LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas et protocole d'équilibrage, non exécutés.
