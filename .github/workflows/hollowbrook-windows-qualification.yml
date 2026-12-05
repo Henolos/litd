@@ -172,6 +172,15 @@ jobs:
           $objectLeakText = if ($objectLeak) { $objectLeak.Line -join '; ' } else { 'none' }
           "WINDOWS_DIAGNOSTIC=88/88; RID leaks=none; ObjectDB residual=$objectLeakText; verbose details saved in windows-diagnostic-tests.log"
 
+          $settingsLog = Join-Path $env:RESULTS 'windows-settings-tests.log'
+          $settingsErr = "$settingsLog.stderr"
+          $settingsProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn', '--', 'settings') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $settingsLog -RedirectStandardError $settingsErr
+          $settingsSummary = Select-String -Path $settingsLog -Pattern '7 passed, 0 failed' -Quiet
+          if ($settingsProc.ExitCode -ne 0 -or -not $settingsSummary) { throw 'Focused settings tests did not pass 7/7.' }
+          $settingsLeaks = Select-String -Path $settingsLog,$settingsErr -Pattern 'RIDs? .* leaked|ObjectDB instances were leaked|allocations .* leaked'
+          $settingsLeakText = if ($settingsLeaks) { $settingsLeaks.Line -join '; ' } else { 'none' }
+          "WINDOWS_SETTINGS_FOCUS=7/7; leak summary=$settingsLeakText; verbose details saved in windows-settings-tests.log"
+
       - name: Capture the native Windows graphical title screen
         id: graphics
         shell: pwsh
