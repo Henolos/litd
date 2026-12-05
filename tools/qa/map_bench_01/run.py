@@ -24,21 +24,8 @@ for case in cases:
     rows.append(row)
     print(json.dumps(row),flush=True)
 Path("map-bench-results.json").write_text(json.dumps(rows,indent=2)+"\n")
-# Preserve raw outcomes; qualify reproduction separately from graph validity.
-known = {"region_150_c4", "dungeon_120_c4"}
-observed = set()
-unexpected = []
-for row in rows:
-    if row["status"] == row["expected"] and row["memory_run_status"] == row["expected"]:
-        continue
-    if (row["id"] in known and row["expected"] == "valid"
-            and row["status"] == row["memory_run_status"] == "indeterminate"
-            and row["reason"] == "state_budget" and row["states"] == 10001):
-        observed.add(row["id"])
-    else:
-        unexpected.append(row["id"])
-if observed != known:
-    unexpected.append("historical_limitation_changed")
+from reference_outcomes import classify
+observed, unexpected = classify(rows)
 print(json.dumps({"historical_limitations": sorted(observed),
                   "unexpected": unexpected, "reference_graph_validity": "partial"}))
 sys.exit(bool(unexpected))
