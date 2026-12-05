@@ -1,6 +1,6 @@
 # Créatures : suivi des compléments hors index
 
-**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 98 dossiers documentaires (45 vivant, 25 fossiles, 28 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
+**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 107 dossiers documentaires (45 vivant, 25 fossiles, 37 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
 
 ## Méthode de rapprochement
 
@@ -22,6 +22,8 @@ Comparer l’[index](ENCYCLOPEDIC_INDEX_V2.md), le [catalogue](CATALOG_V1.md), l
 - [Corpus 05, milieux et formes](COMPLEMENTS_CREATURES_MILIEUX_05.md) : **13 dossiers** (CRE-C-V33 à V45), dont organisation visuelle des milieux, bryozoaires, brachiopodes, végétaux, reliefs fongiques et radiolaires. Milieux extrêmes limités au contexte de paysage, sans biologie opérationnelle.
 - [Corpus 05, fossiles](COMPLEMENTS_CREATURES_FOSSILES_05.md) : **3 dossiers** (CRE-C-F23 à F25), dont deux témoins individualisés d’eurypteride et de ptérosaure et une comparaison de forêt fossile.
 
+- [Corpus 05, contextes mythologiques](COMPLEMENTS_CREATURES_MYTHES_05.md) : **9 dossiers** (CRE-C-M29 à M37), de l’étude de sources situées au contexte seulement. Aucun lore de jeu ajouté, aucune aire déclarée globalement couverte.
+
 ## Restes à qualifier
 
 | Source | Compléments encore ouverts ou partiels |
@@ -30,6 +32,6 @@ Comparer l’[index](ENCYCLOPEDIC_INDEX_V2.md), le [catalogue](CATALOG_V1.md), l
 | Vivant, milieux et formes | Foraminifères et forêt de kelp ont un témoin, pas une couverture des protistes ou milieux sous-marins. Le corpus 05 a qualifié estran, récif, mangrove, herbier, eau douce, étages de forêt, dunes, hautes montagnes, toundra, glace et grottes à l’échelle du décor. Hôtes et carcasses restent en réserve documentaire et sans procédé sanitaire ou biologique. Les autres cas ouverts sont à qualifier sans refaire des études déjà présentes dans Végétation. Les micro-organismes et milieux extrêmes restent en contexte écologique descriptif ; aucune méthode d’ingénierie, de culture, de dissémination ou de production de toxines. Les traits sans intérêt observable pour LITD sont à écarter ou maintenir en contexte, non à présenter comme étudiés. |
 | Fossiles, catalogue | Reptiles marins, Acanthostega et équidés précédemment traités ; nouveaux témoins sur deux horizons anciens, un oiseau fossile, un mammaliaforme, un plésiosaure et trois cas de flore. Eurypterus et Rhamphorhynchus ont désormais un témoin individualisé, avec un contrepoint de forêt carbonifère. Les lignées ou strates supplémentaires relèvent d’un choix de corpus justifié ; ne pas annoncer un cadre complet du vivant disparu. |
 | Mythologie, références initiales non approfondies | Variantes et témoins communautaires au-delà des premiers dossiers Roc/Rukh, Baba Yaga, Leshy et Tokoloshe ; Mapinguari, Curupira et Chonchón : nouveaux témoins éditoriaux ou de collections situés ; voix communautaires et variantes précises restent à qualifier, sans transfert. Variantes non couvertes des autres cas : ne les intégrer qu’à partir d’un témoin situé, sans multiplier des fiches de simple synonyme. Plusieurs entrées combinent deux figures distinctes : les séparer lors de l’étude. |
-| Mythologie, carte régionale | Poursuivre les régions insuffisamment représentées sans attribuer une tradition à un continent entier. Chercher attribution et contexte d’usage avant tout transfert. Les cultures vivantes ou données sensibles restent contextuelles ; l’existence d’une notice n’est pas une autorisation d’adaptation. |
+| Mythologie, carte régionale | Premiers témoins supplémentaires pour la Corée, la Perse, une aire balte, l’édition roumaine et les Asturies ; contexte seulement en Asie centrale, Himalaya, Capul et Afrique de l’Est. Poursuivre les régions et les variantes précises insuffisamment représentées sans attribuer une tradition à un continent entier. Chercher attribution et contexte d’usage avant tout transfert. Les cultures vivantes ou données sensibles restent contextuelles ; l’existence d’une notice n’est pas une autorisation d’adaptation. |
 
 **Prochaine priorité :** poursuivre les familles et milieux non couverts et rechercher les témoins locaux encore manquants, notamment les variantes et voix de provenance encore absentes. Une notice de médiation n’est pas à répéter en l’absence de meilleure preuve. Arrêt de réconciliation uniquement après lien vers une étude ou justification du statut (déjà couvert, contexte seul, insuffisamment sourcé, rejeté), pas à la seule présence d’un titre. [Registre](../../../docs/research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md).
