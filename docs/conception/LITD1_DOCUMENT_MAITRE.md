@@ -4301,3 +4301,8 @@ Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01
 - Rapport détaillé : [QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md](../etudes/QUALIFICATION_HOLLOWBROOK_1.9.0_2026-12-04.md). Référence de CLI/headless : [Godot 4.7](https://docs.godotengine.org/en/4.7/tutorials/editor/command_line_tutorial.html).
 
 **Progression :** cette étape ciblée est achevée. La qualification Hollowbrook complète demeure **🟡 À CONSOLIDER — 85 % (estimation)** : intégration progressive des données canoniques, parcours LITD complet, mesure sur GPU et comparaison expérimentale avec ORK restent à faire. Progression globale LITD : **À évaluer**. PR #692 reste ouverte en brouillon, non fusionnée ; aucune modification de `main` ni de règles gameplay.
+
+
+### Vérification des données d’équipement existantes
+
+Lecture de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` : `data/equipment.json` contient 27 entrées, dont 24 `test_level: true`; `data/equipment_starting_quartet.json` en contient 9, toutes de test; et les quatre héros de `data/heroes.json` portent `canonical_hero_not_in_starting_roster`. Ces données ne peuvent pas alimenter le prototype comme catalogue LITD1 définitif. Aucun item n’a été repris ; l’intégration canonique attend un catalogue approuvé.
