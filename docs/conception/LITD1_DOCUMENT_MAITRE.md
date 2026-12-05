@@ -6073,3 +6073,7 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 ### Bibliothèque de création : protocole comparatif JEU-01 (5 décembre 2026)
 
 - [Études comparatives de création](../research/LITD1_CREATION_JEU_VIDEO_ETUDES_COMPARATIVES.md) et [protocole de réemploi du rig 2D](../research/LITD1_JEU01_PROTOCOLE_RIG_2D.md), annexes documentaires. Le protocole exploite le constat structurel de la PR #690 à la révision `a94a9dd` ; aucun essai visuel, gain de temps ni choix d'outil n'est validé. Les sections documentaires importées de la branche #688 gardent leurs dates et ne remplacent pas les décisions de main.
+
+### Bibliothèque de création : recette HUD et carte, JEU-02 / JEU-05 (5 décembre 2026)
+
+- [Recette HUD et carte](../research/LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) : dix cas documentaires reliant les règles et les contrôles existants à des tâches joueur. Lisibilité supérieure à Darkest Dungeon : objectif mesurable, non testé. Navigation à nœuds, maintien des retours et consultation sans déplacement inchangés. Aucun changement de jeu.

@@ -89,3 +89,5 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 - Premier ordre conseillé : JEU-01 puis JEU-08 sur le même exemplaire, JEU-02 pour la lecture de la boucle, JEU-03 et JEU-05 sur les dispositifs existants. JEU-04 peut commencer sur un écran existant sans choix de marchés. JEU-06 et JEU-07 sont des aides à l'arbitrage, pas des options décidées.
 - Toute épreuve devra identifier version, scène, données, observateur, résultat et contre-exemple. Si des essais sont réalisés ultérieurement, déposer preuves et emplacements auprès du chantier correspondant et les relier au [document maître](../conception/LITD1_DOCUMENT_MAITRE.md) après réconciliation de sa version. Une recommandation expirera si les règles, les références artistiques, la plateforme, la version de moteur ou les conditions des sources changent.
 - Aucun asset, adaptation, résultat mesuré, licence acquise, décision de migration ou modification du Core. Pas de modification des index gelés.
+
+**Complément JEU-02 / JEU-05 :** [Recette HUD et carte](LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) en dix cas, sans nouvel essai.

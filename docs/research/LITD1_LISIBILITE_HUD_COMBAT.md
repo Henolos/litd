@@ -24,3 +24,5 @@
 ## Étude comparative complémentaire
 
 [JEU-02 · Apprendre et lire le combat](LITD1_CREATION_JEU_VIDEO_ETUDES_COMPARATIVES.md#jeu-02--apprendre-et-lire-le-combat-sans-changer-ses-règles) prolonge la vérification à toute la boucle. Cette proposition ne modifie ni le HUD ni le contrat d’information du jeu.
+
+[Recette HUD et carte](LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) : tâches joueur et critères à vérifier dans le parcours existant.
