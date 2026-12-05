@@ -201,6 +201,36 @@ jobs:
             'WINDOWS_FILTERED_TESTS=10 suites passed; no per-file RID/ObjectDB leaks reproduced'
           }
 
+      - name: Run normal-close game session and LITD inventory adapter
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:GITHUB_WORKSPACE 'qualification/hollowbrook'
+          $target = Join-Path $env:PROJECT 'qualification/hollowbrook'
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          Copy-Item -LiteralPath (Join-Path $source 'session_runner.gd'), (Join-Path $source 'session_runner.tscn'), (Join-Path $source 'equipment_adapter.gd'), (Join-Path $source 'equipment_adapter.tscn') -Destination $target
+
+          $sessionLog = Join-Path $env:RESULTS 'windows-normal-session.log'
+          $sessionErr = "$sessionLog.stderr"
+          $sessionProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://qualification/hollowbrook/session_runner.tscn') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $sessionLog -RedirectStandardError $sessionErr
+          $sessionPasses = @(Select-String -Path $sessionLog -Pattern '^PASS ')
+          $closeRequested = Select-String -Path $sessionLog -Pattern 'HOLLOWBROOK_NORMAL_CLOSE_BUTTON' -Quiet
+          $sessionLeaks = Select-String -Path $sessionLog,$sessionErr -Pattern 'ObjectDB instances were leaked|RIDs? .* leaked|allocations .* leaked|Leaked instance:'
+          if ($sessionProc.ExitCode -ne 0 -or $sessionPasses.Count -ne 12 -or -not $closeRequested) {
+            throw "Normal-close session failed (exit=$($sessionProc.ExitCode), assertions=$($sessionPasses.Count), close=$closeRequested); inspect windows-normal-session.log."
+          }
+          if ($sessionLeaks) { throw 'Normal-close session emitted leak diagnostics; inspect windows-normal-session.log.' }
+          'HOLLOWBROOK_NORMAL_SESSION=12 checks passed; title Quit button requested process exit; no RID/ObjectDB leak diagnostics'
+
+          $adapterLog = Join-Path $env:RESULTS 'windows-inventory-adapter.log'
+          $adapterErr = "$adapterLog.stderr"
+          $adapterProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://qualification/hollowbrook/equipment_adapter.tscn') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $adapterLog -RedirectStandardError $adapterErr
+          $adapterPass = Select-String -Path $adapterLog -Pattern 'LITD_INVENTORY_ADAPTER_OK' -Quiet
+          if ($adapterProc.ExitCode -ne 0 -or -not $adapterPass) { throw 'LITD inventory adapter experiment failed; inspect windows-inventory-adapter.log.' }
+          $adapterLeaks = Select-String -Path $adapterLog,$adapterErr -Pattern 'ObjectDB instances were leaked|RIDs? .* leaked|allocations .* leaked|Leaked instance:'
+          if ($adapterLeaks) { throw 'Inventory adapter runner emitted leak diagnostics; inspect windows-inventory-adapter.log.' }
+          Get-Content -LiteralPath $adapterLog | Select-String -Pattern 'INVENTORY_ADAPTER_METRICS|INVENTORY_ADAPTER_SCOPE|LITD_INVENTORY_ADAPTER_OK' | ForEach-Object { $_.Line }
+
       - name: Capture the native Windows graphical title screen
         id: graphics
         shell: pwsh
