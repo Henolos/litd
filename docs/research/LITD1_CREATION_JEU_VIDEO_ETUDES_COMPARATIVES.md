@@ -82,6 +82,8 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 
 ## JEU-08 · Verticale répétable : contrôle d'ajout de contenu
 
+**Recette associée :** [JEU-08, production répétable sur un second témoin](LITD1_JEU08_PRODUCTION_REPETABLE.md) : cinq épreuves, non exécutées.
+
 **Utilité : prioritaire après JEU-01.** La [porte de validation PC existante](../PC_VERTICAL_SLICE_PRODUCTION_GATE.md) donne un point de départ ; le [postmortem d'Into the Breach](https://www.gdcvault.com/play/1025772/) documente le travail entre premiers prototypes et règles finales, pas une durée à reproduire. Démontrer une séquence une fois n'établit pas qu'on peut produire la suivante à coût régulier.
 
 **Sujets et épreuve proposée :** refaire une petite variation jouable avec les mêmes outils, sans déplacer le jalon de production : un décor de seconde zone, une rencontre, une variation de pièce d'équipement et une ligne de journal. Suivre d'abord un parcours de référence, puis substituer un seul contenu à la fois. Examiner temps de fabrication répétée, modifications nécessaires au Core (attendu pour l'essai : aucune), cohérence du retour, réutilisation des validateurs existants et contrôle après import. Séparer preuves du laboratoire, revue visuelle humaine et essais d'expérience. Si le deuxième cas oblige à recoder un contrat ou multiplie les exceptions, documenter le goulot avant de produire en masse. Pas de nouveau laboratoire ni de modification du jeu dans cette annexe.
