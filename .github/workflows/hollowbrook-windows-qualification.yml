@@ -1,0 +1,236 @@
+name: Hollowbrook Windows qualification
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+    paths:
+      - ".github/workflows/hollowbrook-windows-qualification.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hollowbrook-windows-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: ${{ github.event.pull_request.head.ref == 'research/hollowbrook-qualification-2026-12-04' }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+
+      - name: Install pinned browser automation
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolDir = Join-Path $env:RUNNER_TEMP 'hollowbrook-browser'
+          New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
+          Push-Location $toolDir
+          npm init -y | Out-Null
+          npm install --no-audit --no-fund --save-exact playwright@1.65.2
+          npx playwright install chromium
+          Pop-Location
+
+      - name: Download the free official archive through its normal page
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolDir = Join-Path $env:RUNNER_TEMP 'hollowbrook-browser'
+          $scriptPath = Join-Path $toolDir 'fetch-archive.cjs'
+          $script = @'
+          const { chromium } = require("playwright");
+          const path = require("node:path");
+          let stage = "launch";
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            try {
+              const page = await browser.newPage({ acceptDownloads: true });
+              page.setDefaultTimeout(60000);
+              stage = "open_official_product_page";
+              await page.goto("https://elliottfhotmailfr.itch.io/rpg-template-25d-godot", { waitUntil: "domcontentloaded" });
+              stage = "choose_free_download";
+              await page.getByRole("link", { name: "Download Now" }).first().click();
+              await page.getByRole("link", { name: "No thanks, just take me to the downloads" }).click();
+              await page.waitForURL(url => url.pathname.includes("/download/"), { timeout: 60000 });
+              stage = "download_archive";
+              const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
+              await page.getByRole("link", { name: "Download", exact: true }).click();
+              const download = await downloadPromise;
+              const target = path.join(process.env.RUNNER_TEMP, "hollowbrook-original.zip");
+              await download.saveAs(target);
+              console.log("HOLLOWBROOK_FREE_DOWNLOAD_OK " + download.suggestedFilename());
+            } finally {
+              await browser.close();
+            }
+          })().catch(() => {
+            console.error("HOLLOWBROOK_FREE_DOWNLOAD_FAILED at stage=" + stage);
+            process.exit(1);
+          });
+          '@
+          Set-Content -Path $scriptPath -Value $script -Encoding utf8
+          Push-Location $toolDir
+          node $scriptPath
+          Pop-Location
+
+      - name: Verify source archive and official Godot binary
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $results = Join-Path $env:RUNNER_TEMP 'hollowbrook-results'
+          $work = Join-Path $env:RUNNER_TEMP 'hollowbrook-work'
+          New-Item -ItemType Directory -Force -Path $results, $work | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP 'hollowbrook-original.zip'
+          $archiveHash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($archiveHash -ne 'dce5216d1103c014e2f8f15aa3610bc7091ff6df33903016077fe92823fe2bd8') {
+            throw "Downloaded archive is not the pinned Hollowbrook 1.9.0 artifact; SHA-256=$archiveHash"
+          }
+          if ((Get-Item -LiteralPath $archive).Length -ne 24665300) {
+            throw 'Downloaded archive size does not match the recorded 1.9.0 artifact.'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $work 'project') -Force
+          $projectFile = Get-ChildItem -Path (Join-Path $work 'project') -Filter 'project.godot' -Recurse | Select-Object -First 1
+          if (-not $projectFile) { throw 'project.godot not found in the pinned archive.' }
+          $project = $projectFile.Directory.FullName
+          $project | Set-Content -Path (Join-Path $results 'project-path.txt') -Encoding utf8
+
+          $engineZip = Join-Path $work 'godot-win64.zip'
+          $engineUrl = 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip'
+          Invoke-WebRequest -Uri $engineUrl -OutFile $engineZip
+          $engineHash = (Get-FileHash -LiteralPath $engineZip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($engineHash -ne '731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953') {
+            throw "Official Godot Windows binary SHA-256 mismatch: $engineHash"
+          }
+          $engineDir = Join-Path $work 'godot'
+          Expand-Archive -LiteralPath $engineZip -DestinationPath $engineDir -Force
+          $godot = Join-Path $engineDir 'Godot_v4.7.2-stable_win64.exe'
+          if (-not (Test-Path -LiteralPath $godot)) { throw 'Godot 4.7.2 Windows executable missing after extraction.' }
+          "GODOT=$godot" | Add-Content -Path $env:GITHUB_ENV
+          "PROJECT=$project" | Add-Content -Path $env:GITHUB_ENV
+          "RESULTS=$results" | Add-Content -Path $env:GITHUB_ENV
+
+      - name: Import and run the native test suite on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $importLog = Join-Path $env:RESULTS 'windows-import.log'
+          $testLog = Join-Path $env:RESULTS 'windows-tests.log'
+          $importErr = "$importLog.stderr"
+          $importProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--headless', '--editor', '--path', $env:PROJECT, '--quit') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $importLog -RedirectStandardError $importErr
+          $importExit = $importProc.ExitCode
+          if ($importExit -ne 0) { throw "Windows Godot import failed; see windows-import.log (exit $importExit)." }
+
+          $testErr = "$testLog.stderr"
+          $testProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $testLog -RedirectStandardError $testErr
+          $testExit = $testProc.ExitCode
+          $summary = Select-String -Path $testLog -Pattern '88 passed, 0 failed' -Quiet
+          if ($summary) { "Windows test summary: 88 passed, 0 failed" }
+          if ($testExit -ne 0 -or -not $summary) {
+            throw 'Windows native test suite did not produce the expected 88/88 success result; see windows-tests.log.'
+          }
+
+      - name: Re-test the two isolated leak fixes on a disposable Windows copy
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $fishingPath = Join-Path $env:PROJECT 'game/world/fishing_spot.gd'
+          $uiPath = Join-Path $env:PROJECT 'game/ui/game_ui.gd'
+          $fishing = [System.IO.File]::ReadAllText($fishingPath)
+          $ui = [System.IO.File]::ReadAllText($uiPath)
+          foreach ($replacement in @(
+            @{ Old = 'var _float := Node3D.new()'; New = 'var _float: Node3D' },
+            @{ Old = 'var _rod := MeshInstance3D.new()'; New = 'var _rod: MeshInstance3D' },
+            @{ Old = 'var _line := MeshInstance3D.new()'; New = 'var _line: MeshInstance3D' }
+          )) {
+            if (($fishing.Split($replacement.Old).Count - 1) -ne 1) { throw "Expected one exact source line: $($replacement.Old)" }
+            $fishing = $fishing.Replace($replacement.Old, $replacement.New)
+          }
+          $unusedLabel = 'var _slots_title := Label.new()'
+          if (($ui.Split($unusedLabel).Count - 1) -ne 1) { throw 'Expected one unused Label initializer.' }
+          $ui = $ui.Replace($unusedLabel, '')
+          [System.IO.File]::WriteAllText($fishingPath, $fishing, [System.Text.UTF8Encoding]::new($false))
+          [System.IO.File]::WriteAllText($uiPath, $ui, [System.Text.UTF8Encoding]::new($false))
+
+          $diagLog = Join-Path $env:RESULTS 'windows-diagnostic-tests.log'
+          $diagErr = "$diagLog.stderr"
+          $diagProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $diagLog -RedirectStandardError $diagErr
+          $diagSummary = Select-String -Path $diagLog -Pattern '88 passed, 0 failed' -Quiet
+          $leakLines = Select-String -Path $diagLog,$diagErr -Pattern 'RIDs? .* leaked|ObjectDB instances were leaked|allocations .* leaked'
+          $ridLeak = $leakLines | Where-Object { $_.Line -match 'RIDs? .* leaked|allocations .* leaked' }
+          $objectLeak = $leakLines | Where-Object { $_.Line -match 'ObjectDB instances were leaked' }
+          if (-not $diagSummary) { throw 'Disposable Windows diagnostic copy did not pass all 88 tests.' }
+          if ($diagProc.ExitCode -ne 0) { throw "Disposable Windows diagnostic test exited $($diagProc.ExitCode)." }
+          if ($ridLeak) { throw 'Disposable Windows diagnostic test still reports RID leaks; inspect windows-diagnostic-tests.log and stderr.' }
+          $objectLeakText = if ($objectLeak) { $objectLeak.Line -join '; ' } else { 'none' }
+          "WINDOWS_DIAGNOSTIC=88/88; RID leaks=none; ObjectDB residual=$objectLeakText; verbose details saved in windows-diagnostic-tests.log"
+
+          $settingsLog = Join-Path $env:RESULTS 'windows-settings-tests.log'
+          $settingsErr = "$settingsLog.stderr"
+          $settingsProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn', '--', 'settings') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $settingsLog -RedirectStandardError $settingsErr
+          $settingsSummary = Select-String -Path $settingsLog -Pattern '7 passed, 0 failed' -Quiet
+          if ($settingsProc.ExitCode -ne 0 -or -not $settingsSummary) { throw 'Focused settings tests did not pass 7/7.' }
+          $settingsLeaks = Select-String -Path $settingsLog,$settingsErr -Pattern 'RIDs? .* leaked|ObjectDB instances were leaked|allocations .* leaked'
+          $settingsLeakText = if ($settingsLeaks) { $settingsLeaks.Line -join '; ' } else { 'none' }
+          "WINDOWS_SETTINGS_FOCUS=7/7; leak summary=$settingsLeakText; verbose details saved in windows-settings-tests.log"
+
+          $filterSummaryPath = Join-Path $env:RESULTS 'windows-filtered-leak-summary.txt'
+          $testFiles = Get-ChildItem -Path (Join-Path $env:PROJECT 'tests/rpg') -Filter 'test_*.gd' | Sort-Object Name
+          foreach ($testFile in $testFiles) {
+            $filter = $testFile.BaseName
+            $filterLog = Join-Path $env:TEMP ("hollowbrook-" + $filter + ".log")
+            $filterErr = "$filterLog.stderr"
+            $filterProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--verbose', '--headless', '--path', $env:PROJECT, 'res://tests/rpg/run_tests.tscn', '--', $filter) -Wait -PassThru -NoNewWindow -RedirectStandardOutput $filterLog -RedirectStandardError $filterErr
+            if ($filterProc.ExitCode -ne 0 -or -not (Select-String -Path $filterLog -Pattern '\d+ passed, 0 failed' -Quiet)) { throw "Filtered suite $filter failed; see runner output." }
+            $filterLeaks = Select-String -Path $filterLog,$filterErr -Pattern 'RIDs? .* leaked|ObjectDB instances were leaked|allocations .* leaked|Leaked instance:'
+            if ($filterLeaks) {
+              "TEST_FILE=$filter" | Add-Content -Path $filterSummaryPath
+              $filterLeaks.Line | Add-Content -Path $filterSummaryPath
+              Copy-Item -LiteralPath $filterLog -Destination (Join-Path $env:RESULTS ("windows-filter-" + $filter + ".log"))
+              Copy-Item -LiteralPath $filterErr -Destination (Join-Path $env:RESULTS ("windows-filter-" + $filter + ".log.stderr"))
+            }
+          }
+          if (Test-Path -LiteralPath $filterSummaryPath) {
+            Get-Content -LiteralPath $filterSummaryPath | Write-Output
+          } else {
+            'WINDOWS_FILTERED_TESTS=10 suites passed; no per-file RID/ObjectDB leaks reproduced'
+          }
+
+      - name: Capture the native Windows graphical title screen
+        id: graphics
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $frameBase = Join-Path $env:RESULTS 'hollowbrook-title.png'
+          $movieLog = Join-Path $env:RESULTS 'windows-graphics.log'
+          $movieErr = "$movieLog.stderr"
+          $movieProc = Start-Process -FilePath $env:GODOT -ArgumentList @('--path', $env:PROJECT, '--write-movie', $frameBase, '--fixed-fps', '30', '--quit-after', '3', '--resolution', '1280x720') -Wait -PassThru -NoNewWindow -RedirectStandardOutput $movieLog -RedirectStandardError $movieErr
+          $graphicsExit = $movieProc.ExitCode
+          $frames = @(Get-ChildItem -Path $env:RESULTS -Filter 'hollowbrook-title*.png' -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 1024 })
+          if ($graphicsExit -ne 0 -or $frames.Count -eq 0) {
+            "GRAPHICS_CAPTURE=FAILED (exit=$graphicsExit, frames=$($frames.Count)); inspect windows-graphics.log."
+            exit 1
+          }
+          "GRAPHICS_CAPTURE=OK ($($frames.Count) PNG frame(s), 1280x720 requested)."
+
+      - name: Upload qualification logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: hollowbrook-windows-qualification-${{ github.event.pull_request.number }}
+          path: ${{ runner.temp }}/hollowbrook-results
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Mark graphical failure explicitly
+        if: steps.graphics.outcome == 'failure'
+        shell: pwsh
+        run: |
+          "Windows tests are reported separately above; the native graphical capture failed." | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          exit 1
