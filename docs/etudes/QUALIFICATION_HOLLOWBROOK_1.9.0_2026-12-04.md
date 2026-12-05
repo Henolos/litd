@@ -227,3 +227,8 @@ Contrôle en lecture seule de `main` au commit `deeb2c24b04c83f4df10023e0342208c
 - `data/heroes.json` : 4 personnages, tous avec `canon_status: canonical_hero_not_in_starting_roster`.
 
 Ces fichiers ne sont donc pas une source fiable de catalogue d’équipement final LITD1. Ils n’ont pas été copiés dans Hollowbrook ni utilisés dans le prototype. La fixture générique (IDs `fixture_*`, aucun bonus) reste le périmètre sûr pour cette mesure. Le chemin de remplacement progressif par les données canoniques est bloqué jusqu’à l’existence d’un catalogue LITD1 explicitement canonique ; aucune valeur ou règle n’a été inventée pour combler ce manque.
+
+
+## État de la vérification Windows sur la révision des nouveaux runners
+
+Les quatre scripts/scènes sont ajoutés à `qualification/hollowbrook/`, et le workflow Windows existant contient désormais une étape pour exécuter la session et l’adaptateur puis archiver leurs sorties. Le dernier contrôle PR #692 lit la tête `2beffa31aae6180e0c80f0166f524a79e4874a05` sans exécution Actions attachée à cette nouvelle révision. Les résultats actuellement vérifiés pour ces runners sont donc ceux de Godot 4.7.2 sous Linux headless, pas de Windows. La CI Windows antérieure (88/88 tests et titre graphique) demeure une preuve distincte. Ne pas étendre ces résultats à Windows avant un run de ces scripts.
