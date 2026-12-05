@@ -1,6 +1,6 @@
 # Créatures : suivi des compléments hors index
 
-**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 107 dossiers documentaires (45 vivant, 25 fossiles, 37 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
+**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 115 dossiers documentaires (45 vivant, 25 fossiles, 45 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni les 60 dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
 
 ## Méthode de rapprochement
 
@@ -23,6 +23,9 @@ Comparer l’[index](ENCYCLOPEDIC_INDEX_V2.md), le [catalogue](CATALOG_V1.md), l
 - [Corpus 05, fossiles](COMPLEMENTS_CREATURES_FOSSILES_05.md) : **3 dossiers** (CRE-C-F23 à F25), dont deux témoins individualisés d’eurypteride et de ptérosaure et une comparaison de forêt fossile.
 
 - [Corpus 05, contextes mythologiques](COMPLEMENTS_CREATURES_MYTHES_05.md) : **9 dossiers** (CRE-C-M29 à M37), de l’étude de sources situées au contexte seulement. Aucun lore de jeu ajouté, aucune aire déclarée globalement couverte.
+
+- [Corpus 06 : sources régionales](COMPLEMENTS_CREATURES_MYTHES_06.md) : **8 dossiers** (CRE-C-M38 à M45), avec contexte de transmission en Afrique, Sibérie et Arctique ; aucun transfert au jeu.
+- [Matrice de statuts](MATRICE_STATUTS_COMPLEMENTS_CREATURES.md) : rapprochement entre catalogue, références initiales et cartes. Une mention en contexte seul ou partielle n’est pas une espèce ou une variante validée.
 
 ## Restes à qualifier
 
