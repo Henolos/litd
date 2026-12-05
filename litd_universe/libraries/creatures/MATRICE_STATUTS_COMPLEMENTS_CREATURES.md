@@ -46,6 +46,11 @@
 | Māori, Hawaii, Polynésie, Micronésie, Mélanésie et Australie aborigène | Sources situées et contexte sensible partiel | [mythes 01](COMPLEMENTS_CREATURES_MYTHES_01.md) ; [mythes 02](COMPLEMENTS_CREATURES_MYTHES_02.md) ; [index mythes](ETUDE_CREATURES_MYTHIQUES.md) | [Carolines et Vanuatu](COMPLEMENTS_CREATURES_MYTHES_07.md) : deux contextes distincts, sans affecter de figure aux communautés ni déduire une adaptation. |
 | Premières Nations, Arctique, Mésoamérique, Caraïbes, Andes, Amazonie, Cône Sud | Témoins ; contexte régional partiel | [mythes 02](COMPLEMENTS_CREATURES_MYTHES_02.md) ; [mythes 04](COMPLEMENTS_CREATURES_MYTHES_04.md) ; [provenance 06](COMPLEMENTS_CREATURES_MYTHES_06.md) ; [index mythes](ETUDE_CREATURES_MYTHIQUES.md) | [Objet attribué dans la collection Larco](COMPLEMENTS_CREATURES_MYTHES_07.md) : preuve située, aucun unificateur des traditions andines. Usage documentaire seulement. |
 
+## Témoins supplémentaires et statuts de reprise
+
+- [Mythologies 08](COMPLEMENTS_CREATURES_MYTHES_08.md) : attribution iconographique incertaine pour rukh / ‘anqa et illustration de Baba Yaga distincte d’une collecte orale. Pour Leshy et Tokoloshe, garder les témoins antérieurs et le statut contextuel ; ne rouvrir qu’avec une source de première main localisée qui change l’attribution ou corrige un usage.
+- Galles, Alpes orientales et Rome : témoins individualisés sur trois supports distincts, sans généralisation à leur aire. Les compléments régionaux sans besoin de décor, bestiaire ou exploration identifié restent prospectifs.
+
 ## Points à reprendre
 
 - Les cas prioritaires onychophore, Ananse ghanéen et témoin andin ont maintenant un renvoi situé. Les variantes communautaires précises restent distinctes et ne sont à rouvrir qu’avec un nouveau témoin qui change l’attribution ou l’usage. Une catégorie continentale ou la couverture taxonomique universelle ne constituent pas un livrable fini.
