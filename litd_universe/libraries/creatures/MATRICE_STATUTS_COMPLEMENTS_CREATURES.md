@@ -1,6 +1,6 @@
 # Créatures · matrice de qualification des compléments
 
-5 décembre 2026 · **44 occurrences d’index et 4 synthèses inchangées ; 123 dossiers complémentaires.** Les [références initiales](SEED_REFERENCES.md), le [catalogue](CATALOG_V1.md), la [notice](README.md) et les cartes [du vivant](REAL_LIFE_COVERAGE.md) et [mythologique](MYTHOLOGY_COVERAGE.md) utilisent des niveaux différents ; la matrice évite de les additionner.
+5 décembre 2026 · **44 occurrences d’index et 4 synthèses inchangées ; 133 dossiers complémentaires.** Les [références initiales](SEED_REFERENCES.md), le [catalogue](CATALOG_V1.md), la [notice](README.md) et les cartes [du vivant](REAL_LIFE_COVERAGE.md) et [mythologique](MYTHOLOGY_COVERAGE.md) utilisent des niveaux différents ; la matrice évite de les additionner.
 
 **Règle de lecture.** « Témoins situés » signifie cas, source et limite, pas famille ou culture parfaitement couverte. « Partiel » indique ce qui manque ; « contexte » signale une preuve publiée sans autorisation ou pertinence du transfert. Les éléments écartés ne sont pas présentés comme qualifiés.
 
@@ -61,3 +61,13 @@
 - Les cas prioritaires onychophore, Ananse ghanéen et témoin andin ont maintenant un renvoi situé. Les variantes communautaires précises restent distinctes et ne sont à rouvrir qu’avec un nouveau témoin qui change l’attribution ou l’usage. Une catégorie continentale ou la couverture taxonomique universelle ne constituent pas un livrable fini.
 - Le passage à un statut documenté suppose un lien, un usage pour LITD et une limite vérifiable ; ne pas répéter des fiches de contexte si la nouvelle source ne modifie pas l’attribution ou l’usage.
 - Aucun média ou procédé repris ; témoins `REFERENCE_ONLY`. Aucun essai ni décision LITD. Revalider les attributions, les droits et le contexte avant production.
+
+## Disposition à la fin de la passe
+
+| Écart résiduel | Statut | Condition de reprise |
+| --- | --- | --- |
+| Leshy et Tokoloshe hors témoins actuels | En contexte ; attribution additionnelle non établie | Nouveau témoin de première main situé qui corrige une attribution ou change une décision documentaire. Pas de nouvelle fiche de simple médiation. |
+| Mapinguari, Curupira et Chonchón | Provenances qualifiées dans leur limite ; transfert exclu | Corriger seulement sur nouvelle source attribuable. Aucun accès à un enregistrement restreint ni preuve communautaire déduite d’une médiation. |
+| Autres taxons, strates ou milieux non individualisés | Prospectif, sans dénominateur de couverture | Un besoin précis et non satisfait du bestiaire ou d’un décor, et un témoin utilisable sans donnée opérationnelle. |
+| Monhystera et groupes dont seules les notices de rangement sont suffisantes | Contexte taxonomique | Ne pas relancer tant qu’une étude graphique n’est pas utile et étayée par un témoin explicite. |
+| Pratiques sensibles, voix non attribuées, biologie opérationnelle | Réemploi ou transfert écarté ; preuve de contexte seulement lorsqu’elle est justifiée | Aucune instruction opérationnelle et aucun emprunt culturel. Ne pas comptabiliser ces exclusions comme études de fonctionnalités. |

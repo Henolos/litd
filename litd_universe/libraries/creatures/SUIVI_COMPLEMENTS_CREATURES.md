@@ -1,6 +1,6 @@
 # Créatures : suivi des compléments hors index
 
-**Mise à jour :** 5 décembre 2026. **Statut :** réconciliation partielle, 133 dossiers documentaires (51 vivant, 25 fossiles, 57 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni le nombre de dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
+**Mise à jour :** 5 décembre 2026. **Statut :** passe bornée réconciliée et portée résiduelle explicitée dans la [matrice](MATRICE_STATUTS_COMPLEMENTS_CREATURES.md), 133 dossiers documentaires (51 vivant, 25 fossiles, 57 mythologie), sans modifier les 4/4 thèmes et 44/44 occurrences d’index. Matrice ouverte : ni le nombre de dossiers ni la présence d’une rubrique ne valent couverture exhaustive d’un groupe, d’une aire ou d’une tradition.
 
 ## Méthode de rapprochement
 
@@ -46,3 +46,5 @@ Comparer l’[index](ENCYCLOPEDIC_INDEX_V2.md), le [catalogue](CATALOG_V1.md), l
 | Mythologie, carte régionale | Premiers témoins supplémentaires pour la Corée, la Perse, une aire balte, l’édition roumaine et les Asturies ; contexte seulement en Asie centrale, Himalaya, Capul et Afrique de l’Est. Galles, Klagenfurt et Rome disposent de témoins situés (M52 à M54), sans valeur de couverture régionale générale. Traiter les absences restantes uniquement sur un besoin LITD documenté. Chercher attribution et contexte d’usage avant tout transfert. Les cultures vivantes ou données sensibles restent contextuelles ; l’existence d’une notice n’est pas une autorisation d’adaptation. |
 
 **Prochaine priorité :** contrôler les variantes précisément liées à un besoin du jeu. Avant tout nouvel ajout, confronter le nouveau témoin à la matrice : source déjà couverte, contexte seul, preuve insuffisante ou transfert exclu ; ne pas assimiler complément à nouvelle rubrique. Une notice de médiation n’est pas à répéter en l’absence de meilleure preuve. Arrêt de réconciliation uniquement après lien vers une étude ou justification du statut (déjà couvert, contexte seul, insuffisamment sourcé, rejeté), pas à la seule présence d’un titre. [Registre](../../../docs/research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md).
+
+**Contrôle du registre :** 133 identifiants vérifiés sans doublon ni saut dans les trois séries. Les axes ci-dessus sont des réserves d’entretien, pas de nouveaux sujets exigibles sans preuve située ou besoin LITD ; voir le [bilan des 19 bibliothèques](../../../docs/research/LITD1_BILAN_COUVERTURE_INDEX_BIBLIOTHEQUES.md).
