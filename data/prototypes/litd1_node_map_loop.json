@@ -9,28 +9,41 @@
       "label": "Chemin depuis la Guilde",
       "kind": "start",
       "description": "Point de départ de l'expédition de test.",
-      "next": ["ash_path", "shelter"]
+      "next": [
+        "ash_path",
+        "shelter"
+      ]
     },
     {
       "id": "ash_path",
       "label": "Sentier de cendres",
       "kind": "combat",
       "description": "Rencontre d'essai contre deux adversaires provisoires.",
-      "next": ["crossroads"]
+      "next": [
+        "crossroads",
+        "guild_road"
+      ]
     },
     {
       "id": "shelter",
       "label": "Abri provisoire",
       "kind": "rest",
       "description": "Nœud sûr de test. Aucun soin ni effet de campagne n'est simulé.",
-      "next": ["crossroads"]
+      "next": [
+        "crossroads",
+        "guild_road"
+      ]
     },
     {
       "id": "crossroads",
       "label": "Carrefour des sentiers",
       "kind": "choice",
       "description": "Le joueur peut revisiter un nœud déjà découvert ou terminer l'expédition.",
-      "next": ["return_to_guild"]
+      "next": [
+        "return_to_guild",
+        "ash_path",
+        "shelter"
+      ]
     },
     {
       "id": "return_to_guild",
