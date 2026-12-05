@@ -1,0 +1,83 @@
+name: MAP-GENERATOR-01
+on:
+  pull_request:
+    paths:
+      - 'tools/qa/map_generator_01/**'
+      - '.github/workflows/map-generator-01.yml'
+permissions:
+  contents: read
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/qa/map_generator_01 -v
+      - run: python tools/qa/map_generator_01/preview.py
+      - run: python tools/qa/map_generator_01/regional_preview.py
+      - run: python tools/qa/map_generator_01/dungeon_preview.py
+      - run: python tools/qa/map_generator_01/export_godot.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: godot-map-fixture
+          path: data/prototypes/generated_map_playtest.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dungeon-previews
+          path: dungeon-previews/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regional-previews
+          path: regional-previews/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: world-previews
+          path: world-previews/
+  regional-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 42f9b16541dae2046a0824dc0d99629948b7ec6e
+          path: reference-v110
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema==4.26.0
+      - run: python tools/qa/map_generator_01/regional_cases.py
+      - run: python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10 regional-cases.json regional-validation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: regional-validation
+          path: |
+            regional-cases.json
+            regional-validation.json
+
+  dungeon-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 42f9b16541dae2046a0824dc0d99629948b7ec6e
+          path: reference-v110
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema==4.26.0
+      - run: python tools/qa/map_generator_01/dungeon_cases.py
+      - run: python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10 dungeon-cases.json dungeon-validation.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dungeon-validation
+          path: |
+            dungeon-cases.json
+            dungeon-validation.json
