@@ -53,18 +53,12 @@ La base chinoise reste dominante. Habitat collectif et cour ne sont pas une géo
 - ARC-HI-35 · [Charpente : rythme et lisibilité des éléments de bois](COMPLEMENT_CHARPENTE_ARC.md)
 - ARC-HI-36 · [Encorbellement : avancées, retraits et lecture de silhouette](COMPLEMENT_ENCORBELLEMENT_ARC.md)
 
-## Reste à qualifier explicitement avant clôture
+## Dernier lot : traditions régionales, infrastructures et témoins insulaires
 
-| Ensemble | Recoupements | Reste hors index à documenter séparément |
-| --- | --- | --- |
-| Systèmes constructifs | 21 libellés rapprochés : 19 dossiers hors index et 2 renvois aux études d’index (troglodyte, pilotis). | Bloc rapproché dans ce périmètre documentaire ; pas de mesures ou d’inventaire mondial. |
-| Espaces domestiques, urbains et réseaux d’échanges | Tulou, Taos, hanok, machiya/minka et maison longue recoupés par des cas situés. ARC-01-05, ARC-01-13, ARC-01-16, ARC-02-01 et ARC-02-10 couvrent les types, pas toutes les traditions. | Maison à cour méditerranéenne et siheyuan chinois en comparaison distincte ; ksour, kasbahs et médinas (ne pas les assimiler) ; cités swahilies, tissus persans/arabes et d’Asie centrale au-delà de Yazd ; maisons longues au-delà du musée de Sarawak. |
-| Architecture cultuelle et monumentale | Les types mosquée, madrasa, temple, église, stupa, pagode et monastère existent à l’index ; Lalibela, Urnes et Angkor ont des dossiers situés. | Témoins grecs et romains, byzantins, romans et gothiques ; ottomans ; architecture indienne au-delà du puits à degrés ; architectures javanaises autour de Borobudur, maya et andine au-delà de Machu Picchu ; pagodes chinoises et espaces réservés. Culture vivante : pas d’emprunt rituel. |
-| Infrastructures et architecture historique de défense | Ponts, aqueducs, citernes, canaux, marchés, ports, greniers, bains, ateliers et mines ont chacun une étude d’index ; Himeji ne qualifie pas tout l’axe historique. | Distinguer digues et barrages, terrasses et gradins, routes et chemins. Fortifications médiévales uniquement en histoire et lecture plastique, sans documents tactiques, schémas de site, construction défensive ou analyse de performances. |
-| Architectures du Pacifique et vernaculaires insulaires | Premier contraste méthodologique Rongomaraeroa / Nan Madol, pas de répertoire culturel disponible pour LITD. | Isoler quelques témoins additionnels avec sources primaires situées ; ne pas tenir l’Océanie ou les îles pour une catégorie d’usages homogène. |
+[29 dossiers et bilan du recoupement des rubriques](BILAN_RECONCILIATION_ARCHITECTURES.md). Total cumulé : **65 dossiers hors index**. Les dix références initiales, les 21 libellés de familles constructives (19 compléments, 2 renvois) et les autres ensembles du catalogue sont reliés aux fiches ou à des témoins situés. Le détail des correspondances et les limites sont dans le bilan. L’index reste inchangé.
 
 ## Règles de lecture et suite
 
 Une notice d’inscription établit un périmètre et des attributs, non une représentativité mondiale. Les études de terrain et les sources communautaires répondent à d’autres questions. Les documents partageant le même témoin ne comptent pas comme observations indépendantes. Les cas ne démontrent ni performance physique ni bénéfice en jeu. Droits `REFERENCE_ONLY` : liens et paraphrases ; aucun transfert de plan, média, rite ou décor identifiable. Revalider avant toute esquisse de production et si la provenance ou la lecture communautaire change.
 
-**Suite :** documenter les autres traditions, les infrastructures et les compléments vernaculaires. Pas de clôture du hors-index à ce stade. Aucune variante, carte ni épreuve exécutée.
+**Statut :** recoupement du périmètre documentaire nommé terminé ; nouveau témoin seulement s’il répond à un besoin LITD distinct. Aucune variante, carte ni épreuve exécutée.
