@@ -51,6 +51,11 @@
 - [Mythologies 08](COMPLEMENTS_CREATURES_MYTHES_08.md) : attribution iconographique incertaine pour rukh / ‘anqa et illustration de Baba Yaga distincte d’une collecte orale. Pour Leshy et Tokoloshe, garder les témoins antérieurs et le statut contextuel ; ne rouvrir qu’avec une source de première main localisée qui change l’attribution ou corrige un usage.
 - Galles, Alpes orientales et Rome : témoins individualisés sur trois supports distincts, sans généralisation à leur aire. Les compléments régionaux sans besoin de décor, bestiaire ou exploration identifié restent prospectifs.
 
+## Derniers écarts qualifiés
+
+- [Mythologies 09](COMPLEMENTS_CREATURES_MYTHES_09.md) : Mapinguari, récit situé rapporté distinct d’une adaptation scolaire ; Curupira, attribution archivistique hup sans accès au récit ; Chonchón, comparaison de deux recueils aux conditions distinctes. Contexte seulement et transfert exclu ; distinguer la portée de chaque témoin.
+- [Vivant 07](COMPLEMENTS_CREATURES_VIVANT_07.md) : deux témoins visuels bornés pour rotifères et polyclades, sans extrapolation taxonomique ; Monhystera reste au classement, sans dessiner une forme non attestée.
+
 ## Points à reprendre
 
 - Les cas prioritaires onychophore, Ananse ghanéen et témoin andin ont maintenant un renvoi situé. Les variantes communautaires précises restent distinctes et ne sont à rouvrir qu’avec un nouveau témoin qui change l’attribution ou l’usage. Une catégorie continentale ou la couverture taxonomique universelle ne constituent pas un livrable fini.
