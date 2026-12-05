@@ -1,0 +1,24 @@
+test_corrupt_output (test_campaign.Tests.test_corrupt_output) ... ok
+test_failure (test_campaign.Tests.test_failure) ... ok
+test_invalid (test_campaign.Tests.test_invalid) ... ok
+test_missing (test_campaign.Tests.test_missing) ... ok
+test_modified (test_campaign.Tests.test_modified) ... ok
+test_multi (test_campaign.Tests.test_multi) ... ok
+test_original (test_campaign.Tests.test_original) ... ok
+test_preserve (test_campaign.Tests.test_preserve) ... ok
+test_report (test_campaign.Tests.test_report) ... ok
+test_resume (test_campaign.Tests.test_resume) ... ok
+test_single (test_campaign.Tests.test_single) ... ok
+test_timeout (test_campaign.Tests.test_timeout) ... ok
+test_env (test_security.Security.test_env) ... ok
+test_lock (test_security.Security.test_lock) ... ok
+test_modified (test_security.Security.test_modified) ... ok
+test_path (test_security.Security.test_path) ... ok
+test_reports (test_security.Security.test_reports) ... ok
+test_runtime (test_security.Security.test_runtime) ... ok
+test_schema (test_security.Security.test_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 19.839s
+
+OK

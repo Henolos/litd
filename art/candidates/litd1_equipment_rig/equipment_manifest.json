@@ -1,0 +1,47 @@
+{
+  "status": "prototype_review_only_not_canonical",
+  "created": "2026-11-28",
+  "purpose": "Temporary Godot 2D attachment and layering preview for Mathilde and Seth equipment concepts.",
+  "source_reference": {
+    "report": "LITD1_preparation_combattants_2D_relief_orientation_gauche_droite_2026-11-28.md",
+    "approved_character_art_modified": false
+  },
+  "assets": [
+    {
+      "file": "mathilde_katana_tip_left.png",
+      "source_generated_file": "exec-59f7e3ed-17d9-4f51-9821-8c98eb62cf10.png",
+      "source_library_file_id": "libfile_fd4aed3057f08191bc6679080bda1e4f",
+      "facing": "left",
+      "grip_side": "right",
+      "sha256": "cab3529fb671512976d5d64925b8d256b3c17450d6134cd7bf2bb89a8f31b409"
+    },
+    {
+      "file": "mathilde_katana_tip_right.png",
+      "source_generated_file": "exec-db2eed5e-1ac6-487c-a383-950670c37a88.png",
+      "source_library_file_id": "libfile_a52e53095f9081918995a7eb419830a3",
+      "facing": "right",
+      "grip_side": "left",
+      "sha256": "686a282b6a499a3ac2eaf5ecd3754f6bedda1ac337544d503731d9c4f568e64d"
+    },
+    {
+      "file": "mathilde_open_helmet.png",
+      "source_generated_file": "exec-0bef23eb-bbe3-47ee-b3a-be156a745dc0.png",
+      "source_library_file_id": "libfile_530a93835d908191b923d38082948404",
+      "facing": "both_symmetric_placeholder_flip",
+      "sha256": "99cc12ef7477a137efcb73e447c319db5d5f314662fbe4a8c8d1a5b422bf97bb"
+    },
+    {
+      "file": "seth_open_headguard.png",
+      "source_generated_file": "exec-d8441479-e8e7-4f80-b386-b0409d7d86ae.png",
+      "source_library_file_id": "libfile_80ae3655231081918586b240982f8577",
+      "facing": "both_symmetric_placeholder_flip",
+      "sha256": "2015d7dce8b7465d8602cc4d833969926fbfa7a600fd853e9506af2d2e6d713d"
+    }
+  ],
+  "limitations": [
+    "Body, face and beak in the scene are geometric stand-ins, not approved art.",
+    "Armor pieces are unapproved candidate cutouts and are not production-ready.",
+    "Masks and pivots are initial visual calibration only; no final animation clips are included.",
+    "Seth's weapon remains undecided and is intentionally omitted."
+  ]
+}

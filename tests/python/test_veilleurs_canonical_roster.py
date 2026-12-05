@@ -57,3 +57,19 @@ def test_existing_designs_and_world_constraints_are_preserved():
     assert constraints["human_ethnic_diversity_required"] is True
     assert constraints["redesign_existing_four"] is False
     assert roster["rules"]["reuse_existing_legendary_hero_sheets"] is True
+
+
+def test_confirmed_narrative_party_is_not_a_technical_roster():
+    roster = _load_json(ROSTER_PATH)
+    party = roster["narrative_party"]
+    assert party["status"] == "confirmed"
+    assert party["technical_assignment"] == "pending"
+    assert party["formation_order"] == "unassigned"
+    assert len(party["members"]) == 4
+    companions = [m for m in party["members"] if m["role"] == "companion"]
+    assert {m["provisional_name"] for m in companions} == {"Mara", "Wei", "Sami"}
+    assert all(m["motivation"] for m in companions)
+    players = [m for m in party["members"] if m["role"] == "player_created"]
+    assert players == [{"role": "player_created", "provisional_name": None, "motivation": None}]
+    assert (ROOT / party["decision_ref"]).is_file()
+    assert roster["heroes"] == []
