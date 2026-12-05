@@ -15,7 +15,7 @@
 - Mesures complémentaires : la démo web officielle s’arrête sur une erreur WebGL2 dans le navigateur courant ; aucun rendu natif n’est donc validé. Aucun test Windows du projet n’a été exécuté ; le workflow LITD Windows exporte un build depuis Linux et ne vaut pas test d’exécution Hollowbrook sur Windows.
 - Mesure headless de la scène principale sur 600 frames, 3 répétitions : archive pristine 5,477 s / 109,6 frames logiques par seconde / ~190 688 KiB RSS ; copie diagnostique corrigée 5,568 s / 107,8 frames/s / ~190 816 KiB. Ce benchmark d’initialisation et de logique, sous renderer Dummy, ne mesure pas le rendu ni le gameplay complet. Les 88 tests sur archive intacte réussissent, mais la fermeture signale 356 instances ObjectDB, 29 RIDs CanvasItem et les allocations documentées au rapport ; la copie corrigée passe 88/88 sans ces avertissements.
 
-**Avancement du chantier Hollowbrook : 82 % (estimation révisée, critères et tâches restantes dans le rapport). Avancement global LITD : À évaluer.** Reste à obtenir un environnement graphique compatible, une exécution Windows et un prototype LITD comparatif. Avant tout prochain choix technique ou achat, actualiser la recherche Internet et les sources officielles.
+**Avancement du chantier Hollowbrook : 80 % (estimation conservée, critères et tâches restantes dans le rapport). Avancement global LITD : À évaluer.** Reste à obtenir un environnement graphique compatible, une exécution Windows et un prototype LITD comparatif. Avant tout prochain choix technique ou achat, actualiser la recherche Internet et les sources officielles.
 
 ---
 
