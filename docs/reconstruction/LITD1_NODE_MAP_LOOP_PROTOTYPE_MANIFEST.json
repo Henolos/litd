@@ -1,7 +1,13 @@
 {
   "phase": "litd1_node_map_loop_prototype",
   "scripts": [
-    "scripts/prototype/litd1_node_map_loop.gd"
+    "scripts/prototype/litd1_node_map_loop.gd",
+    "scripts/prototype/map_departure_session.gd",
+    "scripts/prototype/map_dungeon_generator.gd",
+    "scripts/prototype/map_graph_view.gd",
+    "scripts/prototype/map_region_generator.gd",
+    "scripts/prototype/map_regional_geography.gd",
+    "scripts/prototype/map_world_generator.gd"
   ],
   "scenes": [
     "scenes/prototype/litd1_node_map_loop.tscn"
