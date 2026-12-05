@@ -4306,3 +4306,8 @@ Workflow `.github/workflows/lab-check.yml` présent sur main `c257be2b865aff4a01
 ### Vérification des données d’équipement existantes
 
 Lecture de `main` au commit `deeb2c24b04c83f4df10023e0342208cb7394d53` : `data/equipment.json` contient 27 entrées, dont 24 `test_level: true`; `data/equipment_starting_quartet.json` en contient 9, toutes de test; et les quatre héros de `data/heroes.json` portent `canonical_hero_not_in_starting_roster`. Ces données ne peuvent pas alimenter le prototype comme catalogue LITD1 définitif. Aucun item n’a été repris ; l’intégration canonique attend un catalogue approuvé.
+
+
+### Portabilité des nouveaux runners
+
+Les runners sont intégrés dans le workflow Windows existant, mais aucun run n’est encore attaché à la dernière tête PR après leur ajout. Leur résultat testé est Linux headless (Godot 4.7.2) ; la CI Windows précédente ne couvrait pas encore ces runners. À garder comme validation expérimentale locale, et non multiplateforme, jusqu’à une nouvelle exécution Actions.
