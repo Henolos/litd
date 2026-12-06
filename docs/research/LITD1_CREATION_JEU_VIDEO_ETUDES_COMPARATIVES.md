@@ -92,6 +92,14 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 
 [Scénarisation, mise en scène jouable et son](LITD1_JEU09_JEU13_NARRATION_MISE_EN_SCENE_SON.md) : cinq approfondissements, inventaire de l'existant et douze cas non exécutés. Rapproche les fonds narratifs, sonores et cinématographiques ; ne crée pas de bibliothèque, de règle ou de laboratoire.
 
+## JEU-14 à JEU-16 · Première expédition vérifiable
+
+- [JEU-16 · Recette du parcours témoin](LITD1_JEU16_RECETTE_EXPEDITION_TEMOIN.md) : fiche principale, de la préparation au retour avec conséquence et reproduction.
+- [JEU-14 · Les premières minutes sans aide](LITD1_JEU14_PREMIERES_MINUTES.md) : compréhension de l'ouverture, de la carte et du premier tour.
+- [JEU-15 · Défaite, interruption et reprise](LITD1_JEU15_DEFAITE_INTERRUPTION_REPRISE.md) : perception du joueur et correspondance avec l'état réellement retrouvé.
+
+Les trois recettes sont documentaires, non exécutées. Elles réutilisent les critères et laboratoires existants, sans élargir le périmètre de la verticale PC ni rouvrir SQLite.
+
 ## Traçabilité, arrêt et revalidation
 
 - Premier ordre conseillé : JEU-01 puis JEU-08 sur le même exemplaire, JEU-02 pour la lecture de la boucle, JEU-03 et JEU-05 sur les dispositifs existants. JEU-04 peut commencer sur un écran existant sans choix de marchés. JEU-06 et JEU-07 sont des aides à l'arbitrage, pas des options décidées.
