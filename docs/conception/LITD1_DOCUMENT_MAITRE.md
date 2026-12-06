@@ -6103,3 +6103,17 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 - Bibliothèque de création de jeu vidéo : [JEU-04, recette de localisation](../research/LITD1_JEU04_RECETTE_LOCALISATION.md). Huit cas proposés pour le HUD, la carte et le journal ; vérification documentaire des points d'entrée et des sources Godot, aucun essai exécuté. Aucun choix de langues, de format de traduction, de police ni de règle. [JEU-03, économie de l’expédition](../research/LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas documentaires, aucune simulation exécutée. Les deux approfondissements sont hors index des 19 bibliothèques.
 
 - Bibliothèque de création de jeu vidéo : [JEU-08, production répétable](../research/LITD1_JEU08_PRODUCTION_REPETABLE.md). Cinq épreuves proposées, du remplacement de contenu à la boucle complète. Le témoin réduit de rendu et de lisibilité ne remplace pas le gate PC. Aucun temps mesuré, test, nouveau laboratoire ni règle.
+
+
+## Pilotage — feuille de route de consolidation approuvée le 6 décembre 2026
+
+Décision utilisateur : « enregistre ça et commençons, sachant qu’il y à des pr nécessitant codex, nous nous occuperons des pr qui ne nécessitent pas codex ». Complément de pilotage à V2.3, sans remplacement des règles de conception ni des critères de validation existants.
+
+Ordre directeur : 1. Assainir GitHub et réconcilier les acquis ; 2. Consolider les règles fondamentales ; 3. Finaliser le socle technique ; 4. Obtenir une boucle jouable complète ; 5. Qualifier la production artistique ; 6. Assembler la tranche verticale ; 7. Tester et équilibrer ; 8. Entrer en production ; 9. Atteindre l’alpha ; 10. Atteindre la bêta ; 11. Préparer la publication.
+
+Limiter les travaux simultanés à un chantier principal et deux complémentaires réellement indépendants. Les travaux nécessitant Codex restent réservés à celui-ci ; ChatGPT traite les travaux documentaires et contrôles accessibles sans modifier les branches techniques concurrentes. Les affectations ci-dessous sont une proposition opérationnelle fondée sur les descriptions des PR, à confirmer selon les travaux réellement actifs.
+
+- Priorité documentaire : #697, successeur de #694, #681 et #667. Préserver les sources jusqu’à démonstration de la reprise des acquis et satisfaction des réserves et protections. #673 ensuite, après contrôle des dépendances et conflits.
+- Technique/Codex : #685 SQLite, #690 rig, #692 Hollowbrook pour les essais, #672 combat, #678 laboratoire de sauvegarde. Réconcilier #616 avec #672 et #639/#669 avec #685 avant toute clôture ou fusion ; ne pas supposer que ces PR sont intégralement remplacées.
+- Critère du premier jalon : une base de référence cohérente, PR redondantes traitées sans perte, décisions et preuves traçables. Pas de nouvelle fonctionnalité non nécessaire au jalon. Les travaux indépendants autorisés continuent.
+- Avant tout prochain choix lié à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées. Aucun nouveau choix de moteur, règle de jeu, fusion ou validation technique n’est autorisé par cette seule décision.
