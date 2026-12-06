@@ -6,6 +6,7 @@ func _initialize() -> void:
     call_deferred("_build")
 func _build() -> void:
     rig = Skeleton3D.new()
+    rig.name = "Rig"
     root.add_child(rig)
     var names := ["pelvis","spine","head","upper_arm","forearm","hand","thigh","shin","foot"]
     var parents := [-1,0,1,1,3,4,0,6,7]
@@ -83,5 +84,57 @@ func _build() -> void:
         if not module.visible:
             quit(1)
             return
+    rig.reset_bone_poses()
+    var player := AnimationPlayer.new()
+    root.add_child(player)
+    player.root_node = NodePath("..")
+    var library := AnimationLibrary.new()
+    var clips := {"idle":[0.05,0.03,0.02,0.04], "attack_light":[0.7,-0.5,0.1,0.2], "attack_heavy":[1.2,-0.8,0.3,0.5], "guard":[-0.6,0.9,0.15,-0.1], "dodge":[0.2,0.3,-0.7,0.6], "hit":[-0.4,-0.2,0.3,-0.3], "death":[0.8,0.4,1.1,-0.8], "tactical_step":[0.15,-0.1,0.6,-0.6]}
+    var bones := ["upper_arm","forearm","thigh","rear_thigh"]
+    for clip in clips:
+        var animation := Animation.new()
+        animation.length = 1.0
+        for i in range(bones.size()):
+            var track := animation.add_track(Animation.TYPE_ROTATION_3D)
+            animation.track_set_path(track, NodePath("Rig:" + bones[i]))
+            animation.rotation_track_insert_key(track, 0.0, Quaternion.IDENTITY)
+            animation.rotation_track_insert_key(track, 0.5, Quaternion(Vector3.FORWARD, clips[clip][i]))
+            animation.rotation_track_insert_key(track, 1.0, Quaternion.IDENTITY)
+        library.add_animation(clip, animation)
+    player.add_animation_library("", library)
+    for clip in clips:
+        player.play(clip)
+        player.seek(0.5, true)
+        rig.force_update_all_bone_transforms()
+        for i in range(bones.size()):
+            var actual := rig.get_bone_pose_rotation(rig.find_bone(bones[i]))
+            var expected := Quaternion(Vector3.FORWARD, clips[clip][i])
+            if absf(actual.dot(expected)) < 0.999:
+                push_error("Animation mismatch: " + clip + "/" + bones[i])
+                quit(1)
+                return
+        print("ART_3D_CLIP_OK " + clip)
     print("ART_3D_PROXY_OK")
-    quit(0)
+    if "--art-3d-preview" not in OS.get_cmdline_user_args():
+        quit(0)
+        return
+    var camera := Camera3D.new()
+    root.add_child(camera)
+    camera.position = Vector3(0, 1.4, 5)
+    camera.look_at(Vector3(0,1.1,0))
+    camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+    camera.size = 3.5
+    camera.current = true
+    var light := DirectionalLight3D.new()
+    root.add_child(light)
+    light.rotation_degrees = Vector3(-35,-30,0)
+    light.shadow_enabled = true
+    var floor_mesh := MeshInstance3D.new()
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(8,8)
+    floor_mesh.mesh = plane
+    root.add_child(floor_mesh)
+    while true:
+        for clip in clips:
+            player.play(clip)
+            await create_timer(1.2).timeout
