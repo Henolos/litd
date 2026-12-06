@@ -1,0 +1,17 @@
+# ENV-02-06 : gorge et franchissement lisible
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire ; épreuve proposée, jamais exécutée. **Utilité :** pertinente pour cartes régionales et de donjon. **Confiance :** élevée sur les cas géomorphologiques ; hypothèse pour LITD. **Droits :** REFERENCE_ONLY, aucune carte ou silhouette copiée.
+
+**Question et méthode.** Comment donner à voir deux rives proches sans promettre de traversée, et faire identifier le passage réel ? Recherche de « gorge canyon terminology », « parallel rivers Yunnan », « bedrock gorge incision », avec contre-exemple glaciaire. Étude bornée à l’étranglement et aux franchissements, pas de simulation hydrologique ni d’étude du canyon ENV-02-07 à sa place.
+
+| Preuve | Conclusion pertinente | Limite |
+|---|---|---|
+| [NPS, géologie du Grand Canyon](https://www.nps.gov/grca/learn/nature/grca-geology.htm) | Le vocabulaire se chevauche ; « gorge » qualifie souvent la forme plus étroite. | Pas de seuil ni genèse exclusive. |
+| [UNESCO, Trois fleuves parallèles du Yunnan](https://whc.unesco.org/en/list/1083/) | Plusieurs axes encaissés sont visibles côte à côte : la proximité n’est pas une liaison. | Glaciers et karst existent à proximité, sans rendre toutes les formes glaciaires ou karstiques. |
+| [NPS, Black Canyon](https://www.nps.gov/blca/learn/nature/building-black-canyon.htm) | Le Gunnison incise un socle métamorphique et igné ; la forte verticalité n'est pas une preuve de karst. | Le nom « Canyon » n’empêche pas un étranglement. |
+| [Bender, USGS, 2022](https://www.usgs.gov/publications/bedrock-gorge-incision-anthropogenic-meander-cutoff) | Les données documentent une réponse à un abaissement local de niveau de base après recoupement de méandre d'origine humaine. | La vitesse locale ne s'extrapole pas et ne justifie aucun moteur d'érosion. |
+| [NPS, vallées glaciaires](https://www.nps.gov/articles/ushapedvalleysfjordshangingvalleys.htm) | Des parois raides peuvent coexister avec un fond large en U. | La verticalité est insuffisante pour lire une gorge fluviale. |
+
+**Transfert proposé.** Convention locale et réversible : gorge = tronçon qui resserre la circulation et rend les franchissements ponctuels, non taxonomie universelle. Maquette de six nœuds : Approche, Corniche ouest, Franchissement, Corniche est, Belvédère, Sortie. La chaîne principale relie approche et sortie par le franchissement ; le belvédère, relié à une corniche, montre le fond sans ouvrir de descente. Distinguer visuellement rive, cours d'eau et passage. Deux nœuds co-visibles ne créent pas d'arête ; l’eau sous un pont ne crée pas de carrefour. N'introduire ni coût ni règle de déplacement supplémentaire. Un éventuel trajet bas doit être documenté, concret et compatible avec les règles existantes.
+
+**Essai et arrêt.** Comparer à une carte à six nœuds sans gorge, contrôler atteignabilité et retour, puis demander aux lecteurs de trouver le passage et d'expliquer pourquoi l'autre rive n'est pas accessible directement. Quatre réponses sur cinq constituent un seuil exploratoire proposé, pas une preuve générale. Si le relief gêne l’identification du trajet, le conserver comme décor plutôt qu'ajouter des exceptions. Les observations et contre-exemples bornent la question documentaire. Rouvrir après nouvelle version du contrat de carte, premier essai ou contre-preuve ; [le karst](ETUDE_KARST.md) reste distinct et « canyon » à étudier en propre.

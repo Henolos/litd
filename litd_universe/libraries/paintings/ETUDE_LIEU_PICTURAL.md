@@ -1,0 +1,9 @@
+# PEI-04-02 : lieu, données d’une référence picturale
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire ; contre-test proposé, non exécuté dans le jeu. **Utilité :** pertinente pour qualifier les sources de la direction artistique LITD. **Confiance :** élevée sur les constats sourcés, transfert à comparer. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Le lieu figuré, l’atelier, le site de découverte et le musée doivent-ils partager une seule étiquette ? Le [catalogue du Codex de Florence](https://florentinecodex.getty.edu/en/resources/1_Richter_Houtrouw) situe la production à Tlatelolco ; son conservateur actuel et les lieux représentés relèvent d’autres champs. La [provenance Smithsonian de la Nymphe de la rivière Luo](https://asia-archive.si.edu/object/F1914.53/) distingue la scène littéraire, l’attribution de l’objet à la Chine et des possessions successives. Le cas opposé est une [peinture située à Mogao](https://www.getty.edu/projects/wall-paintings-conservation-mogao-grottoes/information-gathering-assessment/) où le site matériel informe la disposition mais n’identifie pas la localisation de tous les récits peints.
+
+**Application et contre-test.** Exiger, quand pertinent, lieu représenté, lieu de réalisation attesté, lieu de conservation et provenance ; « inconnu » si la notice donne seulement un pays. Tester la recherche de références de production en retirant de l’affichage leur musée : elle ne doit pas changer de résultat. **Conclusion :** n’inférer ni l’origine d’un motif ni l’identité d’un atelier par la seule géographie de la collection.
+
+**Périmètre.** Comparaison de cas documentés et de leur utilité pour LITD, non inventaire historique mondial. Revalider après apparition d’une preuve contradictoire, changement d’usage ou premier essai appliqué.

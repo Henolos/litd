@@ -1,0 +1,9 @@
+# PEI-C54 : Rapport entre cartographie culturelle et surface (contexte restreint)
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec épreuve proposée, non exécutée. **Utilité :** pertinente pour la DA et la lisibilité de LITD ; scènes, cartes ou combat selon l’usage indiqué. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur transferabilité. **Droits :** REFERENCE_ONLY, aucun média ou motif importé.
+
+**Question.** Quand le lien entre territoire et surface doit-il être documenté sans devenir un motif cartographique exportable ? Le [National Museum of Australia sur les pétitions de Yirrkala](https://www.nma.gov.au/defining-moments/resources/yirrkala-bark-petitions) situe une expression territoriale et politique, pas une légende topographique générique. [AIATSIS sur les droits fonciers](https://aiatsis.gov.au/explore/land-rights) et [Local Contexts sur les conditions de partage](https://localcontexts.org/labels/traditional-knowledge-labels/) distinguent contexte et permissions. Une pièce publique ne permet pas de divulguer des interprétations non autorisées ni de transformer un motif de territoire en carte de donjon.
+
+**Application et preuve envisagée.** Sans examiner ni reproduire de motifs restreints, concevoir une carte de territoire entièrement fictive qui sépare le tracé jouable d’un récit de lieu. Vérifier que les deux niveaux restent interprétables sans signe culturel emprunté. Si la provenance, l’autorité ou les conditions sont inconnues, documenter seulement le blocage. Cette question est distincte du dossier PEI-C35 sur le support écorce.
+
+**Périmètre et réexamen.** Conclusions limitées au corpus comparé. Revisiter si le cadrage cible, le contexte culturel, la documentation ou les conditions d’usage changent, ou après une première comparaison en jeu. Premier essai réversible, sans nouveau système, modification des règles ou dépense.

@@ -1,0 +1,9 @@
+# PEI-02-01 : Perspective linéaire
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Quand une construction convergente aide-t-elle à lire une voie de donjon ? Le [glossaire de la National Gallery](https://www.nationalgallery.org.uk/paintings/glossary/linear-perspective) sépare projection par lignes et profondeur par tons. Dans [Uccello, La Bataille de San Romano](https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano), équipements et corps étudiés par le musée ne convergent pas tous vers une lecture parfaitement cohérente : un système perspectif connu n’exclut pas les écarts locaux. Comparer les lignes de fuite de l’architecture à la forme réellement accessible, pas aux tracés de déplacements imaginés.
+
+**Transfert et épreuve.** Dessiner le même corridor fictif en projection cohérente puis avec un désaccord local sur l’ouverture non jouable ; conserver carte et éclairage. Demander quels passages sont visibles et atteignables, avant d’afficher les arêtes. Un décor peut converger vers un piège perceptif ; une voie obligatoire ne doit pas être indiquée par la seule géométrie. Conclusion : conserver la projection stable comme témoin ; éprouver l’écart seulement lorsque l’espace impossible le justifie.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.

@@ -1,0 +1,9 @@
+# PEI-01-03 : bataille historique
+
+**Date :** 3 décembre 2026. **Statut :** recherche documentaire, essai non exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références, moyenne sur le transfert. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Quels choix disent qu’une image commémore un conflit plutôt qu’elle n’en est un relevé ? La [National Gallery](https://www.nationalgallery.org.uk/paintings/catalogues/gordon-2003/the-battle-of-san-romano) situe la scène d’Uccello dans une série sur un événement antérieur ; le [rapport technique](https://www.nationalgallery.org.uk/research/publications/technical-bulletin/uccello-s-battle-of-san-romano) documente la construction matérielle et des états de l’œuvre. Une série, une perspective calculée ou des formes détaillées ne garantissent pas la fidélité d’ensemble. En comparaison, le plafond de [Banqueting House](https://www.hrp.org.uk/banqueting-house/whats-on/rubens-ceiling/) mêle histoire et mise en scène du pouvoir sans constituer un témoignage factuel de bataille. Périmètre strict : choix de cadrage et mémoire collective, sans description opérationnelle ni répétition d’un affrontement réel.
+
+**Application et contre-test.** Construire deux archives picturales fictives du même conflit de LITD, l’une officielle, l’autre locale, et demander qui parle, quelles informations demeurent concordantes, et lesquelles ne le sont pas. **Conclusion :** documenter le point de vue du récit, ne jamais dériver une mécanique de combat ou une chronologie validée d’une image de mémoire.
+
+**Périmètre.** Les œuvres retenues délimitent l’application testable ; elles ne représentent pas toutes les traditions. Rouvrir pour une origine culturelle nouvelle, une source contradictoire ou au premier essai LITD.

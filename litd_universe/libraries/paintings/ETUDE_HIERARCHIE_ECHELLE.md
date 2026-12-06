@@ -1,0 +1,9 @@
+# PEI-02-05 : hiérarchie d’échelle
+
+**Date :** 3 décembre 2026. **Statut :** étude documentaire avec comparaison proposée, aucun essai exécuté. **Utilité :** pertinente pour la DA et la lisibilité de LITD. **Confiance :** élevée sur les références institutionnelles citées, moyenne sur leur interprétation et non établie sur les résultats en jeu. **Droits :** REFERENCE_ONLY, aucune image ni composition reproduite.
+
+**Question.** Comment grossir un motif important sans faire croire à un changement de distance ou de taille réelle ? La [Nymphe de la rivière Luo](https://www.si.edu/object/nymph-luo-river%3Afsg_F1914.53), exemplaire Song d’une composition traditionnellement attribuée à Gu Kaizhi, donne aux figures une grande taille relative au paysage. Dans la [peinture funéraire de Nebamun](https://www.britishmuseum.org/sites/default/files/2020-10/R61_Egyptian_life_and_death_large_print_guide.pdf#page=9), la grande figure domine dans un autre contexte. Le même résultat graphique n’établit ni fonction universelle ni équivalence culturelle. La perspective ordinaire fournit le contre-exemple : une grande taille peut exprimer uniquement le premier plan.
+
+**Transfert et épreuve.** Comparer symbole de lieu agrandi dans une carte stylisée et version agrandie dans une scène diégétique ; demander ce qui est important et ce qui est physiquement proche. Maintenir les silhouettes comparables pour l’identification des combattants. Conclusion : l’échelle expressive est appropriée dans un registre de carte ou de récit s’il reste identifiable comme tel.
+
+**Périmètre et réexamen.** La comparaison porte sur les cas cités et la décision graphique testable, pas sur l’universalité historique du procédé. Rouvrir au premier essai, après un changement de cadrage, de fond, de charte d’interaction ou si une référence plus directe contredit l’analyse.
