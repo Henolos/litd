@@ -6147,3 +6147,41 @@ Les opérations ci-dessous ont été exécutées dans les tâches Codex Cloud id
 - Recherche préalable pour les prochaines décisions : [documentation Codex Cloud sur les environnements et l’accès réseau](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services), [documentation officielle Godot sur la ligne de commande et le headless](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html). Les limites observées dans ce rapport sont des constats du runtime LITD-DEV, non des garanties générales de service.
 
 **Avancement du chantier ENV-CODEX-01 : environ 75 % (estimation ; lock manquant et publication/startup fraîche non confirmés). Avancement global LITD 1 : À évaluer.**
+
+
+## ENV-CODEX-01 — addendum de qualification après exécution du script (6 décembre 2026)
+
+**État actualisé : 🟡 À CONSOLIDER — 90 % estimés.** L’installation exacte et les contrôles de cette campagne sont désormais prouvés dans Codex Cloud. La preuve d’exécution automatique au démarrage d’un environnement vierge n’est pas disponible ; la qualification ne prétend donc pas démontrer une restauration fraîche ni un hook de démarrage. Avancement global LITD 1 : **À évaluer**.
+
+### Configuration relue dans Work et identifiants exposés par Codex
+
+- Dans les paramètres ChatGPT > Codex Cloud, l’environnement **LITD-DEV** est privé (« Only me ») et lié à Henolos/litd, branche main. Le fil Codex courant affichait GPT-6.2 Sol Light ; la sélection de l’emplacement et du modèle n’est pas attestée par l’API de l’exécuteur lui-même.
+- Configuration source : suffixe `cecfg_51edea736e60819191adc109d27b1113`. Version source et dernière publiée : suffixe `cecfgver_6b15b543f5248191b2fab9c1c376dd34`, identiques dans le statut du runtime.
+- Accès Internet public général, domaines prédéfinis du gestionnaire de paquets, SSH et aperçus HTTP : désactivés. Allowlist autorisée et vérifiée : `pypi.org`, `files.pythonhosted.org`. Aucun secret ni variable d’environnement ajouté.
+- Le texte exact de l’Install script a été relu dans l’éditeur LITD-DEV ; il fixe Python 3.12, Godot 4.7.2 et SQLite 3.53.1, configure XDG et `PIP_CACHE_DIR`, épingle les 12 distributions de base, installe `gameplay_lab/requirements.lock` avec `--require-hashes`, contrôle les fixtures JSON avant usage et refuse leur écrasement si elles sont invalides. Le script est conservé dans les paramètres Codex, pas ajouté au dépôt.
+- Aucun serveur MCP, plugin Godot ni compétence tierce n’a été ajouté au dépôt ou à l’environnement : les contrôles headless existants couvrent les besoins fonctionnels vérifiables ici ; un outil de capture graphique/audio élargirait les dépendances et la surface d’accès sans qualification préalable.
+
+### Exécution exacte de l’installation
+
+À défaut d’un journal de démarrage vérifiable, le texte du script publié a été copié depuis le panneau LITD-DEV et exécuté **une seule fois manuellement** dans `/workspace/litd`, runtime Codex courant. Code de sortie **0**, stderr vide. Ce résultat valide son exécution manuelle, pas son démarrage automatique.
+
+- Rapport et journaux : `local/reports/cloud-onboarding/ENV-CODEX-01-v2/RAPPORT.md` et `local/reports/cloud-onboarding/ENV-CODEX-01-v2/manual-install-20261206T193224Z-UT8pem/` (`install-script.sh`, stdout/stderr/code, `versions.log`, contrôles avant/après).
+- Python 3.12.14 ; Git 2.56.1 ; Godot 4.7.2.stable.official.ed1daf0bf ; SQLite embarqué 3.53.1 ; exécutable CLI `sqlite3` absent.
+- Base (12) : pytest 8.4.2 ; PyYAML 6.0.4 ; jsonschema 4.26.0 ; iniconfig 2.3.1 ; packaging 26.4 ; pluggy 1.7.0 ; Pygments 2.21.0 ; attrs 26.1.0 ; jsonschema-specifications 2025.9.1 ; referencing 0.37.0 ; rpds-py 2026.9.1 ; typing-extensions 4.16.0.
+- Lock labo (8) : attrs 26.1.0 ; jsonschema 4.26.0 ; jsonschema-specifications 2025.9.1 ; NumPy 2.5.5 ; referencing 0.37.0 ; rpds-py 2026.9.1 ; SciPy 1.18.1 ; typing-extensions 4.16.0. Les imports NumPy/SciPy réussissent après installation. `pip check` : code 0. Cache pip actif, `/workspace/litd/local/reports/cloud-onboarding/cache/pip`, 51 839 054 octets.
+- Les wheels NumPy et SciPy ont été validées contre les hashes du lock : NumPy `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` ; SciPy `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218`.
+
+### Qualification réellement exécutée dans Codex Cloud
+
+Dans le runtime Codex `/workspace/litd`, commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, branche `work` :
+
+- Suite pytest complète : 1 581 réussites ; JUnit XML vérifié.
+- Validateurs ARCH-12 : 80 règles et 70 identifiants de scénarios ; validateur de spécification : 70 lignes de scénarios et 70 lignes de traçabilité ; audit de reconstruction `RECONSTRUCTION_ALL_AUDIT_OK`.
+- Import Godot strict : réussite. Fondations techniques : 17 scripts et 100 graines déterministes ; contrôles carte réussis ; génération monde : 100/100 références concordantes. Huit tests existants représentatifs de `gameplay_lab` réussis. Ces commandes et sorties sont archivées dans `local/reports/cloud-onboarding/ENV-CODEX-01-v2/`.
+- L’état avant/après est concordant : HEAD inchangé, `git diff` et diff indexés vides, mêmes 201 chemins non suivis, aucune modification suivie. Fixtures inchangées : `generated_map_playtest.json` SHA-256 `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `world_native_reference.json` SHA-256 `cf71d3ccecb08f48b2728ba51d83cfea472af1c8123cd2fe71ea130864b0b84a`. La comparaison finale corrigée exclut les manifestes de preuve créés pendant leur collecte.
+
+### Limites et clôture
+
+Le mode headless vérifie l’import et les scénarios automatisés ; il ne démontre ni l’image effectivement rendue, ni les performances GPU, ni l’audio audible, ni l’ergonomie joueur ou les exports de plateforme. Ces validations demandent un poste graphique/audio et une recette humaine. Le nouvel environnement n’exposait pas de journal d’installation au démarrage ; malgré la réussite manuelle exacte, la restauration fraîche et le hook d’installation automatique restent à vérifier lors d’un runtime neuf, s’il est possible d’obtenir une preuve d’exécution. Aucune règle du jeu, dépendance de dépôt, fixture ou source suivie n’a été modifiée. Aucune fusion n’a été effectuée.
+
+**Modèle d’usage :** GPT-6.2 Sol Light pour maintenance, exécution de tests et vérifications courantes ; Medium pour diagnostic transversal ou synthèse de preuves ; modèle/effort supérieur uniquement si une décision d’architecture ou de sécurité l’exige. Choisir à chaque mission le niveau le moins coûteux suffisant.
