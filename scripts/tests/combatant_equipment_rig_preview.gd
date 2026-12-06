@@ -289,6 +289,18 @@ func _check_art_lab() -> void:
                     continue
                 player.play(clip_name)
                 player.advance(0.5)
+                for limb_path in ["pelvis/front_thigh", "pelvis/front_thigh/front_shin", "pelvis/rear_thigh", "pelvis/rear_thigh/rear_shin", "pelvis/spine/weapon_shoulder/weapon_forearm", "pelvis/spine/rear_shoulder/rear_forearm"]:
+                    var animated_limb := rig.get_node(limb_path) as Bone2D
+                    if absf(animated_limb.rotation) < 0.01:
+                        failures.append("missing limb motion " + clip_name + facing + limb_path)
+                var moving_helmet := rig.get_node("pelvis/spine/neck/head/anchor_head_equipment/HeadEquipment") as Sprite2D
+                var helmet_texture := moving_helmet.texture
+                var helmet_transform := moving_helmet.transform
+                moving_helmet.texture = null
+                player.advance(0.05)
+                moving_helmet.texture = helmet_texture
+                if helmet_texture == null or moving_helmet.texture != helmet_texture or moving_helmet.transform != helmet_transform:
+                    failures.append("animated helmet lifecycle " + clip_name + facing)
                 var anchor := hand.get_node("anchor_weapon_hand") as Marker2D
                 if character == "mathilde":
                     var weapon := anchor.get_node("KatanaModule") as Sprite2D
@@ -332,6 +344,19 @@ func _add_lab_animations(actor: Node2D, front: Bone2D, rear: Bone2D) -> void:
             clip.track_insert_key(track, 0.0, 0.0)
             var pose: Vector2 = poses[clip_name]
             clip.track_insert_key(track, 0.5, pose.x if bone == front else pose.y)
+            clip.track_insert_key(track, 1.0, 0.0)
+        # Experimental mirrored leg and elbow motion; not canonical choreography.
+        var direction := -1.0 if actor.name.ends_with("gauche") else 1.0
+        var rig := actor.get_node("Skeleton2D") as Skeleton2D
+        var limb_paths := ["pelvis/front_thigh", "pelvis/front_thigh/front_shin", "pelvis/rear_thigh", "pelvis/rear_thigh/rear_shin", "pelvis/spine/weapon_shoulder/weapon_forearm", "pelvis/spine/rear_shoulder/rear_forearm"]
+        var amplitudes := [0.35, -0.5, -0.25, 0.4, 0.55, -0.35]
+        var strength := 0.15 if clip_name == "idle" else 1.0
+        for index in range(limb_paths.size()):
+            var limb := rig.get_node(limb_paths[index]) as Bone2D
+            var track := clip.add_track(Animation.TYPE_VALUE)
+            clip.track_set_path(track, NodePath(str(actor.get_path_to(limb)) + ":rotation"))
+            clip.track_insert_key(track, 0.0, 0.0)
+            clip.track_insert_key(track, 0.5, float(amplitudes[index]) * direction * strength)
             clip.track_insert_key(track, 1.0, 0.0)
         library.add_animation(clip_name, clip)
     player.add_animation_library("", library)
