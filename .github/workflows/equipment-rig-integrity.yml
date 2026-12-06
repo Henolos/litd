@@ -47,3 +47,8 @@ jobs:
           timeout 60s godot --headless --path . res://scenes/tests/combatant_equipment_rig_preview.tscn -- --art-lab-check > art-lab-check.log 2>&1 || { cat art-lab-check.log; exit 1; }
           cat art-lab-check.log
           grep -Fx ART_LAB_STRUCTURE_OK art-lab-check.log
+      - name: Assert isolated 3D proxy articulation
+        run: |
+          timeout 60s godot --headless --path . --script res://scripts/tests/art_3d_mannequin.gd > art-3d-proxy.log 2>&1 || { cat art-3d-proxy.log; exit 1; }
+          cat art-3d-proxy.log
+          grep -Fx ART_3D_PROXY_OK art-3d-proxy.log
