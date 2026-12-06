@@ -1,0 +1,8 @@
+[package]
+name = "litd-bench-redb"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+redb = "=4.3.0"
