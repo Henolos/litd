@@ -6197,3 +6197,50 @@ Un nouveau chat sélectionné sur LITD-DEV / GPT-6.2 Sol Light a lancé une nouv
 - `PIP_CACHE_DIR` et `XDG_CACHE_HOME` sont indéfinies dans le shell ; pip indique son cache désactivé. `/home/agent/.cache` fait 32 Kio ; le cache local préexistant `local/reports/cloud-onboarding/cache` fait 4,3 Mio et contient notamment des caches Godot/Fontconfig.
 - HEAD reste `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, branche `work`, diff suivi et index vide, 201 chemins non suivis inchangés. Les fixtures existantes concordent : `generated_map_playtest.json` 17 878 octets, SHA-256 `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `world_native_reference.json` 465 469 octets, SHA-256 `cf71d3ccecb08f48b2728ba51d83cfea472af1c8123cd2fe71ea130864b0b84a`.
 - Aucun changement de réglage n’est nécessaire pour le moment : le panneau confirme que la version publiée contient bien l’installation hashée et les chemins de cache. La preuve manquante est un événement d’installation au démarrage, horodaté et rattaché à l’ID de cette instance ainsi qu’à la version de configuration. L’état du chantier est donc **🟣 EN ATTENTE** de cette preuve ; la réussite manuelle du script dans l’instance précédente reste établie séparément.
+
+
+## ENV-CODEX-01 — addendum après publication et contrôle d’une nouvelle instance (6 décembre 2026)
+
+**État : 🟡 À CONSOLIDER — installation, héritage du venv et chemins de cache confirmés ; déclenchement automatique de l’installation non prouvé.** Cette mise à jour complète les constats historiques ci-dessus sans les réécrire. L’ancienne instance où les variables XDG/PIP étaient absentes est conservée comme preuve chronologique ; la correction et sa vérification sont consignées ci-dessous.
+
+### Installation et contrôles dans l’espace de préparation Codex
+
+Dans Work, sélection GPT-6.2 Sol Light, le script exact configuré dans le brouillon LITD-DEV a été exécuté une fois dans son espace de préparation. Résultat : code 0 en 18,729 s. La copie de script utilisée a SHA-256 44d7a20b6028c334e3a17ff3f4069094abd2d2c08e9a0ce8464a7c66427ca76e. Un premier lanceur s’est arrêté avant d’appeler le script, car /usr/bin/time était absent ; le script lui-même a ensuite été exécuté une seule fois, chronométré avec time intégré à Bash. Le SHA-256 et la sortie montrent que NumPy 2.5.5 et SciPy 1.18.1 ont été téléchargés et installés sous --require-hashes ; les six autres distributions du lock étaient déjà présentes à la bonne version. La vérification de versions a couvert les huit distributions ; la validation de hash de cette exécution couvre les wheels NumPy et SciPy téléchargées, sans prétendre avoir re-téléchargé ou recalculé les hashes des six distributions déjà présentes.
+
+- Runtime de préparation : identifiant ccarenv_b64_Y2NhcmVudl9iZTNhMjJmYmZhMjQ4MTkxYTRjMzFiNDBhYmE0ZmRmMg ; dépôt /workspace/litd, branche work, HEAD b89a5f13920e54144293ccd21a029dd7ef2d84dd, identique à origin/main. Le statut Codex a exposé le brouillon LITD-DEV, révision 1, version source se terminant par cecfgver_6b15b543f5248191b2fab9c1c376dd34. Le runtime n’exposait pas le profil de modèle effectif ; GPT-6.2 Sol Light était le choix visible de l’interface.
+- Contrôles dans Codex : Python 3.12.14 ; Godot 4.7.2.stable.official.ed1daf0bf ; Git 2.56.1 ; SQLite 3.53.1 via Python. CLI sqlite3 absente. Les 12 dépendances de base et huit entrées de gameplay_lab/requirements.lock correspondent à leurs versions verrouillées ; NumPy 2.5.5 et SciPy 1.18.1 s’importent ; pip check : “No broken requirements found.”
+- Cache pendant l’installation : /workspace/litd/local/reports/cloud-onboarding/cache, config et data sous le même répertoire ; PIP_CACHE_DIR sous cache/pip. Cache pip observé à 51,8 Mo. Le venv est passé d’environ 34 732 à 244 092 Kio.
+- Import Godot strict --headless --path . --import --quit : accepté par le wrapper avec rejet de ERROR:. Le hub headless a démarré ; les tests carte et monde ont émis MAP_PLAYTEST_OK et WORLD_NATIVE_OK 100/100. Les tests Python ciblés de carte, génération, stockage monde et audit de reconstruction ont totalisé 29 réussites. Le premier lancement pytest a échoué à la collecte sur trois imports locaux ; la relance a ajouté tools/qa/map_generator_01 au PYTHONPATH du processus uniquement et a réussi. Le statut git et les empreintes des 3 542 chemins suivis sont restés identiques ; les deux fixtures JSON avaient les mêmes SHA-256 avant et après. L’import n’a modifié que la taille du cache ignoré .godot (189 408 à 189 412 Kio). Aucun code du jeu, lock ou fixture suivie n’a été changé.
+- Journaux et relevés sont conservés dans le workspace de préparation sous local/reports/cloud-onboarding/ENV-CODEX-01.vyTNhH/ (notamment install.configured.sh, install.log, final-check.log, import.log, hub.log, map.log, pytest-retry.log, relevés Git et empreintes avant/après). Le premier lanceur incomplet est également conservé dans launcher-first.log/status. Aucun merge ni publication de jeu n’a été fait.
+
+### Première vérification en tâche Cloud neuve
+
+Après publication privée du snapshot préparé, un nouveau chat Codex Cloud a démarré l’instance ccarenv_b64_Y2NhcmVudl85Yjc4MmMxZjM4NTg4MTkxODg5NTZiODJkNjMxYmVlNQ, sur la version publiée cecfgver_6b15c023be408191afadc4d4db64df48. Le statut expose history_status=not_found, legacy_snapshot_available=false et records=[] ; par conséquent, l’existence des paquets à l’entrée de la tâche est démontrée, mais l’outil ne permet pas de décider si le script a été lancé automatiquement ou si les paquets proviennent directement du snapshot préparé.
+
+- Dans cette tâche, .venv contenait déjà les huit versions exactes de gameplay_lab/requirements.lock ; NumPy et SciPy s’importaient ; pip check code 0. Le contrôle a été en lecture seule et n’a rien réinstallé.
+- Cette première tâche a révélé que XDG_CACHE_HOME, XDG_CONFIG_HOME, XDG_DATA_HOME et PIP_CACHE_DIR étaient absentes du shell de tâche. La commande pip cache dir a échoué parce que le cache système sous /home/agent n’était pas accessible en écriture ; Godot a aussi imprimé des erreurs Fontconfig signalant l’absence de cache inscriptible. Ce constat est distinct de la présence du cache dans l’environnement de préparation.
+
+### Correction durable des chemins de cache et validation après republication
+
+Dans Work, le panneau Manage environment variables de LITD-DEV a été complété avec ces valeurs, sans modifier la allowlist, la confidentialité, l’accès réseau, les permissions SSH, le script d’installation, les instructions ou les dépendances :
+
+- XDG_CACHE_HOME=/workspace/litd/local/reports/cloud-onboarding/cache
+- XDG_CONFIG_HOME=/workspace/litd/local/reports/cloud-onboarding/config
+- XDG_DATA_HOME=/workspace/litd/local/reports/cloud-onboarding/data
+- PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip
+
+L’environnement est toujours privé (“Only me”), avec Internet public général, domaines prédéfinis du gestionnaire de paquets, SSH et aperçus HTTP désactivés ; seuls pypi.org et files.pythonhosted.org restent autorisés. La nouvelle version a été enregistrée et publiée dans Codex.
+
+Une seconde tâche LITD-DEV fraîche, contrôlée en lecture seule, a exposé l’instance ccarenv_b64_Y2NhcmVudl80ZDA5MWVkNzE4ZTg4MTkxODExZGE1M2VjNGM0M2U4MQ et la version de configuration actuellement publiée d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b15c18e11a48191a4ab1ac6621e2fe9. Résultats :
+
+- Les quatre variables ci-dessus sont effectivement définies dans le shell de tâche ; leurs quatre chemins existent, sont en mode 0700 et autorisent écriture/traversée selon os.access, sans création de fichier. pip cache dir renvoie exactement /workspace/litd/local/reports/cloud-onboarding/cache/pip.
+- .venv est présent ; huit versions sur huit du lock concordent : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, numpy 2.5.5, referencing 0.37.0, rpds-py 2026.9.1, scipy 1.18.1, typing-extensions 4.16.0. pip check : code 0, “No broken requirements found.”
+- Cette tâche n’a exécuté aucune installation, aucun test modifiant l’état et aucune écriture dans le dépôt. La présence des huit paquets est donc validée à l’entrée de la tâche issue du snapshot ; elle ne permet toujours pas d’affirmer que l’installation automatique a été exécutée à chaque démarrage. Aucun journal d’installation rattaché à cette instance n’est exposé par le diagnostic Cloud.
+
+### Qualification et réserves actualisées
+
+Les contrôles réellement observés combinent : installation hashée manuelle dans l’espace de préparation ; huit paquets présents et cohérents dans une tâche neuve après publication ; chemins de cache XDG/PIP maintenant hérités dans une tâche lancée après la version corrigée ; import Godot strict, hub headless, scénarios carte/monde et 29 tests Python ciblés. Les anciennes preuves préexistantes de 1 581 tests et de CI complète restent historiques et ne sont pas présentées comme réexécutées lors de cette campagne. La CI complète n’a pas été relancée ici.
+
+Les contrôles headless ne valident pas le rendu graphique visible, les performances GPU, l’audio audible, l’ergonomie humaine ou les exports de plateforme. Le cache Fontconfig ne fait pas l’objet d’un nouveau test Godot après l’ajout des variables persistantes ; le warning vu dans la première tâche constitue donc un problème d’environnement observé, pas une correction graphique prouvée. Le lancement automatique du script d’installation au démarrage reste indéterminé faute de journal/événement attribuable.
+
+**Avancement du chantier ENV-CODEX-01 : 95 % estimés.** Les contrôles d’installation, de versions, de cohérence et de cache sur tâche neuve sont terminés ; la provenance automatique de l’installation au démarrage et les vérifications graphiques/audio/humaines restent à qualifier. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
