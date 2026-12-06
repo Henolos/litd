@@ -88,6 +88,10 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 
 **Sujets et épreuve proposée :** refaire une petite variation jouable avec les mêmes outils, sans déplacer le jalon de production : un décor de seconde zone, une rencontre, une variation de pièce d'équipement et une ligne de journal. Suivre d'abord un parcours de référence, puis substituer un seul contenu à la fois. Examiner temps de fabrication répétée, modifications nécessaires au Core (attendu pour l'essai : aucune), cohérence du retour, réutilisation des validateurs existants et contrôle après import. Séparer preuves du laboratoire, revue visuelle humaine et essais d'expérience. Si le deuxième cas oblige à recoder un contrat ou multiplie les exceptions, documenter le goulot avant de produire en masse. Pas de nouveau laboratoire ni de modification du jeu dans cette annexe.
 
+## JEU-09 à JEU-13 · Écriture, son et mise en scène
+
+[Scénarisation, mise en scène jouable et son](LITD1_JEU09_JEU13_NARRATION_MISE_EN_SCENE_SON.md) : cinq approfondissements, inventaire de l'existant et douze cas non exécutés. Rapproche les fonds narratifs, sonores et cinématographiques ; ne crée pas de bibliothèque, de règle ou de laboratoire.
+
 ## Traçabilité, arrêt et revalidation
 
 - Premier ordre conseillé : JEU-01 puis JEU-08 sur le même exemplaire, JEU-02 pour la lecture de la boucle, JEU-03 et JEU-05 sur les dispositifs existants. JEU-04 peut commencer sur un écran existant sans choix de marchés. JEU-06 et JEU-07 sont des aides à l'arbitrage, pas des options décidées.
