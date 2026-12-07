@@ -6286,3 +6286,56 @@ Contrôle effectué en lecture seule dans la tâche Codex Cloud LITD-DEV ci-dess
 Aucune wheel locale identifiable pour les six distributions restantes : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, referencing 0.37.0, rpds-py 2026.9.1 et typing-extensions 4.16.0. Pour chacune, chemin, tags et empreinte d’archive sont donc indisponibles. **Le lot hors ligne complet n’est pas constitué ; ne pas lancer de qualification d’installation hors ligne avant d’avoir récupéré et vérifié ces six roues.**
 
 Caches recensés : `PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip` : 8 fichiers, 51 945 472 octets ; `/home/agent/.cache/pip` absent ; `/workspace/litd/local/reports/cloud-onboarding/cache` : 39 fichiers, 56 393 728 octets, comprenant le cache pip ; `.pytest_cache` : 4 fichiers, 184 320 octets ; 243 répertoires `__pycache__` : 2 784 fichiers, 63 262 720 octets. Total sans double comptage du cache pip inclus dans le cache XDG : 2 827 fichiers, 119 840 768 octets (114,29 Mio).
+
+
+
+## ENV-CODEX-01 — wheelhouse complet et qualification Godot ciblée (7 décembre 2026)
+
+**Statut : 🟡 À CONSOLIDER.** Le lot hors ligne est maintenant complet et vérifié pour Linux x86_64 / CPython 3.12. Cette correction répond au constat précédent de six roues manquantes. La preuve du déclenchement automatique de l’Install script et la recette graphique, audio et humaine restent à obtenir.
+
+### Wheelhouse vérifié dans Codex Cloud
+
+Dans la tâche Codex Cloud LITD-DEV, checkout `/workspace/litd`, commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, les huit wheels de `gameplay_lab/requirements.lock` ont été téléchargées dans `local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207/`, répertoire ignoré par Git. La commande a retourné 0. Elle n’a installé aucun paquet et n’a modifié ni le lock, ni les permissions, ni la politique réseau :
+
+```bash
+.venv/bin/python -I -B -m pip --disable-pip-version-check download \
+  --no-cache-dir --index-url https://pypi.org/simple \
+  --require-hashes --only-binary=:all: --no-deps \
+  --dest local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207 \
+  -r gameplay_lab/requirements.lock
+```
+
+Le contenu total est de 51 685 011 octets. Un contrôle indépendant a compté exactement huit fichiers, comparé chaque SHA-256 au verrou, puis vérifié versions, noms de distribution et tags avec les métadonnées internes. Chaque wheel accepte au moins un tag de l’interpréteur de cette tâche.
+
+| Wheel | SHA-256 |
+|---|---|
+| `attrs-26.1.0-py3-none-any.whl` | `c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309` |
+| `jsonschema-4.26.0-py3-none-any.whl` | `d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce` |
+| `jsonschema_specifications-2025.9.1-py3-none-any.whl` | `98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe` |
+| `numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` |
+| `referencing-0.37.0-py3-none-any.whl` | `381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231` |
+| `rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | `addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab` |
+| `scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218` |
+| `typing_extensions-4.16.0-py3-none-any.whl` | `481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8` |
+
+### Démarrage automatique et qualification graphique/audio
+
+Le statut de l’instance indique `running` et la configuration publiée est la dernière version, mais le diagnostic Cloud retourne `history_status=not_found`. Aucun journal d’exécution automatique, horodatage ni code de sortie de l’Install script rattaché à cette instance n’est exposé. Conclusion : **le déclenchement automatique reste non prouvé** ; la réussite du téléchargement dans la tâche courante n’est pas assimilée à une installation de démarrage.
+
+Godot `4.7.2` a été exécuté avec le pilote audio Dummy et `tools/ci/run_godot_checked.sh --reject 'ERROR:'` :
+
+- `godot --headless --audio-driver Dummy --path . --scene res://scenes/tests/playtest_gallery.tscn --quit-after 15` : démarrage de galerie réussi.
+- `godot --headless --audio-driver Dummy --path . --script res://tests/godot/test_technical_foundation_headless.gd` : `TECHNICAL_FOUNDATION_OK scripts=17 seeds=100`; les scripts compilés incluent la banque audio et le runtime SFX.
+- `visual_slice_examples_audit` et `visual_slice_review_schema_audit.py` : exemples et schéma de revue validés.
+- L’audit du runtime visuel et `capture_vertical_slice.py --check` échouent car le contrôleur d’animation et le script de capture référencés sont absents.
+- Les audits du runtime et des directeurs audio échouent, notamment parce que `audio_director.gd` et `narrative_audio_director.gd` sont absents.
+
+Ces échecs établissent des références de scripts manquantes dans les contrôles existants. Aucun script manquant n’a été inventé et aucune dépendance nouvelle n’a été ajoutée. Les journaux Codex sont conservés dans `local/reports/cloud-onboarding/qualification/ENV-CODEX-01-20261207/`. L’exécution headless vérifie le démarrage et la compilation selon ces scénarios ; elle ne qualifie ni l’image réellement affichée, ni la lisibilité et le rendu GPU, ni le son audible/le mix. Une recette sur écran et sortie audio avec retour humain reste nécessaire.
+
+La documentation Godot précise que `--headless` désactive le rendu et la gestion de fenêtre ; ce mode ne peut donc pas servir de preuve visuelle. La documentation OpenAI sur les environnements hébergés décrit les commandes de préparation exécutées avant le démarrage de l’agent, mais cette tâche n’expose toujours pas leur historique d’exécution. Références consultées le 7 décembre 2026 : [environnements hébergés OpenAI](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted), [ligne de commande Godot 4.6](https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html), [RenderingServer Godot](https://docs.godotengine.org/en/latest/classes/class_renderingserver.html).
+
+### État GitHub et clôture partielle
+
+La PR #698 est ouverte et non fusionnée. Sa branche est `docs/pilotage-consolidation-20261206`, tête vérifiée `ccbe4c60205a866d2756f143305b6bd207c8048d`. Dans le checkout Codex Cloud, la récupération de cette tête a échoué avec `CONNECT tunnel failed, response 403` ; le présent addendum est donc consigné directement sur la tête exacte via l’intégration GitHub, avec le SHA de blob courant, sans fusionner ni publier le jeu. Le wheelhouse et les journaux de qualification restent des artefacts locaux ignorés, distincts de ce commit documentaire.
+
+**Avancement du chantier ENV-CODEX-01 : 96 % estimés.** Wheelhouse 8/8 et contrôles headless représentatifs vérifiés ; preuve d’exécution automatique, correction/qualification des références audio-visuelles manquantes et recette graphique/audio/humaine restent ouvertes. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
