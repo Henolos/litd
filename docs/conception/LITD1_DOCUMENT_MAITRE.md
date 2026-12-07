@@ -6103,3 +6103,311 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 - Bibliothèque de création de jeu vidéo : [JEU-04, recette de localisation](../research/LITD1_JEU04_RECETTE_LOCALISATION.md). Huit cas proposés pour le HUD, la carte et le journal ; vérification documentaire des points d'entrée et des sources Godot, aucun essai exécuté. Aucun choix de langues, de format de traduction, de police ni de règle. [JEU-03, économie de l’expédition](../research/LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas documentaires, aucune simulation exécutée. Les deux approfondissements sont hors index des 19 bibliothèques.
 
 - Bibliothèque de création de jeu vidéo : [JEU-08, production répétable](../research/LITD1_JEU08_PRODUCTION_REPETABLE.md). Cinq épreuves proposées, du remplacement de contenu à la boucle complète. Le témoin réduit de rendu et de lisibilité ne remplace pas le gate PC. Aucun temps mesuré, test, nouveau laboratoire ni règle.
+
+
+## Pilotage — feuille de route de consolidation approuvée le 6 décembre 2026
+
+Décision utilisateur : « enregistre ça et commençons, sachant qu’il y à des pr nécessitant codex, nous nous occuperons des pr qui ne nécessitent pas codex ». Complément de pilotage à V2.3, sans remplacement des règles de conception ni des critères de validation existants.
+
+Ordre directeur : 1. Assainir GitHub et réconcilier les acquis ; 2. Consolider les règles fondamentales ; 3. Finaliser le socle technique ; 4. Obtenir une boucle jouable complète ; 5. Qualifier la production artistique ; 6. Assembler la tranche verticale ; 7. Tester et équilibrer ; 8. Entrer en production ; 9. Atteindre l’alpha ; 10. Atteindre la bêta ; 11. Préparer la publication.
+
+Limiter les travaux simultanés à un chantier principal et deux complémentaires réellement indépendants. Les travaux nécessitant Codex restent réservés à celui-ci ; ChatGPT traite les travaux documentaires et contrôles accessibles sans modifier les branches techniques concurrentes. Les affectations ci-dessous sont une proposition opérationnelle fondée sur les descriptions des PR, à confirmer selon les travaux réellement actifs.
+
+- Priorité documentaire : #697, successeur de #694, #681 et #667. Préserver les sources jusqu’à démonstration de la reprise des acquis et satisfaction des réserves et protections. #673 ensuite, après contrôle des dépendances et conflits.
+- Technique/Codex : #685 SQLite, #690 rig, #692 Hollowbrook pour les essais, #672 combat, #678 laboratoire de sauvegarde. Réconcilier #616 avec #672 et #639/#669 avec #685 avant toute clôture ou fusion ; ne pas supposer que ces PR sont intégralement remplacées.
+- Critère du premier jalon : une base de référence cohérente, PR redondantes traitées sans perte, décisions et preuves traçables. Pas de nouvelle fonctionnalité non nécessaire au jalon. Les travaux indépendants autorisés continuent.
+- Avant tout prochain choix lié à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées. Aucun nouveau choix de moteur, règle de jeu, fusion ou validation technique n’est autorisé par cette seule décision.
+
+## ENV-CODEX-01 — Configuration et qualification initiale (6 décembre 2026)
+
+**Statut : 🟠 EN COURS / BLOQUÉ.** La configuration privée LITD-DEV et plusieurs contrôles headless sont observés, mais la dépendance complète des laboratoires et la reproductibilité sur un nouveau runtime ne sont pas encore qualifiées. Cette entrée est un suivi d’environnement ; elle ne valide aucune règle de jeu, aucun rendu ni aucune intégration gameplay.
+
+### Paramètres et décisions d’environnement
+
+- L’environnement Codex Cloud **LITD-DEV** est réservé à « Only me », associé à Henolos/litd sur main. Modèle observé pour ENV-CODEX-01 : **GPT-6.2 Sol Light**, adapté aux contrôles de routine ; augmenter l’effort pour les problèmes transversaux ou les décisions d’architecture/sécurité seulement si nécessaire.
+- Versions observées dans le runtime : Python **3.12.14**, Godot **4.7.2.stable.official.ed1daf0bf**, Git **2.56.1**, SQLite **3.53.1** via sqlite3 de Python. La CLI sqlite3 n’est pas présente.
+- La configuration conserve Internet général, domaines prédéfinis du gestionnaire de paquets, SSH et aperçus HTTP désactivés ; aucun secret ni variable d’environnement n’est configuré. Après accord explicite de l’utilisateur, l’allowlist contient uniquement pypi.org et files.pythonhosted.org pour les paquets épinglés. Configuration toujours privée.
+- Les instructions permanentes rappellent V2.3, la recherche préalable aux choix importants, le principe de moindre privilège, la préservation des artefacts, les validations distinctes, le modèle le moins coûteux suffisant et les limites des tests headless.
+- Le script vérifié dans le panneau inclut les chemins XDG sous local/reports/cloud-onboarding, vérifie les versions Python/Godot/SQLite, valide les fixtures existantes sans les écraser si elles sont invalides et épingle les 12 dépendances de développement. Un changement en cours ajoute PIP_CACHE_DIR sous le cache XDG, retire --no-cache-dir et installe gameplay_lab/requirements.lock avec --require-hashes. La publication de cette révision était encore affichée « Publishing… » lors de la rédaction ; ne pas la considérer publiée ni exécutée avant vérification ultérieure.
+
+### Preuves d’exécution dans Codex Cloud
+
+Les opérations ci-dessous ont été exécutées dans les tâches Codex Cloud identifiées par ENV-CODEX-01, et non dans Work. Le checkout observé était /workspace/litd, commit b89a5f13920e54144293ccd21a029dd7ef2d84dd, branche work. Le statut Git et les diffs suivis sont restés inchangés ; les 201 fichiers non suivis préexistants, dont les métadonnées Godot et deux fixtures JSON, ont été préservés.
+
+- Après la première révision publiée : pip check code 0 ; test ciblé d’équipement 1/1 ; audit de reconstruction et validateur de projet : succès ; test headless de fondation technique (17 scripts, 100 seeds déterministes) : succès ; catalogue NPC : 5 portraits et 2 feuilles contrôlés ; 456 empreintes JSON comparées sans changement.
+- Une exécution manuelle du script alors publié a retourné 0, mais elle s’est déroulée dans un runtime déjà équipé et l’ancienne révision du script désactivait le cache pip : ce n’est pas une preuve d’installation fraîche. La tentative de démarrage suivante a confirmé l’identifiant de configuration source identique à la dernière révision publiée, mais le runtime n’exposait aucun journal d’installation/startup. Le contrôle manuel godot --version avec les chemins XDG a ensuite retourné exactement 4.7.2.stable.official.ed1daf0bf, code 0, zéro avertissement Fontconfig ; HEAD, statut et diffs sont restés identiques.
+- Le contrôle en lecture du lock gameplay_lab/requirements.lock a trouvé six versions sur huit présentes. numpy==2.5.5 et scipy==1.18.1 étaient absents ; aucun artefact local compatible n’a été trouvé dans les caches accessibles. pip check réussissait pour l’environnement installé, mais ne couvre pas ces deux absences.
+- Preuves historiques distinctes d’une exécution antérieure dans Codex Cloud au même commit : python -m pytest -q --tb=short --junitxml=local/reports/cloud-onboarding/pytest.xml (1 581 réussis, code 0) ; validations ARCH-12 (80 règles, 70 scénarios ; puis 70/70 lignes de spécification, code 0) ; audit RECONSTRUCTION_ALL_AUDIT_OK ; CI stricte Godot (7 étapes, GODOT_CI_STRICT_OK, code 0) ; hub headless ; prototype carte (19 assertions) ; génération native (100/100 références). Ces résultats historiques ne sont pas une ré-exécution après la dernière modification du script.
+
+### Limites, clôture et suite
+
+- L’import Godot a déjà réussi dans l’exécution historique et le contrôle de démarrage XDG a réussi dans la tâche actuelle. La ré-exécution de run_ci.sh n’a pas été faite dans ce cycle, car le runner supprime ses journaux/répertoires temporaires ; aucun artefact suivi n’a été supprimé.
+- Le mode headless vérifie l’import et le fonctionnement technique selon ses scénarios, mais ne valide ni le rendu visuel observé, ni la sortie sonore audible, ni les performances GPU, ni l’ergonomie auprès d’un joueur. Les projets de capture graphique/Godot MCP repérés n’ont pas été installés : ils ajoutent des dépendances ou surfaces d’exécution non qualifiées.
+- Critères restants : confirmer la publication de la révision du script et de l’allowlist ; lancer un nouveau runtime Codex LITD-DEV ; vérifier l’installation hashée des huit entrées et pip check ; exécuter des tests représentatifs du laboratoire gameplay ; comparer Git/fixtures avant-après ; effectuer ensuite une recette visuelle/audio humaine si les décisions artistiques doivent être qualifiées. Aucun merge, publication de build, dépense ou suppression n’est autorisé par cette entrée.
+- Recherche préalable pour les prochaines décisions : [documentation Codex Cloud sur les environnements et l’accès réseau](https://learn.chatgpt.com/docs/environments/cloud-environments#connect-to-services), [documentation officielle Godot sur la ligne de commande et le headless](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html). Les limites observées dans ce rapport sont des constats du runtime LITD-DEV, non des garanties générales de service.
+
+**Avancement du chantier ENV-CODEX-01 : environ 75 % (estimation ; lock manquant et publication/startup fraîche non confirmés). Avancement global LITD 1 : À évaluer.**
+
+
+## ENV-CODEX-01 — addendum de qualification après exécution du script (6 décembre 2026)
+
+**État actualisé : 🟡 À CONSOLIDER — 90 % estimés.** L’installation exacte et les contrôles de cette campagne sont désormais prouvés dans Codex Cloud. La preuve d’exécution automatique au démarrage d’un environnement vierge n’est pas disponible ; la qualification ne prétend donc pas démontrer une restauration fraîche ni un hook de démarrage. Avancement global LITD 1 : **À évaluer**.
+
+### Configuration relue dans Work et identifiants exposés par Codex
+
+- Dans les paramètres ChatGPT > Codex Cloud, l’environnement **LITD-DEV** est privé (« Only me ») et lié à Henolos/litd, branche main. Le fil Codex courant affichait GPT-6.2 Sol Light ; la sélection de l’emplacement et du modèle n’est pas attestée par l’API de l’exécuteur lui-même.
+- Configuration source : suffixe `cecfg_51edea736e60819191adc109d27b1113`. Version source et dernière publiée : suffixe `cecfgver_6b15b543f5248191b2fab9c1c376dd34`, identiques dans le statut du runtime.
+- Accès Internet public général, domaines prédéfinis du gestionnaire de paquets, SSH et aperçus HTTP : désactivés. Allowlist autorisée et vérifiée : `pypi.org`, `files.pythonhosted.org`. Aucun secret ni variable d’environnement ajouté.
+- Le texte exact de l’Install script a été relu dans l’éditeur LITD-DEV ; il fixe Python 3.12, Godot 4.7.2 et SQLite 3.53.1, configure XDG et `PIP_CACHE_DIR`, épingle les 12 distributions de base, installe `gameplay_lab/requirements.lock` avec `--require-hashes`, contrôle les fixtures JSON avant usage et refuse leur écrasement si elles sont invalides. Le script est conservé dans les paramètres Codex, pas ajouté au dépôt.
+- Aucun serveur MCP, plugin Godot ni compétence tierce n’a été ajouté au dépôt ou à l’environnement : les contrôles headless existants couvrent les besoins fonctionnels vérifiables ici ; un outil de capture graphique/audio élargirait les dépendances et la surface d’accès sans qualification préalable.
+
+### Exécution exacte de l’installation
+
+À défaut d’un journal de démarrage vérifiable, le texte du script publié a été copié depuis le panneau LITD-DEV et exécuté **une seule fois manuellement** dans `/workspace/litd`, runtime Codex courant. Code de sortie **0**, stderr vide. Ce résultat valide son exécution manuelle, pas son démarrage automatique.
+
+- Rapport et journaux : `local/reports/cloud-onboarding/ENV-CODEX-01-v2/RAPPORT.md` et `local/reports/cloud-onboarding/ENV-CODEX-01-v2/manual-install-20261206T193224Z-UT8pem/` (`install-script.sh`, stdout/stderr/code, `versions.log`, contrôles avant/après).
+- Python 3.12.14 ; Git 2.56.1 ; Godot 4.7.2.stable.official.ed1daf0bf ; SQLite embarqué 3.53.1 ; exécutable CLI `sqlite3` absent.
+- Base (12) : pytest 8.4.2 ; PyYAML 6.0.4 ; jsonschema 4.26.0 ; iniconfig 2.3.1 ; packaging 26.4 ; pluggy 1.7.0 ; Pygments 2.21.0 ; attrs 26.1.0 ; jsonschema-specifications 2025.9.1 ; referencing 0.37.0 ; rpds-py 2026.9.1 ; typing-extensions 4.16.0.
+- Lock labo (8) : attrs 26.1.0 ; jsonschema 4.26.0 ; jsonschema-specifications 2025.9.1 ; NumPy 2.5.5 ; referencing 0.37.0 ; rpds-py 2026.9.1 ; SciPy 1.18.1 ; typing-extensions 4.16.0. Les imports NumPy/SciPy réussissent après installation. `pip check` : code 0. Cache pip actif, `/workspace/litd/local/reports/cloud-onboarding/cache/pip`, 51 839 054 octets.
+- Les wheels NumPy et SciPy ont été validées contre les hashes du lock : NumPy `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` ; SciPy `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218`.
+
+### Qualification réellement exécutée dans Codex Cloud
+
+Dans le runtime Codex `/workspace/litd`, commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, branche `work` :
+
+- Suite pytest complète : 1 581 réussites ; JUnit XML vérifié.
+- Validateurs ARCH-12 : 80 règles et 70 identifiants de scénarios ; validateur de spécification : 70 lignes de scénarios et 70 lignes de traçabilité ; audit de reconstruction `RECONSTRUCTION_ALL_AUDIT_OK`.
+- Import Godot strict : réussite. Fondations techniques : 17 scripts et 100 graines déterministes ; contrôles carte réussis ; génération monde : 100/100 références concordantes. Huit tests existants représentatifs de `gameplay_lab` réussis. Ces commandes et sorties sont archivées dans `local/reports/cloud-onboarding/ENV-CODEX-01-v2/`.
+- L’état avant/après est concordant : HEAD inchangé, `git diff` et diff indexés vides, mêmes 201 chemins non suivis, aucune modification suivie. Fixtures inchangées : `generated_map_playtest.json` SHA-256 `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `world_native_reference.json` SHA-256 `cf71d3ccecb08f48b2728ba51d83cfea472af1c8123cd2fe71ea130864b0b84a`. La comparaison finale corrigée exclut les manifestes de preuve créés pendant leur collecte.
+
+### Limites et clôture
+
+Le mode headless vérifie l’import et les scénarios automatisés ; il ne démontre ni l’image effectivement rendue, ni les performances GPU, ni l’audio audible, ni l’ergonomie joueur ou les exports de plateforme. Ces validations demandent un poste graphique/audio et une recette humaine. Le nouvel environnement n’exposait pas de journal d’installation au démarrage ; malgré la réussite manuelle exacte, la restauration fraîche et le hook d’installation automatique restent à vérifier lors d’un runtime neuf, s’il est possible d’obtenir une preuve d’exécution. Aucune règle du jeu, dépendance de dépôt, fixture ou source suivie n’a été modifiée. Aucune fusion n’a été effectuée.
+
+**Modèle d’usage :** GPT-6.2 Sol Light pour maintenance, exécution de tests et vérifications courantes ; Medium pour diagnostic transversal ou synthèse de preuves ; modèle/effort supérieur uniquement si une décision d’architecture ou de sécurité l’exige. Choisir à chaque mission le niveau le moins coûteux suffisant.
+
+
+### Contrôle ultérieur d’une nouvelle instance Codex — démarrage automatique non prouvé (6 décembre 2026)
+
+Un nouveau chat sélectionné sur LITD-DEV / GPT-6.2 Sol Light a lancé une nouvelle instance Cloud en lecture seule. Le contrôle n’a exécuté ni script, ni installation, ni test, et n’a créé aucun fichier. Il ne faut pas confondre cette instance avec un clone vierge : elle conserve les anciens journaux, le même HEAD et les 201 fichiers non suivis.
+
+- Instance : `ccarenv_b64_Y2NhcmVudl9iNGExNDdjNWUwYjg4MTkxOTU1ZWIxOTMwZTU3MDk0OA`. Configuration source complète : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfg_51edea736e60819191adc109d27b1113`. Version source et dernière publiée : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b15b543f5248191b2fab9c1c376dd34`, observée identique.
+- Le diagnostic Cloud retourne `history_status=not_found`. Les fichiers `local/reports/cloud-onboarding/install.log` et `install-repeat.log` datés de 18:09/18:10 UTC précèdent les métadonnées de cette instance (19:40 UTC), n’en portent pas l’ID et ne prouvent aucun déclenchement automatique. Conclusion : **automatisation non prouvée**.
+- Au démarrage, le venv contient les 12 versions de base, mais seulement 6/8 versions attendues du lock labo. NumPy 2.5.5 et SciPy 1.18.1 manquent et leurs imports échouent dans `.venv`. Le Python du PATH fournit NumPy 2.3.5, SciPy 1.17.0 et rpds-py 2026.6.3, donc ne correspond pas davantage aux huit versions verrouillées.
+- `PIP_CACHE_DIR` et `XDG_CACHE_HOME` sont indéfinies dans le shell ; pip indique son cache désactivé. `/home/agent/.cache` fait 32 Kio ; le cache local préexistant `local/reports/cloud-onboarding/cache` fait 4,3 Mio et contient notamment des caches Godot/Fontconfig.
+- HEAD reste `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, branche `work`, diff suivi et index vide, 201 chemins non suivis inchangés. Les fixtures existantes concordent : `generated_map_playtest.json` 17 878 octets, SHA-256 `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `world_native_reference.json` 465 469 octets, SHA-256 `cf71d3ccecb08f48b2728ba51d83cfea472af1c8123cd2fe71ea130864b0b84a`.
+- Aucun changement de réglage n’est nécessaire pour le moment : le panneau confirme que la version publiée contient bien l’installation hashée et les chemins de cache. La preuve manquante est un événement d’installation au démarrage, horodaté et rattaché à l’ID de cette instance ainsi qu’à la version de configuration. L’état du chantier est donc **🟣 EN ATTENTE** de cette preuve ; la réussite manuelle du script dans l’instance précédente reste établie séparément.
+
+
+## ENV-CODEX-01 — addendum après publication et contrôle d’une nouvelle instance (6 décembre 2026)
+
+**État : 🟡 À CONSOLIDER — installation, héritage du venv et chemins de cache confirmés ; déclenchement automatique de l’installation non prouvé.** Cette mise à jour complète les constats historiques ci-dessus sans les réécrire. L’ancienne instance où les variables XDG/PIP étaient absentes est conservée comme preuve chronologique ; la correction et sa vérification sont consignées ci-dessous.
+
+### Installation et contrôles dans l’espace de préparation Codex
+
+Dans Work, sélection GPT-6.2 Sol Light, le script exact configuré dans le brouillon LITD-DEV a été exécuté une fois dans son espace de préparation. Résultat : code 0 en 18,729 s. La copie de script utilisée a SHA-256 44d7a20b6028c334e3a17ff3f4069094abd2d2c08e9a0ce8464a7c66427ca76e. Un premier lanceur s’est arrêté avant d’appeler le script, car /usr/bin/time était absent ; le script lui-même a ensuite été exécuté une seule fois, chronométré avec time intégré à Bash. Le SHA-256 et la sortie montrent que NumPy 2.5.5 et SciPy 1.18.1 ont été téléchargés et installés sous --require-hashes ; les six autres distributions du lock étaient déjà présentes à la bonne version. La vérification de versions a couvert les huit distributions ; la validation de hash de cette exécution couvre les wheels NumPy et SciPy téléchargées, sans prétendre avoir re-téléchargé ou recalculé les hashes des six distributions déjà présentes.
+
+- Runtime de préparation : identifiant ccarenv_b64_Y2NhcmVudl9iZTNhMjJmYmZhMjQ4MTkxYTRjMzFiNDBhYmE0ZmRmMg ; dépôt /workspace/litd, branche work, HEAD b89a5f13920e54144293ccd21a029dd7ef2d84dd, identique à origin/main. Le statut Codex a exposé le brouillon LITD-DEV, révision 1, version source se terminant par cecfgver_6b15b543f5248191b2fab9c1c376dd34. Le runtime n’exposait pas le profil de modèle effectif ; GPT-6.2 Sol Light était le choix visible de l’interface.
+- Contrôles dans Codex : Python 3.12.14 ; Godot 4.7.2.stable.official.ed1daf0bf ; Git 2.56.1 ; SQLite 3.53.1 via Python. CLI sqlite3 absente. Les 12 dépendances de base et huit entrées de gameplay_lab/requirements.lock correspondent à leurs versions verrouillées ; NumPy 2.5.5 et SciPy 1.18.1 s’importent ; pip check : “No broken requirements found.”
+- Cache pendant l’installation : /workspace/litd/local/reports/cloud-onboarding/cache, config et data sous le même répertoire ; PIP_CACHE_DIR sous cache/pip. Cache pip observé à 51,8 Mo. Le venv est passé d’environ 34 732 à 244 092 Kio.
+- Import Godot strict --headless --path . --import --quit : accepté par le wrapper avec rejet de ERROR:. Le hub headless a démarré ; les tests carte et monde ont émis MAP_PLAYTEST_OK et WORLD_NATIVE_OK 100/100. Les tests Python ciblés de carte, génération, stockage monde et audit de reconstruction ont totalisé 29 réussites. Le premier lancement pytest a échoué à la collecte sur trois imports locaux ; la relance a ajouté tools/qa/map_generator_01 au PYTHONPATH du processus uniquement et a réussi. Le statut git et les empreintes des 3 542 chemins suivis sont restés identiques ; les deux fixtures JSON avaient les mêmes SHA-256 avant et après. L’import n’a modifié que la taille du cache ignoré .godot (189 408 à 189 412 Kio). Aucun code du jeu, lock ou fixture suivie n’a été changé.
+- Journaux et relevés sont conservés dans le workspace de préparation sous local/reports/cloud-onboarding/ENV-CODEX-01.vyTNhH/ (notamment install.configured.sh, install.log, final-check.log, import.log, hub.log, map.log, pytest-retry.log, relevés Git et empreintes avant/après). Le premier lanceur incomplet est également conservé dans launcher-first.log/status. Aucun merge ni publication de jeu n’a été fait.
+
+### Première vérification en tâche Cloud neuve
+
+Après publication privée du snapshot préparé, un nouveau chat Codex Cloud a démarré l’instance ccarenv_b64_Y2NhcmVudl85Yjc4MmMxZjM4NTg4MTkxODg5NTZiODJkNjMxYmVlNQ, sur la version publiée cecfgver_6b15c023be408191afadc4d4db64df48. Le statut expose history_status=not_found, legacy_snapshot_available=false et records=[] ; par conséquent, l’existence des paquets à l’entrée de la tâche est démontrée, mais l’outil ne permet pas de décider si le script a été lancé automatiquement ou si les paquets proviennent directement du snapshot préparé.
+
+- Dans cette tâche, .venv contenait déjà les huit versions exactes de gameplay_lab/requirements.lock ; NumPy et SciPy s’importaient ; pip check code 0. Le contrôle a été en lecture seule et n’a rien réinstallé.
+- Cette première tâche a révélé que XDG_CACHE_HOME, XDG_CONFIG_HOME, XDG_DATA_HOME et PIP_CACHE_DIR étaient absentes du shell de tâche. La commande pip cache dir a échoué parce que le cache système sous /home/agent n’était pas accessible en écriture ; Godot a aussi imprimé des erreurs Fontconfig signalant l’absence de cache inscriptible. Ce constat est distinct de la présence du cache dans l’environnement de préparation.
+
+### Correction durable des chemins de cache et validation après republication
+
+Dans Work, le panneau Manage environment variables de LITD-DEV a été complété avec ces valeurs, sans modifier la allowlist, la confidentialité, l’accès réseau, les permissions SSH, le script d’installation, les instructions ou les dépendances :
+
+- XDG_CACHE_HOME=/workspace/litd/local/reports/cloud-onboarding/cache
+- XDG_CONFIG_HOME=/workspace/litd/local/reports/cloud-onboarding/config
+- XDG_DATA_HOME=/workspace/litd/local/reports/cloud-onboarding/data
+- PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip
+
+L’environnement est toujours privé (“Only me”), avec Internet public général, domaines prédéfinis du gestionnaire de paquets, SSH et aperçus HTTP désactivés ; seuls pypi.org et files.pythonhosted.org restent autorisés. La nouvelle version a été enregistrée et publiée dans Codex.
+
+Une seconde tâche LITD-DEV fraîche, contrôlée en lecture seule, a exposé l’instance ccarenv_b64_Y2NhcmVudl80ZDA5MWVkNzE4ZTg4MTkxODExZGE1M2VjNGM0M2U4MQ et la version de configuration actuellement publiée d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b15c18e11a48191a4ab1ac6621e2fe9. Résultats :
+
+- Les quatre variables ci-dessus sont effectivement définies dans le shell de tâche ; leurs quatre chemins existent, sont en mode 0700 et autorisent écriture/traversée selon os.access, sans création de fichier. pip cache dir renvoie exactement /workspace/litd/local/reports/cloud-onboarding/cache/pip.
+- .venv est présent ; huit versions sur huit du lock concordent : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, numpy 2.5.5, referencing 0.37.0, rpds-py 2026.9.1, scipy 1.18.1, typing-extensions 4.16.0. pip check : code 0, “No broken requirements found.”
+- Cette tâche n’a exécuté aucune installation, aucun test modifiant l’état et aucune écriture dans le dépôt. La présence des huit paquets est donc validée à l’entrée de la tâche issue du snapshot ; elle ne permet toujours pas d’affirmer que l’installation automatique a été exécutée à chaque démarrage. Aucun journal d’installation rattaché à cette instance n’est exposé par le diagnostic Cloud.
+
+### Qualification et réserves actualisées
+
+Les contrôles réellement observés combinent : installation hashée manuelle dans l’espace de préparation ; huit paquets présents et cohérents dans une tâche neuve après publication ; chemins de cache XDG/PIP maintenant hérités dans une tâche lancée après la version corrigée ; import Godot strict, hub headless, scénarios carte/monde et 29 tests Python ciblés. Les anciennes preuves préexistantes de 1 581 tests et de CI complète restent historiques et ne sont pas présentées comme réexécutées lors de cette campagne. La CI complète n’a pas été relancée ici.
+
+Les contrôles headless ne valident pas le rendu graphique visible, les performances GPU, l’audio audible, l’ergonomie humaine ou les exports de plateforme. Le cache Fontconfig ne fait pas l’objet d’un nouveau test Godot après l’ajout des variables persistantes ; le warning vu dans la première tâche constitue donc un problème d’environnement observé, pas une correction graphique prouvée. Le lancement automatique du script d’installation au démarrage reste indéterminé faute de journal/événement attribuable.
+
+**Avancement du chantier ENV-CODEX-01 : 95 % estimés.** Les contrôles d’installation, de versions, de cohérence et de cache sur tâche neuve sont terminés ; la provenance automatique de l’installation au démarrage et les vérifications graphiques/audio/humaines restent à qualifier. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+## ENV-CODEX-01 — vérification dans une nouvelle tâche Codex Cloud liée au dépôt (7 décembre 2026)
+
+**Statut : 🟡 À CONSOLIDER.** Une nouvelle tâche a été créée depuis l’interface Codex avec le dépôt `Henolos/litd`, l’emplacement **LITD-DEV** et le modèle affiché **GPT-6.2 Sol Light** (raisonnement Light). Le contrôle est resté en lecture seule : aucun Install script n’a été relancé, aucune réinstallation, aucun test et aucune écriture dans le dépôt.
+
+### Instance, configuration et dépôt
+
+- Instance Codex Cloud : `ccarenv_b64_Y2NhcmVudl8zY2E4M2RmOGRjOTg4MTkxYjRjNDdhODM4NmVhNmFkMg`.
+- Configuration source : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfg_51edea736e60819191adc109d27b1113`.
+- Version utilisée et dernière version publiée, identiques : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b15c18e11a48191a4ab1ac6621e2fe9`.
+- Checkout observé : `/workspace/litd`, branche `work`, HEAD `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, identique à la référence locale `origin/main`. Aucun changement suivi ; `git diff` et `git diff --cached` vides, code 0. Deux fichiers non suivis sont les fixtures existantes. L’empreinte de `.git/index` concorde avant/après : `616a2d347ad55ad35543958a5defbff413e590b20d19bab0c277e72984b13776`.
+
+### Versions et dépendances observées
+
+- Interpréteur : `/workspace/litd/.venv/bin/python`, Python 3.12.14. Git 2.56.1, Godot et Blender présents dans le `PATH`. Ce contrôle n’a pas consigné de version exacte de Godot ni de SQLite ; les versions exactes constatées dans l’exécution de préparation précédente restent Python 3.12.14, Git 2.56.1, Godot 4.7.2.stable.official.ed1daf0bf et SQLite 3.53.1 via Python.
+- Huit versions sur huit de `gameplay_lab/requirements.lock` vérifiées dans le venv : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, numpy 2.5.5, referencing 0.37.0, rpds-py 2026.9.1, scipy 1.18.1 et typing-extensions 4.16.0. Les imports NumPy/SciPy réussissent aux versions 2.5.5/1.18.1. `pip check` : code 0, « No broken requirements found. »
+- Le rapport de cette tâche a confirmé les métadonnées de pytest 8.4.2, PyYAML 6.0.4 et jsonschema 4.26.0. Il ne détaille pas les douze paquets de base complets ; ne pas étendre cette preuve à ceux qui ne sont pas explicitement listés.
+- Variables persistantes observées : `XDG_CACHE_HOME=/workspace/litd/local/reports/cloud-onboarding/cache`, `XDG_CONFIG_HOME=/workspace/litd/local/reports/cloud-onboarding/config`, `XDG_DATA_HOME=/workspace/litd/local/reports/cloud-onboarding/data`, `PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip`. Les répertoires sont présents. `pip cache dir` retourne le chemin `PIP_CACHE_DIR`, code 0. La politique réseau est active et limitée aux domaines PyPI autorisés.
+- SHA-256 recalculés des fixtures : `data/prototypes/generated_map_playtest.json` = `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `data/prototypes/world_native_reference.json` = `cf71d3ccecb08f48b2728ba51b83cfea472af1c8123cd2fe71ea130864b0b84a`. Les deux correspondent aux relevés historiques ; elles restent non suivies et absentes de l’index.
+
+### Preuve de démarrage et clôture
+
+La tâche démontre que le venv complet est présent dans une nouvelle tâche Codex Cloud issue de la dernière configuration publiée. **Elle ne démontre pas à elle seule que l’Install script a été déclenché automatiquement au démarrage.** Le diagnostic Cloud retourne `history_status=not_found`, sans enregistrement ; aucun journal de démarrage, horodatage d’exécution du script ni code de sortie associé à cette instance n’est exposé. Les journaux d’installation antérieurs du 6 décembre ne portent pas l’identifiant de cette instance et ne suffisent pas à établir ce déclenchement. Conclusion explicite : **installation automatique au démarrage non prouvée**, bien que le venv et ses huit dépendances soient présents et cohérents.
+
+Cette tâche n’a exécuté ni test Godot/Python, ni import de projet, ni recette graphique, audio, GPU ou humaine. Les résultats d’essais antérieurs restent séparés et ne sont pas présentés comme réexécutés. Aucune régression n’a été observée dans l’état Git ou les empreintes des fixtures.
+
+**Avancement ENV-CODEX-01 : 97 % estimés** (tâche Cloud réellement liée au dépôt et lock complet vérifiés ; preuve d’événement d’installation automatique et qualification graphique/audio/humaine non obtenues). **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+### Inventaire hors ligne des wheels (7 décembre 2026)
+
+Contrôle effectué en lecture seule dans la tâche Codex Cloud LITD-DEV ci-dessus, checkout `/workspace/litd`, avec Python 3.12.14. Aucun téléchargement, aucune installation, aucune extraction/reconstruction d’archive ni modification de fichier. Aucun fichier `.whl` nommé n’a été trouvé dans le dépôt. Le cache pip contient néanmoins deux corps HTTP dont les index PyPI déjà en cache permettent de retrouver les noms de wheels ; les SHA-256 ont été recalculés et correspondent aux hashes du lock.
+
+| Distribution verrouillée | Wheel identifiée | Tags | SHA-256 | Chemin local actuel dans le cache |
+|---|---|---|---|---|
+| numpy 2.5.5 | `numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `cp312-cp312-manylinux_2_27_x86_64`, `cp312-cp312-manylinux_2_28_x86_64` | `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` | `/workspace/litd/local/reports/cloud-onboarding/cache/pip/http-v2/3/b/a/1/b/3ba1bc4d2c549e2261a6284f2c63461ec4309c4dd263095f6824e60a.body` |
+| scipy 1.18.1 | `scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `cp312-cp312-manylinux_2_27_x86_64`, `cp312-cp312-manylinux_2_28_x86_64` | `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218` | `/workspace/litd/local/reports/cloud-onboarding/cache/pip/http-v2/a/b/9/b/d/ab9bd6f23d39e2581d343a13e3a5c48e8a1b1f1019e959bee33c42b4.body` |
+
+Aucune wheel locale identifiable pour les six distributions restantes : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, referencing 0.37.0, rpds-py 2026.9.1 et typing-extensions 4.16.0. Pour chacune, chemin, tags et empreinte d’archive sont donc indisponibles. **Le lot hors ligne complet n’est pas constitué ; ne pas lancer de qualification d’installation hors ligne avant d’avoir récupéré et vérifié ces six roues.**
+
+Caches recensés : `PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip` : 8 fichiers, 51 945 472 octets ; `/home/agent/.cache/pip` absent ; `/workspace/litd/local/reports/cloud-onboarding/cache` : 39 fichiers, 56 393 728 octets, comprenant le cache pip ; `.pytest_cache` : 4 fichiers, 184 320 octets ; 243 répertoires `__pycache__` : 2 784 fichiers, 63 262 720 octets. Total sans double comptage du cache pip inclus dans le cache XDG : 2 827 fichiers, 119 840 768 octets (114,29 Mio).
+
+
+
+## ENV-CODEX-01 — wheelhouse complet et qualification Godot ciblée (7 décembre 2026)
+
+**Statut : 🟡 À CONSOLIDER.** Le lot hors ligne est maintenant complet et vérifié pour Linux x86_64 / CPython 3.12. Cette correction répond au constat précédent de six roues manquantes. La preuve du déclenchement automatique de l’Install script et la recette graphique, audio et humaine restent à obtenir.
+
+### Wheelhouse vérifié dans Codex Cloud
+
+Dans la tâche Codex Cloud LITD-DEV, checkout `/workspace/litd`, commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, les huit wheels de `gameplay_lab/requirements.lock` ont été téléchargées dans `local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207/`, répertoire ignoré par Git. La commande a retourné 0. Elle n’a installé aucun paquet et n’a modifié ni le lock, ni les permissions, ni la politique réseau :
+
+```bash
+.venv/bin/python -I -B -m pip --disable-pip-version-check download \
+  --no-cache-dir --index-url https://pypi.org/simple \
+  --require-hashes --only-binary=:all: --no-deps \
+  --dest local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207 \
+  -r gameplay_lab/requirements.lock
+```
+
+Le contenu total est de 51 685 011 octets. Un contrôle indépendant a compté exactement huit fichiers, comparé chaque SHA-256 au verrou, puis vérifié versions, noms de distribution et tags avec les métadonnées internes. Chaque wheel accepte au moins un tag de l’interpréteur de cette tâche.
+
+| Wheel | SHA-256 |
+|---|---|
+| `attrs-26.1.0-py3-none-any.whl` | `c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309` |
+| `jsonschema-4.26.0-py3-none-any.whl` | `d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce` |
+| `jsonschema_specifications-2025.9.1-py3-none-any.whl` | `98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe` |
+| `numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` |
+| `referencing-0.37.0-py3-none-any.whl` | `381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231` |
+| `rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl` | `addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab` |
+| `scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218` |
+| `typing_extensions-4.16.0-py3-none-any.whl` | `481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8` |
+
+### Démarrage automatique et qualification graphique/audio
+
+Le statut de l’instance indique `running` et la configuration publiée est la dernière version, mais le diagnostic Cloud retourne `history_status=not_found`. Aucun journal d’exécution automatique, horodatage ni code de sortie de l’Install script rattaché à cette instance n’est exposé. Conclusion : **le déclenchement automatique reste non prouvé** ; la réussite du téléchargement dans la tâche courante n’est pas assimilée à une installation de démarrage.
+
+Godot `4.7.2` a été exécuté avec le pilote audio Dummy et `tools/ci/run_godot_checked.sh --reject 'ERROR:'` :
+
+- `godot --headless --audio-driver Dummy --path . --scene res://scenes/tests/playtest_gallery.tscn --quit-after 15` : démarrage de galerie réussi.
+- `godot --headless --audio-driver Dummy --path . --script res://tests/godot/test_technical_foundation_headless.gd` : `TECHNICAL_FOUNDATION_OK scripts=17 seeds=100`; les scripts compilés incluent la banque audio et le runtime SFX.
+- `visual_slice_examples_audit` et `visual_slice_review_schema_audit.py` : exemples et schéma de revue validés.
+- L’audit du runtime visuel et `capture_vertical_slice.py --check` échouent car le contrôleur d’animation et le script de capture référencés sont absents.
+- Les audits du runtime et des directeurs audio échouent, notamment parce que `audio_director.gd` et `narrative_audio_director.gd` sont absents.
+
+Ces échecs établissent des références de scripts manquantes dans les contrôles existants. Aucun script manquant n’a été inventé et aucune dépendance nouvelle n’a été ajoutée. Les journaux Codex sont conservés dans `local/reports/cloud-onboarding/qualification/ENV-CODEX-01-20261207/`. L’exécution headless vérifie le démarrage et la compilation selon ces scénarios ; elle ne qualifie ni l’image réellement affichée, ni la lisibilité et le rendu GPU, ni le son audible/le mix. Une recette sur écran et sortie audio avec retour humain reste nécessaire.
+
+La documentation Godot précise que `--headless` désactive le rendu et la gestion de fenêtre ; ce mode ne peut donc pas servir de preuve visuelle. La documentation OpenAI sur les environnements hébergés décrit les commandes de préparation exécutées avant le démarrage de l’agent, mais cette tâche n’expose toujours pas leur historique d’exécution. Références consultées le 7 décembre 2026 : [environnements hébergés OpenAI](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted), [ligne de commande Godot 4.6](https://docs.godotengine.org/en/4.6/tutorials/editor/command_line_tutorial.html), [RenderingServer Godot](https://docs.godotengine.org/en/latest/classes/class_renderingserver.html).
+
+### État GitHub et clôture partielle
+
+La PR #698 est ouverte et non fusionnée. Sa branche est `docs/pilotage-consolidation-20261206`, tête vérifiée `ccbe4c60205a866d2756f143305b6bd207c8048d`. Dans le checkout Codex Cloud, la récupération de cette tête a échoué avec `CONNECT tunnel failed, response 403` ; le présent addendum est donc consigné directement sur la tête exacte via l’intégration GitHub, avec le SHA de blob courant, sans fusionner ni publier le jeu. Le wheelhouse et les journaux de qualification restent des artefacts locaux ignorés, distincts de ce commit documentaire.
+
+**Avancement du chantier ENV-CODEX-01 : 96 % estimés.** Wheelhouse 8/8 et contrôles headless représentatifs vérifiés ; preuve d’exécution automatique, correction/qualification des références audio-visuelles manquantes et recette graphique/audio/humaine restent ouvertes. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+## ENV-CODEX-01 — installation hors ligne isolée (7 décembre 2026)
+
+**Résultat : 🟢 INSTALLATION HORS LIGNE QUALIFIÉE — 8/8.** Après avoir complété le wheelhouse, son fonctionnement a été testé dans la même tâche Codex Cloud LITD-DEV, sans changer l’environnement virtuel normal ni réactiver l’accès réseau.
+
+- Environnement temporaire créé sous `/tmp` et supprimé après l’essai. Installation faite exclusivement depuis `local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207/` et `gameplay_lab/requirements.lock`, avec `--no-index`, `--find-links`, `--no-cache-dir`, `--require-hashes` et `--only-binary=:all:`.
+- Un filtre seccomp a refusé la création de sockets IPv4/IPv6 par le processus pip (`EPERM`) sans modification de la politique réseau Cloud. Aucun téléchargement réseau n’était possible pendant l’installation.
+- Les huit versions correspondent exactement au lock. Pip 25.0.1 est l’unique outil d’amorçage du venv temporaire, et non une dépendance ajoutée au lock. `pip check` : code 0, aucune dépendance incohérente.
+- Les imports NumPy 2.5.5 et SciPy 1.18.1 réussissent dans le venv temporaire. Calcul déterministe : NumPy produit `[9.0, 8.0]` ; SciPy retrouve `[2.0, 3.0]` avec une tolérance de `10⁻¹²`.
+- Les relevés avant/après concordent pour HEAD et l’état Git, l’index, le fichier lock, les deux fixtures et les SHA-256 des huit wheels. Seul le venv temporaire créé pour le test a été supprimé ; le `.venv` existant reste intact.
+- Journaux et relevés complets : `local/reports/cloud-onboarding/qualification/ENV-CODEX-01-20261207/offline-install/run.YGsU9D/` (répertoire ignoré par Git).
+
+Cette preuve qualifie l’installation reproductible du lock depuis un wheelhouse sur cette plateforme. Elle ne prouve toujours pas le déclenchement automatique de l’Install script au démarrage : le diagnostic de l’instance renvoie `history_status=not_found` et aucun journal d’installation lié à l’instance n’est exposé. La qualification graphique/audio humaine reste également distincte des contrôles headless décrits dans l’addendum précédent.
+
+**Avancement du chantier ENV-CODEX-01 : 97 % estimés.** Wheelhouse et installation hors ligne 8/8 validés ; déclenchement automatique, réparation/qualification des références de scripts audio-visuels manquantes et recette visuelle, sonore et humaine restent ouverts. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+## ENV-CODEX-01 — contrôle du marqueur de démarrage (7 décembre 2026)
+
+**Résultat : 🟡 À CONSOLIDER — preuve d’exécution automatique toujours absente.** Pour rendre le démarrage observable, le script privé de LITD-DEV a été complété puis publié avec un marqueur local minimal. Il écrit un événement de début UTC, le PID et le commit du checkout, puis un événement de fin UTC et le code de sortie. Il ne consigne ni secret ni variable d’environnement. Le reste du script, les versions, les permissions et la politique réseau n’ont pas été modifiés.
+
+- Configuration publiée : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b16742043dc8191ad9b0f4ebb4717bc`. L’environnement reste privé (« Only me ») ; Internet public, domaines prédéfinis, SSH et HTTP Previews restent désactivés ; l’allowlist PyPI existante est inchangée.
+- Le chemin visé est `/workspace/litd/local/reports/cloud-onboarding/startup/ENV-CODEX-01-startup-<PID>.log`, marqueur `ENV-CODEX-01-STARTUP-V1`. Une nouvelle tâche a été créée après publication sur LITD-DEV / GPT-6.2 Sol Light et vérifiée en lecture seule. La tâche indique l’instance `ccarenv_b64_Y2NhcmVudl9hMTJlNWMyNDUzYjQ4MTkxODNkZDA1ZmEyZTQ4YmY1ZA`, l’état `running`, et la version publiée ci-dessus.
+- Dans cette tâche, `startup/` était absent et aucune occurrence du marqueur n’a été trouvée dans `/workspace`. Les journaux du 6 décembre ne contiennent pas ce marqueur. Aucun chemin, horodatage, commit ni code de sortie de script associé à cette instance n’est donc disponible. Le diagnostic reste `history_status=not_found`, sans enregistrement ni identifiant de runtime distinct.
+- Le checkout observé est `/workspace/litd`, branche `work`, HEAD `b89a5f13920e54144293ccd21a029dd7ef2d84dd`. Le `.venv` et `pyvenv.cfg` portent des dates du 6 décembre ; le hash de `pyvenv.cfg` est resté stable. La taille allouée du `.venv` pendant le relevé était 244 080 Kio, contre 244 092 Kio dans l’archive historique. Cette mesure ne permet pas d’attribuer l’installation au script nouvellement publié.
+- La tâche de contrôle n’a lancé aucun installateur, test ou commande d’écriture. Le statut Git est resté stable pendant le relevé ; il ne montrait que les deux fixtures JSON non suivies. Le verrou, les empreintes des fixtures et l’index concordaient avec l’archive disponible et sont restés stables pendant les mesures. Un rafraîchissement automatique de l’index a été consigné par le runtime entre 08:56:26Z et 08:56:27Z ; il ne constitue pas un changement du code ou du lock.
+
+**Interprétation limitée :** l’absence du marqueur dans la nouvelle tâche ne permet pas de distinguer si l’Install script n’a pas été exécuté ou si ses écritures ne sont pas conservées/transmises dans le workspace de tâche. La preuve du déclenchement automatique reste donc **non obtenue**, malgré l’instrumentation publiée. Ne pas assimiler la présence du `.venv` à l’exécution du hook. Le contrôle est bloqué par l’absence d’historique Cloud exploitable ou d’un marqueur visible dans le workspace frais ; ne pas relancer manuellement le script pour fabriquer une preuve.
+
+**Avancement du chantier ENV-CODEX-01 : 97 % estimés.** Wheelhouse et installation hors ligne qualifiés ; contrôle de scène et compilation headless réussis ; déclenchement automatique, scripts de recette visuels/audio dont les références manquent, et évaluation humaine restent ouverts. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+## ENV-CODEX-01 — publication corrigée et nouvelle tâche fraîche (7 décembre 2026)
+
+**Résultat : 🟡 À CONSOLIDER — runtime démarré, exécution automatique d’Install toujours non prouvée.** Cette note complète et rectifie le contrôle précédent. Lors de la relecture directe de la configuration LITD-DEV, le script enregistré ne contenait pas le marqueur décrit ci-dessus. La publication précédemment rapportée n’était donc pas présente dans la configuration alors relue. Le script Install existant a ensuite été instrumenté dans l’éditeur Codex, en préservant ses étapes, versions, règles et permissions. Il écrit un journal local ignoré par Git sous `local/reports/cloud-onboarding/startup/` et émet les mêmes lignes sur stdout : début UTC, PID, commit, workspace et hostname, puis fin UTC et code de sortie. Aucun secret n’est consigné.
+
+- **Révision publiée après correction :** `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b168ecea2cc8191a1c88b5960a3f2b7`. Les réglages visibles restent privés (« Only me ») ; Internet public, domaines de paquets, SSH et HTTP Previews restent désactivés ; la liste autorisée de domaines n’a pas été élargie.
+- **Tâche fraîche créée après publication :** conversation Codex `6b168f99-6fa0-83eb-b710-e7e61d3b20f0`, modèle GPT-6.2 Sol / raisonnement Light. Cloud Runtime retourne l’environnement `ccarenv_b64_Y2NhcmVudl81ZTQyNDZjNjY5YTA4MTkxOWE4OWRmNWQ4ZTRlNDdmOQ`, `provider=cloud`, `source_config_id=d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfg_51edea736e60819191adc109d27b1113`; `source_config_version_id` et `latest_published_config_version_id` sont tous deux la révision publiée ci-dessus. `spec_revision=1` et `observed_spec_revision=1`.
+- **Transition observée par Cloud Runtime :** `desired_phase=running` ; `observed_phase` est passé de `starting` à `running` ; `connectivity` est passée de `offline` à `connected` ; `failure=null` et `network_diagnostics=null`. L’outil n’a fourni ni heure de transition, ni identifiant distinct de tâche/runtime/tentative, ni stdout/stderr, ni code de sortie d’Install.
+- **Contrôle du workspace de la tâche :** à `2026-12-07 10:51:44 UTC`, `/workspace/litd/local/reports/cloud-onboarding/startup/` et le motif `ENV-CODEX-01-startup-*.log` étaient absents. Checkout `/workspace/litd`, branche `work`, HEAD `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, hostname `aac9fa1c6c9d`. `git status --short --branch` a renvoyé code 0 et ne montrait que les deux fixtures JSON non suivies ; `git diff --exit-code` a renvoyé code 0, sans sortie. La tâche n’a pas exécuté Install manuellement, n’a lancé aucun test et n’a créé aucune preuve.
+
+**Conclusion de preuve :** le runtime de cette tâche est bien passé à `running/connected`, et la version de configuration observée correspond à la dernière version publiée. Cela ne démontre pas à lui seul l’exécution du script Install. L’absence de marqueur dans le workspace et l’absence de journaux/code de sortie ne permettent pas de distinguer un hook non exécuté d’écritures de setup non conservées dans le workspace de tâche. La preuve du déclenchement automatique reste **non obtenue** ; ne pas assimiler le runtime connecté, la présence du `.venv` ou l’état sans échec déclaré à un succès du hook.
+
+**Prochaine priorité :** obtenir un événement ou journal de setup fourni par Codex et relié à la conversation/runtime, ou une garantie documentée que les écritures de setup sont visibles dans le workspace utilisateur. Le Cloud Runtime actuellement exposé ne fournit pas ces preuves ; ne pas relancer le script manuellement pour fabriquer une trace.
+
+**Avancement du chantier ENV-CODEX-01 : 97 % estimés.** Les roues et leur installation hors ligne restent qualifiées ; un nouveau runtime a été observé en ligne ; l’exécution vérifiable d’Install, les recettes graphique/audio/humaine et les références absentes des audits visuels/audio restent à consolider. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+## ENV-CODEX-01 — rectification sur le journal de préparation (7 décembre 2026)
+
+**Correction du constat précédent : un journal d’installation Codex a été retrouvé.** Il était attaché à la conversation de préparation de l’environnement LITD-DEV, et non au diagnostic Runtime de la tâche de contrôle fraîche.
+
+- Conversation de préparation : `6b15b7a0-ca9c-83eb-8397-362b59e9a0c5`, exécution ENV-CODEX-01 du 6 décembre, dans le panneau « Cloud environment setup ».
+- Instance de préparation exposée : `ccarenv_b64_Y2NhcmVudl9iZTNhMjJmYmZhMjQ4MTkxYTRjMzFiNDBhYmE0ZmRmMg`. Dépôt `/workspace/litd`, commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`.
+- Configuration : brouillon LITD-DEV, révision 1, version source `cecfgver_6b15b543f5248191b2fab9c1c376dd34). Ce n’est pas la configuration publiée ultérieure `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b168ecea2cc8191a1c88b5960a3f2b7`.
+- Journal consultable dans l’explorateur de fichiers de cette conversation : `local/reports/cloud-onboarding/ENV-CODEX-01.vyTNhH/install.log`. Le fichier `install.time` associé donne `elapsed_seconds=18.729` et `exit_code=0`. La copie du script réellement lancée, `install.configured.sh`, a pour SHA-256 `44d7a20b6028c334e3a17ff3f4069094abd2d2c08e9a0ce8464a7c66427ca76e`.
+- La commande consignée est `bash "$out/install.configured.sh"`. Un premier lanceur s’est arrêté avant le script parce que `/usr/bin/time` était absent ; le script a ensuite été exécuté avec le chronométrage intégré à Bash. Le journal montre notamment les versions déjà satisfaites, les téléchargements NumPy 2.5.5 et SciPy 1.18.1, leur installation réussie et la validation des deux fixtures existantes. Les contrôles récapitulatifs ont confirmé les huit versions du lock, les imports NumPy/SciPy et `pip check`.
+- L’interface affichait l’exécution dans la conversation de préparation à « Yesterday 8:02 PM » ; aucun horodatage UTC plus précis n’est présent dans les fichiers `install.log` et `install.time`. Le résultat de 18,729 s et le code 0 proviennent du fichier `install.time`, pas d’une inférence à partir de l’état `connected`.
+
+**Portée exacte :** cette preuve établit l’exécution réussie du script dans le workspace de préparation de cette version brouillon. Elle ne prouve pas l’exécution automatique de la version publiée ultérieure avec marqueur, ni une réexécution de l’Install script à chaque nouvelle tâche. La documentation officielle indique que l’Install script prépare l’environnement et que les nouvelles tâches commencent depuis le système de fichiers préparé ; le diagnostic de la tâche fraîche peut donc ne pas contenir un événement par tâche. Pour la version publiée `cecfgver_6b168ece…`, aucune preuve d’exécution propre n’a été retrouvée : ne pas la déclarer qualifiée par extrapolation depuis le brouillon précédent.
+
+**Critère de clôture corrigé :** conserver comme preuve de préparation le rapport et les fichiers `install.log`/`install.time` de la conversation ci-dessus ; marquer « exécution au démarrage de chaque tâche » comme non applicable/non attendue au vu du modèle documenté, sauf comportement distinct que Codex exposerait. Pour tout changement ultérieur du script, utiliser le flux de préparation de l’environnement, capturer son journal associé à la révision, puis publier après revue ; ne pas chercher à prouver la préparation en exigeant un marqueur réexécuté dans chaque tâche.
+
+Référence consultée le 7 décembre 2026 : [documentation officielle Codex Cloud — environnements, préparation et dépannage du setup](https://learn.chatgpt.com/docs/environments/cloud-environments), en particulier la préparation et publication d’un environnement et le fait que chaque nouvelle tâche commence depuis l’environnement préparé. Cette correction ne modifie ni script, ni lock, ni règle de jeu, ni permission ; elle rectifie uniquement la traçabilité et la portée de la preuve.
+
+### Suivi — relance native de la révision publiée non disponible (7 décembre 2026)
+
+Le chat « Cloud environment setup » a été interrogé pour qualifier la révision publiée exacte sans exécuter Install manuellement. Il confirme l’instance active `ccarenv_b64_Y2NhcmVudl85M2JhYTRkMzExMzA4MTkxYjE3NDA0ZjIyMmRiYmM5MA`, la révision de runtime observée `4`, le commit `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, et la correspondance entre version source et dernière version publiée `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b168ecea2cc8191a1c88b5960a3f2b7`.
+
+Le flux accessible permet de consulter le script dans le brouillon, mais n’expose aucune commande native pour relancer la préparation de cette version publiée. Il indique que `Save draft` peut appliquer une modification au runtime de setup et que `Publish` crée une nouvelle version/snapshot ; il ne garantit pas que cela rejoue Install. Nous n’avons donc ni modifié la configuration, ni lancé l’installation manuellement, ni republier l’environnement. Aucun nouveau journal, stdout/stderr ou code de sortie n’a été produit.
+
+**Blocage restant :** la preuve historique `install.log`/`install.time` établit le succès dans le workspace de préparation de l’ancien brouillon `cecfgver_6b15b543f5248191b2fab9c1c376dd34`, mais ne peut pas être imputée à la révision publiée actuelle. La révision actuelle et son runtime sont identifiés, toutefois son hook Install ne peut être relancé ou observé par le contrôle disponible. La qualifier nécessiterait un mécanisme natif de préparation ciblant cette version ou une nouvelle révision préparée explicitement dans le flux setup ; ce dernier chemin créerait un snapshot privé et demanderait une revue avant toute publication.
+
