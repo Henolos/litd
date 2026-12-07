@@ -6272,3 +6272,17 @@ La tâche démontre que le venv complet est présent dans une nouvelle tâche Co
 Cette tâche n’a exécuté ni test Godot/Python, ni import de projet, ni recette graphique, audio, GPU ou humaine. Les résultats d’essais antérieurs restent séparés et ne sont pas présentés comme réexécutés. Aucune régression n’a été observée dans l’état Git ou les empreintes des fixtures.
 
 **Avancement ENV-CODEX-01 : 97 % estimés** (tâche Cloud réellement liée au dépôt et lock complet vérifiés ; preuve d’événement d’installation automatique et qualification graphique/audio/humaine non obtenues). **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+### Inventaire hors ligne des wheels (7 décembre 2026)
+
+Contrôle effectué en lecture seule dans la tâche Codex Cloud LITD-DEV ci-dessus, checkout `/workspace/litd`, avec Python 3.12.14. Aucun téléchargement, aucune installation, aucune extraction/reconstruction d’archive ni modification de fichier. Aucun fichier `.whl` nommé n’a été trouvé dans le dépôt. Le cache pip contient néanmoins deux corps HTTP dont les index PyPI déjà en cache permettent de retrouver les noms de wheels ; les SHA-256 ont été recalculés et correspondent aux hashes du lock.
+
+| Distribution verrouillée | Wheel identifiée | Tags | SHA-256 | Chemin local actuel dans le cache |
+|---|---|---|---|---|
+| numpy 2.5.5 | `numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `cp312-cp312-manylinux_2_27_x86_64`, `cp312-cp312-manylinux_2_28_x86_64` | `704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507` | `/workspace/litd/local/reports/cloud-onboarding/cache/pip/http-v2/3/b/a/1/b/3ba1bc4d2c549e2261a6284f2c63461ec4309c4dd263095f6824e60a.body` |
+| scipy 1.18.1 | `scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | `cp312-cp312-manylinux_2_27_x86_64`, `cp312-cp312-manylinux_2_28_x86_64` | `f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218` | `/workspace/litd/local/reports/cloud-onboarding/cache/pip/http-v2/a/b/9/b/d/ab9bd6f23d39e2581d343a13e3a5c48e8a1b1f1019e959bee33c42b4.body` |
+
+Aucune wheel locale identifiable pour les six distributions restantes : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, referencing 0.37.0, rpds-py 2026.9.1 et typing-extensions 4.16.0. Pour chacune, chemin, tags et empreinte d’archive sont donc indisponibles. **Le lot hors ligne complet n’est pas constitué ; ne pas lancer de qualification d’installation hors ligne avant d’avoir récupéré et vérifié ces six roues.**
+
+Caches recensés : `PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip` : 8 fichiers, 51 945 472 octets ; `/home/agent/.cache/pip` absent ; `/workspace/litd/local/reports/cloud-onboarding/cache` : 39 fichiers, 56 393 728 octets, comprenant le cache pip ; `.pytest_cache` : 4 fichiers, 184 320 octets ; 243 répertoires `__pycache__` : 2 784 fichiers, 63 262 720 octets. Total sans double comptage du cache pip inclus dans le cache XDG : 2 827 fichiers, 119 840 768 octets (114,29 Mio).
