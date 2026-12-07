@@ -6339,3 +6339,19 @@ La documentation Godot précise que `--headless` désactive le rendu et la gesti
 La PR #698 est ouverte et non fusionnée. Sa branche est `docs/pilotage-consolidation-20261206`, tête vérifiée `ccbe4c60205a866d2756f143305b6bd207c8048d`. Dans le checkout Codex Cloud, la récupération de cette tête a échoué avec `CONNECT tunnel failed, response 403` ; le présent addendum est donc consigné directement sur la tête exacte via l’intégration GitHub, avec le SHA de blob courant, sans fusionner ni publier le jeu. Le wheelhouse et les journaux de qualification restent des artefacts locaux ignorés, distincts de ce commit documentaire.
 
 **Avancement du chantier ENV-CODEX-01 : 96 % estimés.** Wheelhouse 8/8 et contrôles headless représentatifs vérifiés ; preuve d’exécution automatique, correction/qualification des références audio-visuelles manquantes et recette graphique/audio/humaine restent ouvertes. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+## ENV-CODEX-01 — installation hors ligne isolée (7 décembre 2026)
+
+**Résultat : 🟢 INSTALLATION HORS LIGNE QUALIFIÉE — 8/8.** Après avoir complété le wheelhouse, son fonctionnement a été testé dans la même tâche Codex Cloud LITD-DEV, sans changer l’environnement virtuel normal ni réactiver l’accès réseau.
+
+- Environnement temporaire créé sous `/tmp` et supprimé après l’essai. Installation faite exclusivement depuis `local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207/` et `gameplay_lab/requirements.lock`, avec `--no-index`, `--find-links`, `--no-cache-dir`, `--require-hashes` et `--only-binary=:all:`.
+- Un filtre seccomp a refusé la création de sockets IPv4/IPv6 par le processus pip (`EPERM`) sans modification de la politique réseau Cloud. Aucun téléchargement réseau n’était possible pendant l’installation.
+- Les huit versions correspondent exactement au lock. Pip 25.0.1 est l’unique outil d’amorçage du venv temporaire, et non une dépendance ajoutée au lock. `pip check` : code 0, aucune dépendance incohérente.
+- Les imports NumPy 2.5.5 et SciPy 1.18.1 réussissent dans le venv temporaire. Calcul déterministe : NumPy produit `[9.0, 8.0]` ; SciPy retrouve `[2.0, 3.0]` avec une tolérance de `10⁻¹²).
+- Les relevés avant/après concordent pour HEAD et l’état Git, l’index, le fichier lock, les deux fixtures et les SHA-256 des huit wheels. Seul le venv temporaire créé pour le test a été supprimé ; le `.venv` existant reste intact.
+- Journaux et relevés complets : `local/reports/cloud-onboarding/qualification/ENV-CODEX-01-20261207/offline-install/run.YGsU9D/` (répertoire ignoré par Git).
+
+Cette preuve qualifie l’installation reproductible du lock depuis un wheelhouse sur cette plateforme. Elle ne prouve toujours pas le déclenchement automatique de l’Install script au démarrage : le diagnostic de l’instance renvoie `history_status=not_found` et aucun journal d’installation lié à l’instance n’est exposé. La qualification graphique/audio humaine reste également distincte des contrôles headless décrits dans l’addendum précédent.
+
+**Avancement du chantier ENV-CODEX-01 : 97 % estimés.** Wheelhouse et installation hors ligne 8/8 validés ; déclenchement automatique, réparation/qualification des références de scripts audio-visuels manquantes et recette visuelle, sonore et humaine restent ouverts. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix technique important, effectuer la recherche Internet pertinente conformément à V2.3.
