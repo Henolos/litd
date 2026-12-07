@@ -6244,3 +6244,31 @@ Les contrôles réellement observés combinent : installation hashée manuelle d
 Les contrôles headless ne valident pas le rendu graphique visible, les performances GPU, l’audio audible, l’ergonomie humaine ou les exports de plateforme. Le cache Fontconfig ne fait pas l’objet d’un nouveau test Godot après l’ajout des variables persistantes ; le warning vu dans la première tâche constitue donc un problème d’environnement observé, pas une correction graphique prouvée. Le lancement automatique du script d’installation au démarrage reste indéterminé faute de journal/événement attribuable.
 
 **Avancement du chantier ENV-CODEX-01 : 95 % estimés.** Les contrôles d’installation, de versions, de cohérence et de cache sur tâche neuve sont terminés ; la provenance automatique de l’installation au démarrage et les vérifications graphiques/audio/humaines restent à qualifier. **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
+
+
+## ENV-CODEX-01 — vérification dans une nouvelle tâche Codex Cloud liée au dépôt (7 décembre 2026)
+
+**Statut : 🟡 À CONSOLIDER.** Une nouvelle tâche a été créée depuis l’interface Codex avec le dépôt `Henolos/litd`, l’emplacement **LITD-DEV** et le modèle affiché **GPT-6.2 Sol Light** (raisonnement Light). Le contrôle est resté en lecture seule : aucun Install script n’a été relancé, aucune réinstallation, aucun test et aucune écriture dans le dépôt.
+
+### Instance, configuration et dépôt
+
+- Instance Codex Cloud : `ccarenv_b64_Y2NhcmVudl8zY2E4M2RmOGRjOTg4MTkxYjRjNDdhODM4NmVhNmFkMg`.
+- Configuration source : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfg_51edea736e60819191adc109d27b1113`.
+- Version utilisée et dernière version publiée, identiques : `d52d74b85e8d1201bb1b4acbeb8dc8eb0a5555212862a82e35b6a483cd8801f7~cecfgver_6b15c18e11a48191a4ab1ac6621e2fe9`.
+- Checkout observé : `/workspace/litd`, branche `work`, HEAD `b89a5f13920e54144293ccd21a029dd7ef2d84dd`, identique à la référence locale `origin/main`. Aucun changement suivi ; `git diff` et `git diff --cached` vides, code 0. Deux fichiers non suivis sont les fixtures existantes. L’empreinte de `.git/index` concorde avant/après : `616a2d347ad55ad35543958a5defbff413e590b20d19bab0c277e72984b13776`.
+
+### Versions et dépendances observées
+
+- Interpréteur : `/workspace/litd/.venv/bin/python`, Python 3.12.14. Git 2.56.1, Godot et Blender présents dans le `PATH`. Ce contrôle n’a pas consigné de version exacte de Godot ni de SQLite ; les versions exactes constatées dans l’exécution de préparation précédente restent Python 3.12.14, Git 2.56.1, Godot 4.7.2.stable.official.ed1daf0bf et SQLite 3.53.1 via Python.
+- Huit versions sur huit de `gameplay_lab/requirements.lock` vérifiées dans le venv : attrs 26.1.0, jsonschema 4.26.0, jsonschema-specifications 2025.9.1, numpy 2.5.5, referencing 0.37.0, rpds-py 2026.9.1, scipy 1.18.1 et typing-extensions 4.16.0. Les imports NumPy/SciPy réussissent aux versions 2.5.5/1.18.1. `pip check` : code 0, « No broken requirements found. »
+- Le rapport de cette tâche a confirmé les métadonnées de pytest 8.4.2, PyYAML 6.0.4 et jsonschema 4.26.0. Il ne détaille pas les douze paquets de base complets ; ne pas étendre cette preuve à ceux qui ne sont pas explicitement listés.
+- Variables persistantes observées : `XDG_CACHE_HOME=/workspace/litd/local/reports/cloud-onboarding/cache`, `XDG_CONFIG_HOME=/workspace/litd/local/reports/cloud-onboarding/config`, `XDG_DATA_HOME=/workspace/litd/local/reports/cloud-onboarding/data`, `PIP_CACHE_DIR=/workspace/litd/local/reports/cloud-onboarding/cache/pip`. Les répertoires sont présents. `pip cache dir` retourne le chemin `PIP_CACHE_DIR`, code 0. La politique réseau est active et limitée aux domaines PyPI autorisés.
+- SHA-256 recalculés des fixtures : `data/prototypes/generated_map_playtest.json` = `a04a0005ca2b59d48692983ddaa207f958a03aadac40f7cbad4868742304ccd2` ; `data/prototypes/world_native_reference.json` = `cf71d3ccecb08f48b2728ba51b83cfea472af1c8123cd2fe71ea130864b0b84a`. Les deux correspondent aux relevés historiques ; elles restent non suivies et absentes de l’index.
+
+### Preuve de démarrage et clôture
+
+La tâche démontre que le venv complet est présent dans une nouvelle tâche Codex Cloud issue de la dernière configuration publiée. **Elle ne démontre pas à elle seule que l’Install script a été déclenché automatiquement au démarrage.** Le diagnostic Cloud retourne `history_status=not_found`, sans enregistrement ; aucun journal de démarrage, horodatage d’exécution du script ni code de sortie associé à cette instance n’est exposé. Les journaux d’installation antérieurs du 6 décembre ne portent pas l’identifiant de cette instance et ne suffisent pas à établir ce déclenchement. Conclusion explicite : **installation automatique au démarrage non prouvée**, bien que le venv et ses huit dépendances soient présents et cohérents.
+
+Cette tâche n’a exécuté ni test Godot/Python, ni import de projet, ni recette graphique, audio, GPU ou humaine. Les résultats d’essais antérieurs restent séparés et ne sont pas présentés comme réexécutés. Aucune régression n’a été observée dans l’état Git ou les empreintes des fixtures.
+
+**Avancement ENV-CODEX-01 : 97 % estimés** (tâche Cloud réellement liée au dépôt et lock complet vérifiés ; preuve d’événement d’installation automatique et qualification graphique/audio/humaine non obtenues). **Avancement global LITD 1 : À évaluer.** Avant le prochain choix important, effectuer la recherche Internet pertinente conformément à V2.3.
