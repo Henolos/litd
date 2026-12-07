@@ -6348,7 +6348,7 @@ La PR #698 est ouverte et non fusionnée. Sa branche est `docs/pilotage-consolid
 - Environnement temporaire créé sous `/tmp` et supprimé après l’essai. Installation faite exclusivement depuis `local/reports/cloud-onboarding/wheelhouse/ENV-CODEX-01-20261207/` et `gameplay_lab/requirements.lock`, avec `--no-index`, `--find-links`, `--no-cache-dir`, `--require-hashes` et `--only-binary=:all:`.
 - Un filtre seccomp a refusé la création de sockets IPv4/IPv6 par le processus pip (`EPERM`) sans modification de la politique réseau Cloud. Aucun téléchargement réseau n’était possible pendant l’installation.
 - Les huit versions correspondent exactement au lock. Pip 25.0.1 est l’unique outil d’amorçage du venv temporaire, et non une dépendance ajoutée au lock. `pip check` : code 0, aucune dépendance incohérente.
-- Les imports NumPy 2.5.5 et SciPy 1.18.1 réussissent dans le venv temporaire. Calcul déterministe : NumPy produit `[9.0, 8.0]` ; SciPy retrouve `[2.0, 3.0]` avec une tolérance de `10⁻¹²).
+- Les imports NumPy 2.5.5 et SciPy 1.18.1 réussissent dans le venv temporaire. Calcul déterministe : NumPy produit `[9.0, 8.0]` ; SciPy retrouve `[2.0, 3.0]` avec une tolérance de `10⁻¹²`.
 - Les relevés avant/après concordent pour HEAD et l’état Git, l’index, le fichier lock, les deux fixtures et les SHA-256 des huit wheels. Seul le venv temporaire créé pour le test a été supprimé ; le `.venv` existant reste intact.
 - Journaux et relevés complets : `local/reports/cloud-onboarding/qualification/ENV-CODEX-01-20261207/offline-install/run.YGsU9D/` (répertoire ignoré par Git).
 
