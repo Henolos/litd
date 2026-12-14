@@ -6103,3 +6103,7 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 - Bibliothèque de création de jeu vidéo : [JEU-04, recette de localisation](../research/LITD1_JEU04_RECETTE_LOCALISATION.md). Huit cas proposés pour le HUD, la carte et le journal ; vérification documentaire des points d'entrée et des sources Godot, aucun essai exécuté. Aucun choix de langues, de format de traduction, de police ni de règle. [JEU-03, économie de l’expédition](../research/LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas documentaires, aucune simulation exécutée. Les deux approfondissements sont hors index des 19 bibliothèques.
 
 - Bibliothèque de création de jeu vidéo : [JEU-08, production répétable](../research/LITD1_JEU08_PRODUCTION_REPETABLE.md). Cinq épreuves proposées, du remplacement de contenu à la boucle complète. Le témoin réduit de rendu et de lisibilité ne remplace pas le gate PC. Aucun temps mesuré, test, nouveau laboratoire ni règle.
+
+### Bibliothèques : technologies de production (14 décembre 2026)
+
+- [Codage en C#](../../litd_universe/libraries/technologies/PRODUCTION_CODAGE_CSHARP.md) et [Unity](../../litd_universe/libraries/technologies/PRODUCTION_UNITY_LITD.md) : deux thèmes documentaires de Technologies, reliés à la bibliothèque de création de jeu vidéo. Hors index encyclopédique historique. Aucun changement du moteur actuel, aucune dépendance adoptée, aucun prototype exécuté.
