@@ -101,3 +101,10 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 **Complément JEU-02 / JEU-05 :** [Recette HUD et carte](LITD1_JEU02_JEU05_RECETTE_HUD_CARTE.md) en dix cas, sans nouvel essai.
 
 **Complément JEU-03 :** [Économie de l'expédition et choix de retour](LITD1_JEU03_ECONOMIE_EXPEDITION.md) : huit cas et protocole d'équilibrage, non exécutés.
+
+## Technologies de production · deux thèmes complémentaires
+
+- [Codage en C#](../../litd_universe/libraries/technologies/PRODUCTION_CODAGE_CSHARP.md) : structures de données, règles de combat indépendantes du moteur, tests et limites de portabilité.
+- [Unity](../../litd_universe/libraries/technologies/PRODUCTION_UNITY_LITD.md) : qualification d’un moteur candidat, rendu 2,5D, intégration et coût de transfert.
+
+Ajouts du 14 décembre 2026, hors des 83 rubriques encyclopédiques. Aucun changement de moteur ni résultat de test.
