@@ -247,16 +247,10 @@ LITD 1 est un RPG tactique dark fantasy, dungeon crawler à exploration renouvel
 | Retraite sans immobilisation | Survivants et biens effectivement emportés reviennent |
 | Retraite avec héros immobilisé, libéré | Groupe peut fuir avec le héros libéré |
 | Retraite avec héros immobilisé, abandonné | Survivants fuient ; biens du héros restent avec lui |
-| Mort des quatre combattants | Game Over définitif |
-
-**[Historique — BOU-J-EC01 : succession V8.1.]**
+| Mort des quatre combattants | Game Over définitif. **[Historique — BOU-J-EC01 : succession V8.1, voir arbitrage EC01.]** |
 | Nouvelle campagne après Game Over | Bestiaire, bâtiments/niveaux, contenu du coffre conservés |
-| Or ou objet hors coffre au Game Over | Perdu |
-
-**[Historique — BOU-J-EC03 : voir périmètre et réserve ci-dessous.]**
-| Équipement porté par les héros au Game Over | Perdu |
-
-**[Historique — BOU-J-EC03 : perdu pour la compagnie active, devenir physique selon DEP/PER.]**
+| Or ou objet hors coffre au Game Over | Perdu (formulation historique). **[EC03 validé : l’or transporté et les ressources du sac commun restent sur le lieu de la défaite et suivent possession, pillage, persistance et récupération ; aucun transfert automatique ni récupération garantie. Autres biens selon DEP/PER et arbitrage EC03.]** |
+| Équipement porté par les héros au Game Over | Perdu. **[Historique — BOU-J-EC03 : perdu pour la compagnie active, devenir physique selon DEP/PER.]** |
 | Corps/objets abandonnés avant Game Over | Persistance possible dans le donjon tant que la campagne se poursuit |
 
 ## 4. Points ouverts, non décidés
@@ -4752,7 +4746,7 @@ Matrice : `docs/qa/BOU_J_RULE_TRACEABILITY_2026-12-02.md`. Les 266 textes sont i
 La matrice `docs/qa/BOU_J_RULE_TRACEABILITY_2026-12-02.md` couvre 266/266 règles : 75 preuves partielles, 191 sans preuve suffisante. Les textes normatifs BOU restent inchangés.
 
 - AUD-BOU-01 : décision du 30 novembre, #670 MAP-PT-001 : carte mondiale générée à la nouvelle partie ; cartes régionales et donjons concernés générés une seule fois au départ effectif de la Guilde, même avec plusieurs missions. Acceptation, mission tardive, entrée en donjon et chargement ne régénèrent pas. Transformations autorisées distinctes de la génération. Référence #670 encore en branche ; intégration et qualification non attestées.
-- AUD-BOU-02 : corpus #673 AFF/EL/AEL/REB/COM-RES/CTRL, en branche : immunités absolues dans leur périmètre, pas de transformation partielle ni changement d'état ajouté, trois rebonds électriques maximum après impact initial, symétrie et causalité conservées. Choix numérique CTRL et simulations restent ouverts ; aucune adoption supplémentaire.
+- AUD-BOU-02 : corpus AFF/EL/AEL/REB/COM-RES/CTRL ([maître de référence](https://github.com/Henolos/litd/blob/b89a5f13920e54144293ccd21a029dd7ef2d84dd/docs/conception/LITD1_DOCUMENT_MAITRE.md#L5680-L5854) ; erratum : le renvoi historique #673 de la matrice conservée ne désigne pas ce corpus) : immunités absolues dans leur périmètre, pas de transformation partielle ni changement d'état ajouté, trois rebonds électriques maximum après impact initial, symétrie et causalité conservées. Choix numérique CTRL et simulations restent ouverts ; aucune adoption supplémentaire.
 - AUD-BOU-03 : V8.2 et ARCH-12 distinguent crédit personnel de maîtrise, contributions causales et statut Némésis. Plusieurs crédits justifiés possibles ; zéro ou un responsable principal selon preuve ; aucun statut Némésis automatique par crédit. Aucun crédit de maîtrise posthume ; archives causales distinctes. Seuils indicatifs non équilibrés.
 - AUD-BOU-04 : BOU-G et V8.3, contrat `docs/reconstruction/SAVE_CONTRACT_RECONCILIATION_20261201.md` (#677) : gestionnaire unique, aucune intégration avant qualification DEV-02 (#669/#678). Départ, résolution, possession, mort et succession doivent respecter les frontières transactionnelles. Aucun choix de stockage ni garantie de durabilité physique déduit des laboratoires.
 - AUD-BOU-05 : les dispositions historiques de `docs/BIBLE_UX_UI_LITD.md` §10.1 (hub physique), §3.4 (clic inspection) et §6 (liste équipement) sont à lire sous préséance BOU-B03–06, H26–28 et catégories validées : refuge illustré interactif, clic gauche offensif en ciblage valide, inspection distincte sans PA, annulation Échap ; arme et catégories validées armure, casque, gants, jambières, bottes, collier, bagues. Aucun nouveau raccourci fixé. TEM-02 prévaut pour menus consultatifs.
