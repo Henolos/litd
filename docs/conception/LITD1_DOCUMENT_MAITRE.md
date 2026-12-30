@@ -6585,3 +6585,20 @@ Bibliothèque technique : [docs/research/frameworks/README.md](../research/frame
 ### Bibliothèques : technologies de production (14 décembre 2026)
 
 - [Codage en C#](../../litd_universe/libraries/technologies/PRODUCTION_CODAGE_CSHARP.md) et [Unity](../../litd_universe/libraries/technologies/PRODUCTION_UNITY_LITD.md) : deux thèmes documentaires de Technologies, reliés à la bibliothèque de création de jeu vidéo. Hors index encyclopédique historique. Aucun changement du moteur actuel, aucune dépendance adoptée, aucun prototype exécuté.
+
+
+## MIG-UNITY-01 — Décision de changement de moteur (30 décembre 2026)
+
+**Source originale :** instruction utilisateur dans la conversation LITD : « Nous passons sur unity ». Les « go » suivants autorisent la préparation documentaire, non la fusion ni un achat.
+
+**Décision validée en conception :** Unity devient le moteur cible de LITD 1. C# est le langage de travail associé. Les références historiques à Godot comme moteur cible sont supersédées dans ce seul périmètre ; les preuves et sources historiques restent conservées. Aucune migration technique ni validation de compatibilité n'est démontrée.
+
+**Acquis à préserver :** règles de gameplay (dont BOU-J), direction artistique 2,5D, données canoniques, bibliothèques, scénarios de tests, originaux artistiques et résultats expérimentaux. Les résultats Godot ne constituent pas des tests Unity. Suspendre les nouveaux investissements exclusivement Godot ; aucune suppression, fermeture ou fusion automatique de PR. Le choix SQLite reste une référence à requalifier pour Unity.
+
+**Réconciliation :** #698 et #700 pour le pilotage et les recettes ; #694, #681, #667 à comparer à #697 ; #692 Hollowbrook, #690 rig, #685/#678/#669/#639 sauvegarde, #672/#616 combat : conserver les preuves et identifier les acquis transférables avant toute clôture. Les travaux des autres projets du dépôt ne sont pas modifiés.
+
+**Choix ouverts :** version Unity, framework RPG (ORK 4, AnyRPG ou autre), pipeline de rendu et animation, dépendances, licences, coûts et configuration Codex. Aucun achat ni adoption de framework autorisé par la seule décision moteur. Avant de proposer les prochains choix liés à cette décision, effectuer une recherche Internet pertinente et présenter les sources consultées.
+
+**Jalons provisoires :** transition documentaire 15 %, environnement Unity 15 %, framework et dépendances 20 %, architecture C# 15 %, GitHub/Codex 15 %, qualification expérimentale 20 %. Ne compter que les jalons vérifiés. Avancement global à évaluer. Critères de qualification : installation reproductible, compilation, tests, prototype 2,5D et première tranche jouable spécifiée. Pour chaque tâche Codex, préciser le modèle suffisant le moins coûteux après vérification des modèles disponibles.
+
+**Statut :** décision utilisateur validée ; intégration documentaire proposée sur branche dédiée, réconciliation et validation officielle en attente ; implémentation et essais Unity non réalisés. Méthode V2.3 inchangée. Aucun changement de règle de jeu.
