@@ -10,3 +10,6 @@ Archives historiques exactes, non exécutables comme qualification Unity. Les li
 | #616 | COMBAT_A_PROTOTYPE_20261112.md | 6989c08621c7b40cb23f88ad23125cd0c7d0cbe0 |
 
 Six copies vérifiées par égalité SHA Git. Les contrats SAVE_PERSISTENT_STATE_CONTRACT_DRAFT.md et SAVE_IRREVERSIBLE_TRANSACTION_CONTRACT_V0.md existent déjà dans docs/reconstruction sur main ; comparer leurs versions historiques avant de conclure à leur réconciliation. #669, #639, #690, #692 et autres fichiers techniques restent à examiner. Aucune clôture de PR source. Requalifier sous Unity les invariants, SQLite et les recettes de combat. Rechercher sur Internet avant les prochains choix importants. Les réserves BOU et les validations humaines restent ouvertes.
+
+## Complément de conservation
+Six archives supplémentaires exactes (suffixe .txt pour éviter exécution) : rapport Hollowbrook #692 (0170dc676715eb626990baea614c6d654bbdd70d), deux scripts rig #690 (6444de2e149ebd7287f3238fa28be21d1a24d12d), deux rapports verrouillage #678 (fd9f52d7d2795dd42c9fd393f0718072dc716959), test combat #672 (b54df9079ce6f9030e49568b2f2fa40f81287835). Les deux contrats déjà présents sont identiques par SHA à la révision #639 a71a82eac529ac7096d31179e8286d3e2cdd5a44 (pas de duplication). Transfert partiel : contrôleurs SQLite et autres tests à comparer. Aucun essai Unity.
