@@ -6919,3 +6919,8 @@ Le flux accessible permet de consulter le script dans le brouillon, mais n’exp
 ## MIG-UNITY-01 — Présélection RPG (31 décembre 2026)
 
 ORK 4.1.0 : Unity 6.3 minimum, modes de combat au tour par tour documentés, essai gratuit complet avec limite de cinq minutes en build. AnyRPG : Core MIT, version Asset Store 1.1 gratuite sous EULA, Unity 6000.3.10 et URP ; combat au tour par tour non confirmé. Candidat prioritaire à tester : ORK, sans achat ni adoption définitive. Sources : https://orkframework.com/download/ ; https://orkframework.com/guide/ork4/ork4-documentation/section-battles/turn-based-battles/ ; https://github.com/AnyRPG/AnyRPGCore ; https://assetstore.unity.com/packages/templates/systems/any-mmo-rpg-234361 . Recherche Internet préalable obligatoire avant prochain choix. Aucun test exécuté.
+
+
+## MIG-UNITY-01 — transfert technique #703 (31 décembre 2026)
+
+PR #703 : [registre de provenance](../migration/unity/README.md). Douze fichiers historiques copiés et vérifiés par égalité SHA Git ; deux contrats de sauvegarde déjà présents identiques à la révision historique #639 a71a82eac529ac7096d31179e8286d3e2cdd5a44. Les 266 règles et la matrice BOU-J sont conservées sur main après #697 ; les apports #698/#700 sont conservés après #702. Les cinq PR documentaires portent les commentaires de contrôle. Aucune clôture ni fusion de #703. Les contrôleurs et tests restants doivent être triés avant clôture technique ; les archives Godot ne sont pas une qualification Unity. Rechercher sur Internet avant les prochains choix importants. Aucun changement de règle ni de runtime.
