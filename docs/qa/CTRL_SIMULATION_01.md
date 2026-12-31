@@ -38,3 +38,6 @@ Exécution Python : 93312 séquences, 466560 transitions, assertions réussies. 
 
 ## CTRL-SIM-05 — multi-sources
 Exécution Python vérifiée : 187500 séquences (25 couples d'événements sur 3 tours, 4 anatomies, 3 immunités), 562500 transitions. Toutes assertions réussies : borne 2, anatomie, immunité, dégâts, reprise JSON, permutation des deux sources dans le modèle simultané. Hybride 50%, seuil 2. Modèle à cible unique, pas de combat complet, pas de preuve de causalité générale ni de validation indépendante. Candidat recommandé, adoption non acquise. Recherche Internet avant prochain choix important.
+
+## CTRL — réorientation ludique (31 décembre 2026)
+Retour utilisateur : une faible fréquence de tours jouables peut être frustrante. Le candidat hybride 50%/seuil 2 n'est pas adopté. Préserver les preuves précédentes. Comparer restrictions fonctionnelles partielles et neutralisation totale exceptionnelle ; candidat expérimental : au plus un tour artificiellement perdu suivi de deux occasions d'action, hors incapacité anatomique réelle. Ne pas inventer d'action incompatible. Mesurer tours avec action significative, diversité des choix, contre-jeu, durée des combats ; plaisir et frustration nécessitent essais humains. Aucun seuil définitif ni modification normative. Recherche Internet avant prochain choix important.
