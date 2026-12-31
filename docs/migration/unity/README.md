@@ -13,3 +13,6 @@ Six copies vérifiées par égalité SHA Git. Les contrats SAVE_PERSISTENT_STATE
 
 ## Complément de conservation
 Six archives supplémentaires exactes (suffixe .txt pour éviter exécution) : rapport Hollowbrook #692 (0170dc676715eb626990baea614c6d654bbdd70d), deux scripts rig #690 (6444de2e149ebd7287f3238fa28be21d1a24d12d), deux rapports verrouillage #678 (fd9f52d7d2795dd42c9fd393f0718072dc716959), test combat #672 (b54df9079ce6f9030e49568b2f2fa40f81287835). Les deux contrats déjà présents sont identiques par SHA à la révision #639 a71a82eac529ac7096d31179e8286d3e2cdd5a44 (pas de duplication). Transfert partiel : contrôleurs SQLite et autres tests à comparer. Aucun essai Unity.
+
+## Contrôleurs et tests complémentaires
+Six sources Python SQLite de #685 (bench_common_controller, bench_sqlite_adapter, bench_reference_oracle, bench_namespace_oracle, sqlite_anchor_migration_lab, sqlite_storage_lab) et sept sources de #678 (trois fichiers tests/python et campaign_lock.hpp, main.cpp, check.py, CMakeLists.txt) archivées sous historical avec suffixe .txt. Égalité SHA vérifiée pour les treize. Aucun test exécuté ; dépendances et portabilité à qualifier. Les branches originales restent conservées.
