@@ -6928,3 +6928,15 @@ PR #703 : [registre de provenance](../migration/unity/README.md). Douze fichiers
 
 ### MIG-UNITY-01 — complément #703
 Treize sources supplémentaires de contrôleurs SQLite et laboratoire de sauvegarde archivées à l'identique, soit 25 archives au total. Registre : docs/migration/unity/README.md. Deux contrats existants vérifiés. Aucun essai Unity, aucune clôture ni fusion. Recherche Internet avant les prochains choix importants.
+
+
+### Réconciliation historique BOU-J — #667, #681, #694
+Trois lignes distinctes absentes textuellement de main, conservées ci-dessous comme citations historiques, sans nouvelle adoption normative :
+
+> **[Historique — BOU-J-EC01 : succession V8.1.]**
+>
+> **[Historique — BOU-J-EC03 : voir périmètre et réserve ci-dessous.]**
+>
+> - AUD-BOU-02 : corpus #673 AFF/EL/AEL/REB/COM-RES/CTRL, en branche : immunités absolues dans leur périmètre, pas de transformation partielle ni changement d'état ajouté, trois rebonds électriques maximum après impact initial, symétrie et causalité conservées. Choix numérique CTRL et simulations restent ouverts ; aucune adoption supplémentaire.
+
+Les 266 règles et la matrice demeurent inchangées. #698 et #700 fermées sans fusion sur autorisation explicite, branches vérifiées conservées. Préparation indépendante du moteur prioritaire ; installation Unity et qualification ORK/Codex reportées sur instruction utilisateur. Recherche Internet avant les prochains choix importants.
