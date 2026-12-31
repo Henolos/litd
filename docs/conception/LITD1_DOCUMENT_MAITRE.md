@@ -6924,3 +6924,7 @@ ORK 4.1.0 : Unity 6.3 minimum, modes de combat au tour par tour documentés, ess
 ## MIG-UNITY-01 — transfert technique #703 (31 décembre 2026)
 
 PR #703 : [registre de provenance](../migration/unity/README.md). Douze fichiers historiques copiés et vérifiés par égalité SHA Git ; deux contrats de sauvegarde déjà présents identiques à la révision historique #639 a71a82eac529ac7096d31179e8286d3e2cdd5a44. Les 266 règles et la matrice BOU-J sont conservées sur main après #697 ; les apports #698/#700 sont conservés après #702. Les cinq PR documentaires portent les commentaires de contrôle. Aucune clôture ni fusion de #703. Les contrôleurs et tests restants doivent être triés avant clôture technique ; les archives Godot ne sont pas une qualification Unity. Rechercher sur Internet avant les prochains choix importants. Aucun changement de règle ni de runtime.
+
+
+### MIG-UNITY-01 — complément #703
+Treize sources supplémentaires de contrôleurs SQLite et laboratoire de sauvegarde archivées à l'identique, soit 25 archives au total. Registre : docs/migration/unity/README.md. Deux contrats existants vérifiés. Aucun essai Unity, aucune clôture ni fusion. Recherche Internet avant les prochains choix importants.
