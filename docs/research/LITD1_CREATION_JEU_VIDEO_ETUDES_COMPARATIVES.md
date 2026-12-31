@@ -108,3 +108,14 @@ Confiance élevée sur les constats attribués aux auteurs et les fonctionnalit�
 - [Unity](../../litd_universe/libraries/technologies/PRODUCTION_UNITY_LITD.md) : qualification d’un moteur candidat, rendu 2,5D, intégration et coût de transfert.
 
 Ajouts du 14 décembre 2026, hors des 83 rubriques encyclopédiques. Aucun changement de moteur ni résultat de test.
+
+
+## JEU-14 à JEU-16 · Première expédition vérifiable
+
+- [JEU-16 · Recette du parcours témoin](LITD1_JEU16_RECETTE_EXPEDITION_TEMOIN.md) : fiche principale, de la préparation au retour avec conséquence et reproduction.
+- [JEU-14 · Les premières minutes sans aide](LITD1_JEU14_PREMIERES_MINUTES.md) : compréhension de l'ouverture, de la carte et du premier tour.
+- [JEU-15 · Défaite, interruption et reprise](LITD1_JEU15_DEFAITE_INTERRUPTION_REPRISE.md) : perception du joueur et correspondance avec l'état réellement retrouvé.
+
+Les trois recettes sont documentaires, non exécutées. Elles réutilisent les critères et laboratoires existants, sans élargir le périmètre de la verticale PC ni rouvrir SQLite.
+
+Les addenda MIG-UNITY-01 des trois recettes précisent la requalification sous Unity.
