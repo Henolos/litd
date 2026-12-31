@@ -6919,3 +6919,7 @@ Le flux accessible permet de consulter le script dans le brouillon, mais n’exp
 ## MIG-UNITY-01 — Présélection RPG (31 décembre 2026)
 
 ORK 4.1.0 : Unity 6.3 minimum, modes de combat au tour par tour documentés, essai gratuit complet avec limite de cinq minutes en build. AnyRPG : Core MIT, version Asset Store 1.1 gratuite sous EULA, Unity 6000.3.10 et URP ; combat au tour par tour non confirmé. Candidat prioritaire à tester : ORK, sans achat ni adoption définitive. Sources : https://orkframework.com/download/ ; https://orkframework.com/guide/ork4/ork4-documentation/section-battles/turn-based-battles/ ; https://github.com/AnyRPG/AnyRPGCore ; https://assetstore.unity.com/packages/templates/systems/any-mmo-rpg-234361 . Recherche Internet préalable obligatoire avant prochain choix. Aucun test exécuté.
+
+
+### CTRL-SIM-01 — première simulation hors moteur (31 décembre 2026)
+Rapport et code reproductible : `docs/qa/CTRL_SIMULATION_01.md`. 196830 essais abstraits exécutés ; A sans garantie de reprise, B/C bornées dans le modèle à un tour. Aucun coefficient adopté, aucune validation runtime. Durées multiples, fonctions, anatomie, dégâts et immunités restent à tester. Recherche Internet avant prochain choix important.
