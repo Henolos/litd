@@ -35,3 +35,6 @@ Recherche Internet avant prochains choix importants. Étape suivante : modèle m
 
 ## CTRL-SIM-04 — invariants fonctionnels
 Exécution Python : 93312 séquences, 466560 transitions, assertions réussies. Trois fonctions abstraites (mobilité, parole, action manuelle), six événements, cinq tours, quatre masques anatomiques et trois masques d'immunité. Hybride 50%, seuil 2. Vérifications : aucune fonction anatomiquement perdue restaurée, aucun timer sur fonction immunisée, dégâts numériques inchangés, compteur borné à deux, reprise JSON avant chaque transition identique. Les masques ne sont pas des compétences canoniques ; dégâts arbitraires, immunités fonctionnelles simplifiées, pas de simulation multi-acteurs, ni sauvegarde disque, ni validation indépendante. Aucun choix définitif. Recherche Internet avant prochain choix important.
+
+## CTRL-SIM-05 — multi-sources
+Exécution Python vérifiée : 187500 séquences (25 couples d'événements sur 3 tours, 4 anatomies, 3 immunités), 562500 transitions. Toutes assertions réussies : borne 2, anatomie, immunité, dégâts, reprise JSON, permutation des deux sources dans le modèle simultané. Hybride 50%, seuil 2. Modèle à cible unique, pas de combat complet, pas de preuve de causalité générale ni de validation indépendante. Candidat recommandé, adoption non acquise. Recherche Internet avant prochain choix important.
