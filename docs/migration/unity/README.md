@@ -16,3 +16,10 @@ Six archives supplémentaires exactes (suffixe .txt pour éviter exécution) : r
 
 ## Contrôleurs et tests complémentaires
 Six sources Python SQLite de #685 (bench_common_controller, bench_sqlite_adapter, bench_reference_oracle, bench_namespace_oracle, sqlite_anchor_migration_lab, sqlite_storage_lab) et sept sources de #678 (trois fichiers tests/python et campaign_lock.hpp, main.cpp, check.py, CMakeLists.txt) archivées sous historical avec suffixe .txt. Égalité SHA vérifiée pour les treize. Aucun test exécuté ; dépendances et portabilité à qualifier. Les branches originales restent conservées.
+
+## Complément du 1 janvier 2027 — DEV01/DEV02
+Trois rapports supplémentaires archivés sous `historical/docs/qa/` avec suffixe `.txt`, depuis #685 (`56810bc12bc24430cb8b059c2f5a4d23f05d4ae4`), identiques également à #669 (`d4f2b975bd4bbca32a4cf4351440f94843ca70c2`). Absents de main lors du contrôle.
+- DEV01_SAVE_AUDIT.md : `a1fec28e68b4e51201bc31548114b76aef942107`
+- DEV02_LOCK_CONVERGENCE_20261201.md : `cfbfc420c88f93ee5f2f33493fd0d54a7ca75a2c`
+- DEV02_MAP_REFERENCE_HANDOFF.md : `87763befd7d2ca6594477cf9330220c8eeb53c03`
+Égalité des trois SHA après copie vérifiée. Total historique : 28 fichiers. Aucune qualification Unity ni clôture source. Recherche Internet avant prochain choix important.
