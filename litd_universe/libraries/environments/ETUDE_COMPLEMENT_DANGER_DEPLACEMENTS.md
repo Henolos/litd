@@ -23,3 +23,7 @@ Corpus borné à la question utile au jeu : documentation institutionnelle ou é
 - [USGS, guide des mouvements de versant : typologie](https://pubs.usgs.gov/circ/1325/pdf/Sections/Section1.pdf)
 
 [Recoupement de la bibliothèque](BILAN_RECONCILIATION_ENVIRONNEMENTS.md) · [Registre des compléments](../../../docs/research/LITD1_REGISTRE_ETUDES_SOUS_THEMES.md#réconciliation-des-autres-documents-environnements)
+
+## CAM-02 — rapprochement des dangers interactifs (1 janvier 2027)
+
+V4.6, V7.45, STR-08/09 et ARCH-12 du document maître prévalent : non-létalité directe des pièges mécaniques, ratio 35/65 limité aux guet-apens procéduraux, détection contextuelle distincte de neutralisation, persistance et causalité. TEC-02-16 distingue déjà animation décorative et commande. Sources consultées : https://bg3.wiki/wiki/Trap ; https://bg3.wiki/wiki/Perception ; https://www.wildermyth.com/wiki/Targets_and_Scoring_Guide ; https://wildermyth.com/wiki/Biome . Documentation communautaire, REFERENCE_ONLY. Candidats : distinguer signal visuel, détection, réponse admissible, effet et état persistant ; sélectionner événements selon biome et compagnie. Ne pas importer de système de compétences, ni étendre le ratio aux pièges autonomes. Tests proposés : héros affaibli, piège déjà déclenché, indice décoratif, passage conditionnel, absence de spécialiste, événement sans héros admissible. Aucun test exécuté. Recherche Internet avant prochain choix important.
