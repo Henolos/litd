@@ -20,19 +20,19 @@ jobs:
       - run: python tools/qa/map_generator_01/regional_preview.py
       - run: python tools/qa/map_generator_01/dungeon_preview.py
       - run: python tools/qa/map_generator_01/export_godot.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: godot-map-fixture
           path: data/prototypes/generated_map_playtest.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: dungeon-previews
           path: dungeon-previews/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: regional-previews
           path: regional-previews/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: world-previews
           path: world-previews/
@@ -51,7 +51,7 @@ jobs:
       - run: pip install jsonschema==4.26.0
       - run: python tools/qa/map_generator_01/regional_cases.py
       - run: python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10 regional-cases.json regional-validation.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: regional-validation
@@ -74,7 +74,7 @@ jobs:
       - run: pip install jsonschema==4.26.0
       - run: python tools/qa/map_generator_01/dungeon_cases.py
       - run: python tools/qa/map_bench_01/combined.py reference-v110/tools/qa/litd_exploration_validator/v1_10 dungeon-cases.json dungeon-validation.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: dungeon-validation
