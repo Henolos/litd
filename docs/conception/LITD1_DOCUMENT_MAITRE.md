@@ -6919,3 +6919,27 @@ Le flux accessible permet de consulter le script dans le brouillon, mais n’exp
 ## MIG-UNITY-01 — Présélection RPG (31 décembre 2026)
 
 ORK 4.1.0 : Unity 6.3 minimum, modes de combat au tour par tour documentés, essai gratuit complet avec limite de cinq minutes en build. AnyRPG : Core MIT, version Asset Store 1.1 gratuite sous EULA, Unity 6000.3.10 et URP ; combat au tour par tour non confirmé. Candidat prioritaire à tester : ORK, sans achat ni adoption définitive. Sources : https://orkframework.com/download/ ; https://orkframework.com/guide/ork4/ork4-documentation/section-battles/turn-based-battles/ ; https://github.com/AnyRPG/AnyRPGCore ; https://assetstore.unity.com/packages/templates/systems/any-mmo-rpg-234361 . Recherche Internet préalable obligatoire avant prochain choix. Aucun test exécuté.
+
+
+## CAM-01 / CAM-02 — Campagne, dimensions et contenu des cartes (1 janvier 2027)
+
+### Décisions utilisateur de conception
+- Cinq grandes expéditions principales envisagées pour la campagne, sans exclure les expéditions secondaires ou reprises après retraite.
+- Carte régionale de quête principale : 50 à 80 nœuds, au moins deux donjons.
+- Carte régionale de quête secondaire : 20 à 50 nœuds, au moins un donjon.
+- Chaque donjon possède sa propre carte de 30 à 70 nœuds, distincte de la carte régionale.
+- Nombre maximal de donjons, parcours obligatoire, répartition des cinq boss et traitement des expéditions mixtes restent ouverts. Les nœuds disponibles ne sont pas nécessairement parcourus. Ces dimensions remplacent les anciennes tailles expérimentales comme cible de conception, sans invalider les preuves historiques.
+- Préserver V4.7, V4.9, V5.1, ARCH-03, BOU-C01–24, BOU-E25 et les règles PER/TEM/STR/EVT. Une seule région par expédition ; pas de régénération artificielle. Aucun changement de moteur ni implémentation.
+
+### CAM-02 — Recherche et propositions non normatives
+Sources consultées le 1 janvier 2027 :
+- Wildermyth, Event Types, Event et Data Format Overview : https://wildermyth.com/wiki/Event_Types ; https://wildermyth.com/wiki/Event ; https://wildermyth.com/wiki/Data_Format_Overview . Sélection contextuelle des événements, relations, effets et réduction des répétitions. Documentation du jeu, pas preuve de plaisir dans LITD.
+- Battle Brothers, Strategic Worldmap, Dev Blog 19 et 43 : https://battlebrothersgame.com/strategic-worldmap/ ; https://battlebrothersgame.com/dev-blog-19-on-worldmap-locations/ ; https://battlebrothersgame.com/dev-blog-43-event-system/ . Ressources des lieux, groupes mobiles, événements dépendant des personnages. Sources développeur historiques.
+- Pereira et al., 2021, https://doi.org/10.1016/j.eswa.2021.115009 : génération de donjons et dépendances clés/portes, prototype évalué par 70 joueurs ; transférabilité à LITD non démontrée.
+- Glorian et al., JFPC 2021, https://gglorian.github.io/PDF/2021/JFPC_2021_E3.pdf : génération de donjons sous contraintes, approche à comparer aux générateurs existants.
+
+Candidats : séparer lieu physique, contenu, interactions, conditions et état persistant. Dix familles fonctionnelles : combat, exploration, ressources, trésors, rencontres, services, narration, dangers, énigmes, transitions. Douze familles de lieux candidates : naturels, habitations, militaires, religieux, funéraires, économiques, infrastructures, repaires, ruines, surnaturels, récupération, connaissance. Événements contextuels, rencontres mobiles, énigmes à dépendances, pièges, ressources et transformations environnementales à rapprocher des bibliothèques et règles existantes. Aucun nouveau référentiel normatif concurrent.
+
+Profils de densité expérimentaux (région/donjon) : 20/40 %, 30/50 %, 40/65 % de nœuds contenant un combat. Non validés. Comparer itinéraires réellement parcourus, répétition, ressources, durée et difficulté ; vérifier accès aux objectifs, nombre de donjons, persistance et absence de blocage involontaire. Aucun test ni simulation exécuté dans cette opération. Recherche spécialisée pièges/ressources/environnement et rapprochement des bibliothèques restent à faire. La durée historique de 10–20 h est indicative, à réévaluer ; ne pas fixer l'économie des compétences avant la progression de campagne.
+
+Recherche Internet obligatoire avant les prochains choix importants. Préparation indépendante du moteur prioritaire ; Unity et qualification runtime reportées. Avancements chantier et global : à évaluer.
