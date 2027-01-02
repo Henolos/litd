@@ -6919,3 +6919,32 @@ Le flux accessible permet de consulter le script dans le brouillon, mais n’exp
 ## MIG-UNITY-01 — Présélection RPG (31 décembre 2026)
 
 ORK 4.1.0 : Unity 6.3 minimum, modes de combat au tour par tour documentés, essai gratuit complet avec limite de cinq minutes en build. AnyRPG : Core MIT, version Asset Store 1.1 gratuite sous EULA, Unity 6000.3.10 et URP ; combat au tour par tour non confirmé. Candidat prioritaire à tester : ORK, sans achat ni adoption définitive. Sources : https://orkframework.com/download/ ; https://orkframework.com/guide/ork4/ork4-documentation/section-battles/turn-based-battles/ ; https://github.com/AnyRPG/AnyRPGCore ; https://assetstore.unity.com/packages/templates/systems/any-mmo-rpg-234361 . Recherche Internet préalable obligatoire avant prochain choix. Aucun test exécuté.
+
+
+## MIG-UNITY-01 — transfert technique #703 (31 décembre 2026)
+
+PR #703 : [registre de provenance](../migration/unity/README.md). Douze fichiers historiques copiés et vérifiés par égalité SHA Git ; deux contrats de sauvegarde déjà présents identiques à la révision historique #639 a71a82eac529ac7096d31179e8286d3e2cdd5a44. Les 266 règles et la matrice BOU-J sont conservées sur main après #697 ; les apports #698/#700 sont conservés après #702. Les cinq PR documentaires portent les commentaires de contrôle. Aucune clôture ni fusion de #703. Les contrôleurs et tests restants doivent être triés avant clôture technique ; les archives Godot ne sont pas une qualification Unity. Rechercher sur Internet avant les prochains choix importants. Aucun changement de règle ni de runtime.
+
+
+### MIG-UNITY-01 — complément #703
+Treize sources supplémentaires de contrôleurs SQLite et laboratoire de sauvegarde archivées à l'identique, soit 25 archives au total. Registre : docs/migration/unity/README.md. Deux contrats existants vérifiés. Aucun essai Unity, aucune clôture ni fusion. Recherche Internet avant les prochains choix importants.
+
+
+### Réconciliation historique BOU-J — #667, #681, #694
+Trois lignes distinctes absentes textuellement de main, conservées ci-dessous comme citations historiques, sans nouvelle adoption normative :
+
+> **[Historique — BOU-J-EC01 : succession V8.1.]**
+>
+> **[Historique — BOU-J-EC03 : voir périmètre et réserve ci-dessous.]**
+>
+> - AUD-BOU-02 : corpus #673 AFF/EL/AEL/REB/COM-RES/CTRL, en branche : immunités absolues dans leur périmètre, pas de transformation partielle ni changement d'état ajouté, trois rebonds électriques maximum après impact initial, symétrie et causalité conservées. Choix numérique CTRL et simulations restent ouverts ; aucune adoption supplémentaire.
+
+Les 266 règles et la matrice demeurent inchangées. #698 et #700 fermées sans fusion sur autorisation explicite, branches vérifiées conservées. Préparation indépendante du moteur prioritaire ; installation Unity et qualification ORK/Codex reportées sur instruction utilisateur. Recherche Internet avant les prochains choix importants.
+
+
+### MIG-UNITY-01 — consolidation du 2 janvier 2027
+36 archives historiques recensées ; trois documents de transfert relus après écriture : `docs/migration/unity/COMBAT_A_INVARIANTS.md` (9 groupes), `docs/migration/unity/SAVE_INVARIANTS.md` (10 groupes, rapprochement G01–40), `docs/migration/unity/ART_RIG_INVARIANTS.md` (8 groupes). Lecture statique, aucune promotion des preuves historiques, aucune modification normative. Option 2D modulaire conservée ; qualification Unity NOT_RUN. Restent inventaire des sources non transférées, réconciliation avec main et PR concurrentes, CI et critères de clôture documentaire. Recherche Internet avant prochain choix important.
+
+
+### MIG-UNITY-01 — bilan documentaire du 2 janvier 2027
+43 archives historiques recensées dans la PR #703, trois documents d'invariants (combat, sauvegarde, rig), inventaire des sources et réconciliation historique. Registre : `docs/migration/unity/README.md`. Comparaisons ciblées : DEV02 10 chemins (7 identiques, 3 variantes archivées), LOCK 17 (14 identiques, 3 divergents référencés), Combat A 9 (3 identiques, 6 divergents référencés). Les branches historiques restent à conserver ; aucune fusion de runtime Godot. CI 9/9 sur b268715ae42f3325407e7c4d681cc892d94bab7f avant cette mise à jour ; nouvelle CI à vérifier. Aucune revue enregistrée à ce stade. Qualification Unity NOT_RUN ; aucune promotion des preuves ni modification des règles. Clôture documentaire conditionnée aux protections obligatoires, à la revue et à la fusion vérifiée. Recherche Internet avant prochain choix important.
