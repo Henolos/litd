@@ -6940,3 +6940,7 @@ Trois lignes distinctes absentes textuellement de main, conservées ci-dessous c
 > - AUD-BOU-02 : corpus #673 AFF/EL/AEL/REB/COM-RES/CTRL, en branche : immunités absolues dans leur périmètre, pas de transformation partielle ni changement d'état ajouté, trois rebonds électriques maximum après impact initial, symétrie et causalité conservées. Choix numérique CTRL et simulations restent ouverts ; aucune adoption supplémentaire.
 
 Les 266 règles et la matrice demeurent inchangées. #698 et #700 fermées sans fusion sur autorisation explicite, branches vérifiées conservées. Préparation indépendante du moteur prioritaire ; installation Unity et qualification ORK/Codex reportées sur instruction utilisateur. Recherche Internet avant les prochains choix importants.
+
+
+### MIG-UNITY-01 — consolidation du 2 janvier 2027
+36 archives historiques recensées ; trois documents de transfert relus après écriture : `docs/migration/unity/COMBAT_A_INVARIANTS.md` (9 groupes), `docs/migration/unity/SAVE_INVARIANTS.md` (10 groupes, rapprochement G01–40), `docs/migration/unity/ART_RIG_INVARIANTS.md` (8 groupes). Lecture statique, aucune promotion des preuves historiques, aucune modification normative. Option 2D modulaire conservée ; qualification Unity NOT_RUN. Restent inventaire des sources non transférées, réconciliation avec main et PR concurrentes, CI et critères de clôture documentaire. Recherche Internet avant prochain choix important.
