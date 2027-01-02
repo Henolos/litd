@@ -46,3 +46,13 @@ Copies `.txt` vérifiées par égalité de blob Git :
 
 ## Réconciliation historique — 2 janvier 2027
 40 archives historiques : quatre sources comparatives #685 56810bc12bc24430cb8b059c2f5a4d23f05d4ae4 ajoutées et vérifiées par blob : bench_common_initial.py 70686d8b62a3eed3e346b03f9da4bb6c5fbe8a99 ; bench_lmdb_adapter.py 7805dda08881b3ea67544fc30a5e3e0d8405398a ; bench_redb/Cargo.toml e259fa43793734d7035d28de6c353807576c477e ; bench_redb/src/main.rs 24655555396e3622051dfb52f190c69e3a2200e3 (historical/tools/experiments/, suffixe .txt). SOURCE_INVENTORY.md : 37 chemins résiduels avant ces quatre copies. HISTORICAL_RECONCILIATION.md conserve les différences textuelles des maîtres #685/#690/#692 et bibliothèque #692 sans rétablir les formulations anciennes. Deux contrats #639 identiques sur main : 5d3c7675c609e377070e8ca74970b65cc1c1b037 et da58d06811bff86ae1641de2045437b6f03ca60b. Qualification Unity NOT_RUN ; variantes de sources et clôture des PR historiques restent à contrôler. Recherche Internet avant prochain choix important.
+
+
+## Variantes DEV02 — 2 janvier 2027
+Comparaison #669 d4f2b975bd4bbca32a4cf4351440f94843ca70c2 / #685 56810bc12bc24430cb8b059c2f5a4d23f05d4ae4. Dix chemins comparés, sept identiques, trois variantes #669 archivées sous historical/variants/pr669/tools/experiments/ : bench_common_controller.py.txt 4551b45ec1bf854373dcf76398a20207acc255da ; bench_common_initial.py.txt 5523cbf4911325c898861e7bf1f69bd2d12fe35d ; bench_redb/src/main.rs.txt 1ad9ea37444be67c855885cc8edab24255c3e1aa. Contrôle des cinq archives communes :
+- bench_sqlite_adapter.py db281f1ffd87f18d01f1d284867dbf34e1346a27 identique
+- bench_reference_oracle.py 0935c58d4800efacc0e8ce00c77ce1e57093c032 identique
+- bench_namespace_oracle.py c0ba95f0fbe7745b54ebca27d45791b9b1c577b2 identique
+- sqlite_storage_lab.py 2534ef16ee5ef808d27547b750696ada5ba96136 identique
+- sqlite_anchor_migration_lab.py f2721d565c1db66f46b602fc3f79e9638e380dd5 identique
+43 fichiers archivés recensés ; aucun test relancé ni qualification Unity. Recherche Internet avant prochain choix important.
