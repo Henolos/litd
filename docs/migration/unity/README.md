@@ -23,3 +23,11 @@ Trois rapports supplémentaires archivés sous `historical/docs/qa/` avec suffix
 - DEV02_LOCK_CONVERGENCE_20261201.md : `cfbfc420c88f93ee5f2f33493fd0d54a7ca75a2c`
 - DEV02_MAP_REFERENCE_HANDOFF.md : `87763befd7d2ca6594477cf9330220c8eeb53c03`
 Égalité des trois SHA après copie vérifiée. Total historique : 28 fichiers. Aucune qualification Unity ni clôture source. Recherche Internet avant prochain choix important.
+
+## 2 janvier 2027 — sauvegarde, lot complémentaire
+Source #639 `383e833eb1e96c8982223d85805069b1b3f8ca3b`. Copies historiques `.txt` vérifiées par SHA :
+- `tests/godot/test_save_canonical_headless.gd` : `343f2089d60efc7a26b7fd09f5821be795d360b8`
+- `tests/godot/test_save_roundtrip_headless.gd` : `c5a6fbf2597e6ed5c394a3b7c33be8a37ac45a77`
+- `tests/godot/test_save_transaction_preview_headless.gd` : `1c00f8acc24bfa8d2f7dcc3062c49023d35625d3`
+- `scripts/tests/save_manager_replacement_failure_fixture.gd` : `1bc82a9241c7676241e00d1949314a2c0dcc97fb`
+Aucune exécution Unity. Recherche Internet avant prochain choix important.
