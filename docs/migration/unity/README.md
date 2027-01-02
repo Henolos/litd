@@ -56,3 +56,7 @@ Comparaison #669 d4f2b975bd4bbca32a4cf4351440f94843ca70c2 / #685 56810bc12bc2443
 - sqlite_storage_lab.py 2534ef16ee5ef808d27547b750696ada5ba96136 identique
 - sqlite_anchor_migration_lab.py f2721d565c1db66f46b602fc3f79e9638e380dd5 identique
 43 fichiers archivés recensés ; aucun test relancé ni qualification Unity. Recherche Internet avant prochain choix important.
+
+
+## Comparaison LOCK #639 / #678 — 2 janvier 2027
+Révisions 383e833eb1e96c8982223d85805069b1b3f8ca3b et fd9f52d7d2795dd42c9fd393f0718072dc716959 : 17 chemins communs, 14 blobs identiques, 3 divergents. Schéma, cœur natif, tests Python et intégration GDExtension hors check_godot identiques. pyproject.toml : 0de2ff505662cfcb200d7a6265d92827a5adca65 / 12d1eefab986a3046503fb5b1eb03e69e47c320a ; requirements-dev.txt : 93072039e58d6fd9ad8d8d92f3c7874919a7106f / 2a51cef7be25dce3b74f046f6c15a8cf253fc4e5 ; jsonschema plage versus pin 4.26.0. tests/native/save_lock_lab/check_godot.py : ce2f091b0619a88989fb71225252014e4fd003f0 / 24a9a237e9e93894ae6f6765a401fb70564b1797 ; #678 nettoie trois variables de diagnostic et impose un délai global monotone de 30 secondes. Références historiques par SHA, pas de portage automatique ; aucune nouvelle exécution. Clôture conditionnée à la conservation des branches et au transfert documentaire. Recherche Internet avant prochain choix important.
