@@ -38,3 +38,7 @@ Copies `.txt` vérifiées par égalité de blob Git :
 - #669 `d4f2b975bd4bbca32a4cf4351440f94843ca70c2` : `tests/godot/test_dev01_save_characterization.gd` — `7165f6b6323e7ba06c2966cbf8477a068be810f0`.
 - #672 `b54df9079ce6f9030e49568b2f2fa40f81287835` : `scripts/prototype/combat_a.gd` — `a53456e9675ac3b9db86c6c512a434cb32909d9d` ; `scenes/prototype/combat_a.tscn` — `52bc4f07e7421b681fce734d27fbed2d99573839`.
 36 archives historiques ; invariants à extraire et confronter aux règles BOU, aucune qualification Unity. Recherche Internet avant prochain choix important.
+
+
+### MIG-UNITY-01 — consolidation du 2 janvier 2027
+36 archives historiques recensées ; trois documents de transfert relus après écriture : `docs/migration/unity/COMBAT_A_INVARIANTS.md` (9 groupes), `docs/migration/unity/SAVE_INVARIANTS.md` (10 groupes, rapprochement G01–40), `docs/migration/unity/ART_RIG_INVARIANTS.md` (8 groupes). Lecture statique, aucune promotion des preuves historiques, aucune modification normative. Option 2D modulaire conservée ; qualification Unity NOT_RUN. Restent inventaire des sources non transférées, réconciliation avec main et PR concurrentes, CI et critères de clôture documentaire. Recherche Internet avant prochain choix important.
