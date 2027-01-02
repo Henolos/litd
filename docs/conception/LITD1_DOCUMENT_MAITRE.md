@@ -7008,3 +7008,24 @@ Préserver quatre emplacements actifs, capacité passive initiale 1/plafond 5 po
 
 ### SPE-05 — comparaison des mécanismes et amorce des classes (2 janvier 2027)
 Sources consultées : https://darkestdungeon.wiki.gg/wiki/Mark ; https://darkestdungeon.wiki.gg/wiki/Guard ; https://darkestdungeon.wiki.gg/wiki/Riposte ; https://www.neoseeker.com/iratus-lord-of-the-dead/Minions_Guide ; https://www.neoseeker.com/divinity-original-sin-ii/guides/Skills ; https://battlebrothersgame.com/tactical-combat-mechanics/ (source développeur historique). Retenir comme inspirations les synergies, postures, variantes tactiques, dépendances matérielles et déplacements ; ne pas importer les coefficients, PA multiples, fatigue séparée ou transformations élémentaires rejetées. Taxonomie candidate EFF-01 à 16 : attaque, anatomie, destruction, défense, protection, réaction, mobilité, déplacement forcé, affliction, contrôle, psychologie, médecine, soutien, affaiblissement, invocation, capture. Actif/passif est un mode de fonctionnement distinct. Réutiliser les règles existantes ; aucune nouvelle interaction adoptée. Amorcer les cinq familles de classes candidates : guerriers (maître-lame/gardien/lancier), martiaux (pugiliste/lutteur/maître des méridiens), distance (archer/arbalétrier/lanceur), magie (élémentaliste/hémomancien/arcaniste), spécialistes (médecin/alchimiste/artificier). Noms individuels non validés ; trois classes par famille pour le jeu de base, magiciens/mystiques fusionnés, médium et tisseur de sceaux exclus ; anciens catalogues non restaurés. Quatre actifs, capacité passive pondérée max 5, 1 PA préservés. Aucun test ni implémentation. Prochaine priorité : différencier les identités et branches candidates avant création des compétences. Recherche Internet avant prochain choix important.
+
+### CLS-01 — quinze identités candidates (2 janvier 2027)
+Sources : https://darkestdungeon.wiki.gg/wiki/Heroes_(Darkest_Dungeon) ; https://battlebrothersgame.com/tactical-combat/ ; https://larian.com/support/faqs/what-is-divinity-original-sin-2_6. Toutes les lignes suivantes sont des hypothèses non adoptées ; rangs préférentiels, équipements indicatifs, aucune restriction définitive.
+| Classe | Forces | Faiblesses | Équipements | Rangs | Branches candidates |
+|---|---|---|---|---|---|
+| Maître-lame | précision, duel | arme, portée | katana, sabre, épée, léger/intermédiaire | 1–2 | Duelliste, Faucheur, Lame fantôme |
+| Gardien | protection | mobilité, offense | bouclier, masse, épée courte, lourd | 1–2 | Bastion, Protecteur, Sentinelle |
+| Lancier | allonge, formation | encombrement, désarmement | lance, pique, guandao, hallebarde, intermédiaire | 1–3 | Perce-ligne, Phalangiste, Hallebardier |
+| Pugiliste | mobilité, enchaînements | allonge, armures | gants, cestes, brassards, léger | 1–2 | Poing de fer, Poing fluide, Contre-attaquant |
+| Lutteur | contention, projection | morphologie, mobilité cible | gants, protections articulées, souple | 1 | Grappleur, Projeteur, Dompteur |
+| Maître des méridiens | précision anatomique | anatomie inconnue | gants, bâton court, léger | 1–2 | Main précise, Souffle intérieur, Flux interrompu |
+| Archer | précision, mobilité | proximité, obstacles | arcs, léger | 2–4 | Tireur d'élite, Archer mobile, Archer tactique |
+| Arbalétrier | pénétration, puissance | maniabilité, préparation | arbalètes, léger/intermédiaire | 3–4 | Perce-armure, Tireur lourd, Arbalétrier mobile |
+| Lanceur | polyvalence, perturbation | portée variable | javelots, couteaux de jet, frondes | 2–4 | Javelinier, Lanceur de lames, Frondeur |
+| Élémentaliste | variété, afflictions | immunités, défense | bâton, talisman, catalyseur, robe | 2–4 | Pyromancien, Cryomancien, Foudromancien |
+| Hémomancien | sang, soutien vital | anatomie incompatible | lame rituelle, talisman, catalyseur | 1–3 | Sanguinaire, Vitaliste, Sacrificateur |
+| Arcaniste | protection, perturbation | défense, lancement | grimoire, bâton, orbe, talisman | 2–4 | Tisseur arcanique, Abjurateur, Distordeur |
+| Médecin | soin, stabilisation | offense, moyens médicaux | trousse, instruments, arme courte, léger | 2–4 | Chirurgien, Thérapeute, Médecin de guerre |
+| Alchimiste | substances, soutien | ressources, résistances | fioles, sacoches, instruments, léger | 2–4 | Toxicologue, Apothicaire, Transmutateur |
+| Artificier | dispositifs, soutien matériel | équipement, déploiement | outils, mécanismes, intermédiaire | 2–4 | Mécanicien, Piégeur, Ingénieur de siège |
+Risques : recouvrements médecin/alchimiste/hémomancien, lancier/lutteur, archer/arbalétrier/lanceur ; vérifier compatibilité héros narratifs et écoles magiques existantes, ne pas réintroduire tisseur de sceaux ni transformations rejetées. Quatre actifs, capacité passive pondérée max5, 1 PA, branche exclusive première campagne préservés. Aucun catalogue ancien restauré, aucun test jouable. Recherche Internet avant prochain choix important.
